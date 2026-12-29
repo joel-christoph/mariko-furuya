@@ -53,7 +53,7 @@ export default {
   prices: {
     h2: 'Tarifs',
     head: ['Cours', '1 personne', '2 personnes'],
-    rows: [['Chaque semaine, à votre heure', '4 cours de 60 minutes par mois', '{oneMonth}', '{twoMonth}'],
+    rows: [['Chaque semaine, à l’heure de votre choix', '4 cours de 60 minutes par mois', '{oneMonth}', '{twoMonth}'],
       ['Un cours à l’unité', '60 minutes', '{one}', '{two}'],
       ['Le Japon en six cours', '6 cours de 60 minutes avant le voyage', '{oneTrip}', '{twoTrip}']],
     more: [['kids', 'Enfants et adolescents.', '4 cours de 45 minutes par mois.', '{kidsMonth}', ''],
@@ -151,11 +151,11 @@ export default {
       ['C’était épicé', 'から', 'かった', 'Rāmen wa karakatta desu.', '<b lang="ja">からい</b> veut dire « épicé ». La fin change de la même façon.'],
       ['Ce n’était pas épicé', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'Pour dire « ne pas », le dernier <b lang="ja">い</b> devient <b lang="ja">くなかった</b>.'],
       ['Ce n’était pas bon', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'La fin est la même que dans « ce n’était pas épicé ». Vous pouvez maintenant dire ce que vous avez pensé d’un plat.']],
-    train: { h2: 'Prendre le train', p: 'Vous êtes sur le quai. Vous demandez si ce train va à Kyoto.', you: 'Vous', staff: 'Agent de la gare', q: 'Que faites-vous ?', opts: ['Je monte dans ce train', 'J’attends le suivant'], right: 'C’est cela. <b lang="ja">いいえ</b> veut dire « non ». <b lang="ja">次の電車</b> veut dire « le prochain train ».', wrong: 'Ce train ne va pas à Kyoto. La réponse commence par <b lang="ja">いいえ</b>, qui veut dire « non ». Essayez encore.' },
+    train: { h2: 'Prendre le train', p: 'Vous êtes sur le quai. Vous demandez si ce train va à Kyoto.', you: 'Vous', staff: 'Agent de la gare', q: 'Que faites-vous ?', opts: ['Je monte dans ce train', 'J’attends le suivant'], right: 'C’est ça. <b lang="ja">いいえ</b> veut dire « non ». <b lang="ja">次の電車</b> veut dire « le prochain train ».', wrong: 'Ce train ne va pas à Kyoto. La réponse commence par <b lang="ja">いいえ</b>, qui veut dire « non ». Essayez encore.' },
     test: { h2: 'Vérifier', p: 'Il y a quatre questions. Si vous en manquez une, je vous ramène à l’étape qui l’explique.' },
     start: 'Commencer',
     check: [['Comment cela se lit-il ?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['« C’était délicieux »', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['« Ce n’était pas épicé »', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['Que veut dire ceci ?', '次の電車', ['le prochain train', 'ce train', 'le dernier train', 'le train de Kyoto'], 3]],
-    ok: 'C’est cela !', no: 'Presque. La réponse est :', back: 'Revenir à l’étape {n}', done: 'Vous avez lu un mot, donné votre avis et pris le train en japonais.', doneP: 'Au premier cours, nous le disons à voix haute. Il est offert et dure {firstLessonMinutes} minutes.', again: 'Refaire les questions', next: 'Suivant'
+    ok: 'C’est ça !', no: 'Presque. La réponse est :', back: 'Revenir à l’étape {n}', done: 'Vous avez lu un mot, donné votre avis et pris le train en japonais.', doneP: 'Au premier cours, nous le disons à voix haute. Il est offert et dure {firstLessonMinutes} minutes.', again: 'Refaire les questions', next: 'Suivant'
   },
   words: {
     h2: 'Des mots qui ont déjà fait le voyage', p: 'Le français et le japonais s’empruntent des mots depuis longtemps. Cachez le rouge et comptez ceux que vous reconnaissez.',

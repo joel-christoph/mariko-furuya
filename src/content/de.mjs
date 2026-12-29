@@ -40,7 +40,7 @@ export default {
         'Im Unterricht sprechen wir vom ersten Tag an Japanisch. Was unklar bleibt, erkläre ich auf Deutsch.'],
       list: [['Ich habe die <cite>Marugoto Gramática B1-2</cite> mitverfasst, die Grammatik der Japan Foundation auf Spanisch', 'marugoto'],
         ['Ich habe am Europäischen Patentamt, an der Technischen Universität München und an der International School of Amsterdam unterrichtet', null],
-        ['Ich habe drei Tagungsbände der Japanischlehrkräfte in Spanien mit herausgegeben', 'apje5']],
+        ['Ich habe drei Tagungsbände der Japanischlehrkräfte in Spanien mitherausgegeben', 'apje5']],
       link: 'Mein Werdegang'
     },
     reviews: {
@@ -53,7 +53,7 @@ export default {
   prices: {
     h2: 'Preise',
     head: ['Unterricht', '1 Person', '2 Personen'],
-    rows: [['Jede Woche, zu Ihrer Zeit', '4 Termine mit je 60 Minuten im Monat', '{oneMonth}', '{twoMonth}'],
+    rows: [['Jede Woche, zu Ihrer festen Zeit', '4 Termine mit je 60 Minuten im Monat', '{oneMonth}', '{twoMonth}'],
       ['Ein einzelner Termin', '60 Minuten', '{one}', '{two}'],
       ['Japan in sechs Terminen', '6 Termine mit je 60 Minuten vor der Reise', '{oneTrip}', '{twoTrip}']],
     more: [['kids', 'Kinder und Jugendliche.', '4 Termine mit je 45 Minuten im Monat.', '{kidsMonth}', ''],

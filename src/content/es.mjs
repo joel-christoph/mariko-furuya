@@ -142,20 +142,20 @@ export default {
   },
   mini: {
     title: 'Miniclase de japonés gratis, en 5 minutos | Mariko Furuya',
-    desc: 'Aprende japonés en cinco minutos: lee una palabra, di qué tal estaba el ramen y coge el tren correcto. Gratis y sin registro.',
+    desc: 'Aprende japonés en cinco minutos: lee una palabra, di qué tal estaba el ramen y toma el tren correcto. Gratis y sin registro.',
     h1: 'Una miniclase de japonés',
-    lead: 'Lee una palabra, di qué tal estaba el ramen y coge el tren correcto. Son cinco minutos, sin registro.',
+    lead: 'Lee una palabra, di qué tal estaba el ramen y toma el tren correcto. Son cinco minutos, sin registro.',
     read: { h2: 'Lee', p: 'Es un plato que conoces. Mira los signos, piensa y desliza la lámina.', long: 'alarga', note: 'Estos signos se llaman katakana. Sirven para palabras que vienen de otras lenguas.', done: 'Rāmen. La raya alarga la vocal anterior.' },
     taste: { h2: 'Di qué tal estaba', p: 'Ayer cenaste ramen en Tokio. Hoy te preguntan cómo estaba. Elige una frase y mira cómo cambia el final.' },
     say: [['Estaba rico', 'おいし', 'かった', 'Rāmen wa oishikatta desu.', '<b lang="ja">おいしい</b> significa «rico». Para hablar de ayer, la última <b lang="ja">い</b> se convierte en <b lang="ja">かった</b>.'],
       ['Estaba picante', 'から', 'かった', 'Rāmen wa karakatta desu.', '<b lang="ja">からい</b> significa «picante». El final cambia igual que antes.'],
       ['No estaba picante', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'Para decir que no, la última <b lang="ja">い</b> se convierte en <b lang="ja">くなかった</b>.'],
       ['No estaba rico', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'Es el mismo final que en «no estaba picante». Ya puedes decir qué te pareció un plato.']],
-    train: { h2: 'Coge el tren', p: 'Estás en el andén. Preguntas si este tren va a Kioto.', you: 'Tú', staff: 'Empleado', q: '¿Qué haces?', opts: ['Subo a este tren', 'Espero el siguiente'], right: 'Eso es. <b lang="ja">いいえ</b> es «no». <b lang="ja">次の電車</b> es «el próximo tren».', wrong: 'Ese tren no va a Kioto. La respuesta empieza con <b lang="ja">いいえ</b>, que significa «no». Prueba otra vez.' },
+    train: { h2: 'Toma el tren', p: 'Estás en el andén. Preguntas si este tren va a Kioto.', you: 'Tú', staff: 'Empleado', q: '¿Qué haces?', opts: ['Subo a este tren', 'Espero el siguiente'], right: 'Eso es. <b lang="ja">いいえ</b> es «no». <b lang="ja">次の電車</b> es «el próximo tren».', wrong: 'Ese tren no va a Kioto. La respuesta empieza con <b lang="ja">いいえ</b>, que significa «no». Prueba otra vez.' },
     test: { h2: 'Comprueba', p: 'Son cuatro preguntas. Si fallas una, te llevo al paso donde se explica.' },
     start: 'Empezar',
     check: [['¿Cómo se lee?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['«Estaba rico»', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['«No estaba picante»', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['¿Qué significa?', '次の電車', ['el próximo tren', 'este tren', 'el último tren', 'el tren de Kioto'], 3]],
-    ok: '¡Eso es!', no: 'Casi. La respuesta es:', back: 'Repasar el paso {n}', done: 'Has leído, has opinado y has cogido el tren en japonés.', doneP: 'En la primera clase lo decimos en voz alta. Es gratis y dura {firstLessonMinutes} minutos.', again: 'Repetir las preguntas', next: 'Siguiente'
+    ok: '¡Eso es!', no: 'Casi. La respuesta es:', back: 'Repasar el paso {n}', done: 'Has leído, has opinado y has tomado el tren en japonés.', doneP: 'En la primera clase lo decimos en voz alta. Es gratis y dura {firstLessonMinutes} minutos.', again: 'Repetir las preguntas', next: 'Siguiente'
   },
   words: {
     h2: 'Palabras que ya hicieron el viaje', p: 'El japonés y el español comparten palabras desde hace siglos. Tapa el rojo y mira cuántas reconoces.',

@@ -19,7 +19,10 @@
   if (theme) {
     const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
     const label = () => theme.setAttribute('aria-label', isDark() ? theme.dataset.light : theme.dataset.dark);
-    const prints = () => $$('source[data-night]').forEach(s => { s.media = root.dataset.theme ? (isDark() ? 'all' : 'not all') : '(prefers-color-scheme:dark)'; });
+    const prints = () => {
+      $$('source[data-night]').forEach(s => { s.media = isDark() ? 'all' : 'not all'; });
+      $$('meta[name=theme-color]').forEach(m => { m.content = isDark() ? '#051B2C' : '#ffffff'; });
+    };
     if (root.dataset.theme) prints();
     label(); system.addEventListener('change', label);
     theme.addEventListener('click', async () => {

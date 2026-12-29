@@ -53,7 +53,7 @@ export default {
   prices: {
     h2: 'Prijzen',
     head: ['Les', '1 persoon', '2 personen'],
-    rows: [['Elke week, op jouw tijd', '4 lessen van 60 minuten per maand', '{oneMonth}', '{twoMonth}'],
+    rows: [['Elke week, op een vast tijdstip', '4 lessen van 60 minuten per maand', '{oneMonth}', '{twoMonth}'],
       ['Eén losse les', '60 minuten', '{one}', '{two}'],
       ['Japan in zes lessen', '6 lessen van 60 minuten voor je reis', '{oneTrip}', '{twoTrip}']],
     more: [['kids', 'Kinderen en jongeren.', '4 lessen van 45 minuten per maand.', '{kidsMonth}', ''],

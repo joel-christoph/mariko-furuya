@@ -53,7 +53,7 @@ export default {
   prices: {
     h2: 'Prices',
     head: ['Lesson', '1 person', '2 people'],
-    rows: [['Every week, at your time', '4 lessons of 60 minutes a month', '{oneMonth}', '{twoMonth}'],
+    rows: [['Every week, at a time you choose', '4 lessons of 60 minutes a month', '{oneMonth}', '{twoMonth}'],
       ['A single lesson', '60 minutes', '{one}', '{two}'],
       ['Japan in six lessons', '6 lessons of 60 minutes before your trip', '{oneTrip}', '{twoTrip}']],
     more: [['kids', 'Children and teenagers.', '4 lessons of 45 minutes a month.', '{kidsMonth}', ''],
@@ -88,7 +88,7 @@ export default {
         ['Talk', 'Say what you did at the weekend, ask the same question back and understand the reply.', '', ''],
         ['Read', 'Go from a short dialogue to a Japanese short story. I studied literature and taught classical Japanese at university.', '', ''],
         ['Travel', 'Order food, ask about your train and read the signs you will see most.', 'Japanese for your trip', 'trip'],
-        ['Pass the JLPT', 'Go into the exam with a calendar behind you and without surprises.', 'Prepare for the exam', 'exam'],
+        ['Pass the JLPT', 'Go into the exam with a plan and without surprises.', 'Prepare for the exam', 'exam'],
         ['Keep Japanese in the family', 'Your children speak, read and write the language of home.', '', '']
       ]
     },
