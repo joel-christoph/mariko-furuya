@@ -98,7 +98,7 @@ export default {
         'Je corrige vos exercices et vos textes. Nous travaillons la prononciation. Pour les jours sans cours, je conseille des lectures et des applications.',
         'Je crée mes propres supports. Nous apprenons aussi par le jeu.']
     },
-    rules: { h2: 'Changements et annulations', p: ['L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié du cours.', 'La formule hebdomadaire se paie au début du mois. Vous pouvez l’arrêter à la fin.'] }
+    rules: { h2: 'Changements et annulations', p: ['L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié du cours.', 'La formule hebdomadaire se paie au début du mois. Vous pouvez l’arrêter à la fin.', 'Pendant les 14 premiers jours, vous pouvez arrêter la formule et ne payer que les cours donnés.'] }
   },
   trip: {
     title: 'Japonais pour voyager : cours en ligne en 6 séances | Mariko Furuya',

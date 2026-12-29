@@ -98,7 +98,7 @@ export default {
         'Ich korrigiere Ihre Übungen und Texte. Wir üben die Aussprache. Für die Tage dazwischen empfehle ich Lesestoff und Apps.',
         'Mein Material schreibe ich selbst. Wir lernen auch mit Spielen.']
     },
-    rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte des Termins.', 'Den Wochenplan zahlen Sie zu Beginn des Monats. Sie können ihn zu jedem Monatsende beenden.'] }
+    rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte des Termins.', 'Den Wochenplan zahlen Sie zu Beginn des Monats. Sie können ihn zu jedem Monatsende beenden.', 'In den ersten 14 Tagen können Sie den Plan beenden und zahlen nur die Termine, die stattgefunden haben.'] }
   },
   trip: {
     title: 'Japanisch für die Reise: Online-Kurs mit 6 Terminen | Mariko Furuya',

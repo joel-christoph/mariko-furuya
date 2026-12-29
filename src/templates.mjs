@@ -263,7 +263,7 @@ ${data ? `<script type="application/ld+json">${json(data)}</script>\n` : ''}</he
 <a class="skip" href="#main">${L.ui.skip}</a>
 <div class="all">
 ${nav(from, L, key)}
-${body}
+${body.replace(/(Marugoto Gramática )B1-2(?=<\/cite>|』)/g, '$1<span class="nb">B1-2</span>')}
 </div>
 ${key === 'home' ? dock(from, L) + '\n' : ''}</body>
 </html>

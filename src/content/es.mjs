@@ -98,7 +98,7 @@ export default {
         'Corrijo tus ejercicios y tus redacciones. Practicamos la pronunciación. Te recomiendo lecturas y aplicaciones para los días sin clase.',
         'Preparo mis propios materiales. También aprendemos jugando.']
     },
-    rules: { h2: 'Cambios y cancelaciones', p: ['Cancelar es gratis hasta 24 horas antes. Si avisas más tarde, pagas la mitad de la clase.', 'El plan semanal se paga al empezar el mes. Puedes dejarlo cuando termine.'] }
+    rules: { h2: 'Cambios y cancelaciones', p: ['Cancelar es gratis hasta 24 horas antes. Si avisas más tarde, pagas la mitad de la clase.', 'El plan semanal se paga al empezar el mes. Puedes dejarlo cuando termine.', 'En los primeros 14 días puedes dejar el plan y pagas solo las clases que hemos hecho.'] }
   },
   trip: {
     title: 'Japonés para viajar a Japón: curso de 6 clases | Mariko Furuya',

@@ -39,6 +39,7 @@ h3{font-size:1.3rem;line-height:1.3;font-weight:700}
 p{max-width:62ch;text-wrap:pretty}
 p+p{margin-top:.9em}
 cite,i{font-style:italic}
+.nb{white-space:nowrap}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{color:var(--red-text)}
 img,svg,video{display:block;max-width:100%;height:auto}
@@ -121,6 +122,7 @@ html:not(.js) :is(.sizes,.theme){display:none}
 .hero-in{min-height:min(47cqi,820px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding-block:clamp(20px,2.6cqi,44px) clamp(34px,5cqi,80px)}
 .hero-text{max-width:min(39rem,45cqi)}
 .hero-text .lead{margin-top:1.1em;max-width:24.5em;font-size:clamp(1.2rem,1.6cqi,1.4rem)}
+.hero-text .btns{width:max-content;max-width:calc(100cqi - 2*var(--pad))}
 .after{margin-top:1.1em;max-width:30em}
 .proof{display:flex;align-items:center;gap:18px;margin-top:1.8em;line-height:1.42}
 .proof p{max-width:26em}

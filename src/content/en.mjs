@@ -98,7 +98,7 @@ export default {
         'I correct your exercises and your texts. We practise pronunciation. I recommend books and apps for the days between lessons.',
         'I write my own materials. We also learn through games.']
     },
-    rules: { h2: 'Changes and cancellations', p: ['Cancelling is free up to 24 hours before. If you tell me later, you pay half of the lesson.', 'You pay for the weekly plan at the start of the month. You can leave when it ends.'] }
+    rules: { h2: 'Changes and cancellations', p: ['Cancelling is free up to 24 hours before. If you tell me later, you pay half of the lesson.', 'You pay for the weekly plan at the start of the month. You can leave when it ends.', 'In the first 14 days you can leave the plan and pay only for the lessons we have had.'] }
   },
   trip: {
     title: 'Japanese for travel: online course in 6 lessons | Mariko Furuya',

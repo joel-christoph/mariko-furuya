@@ -99,7 +99,7 @@ export default {
         'Reps corregits els exercicis i les redaccions. Practiquem la pronunciació. Per als dies sense classe, et recomanaré lectures i aplicacions.',
         'Els materials són propis. També aprenem jugant.']
     },
-    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes. El pots deixar quan acabe.'] }
+    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes. El pots deixar quan acabe.', 'En els primers 14 dies pots deixar el pla i pagues només les classes que hem fet.'] }
   },
   trip: {
     title: 'Japonès per a viatjar al Japó: curs de 6 classes | Mariko Furuya',

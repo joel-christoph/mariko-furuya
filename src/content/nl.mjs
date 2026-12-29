@@ -98,7 +98,7 @@ export default {
         'Ik verbeter je oefeningen en teksten. We oefenen de uitspraak. Voor de dagen tussen de lessen raad ik boeken en apps aan.',
         'Ik maak mijn eigen lesmateriaal. We leren ook met spelletjes.']
     },
-    rules: { h2: 'Wijzigen en afzeggen', p: ['Afzeggen is gratis tot 24 uur voor de les. Daarna betaal je de helft van de les.', 'Het maandplan betaal je aan het begin van de maand. Je kunt stoppen als de maand voorbij is.'] }
+    rules: { h2: 'Wijzigen en afzeggen', p: ['Afzeggen is gratis tot 24 uur voor de les. Daarna betaal je de helft van de les.', 'Het maandplan betaal je aan het begin van de maand. Je kunt stoppen als de maand voorbij is.', 'In de eerste 14 dagen kun je met het plan stoppen. Je betaalt dan alleen de lessen die we hebben gehad.'] }
   },
   trip: {
     title: 'Japans voor op reis: online cursus in 6 lessen | Mariko Furuya',
