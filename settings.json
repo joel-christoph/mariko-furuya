@@ -1,0 +1,27 @@
+{
+  "public": false,
+  "siteUrl": "https://joel-christoph.github.io/mariko-furuya/",
+  "contact": {
+    "email": "",
+    "whatsapp": "",
+    "formEndpoint": ""
+  },
+  "photo": "",
+  "prices": {
+    "private": 38,
+    "pack10": 350,
+    "pair": 24,
+    "groupPerClass": 15,
+    "group10": 150,
+    "trip6": 90,
+    "exam12": 180,
+    "kidsMonth": 48,
+    "companyFrom": 80,
+    "firstLessonMinutes": 30
+  },
+  "reviews": {
+    "superprof": { "rating": 5.0, "count": 6 },
+    "voscours": { "rating": 5.0, "count": 11 }
+  },
+  "legal": { "taxNumber": "", "address": "" }
+}

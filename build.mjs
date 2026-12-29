@@ -1,0 +1,90 @@
+// Builds the whole site into ./docs. Run: node build.mjs   (needs Node 20+, Python 3 with fonttools and brotli for the fonts)
+import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
+import { make } from './src/templates.mjs'; import { hanamaru } from './src/art.mjs';
+
+const S = JSON.parse(fs.readFileSync('settings.json', 'utf8'));
+const OUT = 'docs';
+const langs = [];
+for (const c of ['es', 'en', 'de', 'fr', 'nl', 'ja']) langs.push((await import(`./src/content/${c}.mjs`)).default);
+
+const money = (L, n) => ({ es: `${n}\u00A0€`, de: `${n}\u00A0€`, fr: `${n}\u00A0€`, nl: `€\u00A0${n}`, en: `€${n}`, ja: `${n}ユーロ` })[L.code];
+const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => {
+  const key = k === 'companyFrom' ? 'companyFrom' : k;
+  if (key === 'firstLessonMinutes') return S.prices.firstLessonMinutes;
+  if (S.prices[key] !== undefined) return money(L, S.prices[key]);
+  return m;
+}).replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
+
+const { pages, doc, abs, site } = make({ langs, S, fill });
+fs.rmSync(OUT, { recursive: true, force: true });
+const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
+const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
+
+const all = { ja: '', rest: '' }, list = [];
+for (const L of langs) for (const key of Object.keys(L.slugs)) {
+  const slug = L.slugs[key], from = { up: slug ? '../../' : '../' };
+  const html = fixFr(L, doc(L, key, from, pages[key](from, L), L[key]));
+  write(`${L.code}/${slug ? slug + '/' : ''}index.html`, html);
+  list.push([L, key]);
+  const text = html.replace(/<script(?! type="application\/json")[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, ' ');
+  L.code === 'ja' ? all.ja += text : all.rest += text;
+}
+
+// First page: sends each visitor to the version in the language of the browser. Without scripts it is a list.
+const first = { up: '' };
+const links = langs.map(L => `<li><a href="${L.code}/" lang="${L.code}" hreflang="${L.code}">${L.name}</a></li>`).join('');
+write('index.html', `<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mariko Furuya | 古屋まり子</title>
+<meta name="description" content="Clases de japonés, Japanese lessons, Japanischunterricht, cours de japonais, Japanse les.">
+${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${site}">${langs.map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
+<meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.png"><meta property="og:url" content="${site}">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
+<script>(function(){var h=['es','en','de','fr','nl','ja'],w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='ca'||c==='gl'||c==='eu')c='es';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
+<body><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></body></html>
+`);
+
+// Page not found. GitHub shows it at any depth, so its addresses start from the site address.
+const base = new URL(site).pathname, L0 = langs[0];
+write('404.html', doc(L0, 'missing', { up: base }, pages.missing({ up: base }, L0), { title: L0.notFound.title, desc: '' }));
+
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
+write('robots.txt', `User-agent: *\nAllow: /\n${S.public ? `Sitemap: ${site}sitemap.xml\n` : ''}`);
+write('.nojekyll', '');
+
+// Files
+let css = fs.readFileSync('src/assets/site.css', 'utf8');
+const js = fs.readFileSync('src/assets/site.js', 'utf8');
+write('assets/site.js', js);
+write('assets/icon.svg', hanamaru('', 13).replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
+if (S.photo) fs.copyFileSync(path.join('photo', S.photo), path.join(OUT, 'assets', S.photo));
+
+// Fonts: only the characters that the pages use
+const cjk = s => [...new Set([...s].filter(c => c.codePointAt(0) > 0x2E7F || /[\u3000-\u30FF]/.test(c)))].sort();
+const quiz = js.match(/const bands = [\s\S]*?;\n/)[0];
+const A = cjk(all.rest + quiz + '古屋まり子日本語');
+const B = cjk(all.ja).filter(c => !A.includes(c));
+const latin = 'U+0020-007E,U+00A0-00FF,U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+0152-0153,U+016A-016B,U+2013-2014,U+2018-201E,U+2026,U+2032,U+20AC,U+00D7';
+fs.mkdirSync(`${OUT}/assets/fonts`, { recursive: true });
+const sub = (src, out, arg, feats = '*') => execFileSync('python3', ['-m', 'fontTools.subset', src, `--output-file=${OUT}/assets/fonts/${out}`, '--flavor=woff2', `--layout-features=${feats}`, '--no-hinting', arg]);
+const T = 'fonts';
+sub(`${T}/texgyreschola-regular.otf`, 'schola-regular.woff2', `--unicodes=${latin}`, 'kern,liga,onum,lnum,pnum,tnum');
+sub(`${T}/texgyreschola-bold.otf`, 'schola-bold.woff2', `--unicodes=${latin}`, 'kern,liga,onum,lnum,pnum,tnum');
+sub(`${T}/texgyreschola-italic.otf`, 'schola-italic.woff2', `--unicodes=${latin}`, 'kern,liga,onum,lnum,pnum,tnum');
+sub(`${T}/klee-one-600.woff2`, 'klee-600.woff2', `--text=${A.join('')}`, 'kern,vert,vrt2');
+sub(`${T}/klee-one-600.woff2`, 'klee-600-ja.woff2', `--text=${B.join('')}`, 'kern,vert,vrt2');
+const J = cjk(all.ja).join('');
+sub(`${T}/zen-kaku-gothic-new-400.woff2`, 'kaku-400.woff2', `--text=${J}`, 'kern,palt');
+sub(`${T}/zen-kaku-gothic-new-700.woff2`, 'kaku-700.woff2', `--text=${J}`, 'kern,palt');
+sub(`${T}/klee-one-latin-600.woff2`, 'klee-600-latin.woff2', `--unicodes=${latin}`, 'kern');
+sub(`${T}/zen-kaku-latin-400.woff2`, 'kaku-400-latin.woff2', `--unicodes=${latin}`, 'kern');
+sub(`${T}/zen-kaku-latin-700.woff2`, 'kaku-700-latin.woff2', `--unicodes=${latin}`, 'kern');
+const range = a => a.map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase()).join(',');
+css = css.replace('@font-face{font-family:Klee;src:url(fonts/klee-600.woff2) format("woff2");font-weight:600;font-display:swap}',
+  `@font-face{font-family:Klee;src:url(fonts/klee-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:${range(A)}}\n@font-face{font-family:Klee;src:url(fonts/klee-600-ja.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:${range(B)}}\n@font-face{font-family:Klee;src:url(fonts/klee-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:${latin}}\n@font-face{font-family:Kaku;src:url(fonts/kaku-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:${latin}}\n@font-face{font-family:Kaku;src:url(fonts/kaku-700-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:${latin}}`);
+css = css.replace(/(src:url\(fonts\/kaku-(?:400|700)\.woff2\) format\("woff2"\);font-weight:(?:400|700);font-display:swap)\}/g, `$1;unicode-range:${range(cjk(all.ja))}}`);
+write('assets/site.css', css);
+fs.copyFileSync(`${T}/OFL-KleeOne.txt`, `${OUT}/assets/fonts/OFL-KleeOne.txt`);
+fs.copyFileSync(`${T}/OFL-ZenKakuGothicNew.txt`, `${OUT}/assets/fonts/OFL-ZenKakuGothicNew.txt`);
+fs.copyFileSync(`${T}/GUST-FONT-LICENSE.txt`, `${OUT}/assets/fonts/GUST-FONT-LICENSE.txt`);
+if (fs.existsSync('share')) for (const f of fs.readdirSync('share')) fs.copyFileSync(`share/${f}`, `${OUT}/assets/${f}`);
+console.log(`${list.length} pages, ${langs.length} languages, Klee ${A.length}+${B.length} characters`);
