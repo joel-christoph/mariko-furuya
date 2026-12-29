@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Dit woord ken je al. Wat staat er?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'kaki',
-      note: 'Japanse studieboeken drukken de oplossingen in het rood. Onder een rood vel verdwijnt het rood. Zo overhoor je jezelf.',
+      note: 'In Japanse studieboeken staan de oplossingen in het rood. Onder een rood vel verdwijnt het rood. Zo overhoor je jezelf.',
       done: 'Kaki. Je hebt net je eerste woord in het Japans gelezen.', doneCta: 'Het volgende lees je in de proefles'
     },
     goals: {
@@ -40,7 +40,7 @@ export default {
       h2: 'Woorden die de reis al hebben gemaakt',
       p: 'Nederland en Japan ruilen al sinds de tijd van Deshima woorden. Bedek het rood met het vel en kijk hoeveel je er herkent.',
       a: 'Van het Japans naar het Nederlands', b: 'Van het Nederlands naar het Japans',
-      rowsA: [['醤油', 'shōyu', 'soja'], ['人力車', 'jinrikisha', 'riksja'], ['津波', 'tsunami', '‘golf in de haven’']],
+      rowsA: [['醤油', 'shōyu', 'soja'], ['人力車', 'jinrikisha', 'riksja'], ['津波', 'tsunami', '‘havengolf’']],
       rowsB: [['ビール', 'bīru', 'bier'], ['ランドセル', 'randoseru', 'ransel, de schooltas van Japanse kinderen'], ['ガラス', 'garasu', 'glas']]
     },
     start: {

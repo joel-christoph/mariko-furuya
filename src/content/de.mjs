@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Dieses Wort kennen Sie schon. Was steht hier?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'Kaki',
-      note: 'In Japan drucken Lernbücher die Lösungen rot. Unter einer roten Folie verschwindet das Rot. So fragen sich Lernende selbst ab.',
+      note: 'In japanischen Lernbüchern sind die Lösungen rot gedruckt. Unter einer roten Folie verschwindet das Rot. So fragen sich Lernende selbst ab.',
       done: 'Kaki. Sie haben gerade Ihr erstes Wort auf Japanisch gelesen.', doneCta: 'Das nächste lesen Sie in der Probestunde'
     },
     goals: {
@@ -25,7 +25,7 @@ export default {
         ['Für eine Reise nach Japan', '6 Termine in der Gruppe', '{trip6}', 'trip'],
         ['Für den Einstieg ohne Vorkenntnisse', 'Einzelstunde, 60 Minuten', '{private}', 'lessons'],
         ['Für die JLPT-Prüfung', '12 Termine in der Gruppe', '{exam12}', 'exam'],
-        ['Für das Sprechen mit anderen', '3 bis 6 Personen, Preis pro Termin', '{groupPerClass}', 'lessons#group'],
+        ['Um mit anderen zu üben', '3 bis 6 Personen, Preis pro Termin', '{groupPerClass}', 'lessons#group'],
         ['Für meine Kinder mit japanischen Wurzeln', 'wöchentliche Gruppe, Preis pro Monat', '{kidsMonth}', 'lessons#kids'],
         ['Für meinen Beruf oder mein Unternehmen', 'bis zu 6 Personen, Preis pro Stunde', 'ab {companyFrom}', 'companies']
       ]
@@ -72,7 +72,7 @@ export default {
       h2: 'So läuft der Unterricht',
       p: ['Sie sprechen vom ersten Tag an Japanisch. Wenn nötig, erklärt Mariko auf Deutsch.',
         'Sie korrigiert Ihre Übungen und Texte. Sie arbeitet mit Ihnen an der Aussprache. Für die Tage dazwischen empfiehlt sie Lesestoff und Apps.',
-        'Ihr Material schreibt sie selbst. Im Unterricht nutzt sie auch Spiele.']
+        'Mariko schreibt ihr Material selbst. Im Unterricht nutzt sie auch Spiele.']
     },
     rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte.'] },
     faq: {
@@ -80,7 +80,7 @@ export default {
       items: [
         ['Muss ich vorher schon Japanisch lesen können?', 'Nein. Sie fangen bei null an, auch mit der Schrift.'],
         ['Was brauche ich für den Online-Unterricht?', 'Einen Computer oder ein Tablet mit Kamera, eine Internetverbindung und ein Heft.'],
-        ['Mit welchem Buch wird gearbeitet?', 'Das hängt von Ihrem Niveau und Ihrem Ziel ab. Das Lehrwerk <cite>Marugoto</cite> kennt Mariko von innen. Sie hat seine spanische Grammatik für die Stufe B1-2 mitverfasst.'],
+        ['Mit welchem Buch wird gearbeitet?', 'Das hängt von Ihrem Niveau und Ihrem Ziel ab. Das Lehrwerk <cite>Marugoto</cite> kennt Mariko aus erster Hand. Sie hat seine spanische Grammatik für die Stufe B1-2 mitverfasst.'],
         ['Gibt es eine Altersgrenze?', 'Nein. Ihre Schülerinnen und Schüler waren zwischen 12 und 93 Jahre alt.']
       ]
     }
@@ -120,7 +120,7 @@ export default {
     },
     work: {
       h2: 'So bereiten Sie sich vor',
-      p: ['Die Prüfung hat drei Teile. Das sind Wortschatz mit Grammatik, Lesen und Hören. Jeder Termin übt alle drei mit Aufgaben desselben Typs.',
+      p: ['Die Prüfung hat drei Teile. Das sind Wortschatz mit Grammatik, Lesen und Hören. Bei jedem Termin üben Sie alle drei mit Aufgaben desselben Typs.',
         'Sprechen und Schreiben werden nicht geprüft. Im Unterricht sprechen Sie trotzdem, denn danach brauchen Sie es.'],
       link: 'Offizielle Seite des JLPT'
     }
@@ -152,7 +152,7 @@ export default {
     p: ['Mariko Furuya ist Japanerin und unterrichtet ihre Muttersprache. Sie hat an der Meiji-Universität in Tokio japanische Literatur studiert. Danach absolvierte sie eine Ausbildung von 420 Stunden für Japanisch als Fremdsprache.',
       'Sie hat 15 Jahre Erfahrung in den Niederlanden, Deutschland und Spanien. In München unterrichtete sie neun Jahre an drei Universitäten. An der LMU war es klassisches Japanisch, an der Technischen Universität modernes.',
       'Sie spricht Japanisch, Spanisch, Englisch, Französisch, Deutsch und Niederländisch. Den Weg ihrer Schülerinnen und Schüler kennt sie, denn auch sie hat Sprachen gelernt, die weit von der eigenen entfernt sind.',
-      'Ihr Material schreibt sie selbst. Im Unterricht nutzt sie auch Spiele.'],
+      'Mariko schreibt ihr Material selbst. Im Unterricht nutzt sie auch Spiele.'],
     works: {
       h2: 'Veröffentlichungen und Fortbildung von Lehrkräften',
       rows: [['2020', 'Mitherausgeberin des Tagungsbands zum 5. Symposium des Verbands der Japanischlehrkräfte in Spanien (APJE).', 'uab'],

@@ -14,9 +14,9 @@ export default {
     h1: 'Cours de japonais avec Mariko Furuya',
     lead: 'Elle est japonaise et coautrice de la grammaire <cite>Marugoto</cite> B1-2, publiée par la Fondation du Japon à Madrid. Elle a enseigné neuf ans dans trois universités de Munich. Les cours ont lieu en ligne.',
     study: {
-      q: 'Vous connaissez déjà ce mot. Que dit-il ?',
+      q: 'Vous connaissez déjà ce mot. Que lisez-vous ?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'kaki',
-      note: 'Au Japon, les livres d’étude impriment les solutions en rouge. Sous une feuille rouge, le rouge disparaît. C’est ainsi que l’on révise.',
+      note: 'Dans les manuels japonais, les solutions sont imprimées en rouge. Sous une feuille rouge, le rouge disparaît. C’est ainsi que l’on révise.',
       done: 'Kaki. Vous venez de lire votre premier mot en japonais.', doneCta: 'Le suivant, au premier cours'
     },
     goals: {
@@ -40,7 +40,7 @@ export default {
       h2: 'Des mots qui ont déjà fait le voyage',
       p: 'Le français et le japonais s’empruntent des mots depuis longtemps. Cachez le rouge avec la feuille, puis comptez ceux que vous reconnaissez.',
       a: 'Du japonais au français', b: 'Du français au japonais',
-      rowsA: [['坊主', 'bōzu', 'bonze'], ['津波', 'tsunami', '« vague de port »'], ['絵文字', 'emoji', 'emoji, une image et un caractère']],
+      rowsA: [['坊主', 'bōzu', 'bonze'], ['津波', 'tsunami', '« vague de port »'], ['絵文字', 'emoji', 'emoji, de « image » et « caractère »']],
       rowsB: [['アンケート', 'ankēto', 'enquête'], ['アトリエ', 'atorie', 'atelier'], ['シュークリーム', 'shūkurīmu', 'chou à la crème']]
     },
     start: {
@@ -89,7 +89,7 @@ export default {
     title: 'Japonais pour voyager : cours en ligne en 6 séances | Mariko Furuya',
     desc: 'Cours de japonais en ligne pour votre voyage au Japon : 6 séances en petit groupe avec une professeure native. Commander, demander, lire les panneaux.',
     h1: 'Le japonais pour votre voyage',
-    lead: 'Six cours en ligne, en petit groupe. À la fin, vous savez commander au restaurant, demander un quai et lire les panneaux les plus courants.',
+    lead: 'Six cours en ligne, en petit groupe. À la fin, vous savez commander au restaurant, demander votre quai et lire les panneaux les plus courants.',
     price: '{trip6} par personne, 6 cours de 60 minutes', alt: 'Possible aussi en cours particulier, à vos dates.',
     phrases: {
       h2: 'Huit phrases qui vous serviront', p: 'Lisez-les une fois. Cachez ensuite le rouge avec la feuille et essayez de les dire.',

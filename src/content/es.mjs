@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Ya conoces esta palabra. ¿Qué dice?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'caqui',
-      note: 'En Japón, los libros de estudio imprimen las soluciones en rojo. Con una lámina roja encima, el rojo desaparece. Así se repasa.',
+      note: 'En Japón, los libros de estudio llevan las soluciones en rojo. Con una lámina roja encima, el rojo desaparece. Así se repasa.',
       done: 'Caqui. Acabas de leer tu primera palabra en japonés.', doneCta: 'La segunda, en la primera clase'
     },
     goals: {
@@ -41,7 +41,7 @@ export default {
       p: 'El japonés y el español comparten palabras desde hace siglos. Tapa el rojo con la lámina y mira cuántas reconoces.',
       a: 'Del japonés al español', b: 'De Europa al japonés',
       rowsA: [['屏風', 'byōbu', 'biombo'], ['刀', 'katana', 'catana'], ['津波', 'tsunami', '«ola de puerto»']],
-      rowsB: [['パン', 'pan', 'pan, del portugués <i lang="pt">pão</i>'], ['カルタ', 'karuta', 'carta, la de jugar'], ['カステラ', 'kasutera', 'Castilla: así llaman a un bizcocho']]
+      rowsB: [['パン', 'pan', 'pan, del portugués <i lang="pt">pão</i>'], ['カルタ', 'karuta', 'carta, la de la baraja'], ['カステラ', 'kasutera', 'Castilla: así llaman a un bizcocho']]
     },
     start: {
       h2: 'Cómo se empieza',
