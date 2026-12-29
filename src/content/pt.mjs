@@ -1,0 +1,139 @@
+export default {
+  code: 'pt', name: 'Português', og: 'pt_PT', compact: true,
+  slugs: { home: '', mini: 'mini-aula', kana: 'tabela-hiragana-katakana', contact: 'contacto', privacy: 'privacidade' },
+  ui: {
+    skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
+    place: 'Online e presencial em Espanha', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
+    nav: { 'home#prices': 'Preços', mini: 'Miniaula', 'home#me': 'Sobre mim', kana: 'Hiragana' },
+    cta: 'Primeira aula grátis', ctaLong: 'Aula grátis comigo, {firstLessonMinutes} minutos', tryMini: 'Miniaula ao seu ritmo, 5 minutos',
+    sheetGrip: 'Deslize a folha vermelha', sheetName: 'Folha vermelha', sheetOn: 'As soluções estão tapadas', sheetOff: 'As soluções estão visíveis', sheetCover: 'Tapar o vermelho', sheetUncover: 'Retirar a folha',
+    listen: 'Ouvir', voice: 'A voz é a voz automática do seu dispositivo.', noVoice: 'O seu dispositivo não tem voz japonesa. Na primeira aula, vai ouvir-me a mim.'
+  },
+  foot: { kana: 'Tabela de hiragana e katakana', mini: 'Miniaula', contact: 'Contacto', privacy: 'Privacidade' },
+  home: {
+    title: 'Aulas de japonês online com professora nativa | Mariko Furuya',
+    desc: 'Aulas de japonês online com professora nativa, coautora de uma gramática da Fundação Japão em Madrid. Para uma ou duas pessoas. Primeira aula grátis.',
+    h1: 'Aulas de japonês com Mariko Furuya',
+    lead: 'Sou japonesa e ensino a minha língua há 15 anos. Explico em inglês, espanhol, francês, alemão ou neerlandês.',
+    after: 'Uma aula avulsa custa {one}. Quatro aulas por mês custam {oneMonth}.', afterLink: 'Preços para dois e para grupos',
+    proof: ['{rating} de 5 em {count} opiniões de alunos', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundação Japão, Madrid'],
+    study: {
+      q: 'Já conhece esta palavra. O que diz?',
+      cells: [['え', 'e'], ['も', 'mo'], ['じ', 'ji']], pic: 'emoji', word: 'emoji',
+      note: 'No Japão, muitos livros de estudo trazem as soluções a vermelho. Debaixo de uma folha vermelha, o vermelho desaparece. É assim que se revê a matéria.',
+      done: 'Emoji. Acabou de ler a sua primeira palavra em japonês.', doneCta: 'Continuar com a miniaula'
+    },
+    goals: {
+      h2: 'Para que quer aprender japonês?',
+      items: [
+        ['tea', 590, 435, 'Para falar e ler', 'Começa do zero ou retoma o que já sabia. Conta-me a sua semana em japonês e daí nasce a gramática. Mais tarde, lemos contos.', 'Ver os preços', 'home#prices'],
+        ['torii', 610, 450, 'Para viajar ao Japão', 'Vou ao Japão pelo menos uma vez por ano. Traga o seu itinerário e ensaiamos como comprar um bilhete, reservar uma mesa e perceber a resposta.', 'O Japão em seis aulas', 'contact?goal=1'],
+        ['brush', 570, 452, 'Para passar no JLPT', 'Trabalhamos com perguntas como as do exame. Aprende a ver que pista elimina cada resposta.', 'Preparar o exame', 'contact?goal=2']
+      ]
+    },
+    me: {
+      h2: 'Olá, sou a Mariko',
+      p: ['Estudei Literatura Japonesa na Universidade Meiji, em Tóquio. Vivo em Espanha e vou ao Japão pelo menos uma vez por ano.',
+        'Em Munique dei aulas durante nove anos em três universidades. Os meus alunos escreviam em japonês sobre restaurantes que conheciam. Lembramo-nos melhor de como se diz «estava delicioso» quando ainda vemos o prato.',
+        'Nas aulas falamos japonês desde o primeiro dia. Se algo não ficar claro, explico em inglês ou em espanhol.'],
+      list: [['Sou coautora de <cite>Marugoto Gramática B1-2</cite>, a gramática em espanhol da Fundação Japão', 'marugoto'],
+        ['Dei aulas no Instituto Europeu de Patentes, na Universidade Técnica de Munique e na International School of Amsterdam', null],
+        ['Coeditei três livros de atas dos professores de japonês de Espanha', 'apje5']]
+    },
+    reviews: {
+      h2: 'O que dizem os meus alunos',
+      quote: '«Com as aulas dela, os progressos não se fazem esperar.»', by: 'Um aluno no Tusclasesparticulares, outubro de 2024. Traduzido do francês.',
+      p: 'Elogiam também a paciência, as aulas práticas e o facto de falarmos japonês desde o início.',
+      line: '{rating} de 5 em {count} opiniões'
+    }
+  },
+  prices: {
+    h2: 'Preços',
+    head: ['Aula', '1 pessoa', '2 pessoas'], each: '{x} por aula', pp: '{x} por pessoa',
+    rows: [['Todas as semanas, à hora que escolher', '4 aulas de 60 minutos por mês', '{oneMonth}', '{twoMonth}'],
+      ['Uma aula avulsa', '60 minutos', '{one}', '{two}'],
+      ['O Japão em seis aulas', '6 aulas de 60 minutos antes da viagem', '{oneTrip}', '{twoTrip}']],
+    more: [['group', 'Grupo de 3 a 6.', '4 aulas de 60 minutos por mês. Preço por pessoa.', '{groupMonth}', 'Lista de espera', 'contact?wait=group'],
+      ['club', 'Clube de leitura em japonês, a partir do N2.', 'Uma vez por mês, 90 minutos, de 4 a 8 pessoas. Preço por pessoa.', '{readingClub}', 'Lista de espera', 'contact?wait=club'],
+      ['kids', 'Crianças e adolescentes.', '4 aulas de 45 minutos por mês.', '{kidsMonth}', '', ''],
+      ['company', 'Empresas e escolas.', '60 minutos online, até 6 pessoas.', 'desde {companyFrom}', 'Pedir um orçamento', 'contact?goal=6'],
+      ['workshop', 'Workshop em Valência.', 'Meio dia para empresas, escolas e associações.', 'desde {workshopFrom}', 'Pedir um orçamento', 'contact?goal=6']],
+    next: 'Próximo grupo: {level}, {date}, {time} (hora de Espanha). Vagas: {places}.',
+    note: 'Pode cancelar uma aula sem custos até 24 horas antes e deixar o plano no fim de cada mês.'
+  },
+  faqs: {
+    h2: 'Perguntas frequentes',
+    items: [
+      ['Posso começar sem saber ler japonês?', 'Sim. Começamos com uma apresentação simples. Os primeiros carateres chegam com as palavras que já usa.'],
+      ['Em que língua são as aulas?', 'Praticamos em japonês. Explico em inglês, espanhol, francês, alemão ou neerlandês. Não falo português, mas pode escrever-me em português.'],
+      ['E se o mês tiver cinco semanas?', 'O plano inclui quatro aulas. Na quinta semana descansa ou acrescenta uma aula por {perLesson}.'],
+      ['O que preciso para uma aula online?', 'Um computador ou tablet com câmara, ligação à internet e um caderno.'],
+      ['Há limite de idade?', 'Não. Os meus alunos tinham entre 12 e 93 anos.'],
+      ['E se tiver de cancelar uma aula?', 'É grátis até 24 horas antes. Se avisar mais tarde, paga metade.'],
+      ['Com que livro trabalhamos?', 'Depende do seu nível e do seu objetivo. Conheço bem o método <cite>Marugoto</cite>, porque sou coautora da sua gramática em espanhol para o nível B1-2.'],
+      ['Somos dois e não temos o mesmo nível. Podemos ter aulas juntos?', 'Sim, se a diferença for pequena. Vemos isso na primeira aula.']
+    ]
+  },
+  steps: [['一', 'ichi', 'Escreve-me', 'Diga-me o que quer conseguir e que horas lhe convêm.'],
+    ['二', 'ni', 'Temos a primeira aula', 'É online, dura {firstLessonMinutes} minutos e é grátis.'],
+    ['三', 'san', 'Recebe um plano', 'Proponho o que trabalhar e a que horas. A decisão é sua.']],
+  talk: { h2: 'O que gostaria de dizer em japonês?', p: 'Conte-me o seu objetivo, também em português. Respondo eu mesma.' },
+  mini: {
+    title: 'Miniaula de japonês grátis, em 5 minutos | Mariko Furuya',
+    desc: 'Um pouco de japonês em cinco minutos: leia uma palavra, diga como estava o ramen e apanhe o comboio certo. Grátis e sem registo.',
+    h1: 'Uma miniaula de japonês',
+    lead: 'Leia uma palavra, diga como estava o ramen e apanhe o comboio certo. São cinco minutos, sem registo.',
+    read: { h2: 'Ler', p: 'É um prato que conhece. Olhe para os carateres, pense e deslize a folha.', long: 'alonga', note: 'Estes carateres chamam-se katakana. Servem para palavras que vêm de outras línguas.', done: 'Rāmen. O traço alonga a vogal anterior.' },
+    taste: { h2: 'Dizer como estava', p: 'Ontem comeu ramen em Tóquio. Hoje perguntam-lhe como estava. Escolha uma frase e veja como muda o final.' },
+    say: [['Estava delicioso', 'おいし', 'かった', 'Rāmen wa oishikatta desu.', '<b lang="ja">おいしい</b> significa «delicioso». Para falar de ontem, o último <b lang="ja">い</b> passa a <b lang="ja">かった</b>.'],
+      ['Estava picante', 'から', 'かった', 'Rāmen wa karakatta desu.', '<b lang="ja">からい</b> significa «picante». O final muda da mesma maneira.'],
+      ['Não estava picante', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'Para dizer que não, o último <b lang="ja">い</b> passa a <b lang="ja">くなかった</b>.'],
+      ['Não estava bom', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'O final é o mesmo que em «não estava picante». Já sabe dizer o que achou de um prato.']],
+    train: { h2: 'Apanhar o comboio', p: 'Está na plataforma. Pergunta se este comboio vai para Quioto.', you: 'Eu', staff: 'Funcionário', q: 'O que faz?', opts: ['Entro neste comboio', 'Espero pelo próximo'], right: 'Certo. <b lang="ja">いいえ</b> é «não». <b lang="ja">次の電車</b> é «o próximo comboio».', wrong: 'Esse comboio não vai para Quioto. A resposta começa com <b lang="ja">いいえ</b>, que significa «não». Tente outra vez.' },
+    test: { h2: 'Verificar', p: 'São quatro perguntas. Se falhar uma, volta ao passo que a explica.' },
+    start: 'Começar',
+    check: [['Como se lê?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['«Estava delicioso»', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['«Não estava picante»', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['O que significa?', '次の電車', ['o próximo comboio', 'este comboio', 'o último comboio', 'o comboio para Quioto'], 3]],
+    ok: 'Certo!', no: 'Quase. A resposta é:', back: 'Voltar ao passo {n}', done: 'Leu uma palavra, deu a sua opinião e apanhou o comboio em japonês.', doneP: 'Na primeira aula dizemos tudo em voz alta. É grátis e dura {firstLessonMinutes} minutos.', again: 'Repetir as perguntas', next: 'Seguinte'
+  },
+  test: { nojs: 'Esta parte precisa de JavaScript. Também a pode fazer comigo na primeira aula.' },
+  contact: {
+    title: 'Marque a primeira aula de japonês grátis | Mariko Furuya',
+    desc: 'Marque a primeira aula de japonês com Mariko Furuya: {firstLessonMinutes} minutos online, grátis. Diga-me o seu objetivo, o seu nível e os seus horários.',
+    goal: 'Quero aprender japonês', goals: ['do zero', 'para uma viagem', 'para o JLPT', 'para conversar ou retomar', 'para ler literatura', 'para os meus filhos', 'para a minha empresa ou escola', 'por outro motivo'],
+    level: 'Nível', levels: ['nenhum', 'leio kana', 'N5', 'N4', 'N3', 'N2 ou superior', 'não sei'],
+    people: 'Quem aprende', peoples: ['uma pessoa', 'duas pessoas', 'um grupo'], choose: 'Escolha',
+    place: 'Cidade e país', tz: 'Fuso horário', explain: 'Língua das explicações',
+    when: 'Tenho tempo', whens: ['de manhã', 'à tarde', 'à noite', 'ao fim de semana'],
+    name: 'Nome', email: 'E-mail', message: 'Mensagem', optional: 'opcional', hint: 'Por exemplo: viajo em abril com a minha irmã.',
+    any: 'Escreva na língua que quiser. A mensagem leva também um resumo em japonês para mim.',
+    consent: 'Uso estes dados apenas para lhe responder.', privacy: 'Privacidade',
+    submit: 'Enviar', byWa: 'Enviar por WhatsApp', byMail: 'Enviar por e-mail', required: 'Preencha este campo.', badEmail: 'Escreva um endereço completo, por exemplo ana@mail.pt.',
+    ready: 'A sua mensagem está pronta', readyP: 'Se nada se abriu, escolha aqui como a enviar.', mail: 'E-mail', copy: 'Copiar a mensagem', copied: 'Copiado', edit: 'Alterar algo',
+    sent: 'Mensagem enviada', sentP: 'Respondo por e-mail.', failed: 'A mensagem não seguiu. Escolha aqui outra forma de a enviar.',
+    direct: 'Prefere escrever sem formulário?', hello: 'Olá, Mariko. Gostaria de aprender japonês.',
+    waits: { group: 'Gostaria de entrar na lista de espera para um grupo.', club: 'Gostaria de entrar na lista de espera do clube de leitura.' },
+    subject: 'Primeira aula de japonês', subjectCompany: 'Japonês para uma empresa'
+  },
+  privacy: {
+    title: 'Privacidade | Mariko Furuya', desc: 'Que dados este site usa e para quê.',
+    h1: 'Privacidade', service: 'O formulário passa por um serviço da Google que o traduz para japonês.',
+    items: [['Responsável', 'Mariko Furuya, professora de japonês, Espanha.'],
+      ['Dados usados', 'Só os que escreve no formulário. Servem para lhe responder e organizar as aulas. Se escolher WhatsApp ou Gmail, a mensagem passa por esse serviço. Para a ler em japonês, uso o Google Tradutor. Não dou os seus dados a mais ninguém.'],
+      ['Durante quanto tempo', 'Enquanto durar a conversa ou o curso. Depois apago-os, salvo os que a lei obrigue a guardar.'],
+      ['Cookies', 'Este site não usa cookies nem mede as suas visitas. Se mudar o tamanho da letra ou o modo escuro, o seu navegador lembra-se disso. As letras e as imagens vêm do próprio site.'],
+      ['Alojamento', 'O site está no GitHub Pages. O GitHub pode registar o endereço IP dos visitantes por segurança.'],
+      ['Os seus direitos', 'Pode pedir-me para ver, corrigir ou apagar os seus dados. Também pode reclamar junto da autoridade espanhola de proteção de dados (AEPD).']]
+  },
+  kana: {
+    title: 'Tabela de hiragana e katakana para imprimir | Mariko Furuya',
+    desc: 'Tabela de hiragana e katakana com pronúncia, para imprimir grátis. Tape as leituras com a folha vermelha, ouça cada caráter e reveja.',
+    h1: 'Tabela de hiragana e katakana',
+    lead: 'São os 46 carateres básicos de cada silabário, com a leitura a vermelho. Pode imprimir a tabela grátis.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Tape o vermelho com a folha e diga cada leitura. Se o seu dispositivo tiver voz japonesa, toque num caráter para o ouvir.',
+    print: 'Imprimir a tabela', link: 'Ler a sua primeira palavra',
+    h2: 'Como aprendê-los',
+    p: ['Comece com uma linha por dia: a, i, u, e, o. Escreva cada caráter cinco vezes e diga o som em voz alta.',
+      'O hiragana serve para as palavras japonesas e a gramática. O katakana serve para palavras de outras línguas, como <span lang="ja">ラーメン</span>.',
+      'Dois tracinhos mudam o som: <span lang="ja">か</span> (ka) passa a <span lang="ja">が</span> (ga). Um pequeno círculo transforma <span lang="ja">は</span> (ha) em <span lang="ja">ぱ</span> (pa).']
+  }
+};

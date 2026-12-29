@@ -1,22 +1,22 @@
 export default {
   code: 'fr', name: 'Français', og: 'fr_FR',
-  slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite' },
+  slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite', kana: 'tableau-hiragana-katakana' },
   ui: {
     skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', more: 'Autres pages', source: 'Source',
-    place: 'En ligne dans toute l’Europe et sur place à Alcossebre, en Espagne',
+    place: 'En ligne et sur place en Espagne',
     size: 'Taille du texte', smaller: 'Texte plus petit', larger: 'Texte plus grand', dark: 'Mode sombre', light: 'Mode clair',
     nav: { lessons: 'Cours et tarifs', mini: 'Mini-leçon', about: 'Qui je suis', companies: 'Entreprises' },
-    cta: 'Premier cours offert', tryMini: 'Essayer une mini-leçon', prices: 'Enfants, groupes et entreprises',
+    cta: 'Premier cours offert', ctaLong: 'Cours offert avec moi, {firstLessonMinutes} minutes', tryMini: 'Mini-leçon en autonomie, 5 minutes', prices: 'Enfants, groupes et entreprises',
     sheetGrip: 'Glissez la feuille rouge', sheetName: 'Feuille rouge', sheetOn: 'Les solutions sont cachées', sheetOff: 'Les solutions sont visibles', sheetCover: 'Cacher le rouge', sheetUncover: 'Retirer la feuille',
-    listen: 'Écouter', voice: 'La voix est la voix automatique de votre appareil.'
+    listen: 'Écouter', voice: 'La voix est la voix automatique de votre appareil.', noVoice: 'Votre appareil n’a pas de voix japonaise. Au premier cours, c’est moi que vous entendrez.'
   },
-  foot: { lessons: 'Cours et tarifs', trip: 'Japonais pour voyager', exam: 'Examen JLPT', companies: 'Entreprises et écoles', mini: 'Mini-leçon', test: 'Test de niveau', about: 'Qui je suis', contact: 'Contact', privacy: 'Confidentialité' },
+  foot: { lessons: 'Cours et tarifs', trip: 'Japonais pour voyager', exam: 'Examen JLPT', companies: 'Entreprises et écoles', kana: 'Tableau des hiragana et katakana', mini: 'Mini-leçon', test: 'Test de niveau', about: 'Qui je suis', contact: 'Contact', privacy: 'Confidentialité' },
   home: {
     title: 'Cours de japonais en ligne avec une professeure native | Mariko Furuya',
     desc: 'Cours de japonais en ligne avec une professeure native, coautrice d’une grammaire de la Fondation du Japon à Madrid. Seul ou à deux. Premier cours offert.',
     h1: 'Cours de japonais avec Mariko Furuya',
     lead: 'Je suis japonaise et j’enseigne ma langue depuis 15 ans. Dès le premier jour, nous travaillons une phrase que vous avez envie de dire.',
-    after: 'Il dure {firstLessonMinutes} minutes et a lieu en ligne. Ensuite, dès {perLesson} par cours.',
+    after: 'Un cours à l’unité coûte {one}. Quatre cours par mois, {oneMonth}.', afterLink: 'Tarifs à deux et en groupe',
     proof: ['{rating} sur 5 pour {count} avis d’élèves', 'Coautrice de <cite>Marugoto Gramática B1-2</cite>, Fondation du Japon, Madrid'],
     study: {
       q: 'Vous connaissez déjà ce mot. Que lisez-vous ?',
@@ -28,15 +28,15 @@ export default {
       h2: 'Pourquoi voulez-vous apprendre le japonais ?',
       items: [
         ['tea', 590, 435, 'Pour parler et lire', 'Vous partez de zéro ou vous reprenez ce que vous saviez. Vous me racontez votre semaine en japonais et la grammaire vient de là. Plus tard, nous lisons des nouvelles.', 'Comment se passe un cours', 'lessons'],
-        ['torii', 610, 450, 'Pour voyager au Japon', 'Apportez votre itinéraire. Nous répétons comment acheter un billet, réserver une table et comprendre la réponse.', 'Le Japon en six cours', 'trip'],
+        ['torii', 610, 450, 'Pour voyager au Japon', 'Je vais au Japon au moins une fois par an. Apportez votre itinéraire. Nous répétons comment acheter un billet, réserver une table et comprendre la réponse.', 'Le Japon en six cours', 'trip'],
         ['brush', 570, 452, 'Pour réussir le JLPT', 'Nous travaillons avec des questions comme celles de l’examen. Vous apprenez à voir quel indice écarte chaque réponse.', 'Préparer l’examen', 'exam']
       ],
-      also: 'Je donne aussi des cours à des [couples et des amis](lessons), à des [enfants aux racines japonaises](lessons#kids) et à des [entreprises](companies).'
+      also: 'Je donne aussi des cours à des [couples et des amis](lessons), à de [petits groupes](lessons#group), à des [enfants aux racines japonaises](lessons#kids) et à des [entreprises](companies).'
     },
     me: {
       h2: 'Bonjour, je suis Mariko',
-      p: ['J’ai étudié la littérature japonaise à l’université Meiji, à Tokyo. À Munich, j’ai enseigné neuf ans dans trois universités.',
-        'Là-bas, mes étudiants écrivaient en japonais sur des restaurants qu’ils connaissaient. On retient mieux comment dire « c’était délicieux » quand on revoit le plat.',
+      p: ['J’ai étudié la littérature japonaise à l’université Meiji, à Tokyo. Je vis en Espagne et je vais au Japon au moins une fois par an.',
+        'À Munich, j’ai enseigné neuf ans dans trois universités. Mes étudiants écrivaient en japonais sur des restaurants qu’ils connaissaient. On retient mieux comment dire « c’était délicieux » quand on revoit le plat.',
         'En cours, nous parlons japonais dès le premier jour. Si un point reste obscur, je l’explique en français.'],
       list: [['Je suis coautrice de <cite>Marugoto Gramática B1-2</cite>, la grammaire en espagnol de la Fondation du Japon', 'marugoto'],
         ['J’ai enseigné à l’Office européen des brevets, à l’université technique de Munich et à l’International School of Amsterdam', null],
@@ -52,20 +52,24 @@ export default {
   },
   prices: {
     h2: 'Tarifs',
-    head: ['Cours', '1 personne', '2 personnes'],
+    head: ['Cours', '1 personne', '2 personnes'], each: '{x} par cours', pp: '{x} par personne',
     rows: [['Chaque semaine, à l’heure de votre choix', '4 cours de 60 minutes par mois', '{oneMonth}', '{twoMonth}'],
       ['Un cours à l’unité', '60 minutes', '{one}', '{two}'],
       ['Le Japon en six cours', '6 cours de 60 minutes avant le voyage', '{oneTrip}', '{twoTrip}']],
-    more: [['kids', 'Enfants et adolescents.', '4 cours de 45 minutes par mois.', '{kidsMonth}', ''],
-      ['group', 'Groupe de 3 à 6.', 'Il commence quand trois personnes ont le même niveau. Par personne et par cours.', '{groupPerson}', ''],
-      ['company', 'Entreprises et écoles.', '60 minutes, jusqu’à 6 personnes.', 'dès {companyFrom}', 'companies']],
-    note: 'Le prix pour deux est le total. Vous pouvez annuler un cours gratuitement jusqu’à 24 heures avant et arrêter la formule à la fin de chaque mois.'
+    more: [['group', 'Groupe de 3 à 6.', '4 cours de 60 minutes par mois. Prix par personne.', '{groupMonth}', 'Liste d’attente', 'contact?wait=group'],
+      ['club', 'Club de lecture en japonais, dès le N2.', 'Une fois par mois, 90 minutes, de 4 à 8 personnes. Prix par personne.', '{readingClub}', 'Liste d’attente', 'contact?wait=club'],
+      ['kids', 'Enfants et adolescents.', '4 cours de 45 minutes par mois.', '{kidsMonth}', '', ''],
+      ['company', 'Entreprises et écoles.', '60 minutes en ligne, jusqu’à 6 personnes.', 'dès {companyFrom}', 'Demander un devis', 'companies'],
+      ['workshop', 'Atelier à Valence, en Espagne.', 'Une demi-journée pour entreprises, écoles et associations.', 'dès {workshopFrom}', 'Demander un devis', 'contact?goal=6']],
+    next: 'Prochain groupe : {level}, {date}, {time} (heure d’Espagne). Places : {places}.',
+    note: 'Vous pouvez annuler un cours gratuitement jusqu’à 24 heures avant et arrêter la formule à la fin de chaque mois.'
   },
   faqs: {
     h2: 'Questions fréquentes',
     items: [
       ['Puis-je commencer sans savoir lire le japonais ?', 'Oui. Nous commençons par une présentation simple. Les premiers signes arrivent avec les mots que vous utilisez déjà.'],
       ['Dans quelle langue expliquez-vous ?', 'Nous pratiquons en japonais. Je peux expliquer en français, anglais, espagnol, allemand ou néerlandais.'],
+      ['Et si le mois compte cinq semaines ?', 'La formule comprend quatre cours. La cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}.'],
       ['Que faut-il pour un cours en ligne ?', 'Un ordinateur ou une tablette avec caméra, une connexion internet et un cahier.'],
       ['Y a-t-il un âge limite ?', 'Non. Mes élèves ont eu entre 12 et 93 ans.'],
       ['Et si je dois annuler un cours ?', 'L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié.'],
@@ -81,7 +85,7 @@ export default {
     title: 'Cours de japonais en ligne : tarifs et formats | Mariko Furuya',
     desc: 'Tarifs de mes cours de japonais, dès {perLesson} par cours. Seul ou à deux, voyage, JLPT, enfants et entreprises. Premier cours offert.',
     h1: 'Cours et tarifs',
-    lead: 'Les cours ont lieu en ligne ou à Alcossebre. Le prix est le même.',
+    lead: 'Les cours ont lieu en ligne. Je peux aussi enseigner sur place en Espagne, sur demande.',
     paths: {
       h2: 'Ce que vous pouvez réussir',
       items: [
@@ -98,24 +102,28 @@ export default {
         'Je corrige vos exercices et vos textes. Nous travaillons la prononciation. Pour les jours sans cours, je conseille des lectures et des applications.',
         'Je crée mes propres supports. Nous apprenons aussi par le jeu.']
     },
-    rules: { h2: 'Changements et annulations', p: ['L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié du cours.', 'La formule hebdomadaire se paie au début du mois. Vous pouvez l’arrêter à la fin.', 'Pendant les 14 premiers jours, vous pouvez arrêter la formule et ne payer que les cours donnés.'] }
+    rules: { h2: 'Changements et annulations', p: ['L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié du cours.', 'La formule hebdomadaire se paie au début du mois et comprend quatre cours. S’il y a une cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}. Vous pouvez arrêter la formule à la fin du mois.', 'Pendant les 14 premiers jours, vous pouvez arrêter la formule et ne payer que les cours donnés.'] }
   },
   trip: {
     title: 'Japonais pour voyager : cours en ligne en 6 séances | Mariko Furuya',
     desc: 'Cours de japonais en ligne pour votre voyage au Japon : 6 séances, seul ou à deux, avec une professeure native. Commander, demander, lire les panneaux.',
     h1: 'Le japonais pour votre voyage',
-    lead: 'Six cours avant le départ. À la fin, vous savez commander au restaurant, vous renseigner sur votre train et lire les panneaux les plus courants.',
+    lead: 'Six cours avant le départ. Je vais au Japon chaque année et nous travaillons ce que l’on y dit aujourd’hui. À la fin, vous savez commander au restaurant, vous renseigner sur votre train et lire les panneaux les plus courants.',
     price: 'Six cours de 60 minutes : {oneTrip} pour une personne, {twoTrip} pour deux.', alt: 'Vous commencez quand vous voulez. Si vous voyagez à deux, vous pratiquez ensemble.', print: 'Imprimer les phrases',
     phrases: {
-      h2: 'Huit phrases qui vous serviront', p: 'Lisez-les une fois. Cachez ensuite le rouge avec la feuille et essayez de les dire.',
+      h2: 'Douze phrases qui vous serviront', p: 'Lisez-les une fois. Cachez ensuite le rouge avec la feuille et essayez de les dire.',
       rows: [['すみません', 'sumimasen', 'Excusez-moi. Pour appeler quelqu’un ou demander le passage.'],
-        ['これをください', 'kore o kudasai', 'Ceci, s’il vous plaît.'],
+        ['ふたりです', 'futari desu', 'Nous sommes deux. On le dit en entrant dans un restaurant.'],
         ['おすすめはなんですか', 'osusume wa nan desu ka', 'Que me conseillez-vous ?'],
-        ['トイレはどこですか', 'toire wa doko desu ka', 'Où sont les toilettes ?'],
-        ['カードはつかえますか', 'kādo wa tsukaemasu ka', 'Peut-on payer par carte ?'],
+        ['これをください', 'kore o kudasai', 'Ceci, s’il vous plaît.'],
         ['だいじょうぶです', 'daijōbu desu', 'Ça va, merci. Ce n’est pas la peine.'],
-        ['もういちどおねがいします', 'mō ichido onegai shimasu', 'Encore une fois, s’il vous plaît.'],
-        ['ごちそうさまでした', 'gochisōsama deshita', 'Merci pour le repas. On le dit en partant.']]
+        ['おかいけいおねがいします', 'okaikei onegai shimasu', 'L’addition, s’il vous plaît.'],
+        ['ごちそうさまでした', 'gochisōsama deshita', 'Merci pour le repas. On le dit en partant.'],
+        ['いくらですか', 'ikura desu ka', 'Combien ça coûte ?'],
+        ['カードはつかえますか', 'kādo wa tsukaemasu ka', 'Peut-on payer par carte ?'],
+        ['トイレはどこですか', 'toire wa doko desu ka', 'Où sont les toilettes ?'],
+        ['きょうとにいきますか', 'Kyōto ni ikimasu ka', 'Il va à Kyoto ? À demander sur le quai.'],
+        ['もういちどおねがいします', 'mō ichido onegai shimasu', 'Encore une fois, s’il vous plaît.']]
     },
     plan: {
       h2: 'Les six cours',
@@ -167,8 +175,8 @@ export default {
     title: 'Japonais pour les entreprises, en ligne | Mariko Furuya',
     desc: 'Cours de japonais pour entreprises, universités et écoles. Groupes de 6 personnes au plus, en ligne. Expérience à l’Office européen des brevets.',
     h1: 'Le japonais en entreprise',
-    lead: 'Je donne des cours aux équipes qui travaillent avec le Japon. Six personnes au plus, en ligne, avec des explications en français.',
-    price: 'À partir de {companyFrom} par cours de 60 minutes, jusqu’à 6 personnes', cta: 'Demander un devis',
+    lead: 'Je donne des cours aux équipes qui travaillent avec le Japon. Ils ont lieu en ligne, pour six personnes au plus, avec des explications en français. À Valence, en Espagne, j’anime aussi des ateliers d’une demi-journée.',
+    price: 'À partir de {companyFrom} par cours en ligne de 60 minutes, jusqu’à 6 personnes', alt: 'Atelier d’une demi-journée à Valence, en Espagne, dès {workshopFrom}.', cta: 'Demander un devis',
     phrases: {
       h2: 'Quatre phrases qui changent une réunion', p: 'Cachez le rouge. Votre équipe sait-elle ce qu’elles veulent dire ?',
       rows: [['はじめまして', 'hajimemashite', 'Enchanté. On le dit en tendant sa carte à deux mains.'],
@@ -181,7 +189,7 @@ export default {
       items: [['Recevoir des visiteurs', 'Saluer, se présenter, échanger les cartes.'], ['Écrire et téléphoner', 'Les formules fixes du courriel et du téléphone.'], ['Partir au Japon', 'La préparation de la personne qui part et de sa famille.']]
     },
     proof: { h2: 'Expérience', p: ['J’ai enseigné à l’Office européen des brevets et à l’université technique de Munich. J’explique en français, anglais, allemand ou espagnol, selon l’équipe.'] },
-    schools: { h2: 'Écoles, bibliothèques et associations', p: ['Je prépare aussi des ateliers d’une séance sur l’écriture et la langue japonaises. Dites-moi l’âge du groupe et la date.'] },
+    schools: { h2: 'Écoles, bibliothèques et associations', p: ['Je prépare aussi des ateliers d’une séance sur l’écriture et la langue japonaises, en ligne ou à Valence, en Espagne. Dites-moi l’âge du groupe et la date.'] },
     end: 'Combien êtes-vous, et que devez-vous faire en japonais ?', endP: 'Avec ces deux informations et une date, je prépare un devis.'
   },
   about: {
@@ -189,7 +197,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子) : diplômée de l’université Meiji, 15 ans d’expérience, coautrice de Marugoto Gramática B1-2, Fondation du Japon, Madrid.',
     h1: 'Bonjour, je suis Mariko Furuya',
     p: ['Je suis japonaise et j’enseigne ma langue maternelle. Je suis diplômée en littérature japonaise de l’université Meiji, à Tokyo. J’ai ensuite suivi une formation de 420 heures à l’enseignement du japonais aux étrangers.',
-      'J’ai 15 ans d’expérience aux Pays-Bas, en Allemagne et en Espagne. À Munich, j’ai enseigné neuf ans dans trois universités : le japonais classique à la LMU, le japonais moderne à l’université technique.',
+      'J’ai 15 ans d’expérience aux Pays-Bas, en Allemagne et en Espagne. Je vais au Japon au moins une fois par an. À Munich, j’ai enseigné neuf ans dans trois universités : le japonais classique à la LMU, le japonais moderne à l’université technique.',
       'Je parle japonais, espagnol, anglais, français, allemand et néerlandais. Je connais le chemin de mes élèves, car j’ai appris moi aussi des langues très éloignées de la mienne.',
       'Je crée mes propres supports et j’étudie comment on apprend par le jeu.'],
     works: {
@@ -209,7 +217,7 @@ export default {
     h1: 'Quel est votre niveau de japonais ?',
     lead: 'Douze questions au plus, trois minutes. Sans inscription. Le test s’arrête dès qu’il a trouvé votre niveau.',
     start: 'Commencer', q: 'Question {n}', read: 'Comment cela se lit-il ?', gap: 'Que manque-t-il ?', dunno: 'Je ne sais pas', again: 'Refaire le test', send: 'M’envoyer le résultat', nojs: 'Cette partie a besoin de JavaScript. Vous pouvez aussi la faire avec moi au premier cours.',
-    results: [['Vous partez de zéro', 'C’est le bon moment pour les sons et les deux syllabaires.', 'lessons'], ['Vous lisez les kana', 'La suite, ce sont les phrases. Le niveau N5 est proche.', 'lessons'], ['Vous êtes autour du N5', 'Avec un cours par semaine, vous pouvez préparer le N5 ou le N4.', 'exam'], ['Vous êtes autour du N4', 'Vous pouvez préparer le N4 ou commencer le N3.', 'exam'], ['Vous êtes autour du N3', 'Vous vous débrouillez au quotidien. L’étape suivante est le N2.', 'exam'], ['Vous êtes au N2 ou au-dessus', 'Parler, lire et faire corriger vos textes vous aidera le plus.', 'lessons']],
+    results: [['Vous partez de zéro', 'C’est le bon moment pour les sons et les deux syllabaires.', 'lessons'], ['Vous lisez les kana', 'La suite, ce sont les phrases. Le niveau N5 est proche.', 'lessons'], ['Vous êtes autour du N5', 'Avec un cours par semaine, vous pouvez préparer le N5 ou le N4.', 'exam'], ['Vous êtes autour du N4', 'Vous pouvez préparer le N4 ou commencer le N3.', 'exam'], ['Vous êtes autour du N3', 'Vous vous débrouillez au quotidien. L’étape suivante est le N2.', 'exam'], ['Vous êtes peut-être au N2 ou au-dessus', 'Le test ne mesure pas plus haut. Parler, lire et faire corriger vos textes vous aidera le plus.', 'lessons']],
     see: 'Voir les cours', note: 'C’est une première estimation. Le test ne mesure pas l’oral. Nous le voyons au premier cours.'
   },
   contact: {
@@ -217,24 +225,40 @@ export default {
     desc: 'Réservez votre premier cours de japonais avec Mariko Furuya : {firstLessonMinutes} minutes en ligne, offertes. Dites-moi votre objectif, votre niveau et vos horaires.',
     goal: 'Je veux apprendre le japonais', goals: ['à partir de zéro', 'pour un voyage', 'pour le JLPT', 'pour converser ou le reprendre', 'pour lire de la littérature', 'pour mes enfants', 'pour mon entreprise ou mon école', 'pour une autre raison'],
     level: 'Niveau', levels: ['aucun', 'je lis les kana', 'N5', 'N4', 'N3', 'N2 ou plus', 'je ne sais pas'],
-    people: 'Qui apprend', peoples: ['une personne', 'deux personnes', 'un groupe'],
+    people: 'Qui apprend', peoples: ['une personne', 'deux personnes', 'un groupe'], choose: 'Choisissez',
+    place: 'Ville et pays', tz: 'Fuseau horaire', explain: 'Langue des explications',
     when: 'Je suis libre', whens: ['le matin', 'l’après-midi', 'le soir', 'le week-end'],
     name: 'Nom', email: 'E-mail', message: 'Message', optional: 'facultatif', hint: 'Par exemple : je pars en avril avec ma sœur.',
+    any: 'Écrivez dans la langue de votre choix. Le message contient aussi un résumé en japonais pour moi.',
     consent: 'J’utilise ces informations seulement pour vous répondre.', privacy: 'Confidentialité',
-    submit: 'Envoyer', prepare: 'Écrire à Mariko', required: 'Remplissez ce champ.', badEmail: 'Écrivez une adresse complète, par exemple ana@mail.fr.',
-    ready: 'Votre message est prêt', mailed: 'Votre messagerie s’est ouverte. S’il ne s’est rien passé, utilisez l’un de ces boutons.', readyP: 'Copiez-le et envoyez-le-moi depuis mon profil Superprof.', mail: 'Ouvrir l’e-mail', copy: 'Copier le message', copied: 'Copié', open: 'Ouvrir Superprof',
-    sent: 'Message envoyé', sentP: 'Je vous répondrai par e-mail.', failed: 'Le message n’est pas parti. Envoyez-le avec l’un de ces boutons.',
+    submit: 'Envoyer', byWa: 'Envoyer par WhatsApp', byMail: 'Envoyer par e-mail', required: 'Remplissez ce champ.', badEmail: 'Écrivez une adresse complète, par exemple ana@mail.fr.',
+    ready: 'Votre message est prêt', readyP: 'Si rien ne s’est ouvert, choisissez ici comment l’envoyer.', mail: 'E-mail', copy: 'Copier le message', copied: 'Copié', edit: 'Modifier le message',
+    sent: 'Message envoyé', sentP: 'Je vous répondrai par e-mail.', failed: 'Le message n’est pas parti. Choisissez ici un autre moyen de l’envoyer.',
+    direct: 'Vous préférez écrire sans formulaire ?', hello: 'Bonjour Mariko, je voudrais apprendre le japonais.',
+    waits: { group: 'Je voudrais m’inscrire sur la liste d’attente pour un groupe.', club: 'Je voudrais m’inscrire sur la liste d’attente du club de lecture.' },
     subject: 'Premier cours de japonais', subjectCompany: 'Japonais en entreprise'
   },
   privacy: {
     title: 'Confidentialité | Mariko Furuya', desc: 'Quelles données ce site utilise et pourquoi.',
-    h1: 'Confidentialité',
-    items: [['Responsable', 'Mariko Furuya, professeure de japonais, Alcossebre (Castellón, Espagne).'],
-      ['Données utilisées', 'Seulement ce que vous écrivez dans le formulaire. Je m’en sers pour vous répondre et organiser les cours. Je ne les transmets à personne.'],
+    h1: 'Confidentialité', service: 'Le formulaire passe par un service de Google qui me le traduit en japonais.',
+    items: [['Responsable', 'Mariko Furuya, professeure de japonais, Espagne.'],
+      ['Données utilisées', 'Seulement ce que vous écrivez dans le formulaire. Je m’en sers pour vous répondre et organiser les cours. Si vous choisissez WhatsApp ou Gmail, le message passe par ce service. Pour le lire en japonais, je peux utiliser Google Traduction. Je ne transmets vos données à personne d’autre.'],
       ['Durée', 'Le temps de l’échange ou des cours. Je les supprime ensuite, sauf ce que la loi impose de garder.'],
       ['Cookies', 'Ce site n’utilise pas de cookies et ne mesure pas vos visites. Si vous changez la taille du texte ou le mode sombre, votre navigateur s’en souvient. Les polices et les images viennent du site lui-même.'],
       ['Hébergement', 'Le site est hébergé par GitHub Pages. GitHub peut enregistrer l’adresse IP des visiteurs pour des raisons de sécurité.'],
       ['Vos droits', 'Vous pouvez me demander de consulter, corriger ou supprimer vos données. Vous pouvez aussi saisir l’autorité espagnole de protection des données (AEPD).']]
+  },
+  kana: {
+    title: 'Tableau des hiragana et katakana à imprimer | Mariko Furuya',
+    desc: 'Tableau des hiragana et des katakana avec la prononciation, à imprimer gratuitement. Cachez les lectures avec la feuille rouge et écoutez chaque signe.',
+    h1: 'Tableau des hiragana et katakana',
+    lead: 'Voici les 46 signes de base de chaque syllabaire, avec la lecture en rouge. Vous pouvez imprimer le tableau gratuitement.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Cachez le rouge avec la feuille et dites chaque lecture. Si votre appareil a une voix japonaise, touchez un signe pour l’entendre.',
+    print: 'Imprimer le tableau', link: 'Lire votre premier mot',
+    h2: 'Comment les apprendre',
+    p: ['Commencez par une ligne par jour : a, i, u, e, o. Écrivez chaque signe cinq fois et dites le son à voix haute.',
+      'Les hiragana servent aux mots japonais et à la grammaire. Les katakana servent aux mots venus d’autres langues, comme <span lang="ja">ラーメン</span>.',
+      'Deux petits traits changent le son : <span lang="ja">か</span> (ka) devient <span lang="ja">が</span> (ga). Un petit rond change <span lang="ja">は</span> (ha) en <span lang="ja">ぱ</span> (pa).']
   },
   notFound: { title: 'Page introuvable', h1: 'Cette page n’existe pas', kana: 'ありません', romaji: 'arimasen', meaning: 'il n’y en a pas', link: 'Aller à l’accueil' }
 };

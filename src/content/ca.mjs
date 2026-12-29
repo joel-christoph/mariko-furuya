@@ -1,23 +1,23 @@
-/* Valencian, for Castelló. The spelling is the one that readers in Catalonia know too. */
+/* Valencian. The spelling is the one that readers in Catalonia know too. */
 export default {
   code: 'ca', name: 'Valencià / Català', og: 'ca_ES',
-  slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', local: 'classes-de-japones-castello' },
+  slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana' },
   ui: {
     skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', more: 'Més pàgines', source: 'Font',
-    place: 'En línia a tot Europa i en persona a Alcossebre, Castelló',
+    place: 'En línia i en persona a Espanya',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
-    cta: 'Primera classe gratuïta', tryMini: 'Prova una miniclasse', prices: 'Infants, grups i empreses',
+    cta: 'Primera classe gratuïta', ctaLong: 'Classe gratuïta amb mi, {firstLessonMinutes} minuts', tryMini: 'Miniclasse pel teu compte, 5 minuts', prices: 'Infants, grups i empreses',
     sheetGrip: 'Mou la làmina roja', sheetName: 'Làmina roja', sheetOn: 'Les solucions estan tapades', sheetOff: 'Les solucions són visibles', sheetCover: 'Tapa el roig', sheetUncover: 'Destapa el roig',
-    listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.'
+    listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.', noVoice: 'El teu dispositiu no té veu japonesa. A la primera classe m’escoltaràs a mi.'
   },
-  foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a Castelló', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat' },
+  foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a València', kana: 'Taula de hiragana i katakana', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat' },
   home: {
-    title: 'Classes de japonès en línia i a Alcossebre | Mariko Furuya',
+    title: 'Classes de japonès en línia amb professora nativa | Mariko Furuya',
     desc: 'Classes de japonès amb professora nativa, coautora de Marugoto Gramática B1-2. Per a una o dues persones, per a viatjar i per al Noken. Primera classe gratuïta.',
     h1: 'Classes de japonès amb Mariko Furuya',
     lead: 'Soc japonesa i fa 15 anys que faig classes del meu idioma. Des del primer dia practiquem alguna cosa que vols dir de veritat.',
-    after: 'Dura {firstLessonMinutes} minuts i és en línia. Després, des de {perLesson} per classe.',
+    after: 'Una classe individual costa {one}. Quatre classes al mes, {oneMonth}.', afterLink: 'Preus per a dos i per a grups',
     proof: ['{rating} de 5 en {count} opinions d’alumnes', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundació Japó, Madrid'],
     study: {
       q: 'Ja coneixes aquesta paraula. Què diu?',
@@ -29,15 +29,15 @@ export default {
       h2: 'Per a què vols aprendre japonès?',
       items: [
         ['tea', 590, 435, 'Per a parlar i llegir', 'Comences de zero o reprens el que ja sabies. Parlem de com t’ha anat la setmana, en japonès, i d’aquí ve la gramàtica. Més endavant llegim contes.', 'Com són les classes', 'lessons'],
-        ['torii', 610, 450, 'Per a viatjar al Japó', 'Porta l’itinerari. Assagem com comprar un bitllet, reservar una taula i entendre la resposta.', 'El Japó en sis classes', 'trip'],
+        ['torii', 610, 450, 'Per a viatjar al Japó', 'Vaig al Japó almenys una vegada a l’any. Porta l’itinerari i assagem com comprar un bitllet, reservar una taula i entendre la resposta.', 'El Japó en sis classes', 'trip'],
         ['brush', 570, 452, 'Per a aprovar el Noken (JLPT)', 'Treballem amb preguntes com les de l’examen. Aprens a veure quina pista descarta cada resposta.', 'Prepara l’examen', 'exam']
       ],
-      also: 'També faig classe a [parelles i amics](lessons), a [infants amb arrels japoneses](lessons#kids) i a [empreses](companies).'
+      also: 'També faig classe a [parelles i amics](lessons), a [grups reduïts](lessons#group), a [infants amb arrels japoneses](lessons#kids) i a [empreses](companies).'
     },
     me: {
       h2: 'Hola, soc Mariko',
-      p: ['Vaig estudiar Literatura Japonesa a la Universitat Meiji de Tòquio. A Munic vaig fer classe nou anys en tres universitats.',
-        'Allà els meus alumnes escrivien en japonès sobre restaurants que coneixien. Es recorda millor com es diu «estava boníssim» quan penses en el plat.',
+      p: ['Vaig estudiar Literatura Japonesa a la Universitat Meiji de Tòquio. Visc a Espanya i vaig al Japó almenys una vegada a l’any.',
+        'A Munic vaig fer classe nou anys en tres universitats. Els meus alumnes escrivien en japonès sobre restaurants que coneixien. Es recorda millor com es diu «estava boníssim» quan penses en el plat.',
         'A classe parlem japonès des del primer dia. Si alguna cosa no s’entén, te la puc explicar en castellà.'],
       list: [['Soc coautora de <cite>Marugoto Gramática B1-2</cite>, la gramàtica en castellà de la Fundació Japó', 'marugoto'],
         ['He ensenyat a l’Oficina Europea de Patents, a la Universitat Tècnica de Munic i a la International School of Amsterdam', null],
@@ -53,20 +53,24 @@ export default {
   },
   prices: {
     h2: 'Preus',
-    head: ['Classe', '1 persona', '2 persones'],
+    head: ['Classe', '1 persona', '2 persones'], each: '{x} per classe', pp: '{x} per persona',
     rows: [['Cada setmana, a la teua hora', '4 classes de 60 minuts al mes', '{oneMonth}', '{twoMonth}'],
       ['Una classe solta', '60 minuts', '{one}', '{two}'],
       ['El Japó en sis classes', '6 classes de 60 minuts abans del viatge', '{oneTrip}', '{twoTrip}']],
-    more: [['kids', 'Infants i adolescents.', '4 classes de 45 minuts al mes.', '{kidsMonth}', ''],
-      ['group', 'Grup de 3 a 6.', 'Comença quan hi ha tres persones del mateix nivell. Per persona i classe.', '{groupPerson}', ''],
-      ['company', 'Empreses i centres.', '60 minuts, fins a 6 persones.', 'des de {companyFrom}', 'companies']],
-    note: 'El preu per a dos és el total. Pots cancel·lar una classe gratis fins a 24 hores abans i deixar el pla al final de cada mes.'
+    more: [['group', 'Grup de 3 a 6.', '4 classes de 60 minuts al mes. Preu per persona.', '{groupMonth}', 'Llista d’espera', 'contact?wait=group'],
+      ['club', 'Club de lectura en japonès, des d’N2.', 'Una vegada al mes, 90 minuts, de 4 a 8 persones. Preu per persona.', '{readingClub}', 'Llista d’espera', 'contact?wait=club'],
+      ['kids', 'Infants i adolescents.', '4 classes de 45 minuts al mes.', '{kidsMonth}', '', ''],
+      ['company', 'Empreses i centres.', '60 minuts en línia, fins a 6 persones.', 'des de {companyFrom}', 'Demana un pressupost', 'companies'],
+      ['workshop', 'Taller a València.', 'Mitja jornada per a empreses, escoles i associacions.', 'des de {workshopFrom}', 'Demana un pressupost', 'contact?goal=6']],
+    next: 'Pròxim grup: {level}, {date}, {time} (hora d’Espanya). Places: {places}.',
+    note: 'Pots cancel·lar una classe gratis fins a 24 hores abans i deixar el pla al final de cada mes.'
   },
   faqs: {
     h2: 'Preguntes freqüents',
     items: [
       ['Puc començar sense saber llegir japonès?', 'Sí. Comencem amb una presentació senzilla. Els primers signes arriben amb les paraules que ja fas servir.'],
       ['En quin idioma són les explicacions?', 'Practiquem en japonès. Les explicacions poden ser en castellà, anglès, francès, alemany o neerlandès.'],
+      ['I si el mes té cinc setmanes?', 'El pla inclou quatre classes. La cinquena setmana descanses o afegeixes una classe per {perLesson}.'],
       ['Què cal per a una classe en línia?', 'Un ordinador o una tauleta amb càmera, connexió a internet i una llibreta.'],
       ['Hi ha una edat màxima?', 'No. Els meus alumnes han tingut entre 12 i 93 anys.'],
       ['I si he de cancel·lar una classe?', 'Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat.'],
@@ -82,7 +86,7 @@ export default {
     title: 'Classes de japonès en línia: preus i formats | Mariko Furuya',
     desc: 'Preus de les classes de japonès, des de {perLesson} per classe. Per a una o dues persones, viatge al Japó, Noken, infants i empreses. Primera classe gratuïta.',
     h1: 'Classes i preus',
-    lead: 'Les classes són en línia o a Alcossebre. El preu és el mateix.',
+    lead: 'Les classes són en línia. També en puc fer en persona a Espanya, si m’ho demanes.',
     paths: {
       h2: 'Què pots aconseguir',
       items: [
@@ -99,24 +103,28 @@ export default {
         'Reps corregits els exercicis i les redaccions. Practiquem la pronunciació. Per als dies sense classe, et recomanaré lectures i aplicacions.',
         'Els materials són propis. També aprenem jugant.']
     },
-    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes. El pots deixar quan acabe.', 'En els primers 14 dies pots deixar el pla i pagues només les classes que hem fet.'] }
+    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes i inclou quatre classes. Si hi ha una cinquena setmana, descanses o afegeixes una classe per {perLesson}. Pots deixar el pla quan acabe el mes.', 'En els primers 14 dies pots deixar el pla i pagues només les classes que hem fet.'] }
   },
   trip: {
     title: 'Japonès per a viatjar al Japó: curs de 6 classes | Mariko Furuya',
     desc: 'Curs en línia de japonès per al viatge al Japó: 6 classes per a una o dues persones amb professora nativa. Aprèn a demanar, preguntar i llegir cartells.',
     h1: 'Japonès per al viatge',
-    lead: 'Sis classes abans de marxar. Al final sabràs demanar en un restaurant, preguntar pel tren i llegir els cartells que més es repeteixen.',
+    lead: 'Sis classes abans de marxar. Vaig al Japó cada any i practiquem el que s’hi diu ara. Al final sabràs demanar en un restaurant, preguntar pel tren i llegir els cartells que més es repeteixen.',
     price: 'Sis classes de 60 minuts: {oneTrip} per a una persona, {twoTrip} per a dues.', alt: 'Comences quan vols. Si viatges amb algú, practiqueu junts.', print: 'Imprimeix les frases',
     phrases: {
-      h2: 'Huit frases que faràs servir', p: 'Llegeix-les una vegada. Després tapa el roig amb la làmina i intenta dir-les.',
+      h2: 'Dotze frases que faràs servir', p: 'Llegeix-les una vegada. Després tapa el roig amb la làmina i intenta dir-les.',
       rows: [['すみません', 'sumimasen', 'Perdone. Serveix per a cridar algú o demanar pas.'],
-        ['これをください', 'kore o kudasai', 'Això, per favor.'],
+        ['ふたりです', 'futari desu', 'Som dos. Es diu en entrar en un restaurant.'],
         ['おすすめはなんですか', 'osusume wa nan desu ka', 'Què em recomana?'],
-        ['トイレはどこですか', 'toire wa doko desu ka', 'On és el lavabo?'],
-        ['カードはつかえますか', 'kādo wa tsukaemasu ka', 'Es pot pagar amb targeta?'],
+        ['これをください', 'kore o kudasai', 'Això, per favor.'],
         ['だいじょうぶです', 'daijōbu desu', 'Està bé, gràcies. No cal.'],
-        ['もういちどおねがいします', 'mō ichido onegai shimasu', 'Una altra vegada, per favor.'],
-        ['ごちそうさまでした', 'gochisōsama deshita', 'Gràcies pel menjar. Es diu en marxar.']]
+        ['おかいけいおねがいします', 'okaikei onegai shimasu', 'El compte, per favor.'],
+        ['ごちそうさまでした', 'gochisōsama deshita', 'Gràcies pel menjar. Es diu en marxar.'],
+        ['いくらですか', 'ikura desu ka', 'Quant costa?'],
+        ['カードはつかえますか', 'kādo wa tsukaemasu ka', 'Es pot pagar amb targeta?'],
+        ['トイレはどこですか', 'toire wa doko desu ka', 'On és el lavabo?'],
+        ['きょうとにいきますか', 'Kyōto ni ikimasu ka', 'Va a Kyoto? Pregunta-ho a l’andana.'],
+        ['もういちどおねがいします', 'mō ichido onegai shimasu', 'Una altra vegada, per favor.']]
     },
     plan: {
       h2: 'Les sis classes',
@@ -166,10 +174,10 @@ export default {
   },
   companies: {
     title: 'Japonès per a empreses i centres: formació en línia | Mariko Furuya',
-    desc: 'Classes de japonès per a empreses, universitats i escoles. Grups de fins a 6 persones, en línia o a la província de Castelló. Amb experiència a l’Oficina Europea de Patents.',
+    desc: 'Classes de japonès per a empreses, universitats i escoles. Grups de fins a 6 persones en línia i tallers a València. Amb experiència a l’Oficina Europea de Patents.',
     h1: 'Japonès per a empreses',
-    lead: 'Faig classe a equips que treballen amb el Japó. Fins a sis persones, en línia o a la província de Castelló.',
-    price: 'Des de {companyFrom} per classe de 60 minuts, fins a 6 persones', cta: 'Demana un pressupost',
+    lead: 'Faig classe a equips que treballen amb el Japó. Les classes són en línia, per a un màxim de sis persones. A València faig tallers de mitja jornada.',
+    price: 'Des de {companyFrom} per classe en línia de 60 minuts, fins a 6 persones', alt: 'Taller de mitja jornada a València, des de {workshopFrom}.', cta: 'Demana un pressupost',
     phrases: {
       h2: 'Quatre frases que canvien una reunió', p: 'Tapa el roig. Sap el teu equip què volen dir?',
       rows: [['はじめまして', 'hajimemashite', 'Encantat. Es diu en donar la targeta, amb les dues mans.'],
@@ -182,7 +190,7 @@ export default {
       items: [['Rebre visites', 'Salutació, presentació i intercanvi de targetes.'], ['Escriure i telefonar', 'Fórmules fixes de correu i telèfon.'], ['Viatjar o traslladar-se', 'Preparació de la persona que se’n va al Japó i de la família.']]
     },
     proof: { h2: 'Experiència', p: ['He ensenyat a l’Oficina Europea de Patents i a la Universitat Tècnica de Munic. Les explicacions són en castellà, anglès, francès o alemany, segons l’equip.'] },
-    schools: { h2: 'Escoles, biblioteques i associacions', p: ['També prepare tallers d’una sessió sobre escriptura i llengua japonesa. Digues-me l’edat del grup i la data.'] },
+    schools: { h2: 'Escoles, biblioteques i associacions', p: ['També prepare tallers d’una sessió sobre escriptura i llengua japonesa, en línia o a València. Digues-me l’edat del grup i la data.'] },
     end: 'Quants sou i què heu de fer en japonès?', endP: 'Amb aquestes dues dades i una data puc fer-te un pressupost.'
   },
   about: {
@@ -190,7 +198,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子): llicenciada per la Universitat Meiji, 15 anys d’experiència, coautora de Marugoto Gramática B1-2 de la Fundació Japó, Madrid.',
     h1: 'Hola, soc Mariko Furuya',
     p: ['Soc japonesa i faig classes del meu idioma. Soc llicenciada en Literatura Japonesa per la Universitat Meiji de Tòquio. Després vaig completar una formació de 420 hores per a ensenyar japonès a estrangers.',
-      'Tinc 15 anys d’experiència als Països Baixos, Alemanya i Espanya. A Munic vaig ensenyar nou anys en tres universitats: japonès clàssic a la LMU, japonès modern a la Universitat Tècnica.',
+      'Tinc 15 anys d’experiència als Països Baixos, Alemanya i Espanya. Vaig al Japó almenys una vegada a l’any. A Munic vaig ensenyar nou anys en tres universitats: japonès clàssic a la LMU, japonès modern a la Universitat Tècnica.',
       'Els meus idiomes són el japonès, el castellà, l’anglès, el francès, l’alemany i el neerlandès. Conec el camí dels alumnes, perquè jo també he après llengües molt llunyanes del japonès.',
       'Tinc materials propis i m’interessa com s’aprèn jugant.'],
     works: {
@@ -210,7 +218,7 @@ export default {
     h1: 'Quin nivell de japonès tens?',
     lead: 'Fins a dotze preguntes, tres minuts. Sense registre. La prova s’atura sola quan troba el teu nivell.',
     start: 'Comença', q: 'Pregunta {n}', read: 'Com es llegeix?', gap: 'Què falta?', dunno: 'No ho sé', again: 'Repeteix la prova', send: 'Envia’m el resultat', nojs: 'Aquesta part necessita JavaScript. També la pots fer amb mi a la primera classe.',
-    results: [['Comences de zero', 'Bon moment per a començar amb els sons i els dos sil·labaris.', 'lessons'], ['Ja llegeixes kana', 'El pas següent és formar frases. El nivell N5 és a prop.', 'lessons'], ['Ets al voltant de l’N5', 'Amb una classe per setmana pots preparar l’N5 o l’N4.', 'exam'], ['Ets al voltant de l’N4', 'Pots preparar l’N4 o començar amb l’N3.', 'exam'], ['Ets al voltant de l’N3', 'Ja et mous en la vida diària. El pas següent és l’N2.', 'exam'], ['Ets a l’N2 o més amunt', 'El que més t’ajudarà és parlar, llegir i escriure amb correccions.', 'lessons']],
+    results: [['Comences de zero', 'Bon moment per a començar amb els sons i els dos sil·labaris.', 'lessons'], ['Ja llegeixes kana', 'El pas següent és formar frases. El nivell N5 és a prop.', 'lessons'], ['Ets al voltant de l’N5', 'Amb una classe per setmana pots preparar l’N5 o l’N4.', 'exam'], ['Ets al voltant de l’N4', 'Pots preparar l’N4 o començar amb l’N3.', 'exam'], ['Ets al voltant de l’N3', 'Ja et mous en la vida diària. El pas següent és l’N2.', 'exam'], ['Podries estar a l’N2 o més amunt', 'La prova no mesura més enllà. El que més t’ajudarà és parlar, llegir i escriure amb correccions.', 'lessons']],
     see: 'Mira les classes', note: 'És una orientació. No mesura com parles. Ho veiem a la primera classe.'
   },
   contact: {
@@ -218,35 +226,51 @@ export default {
     desc: 'Reserva la primera classe de japonès amb Mariko Furuya: {firstLessonMinutes} minuts en línia, gratis. Digues-me l’objectiu, el nivell i els horaris.',
     goal: 'Vull aprendre japonès', goals: ['des de zero', 'per a un viatge', 'per al Noken (JLPT)', 'per a conversar o reprendre’l', 'per a llegir literatura', 'per als meus fills', 'per a l’empresa o el centre', 'per un altre motiu'],
     level: 'Nivell', levels: ['cap', 'puc llegir kana', 'N5', 'N4', 'N3', 'N2 o més', 'no ho sé'],
-    people: 'Som', peoples: ['una persona', 'dues persones', 'un grup'],
+    people: 'Som', peoples: ['una persona', 'dues persones', 'un grup'], choose: 'Tria',
+    place: 'Ciutat i país', tz: 'Zona horària', explain: 'Idioma de les explicacions',
     when: 'Em va bé', whens: ['matins', 'tardes', 'nits', 'cap de setmana'],
     name: 'Nom', email: 'Correu electrònic', message: 'Missatge', optional: 'opcional', hint: 'Per exemple: vaig al Japó a l’abril amb ma germana.',
+    any: 'Escriu en l’idioma que vulgues. El missatge porta també un resum en japonès per a mi.',
     consent: 'Aquestes dades són només per a respondre’t.', privacy: 'Privacitat',
-    submit: 'Envia', prepare: 'Escriu a Mariko', required: 'Omple aquest camp.', badEmail: 'Escriu un correu complet, per exemple anna@correu.cat.',
-    ready: 'El missatge està preparat', mailed: 'S’ha obert el teu programa de correu. Si no ha passat res, fes servir un d’aquests botons.', readyP: 'Copia’l i envia-me’l des del meu perfil de Superprof.', mail: 'Obrir el correu', copy: 'Copia el missatge', copied: 'Copiat', open: 'Obrir Superprof',
-    sent: 'Missatge enviat', sentP: 'Et respondré per correu.', failed: 'El missatge no ha eixit. Envia’l amb un d’aquests botons.',
+    submit: 'Envia', byWa: 'Envia per WhatsApp', byMail: 'Envia per correu', required: 'Omple aquest camp.', badEmail: 'Escriu un correu complet, per exemple anna@correu.cat.',
+    ready: 'El missatge està preparat', readyP: 'Si no s’ha obert res, tria aquí com enviar-lo.', mail: 'Correu', copy: 'Copia el missatge', copied: 'Copiat', edit: 'Canvia alguna cosa',
+    sent: 'Missatge enviat', sentP: 'Et respondré per correu.', failed: 'El missatge no ha eixit. Tria aquí una altra manera d’enviar-lo.',
+    direct: 'Prefereixes escriure sense formulari?', hello: 'Hola, Mariko. Vull aprendre japonès.',
+    waits: { group: 'Vull entrar en la llista d’espera per a un grup.', club: 'Vull entrar en la llista d’espera del club de lectura.' },
     subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa'
   },
   privacy: {
     title: 'Privacitat | Mariko Furuya', desc: 'Quines dades fa servir aquesta web i per a què.',
-    h1: 'Privacitat',
-    items: [['Qui n’és responsable', 'Mariko Furuya, professora de japonès, Alcossebre (Castelló, Espanya).'],
-      ['Quines dades', 'Només les que escrius al formulari. Serveixen per a respondre’t i organitzar les classes. No es donen a ningú més.'],
+    h1: 'Privacitat', service: 'El formulari passa per un servei de Google que me’l tradueix al japonès.',
+    items: [['Qui n’és responsable', 'Mariko Furuya, professora de japonès, Espanya.'],
+      ['Quines dades', 'Només les que escrius al formulari. Serveixen per a respondre’t i organitzar les classes. Si tries WhatsApp o Gmail, el missatge passa per aquest servei. Per a llegir-lo en japonès puc fer servir Google Translate. No es donen a ningú més.'],
       ['Quant de temps es guarden', 'Mentre dure la conversa o el curs. Després s’esborren, llevat del que la llei obligue a guardar.'],
       ['Galetes', 'Aquesta web no fa servir galetes ni mesura les visites. Si canvies la mida de la lletra o el mode fosc, el teu navegador ho recorda. Les lletres i les imatges venen de la mateixa web.'],
       ['Allotjament', 'La web és a GitHub Pages. GitHub pot registrar l’adreça IP de qui entra, per seguretat.'],
       ['Els teus drets', 'Em pots demanar veure, corregir o esborrar les teues dades. També pots reclamar davant de l’Agència Espanyola de Protecció de Dades.']]
   },
   local: {
-    title: 'Classes de japonès a Castelló, a Alcossebre | Mariko Furuya',
-    desc: 'Classes de japonès en persona a Alcossebre, Castelló, amb professora nativa. Per a una persona, per a dues o en grup petit. Primera classe en línia gratuïta.',
-    h1: 'Classes de japonès a Castelló',
-    lead: 'Faig classes en persona a Alcossebre, a la costa nord de Castelló. És a prop de Peníscola, Torreblanca i Orpesa.',
-    h2: 'Què es pot fer en persona',
-    p: ['Classes per a una persona, per a dues o en grup petit. El preu és el mateix que en línia.',
-      'Pots combinar les dues coses: vindre quan vols i continuar en línia la resta de l’any.',
-      'La primera classe és sempre en línia. Així t’estalvies el viatge si l’horari no encaixa.'],
-    price: 'Cada setmana, {oneMonth} al mes. Una classe solta, {one}.'
+    title: 'Classes de japonès a València, amb professora nativa | Mariko Furuya',
+    desc: 'Classes i tallers de japonès a València per a empreses, escoles i grups. Classes particulars en línia amb la mateixa professora nativa. Primera classe gratuïta.',
+    h1: 'Classes de japonès a València',
+    lead: 'Faig tallers i cursos a València per a empreses, centres i grups. Les classes particulars són en línia.',
+    h2: 'Què pots triar',
+    p: ['Un taller de mitja jornada a València sobre llengua, escriptura o cortesia a la faena.',
+      'Un curs en línia cada setmana, per a tu o per a dos. T’estalvies el desplaçament i tries l’hora entre més dies.',
+      'Una classe en persona, si m’ho demanes. Escriu-me i ho veiem.'],
+    price: 'Taller a València, des de {workshopFrom}. Classes en línia, {oneMonth} al mes.'
+  },
+  kana: {
+    title: 'Taula de hiragana i katakana per a imprimir | Mariko Furuya',
+    desc: 'Taula de hiragana i katakana amb pronunciació, per a imprimir gratis. Tapa les lectures amb la làmina roja, escolta cada signe i repassa.',
+    h1: 'Taula de hiragana i katakana',
+    lead: 'Són els 46 signes bàsics de cada sil·labari, amb la lectura en roig. Pots imprimir la taula gratis.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Tapa el roig amb la làmina i digues cada lectura. Si el teu dispositiu té veu japonesa, toca un signe per a escoltar-lo.',
+    print: 'Imprimeix la taula', link: 'Llegeix la primera paraula',
+    h2: 'Com aprendre’ls',
+    p: ['Comença per una fila al dia: a, i, u, e, o. Escriu cada signe cinc vegades i digues el so en veu alta.',
+      'El hiragana serveix per a les paraules japoneses i la gramàtica. El katakana serveix per a paraules d’altres llengües, com <span lang="ja">ラーメン</span>.',
+      'Dues ratlletes canvien el so: <span lang="ja">か</span> (ka) passa a <span lang="ja">が</span> (ga). Un cercle converteix <span lang="ja">は</span> (ha) en <span lang="ja">ぱ</span> (pa).']
   },
   notFound: { title: 'Pàgina no trobada', h1: 'Aquesta pàgina no existeix', kana: 'ありません', romaji: 'arimasen', meaning: 'no n’hi ha', link: 'Ves a l’inici' }
 };

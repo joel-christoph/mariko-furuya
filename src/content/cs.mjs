@@ -1,0 +1,139 @@
+export default {
+  code: 'cs', name: 'Čeština', og: 'cs_CZ', compact: true,
+  slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi' },
+  ui: {
+    skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
+    place: 'Online i osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
+    nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
+    cta: 'První lekce zdarma', ctaLong: 'Lekce zdarma se mnou, {firstLessonMinutes} minut', tryMini: 'Samostatná minilekce, 5 minut',
+    sheetGrip: 'Posuňte červenou fólii', sheetName: 'Červená fólie', sheetOn: 'Řešení jsou zakrytá', sheetOff: 'Řešení jsou vidět', sheetCover: 'Zakrýt červenou', sheetUncover: 'Odebrat fólii',
+    listen: 'Poslechnout', voice: 'Je to automatický hlas vašeho zařízení.', noVoice: 'Vaše zařízení nemá japonský hlas. Na první lekci uslyšíte mě.'
+  },
+  foot: { kana: 'Tabulka hiragany a katakany', mini: 'Minilekce', contact: 'Kontakt', privacy: 'Soukromí' },
+  home: {
+    title: 'Lekce japonštiny online s rodilou mluvčí | Mariko Furuya',
+    desc: 'Lekce japonštiny online s rodilou mluvčí, spoluautorkou gramatiky vydané Japonskou nadací v Madridu. Pro jednoho nebo pro dva. První lekce zdarma.',
+    h1: 'Lekce japonštiny s Mariko Furuya',
+    lead: 'Jsem Japonka a svůj jazyk učím 15 let. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky.',
+    after: 'Jedna lekce stojí {one}. Čtyři lekce měsíčně stojí {oneMonth}.', afterLink: 'Ceny pro dva a pro skupiny',
+    proof: ['{rating} z 5 v {count} hodnoceních studentů', 'Spoluautorka <cite>Marugoto Gramática B1-2</cite>, Japonská nadace, Madrid'],
+    study: {
+      q: 'Tohle slovo už znáte. Co je tu napsáno?',
+      cells: [['え', 'e'], ['も', 'mo'], ['じ', 'ji']], pic: 'emoji', word: 'emoji',
+      note: 'V Japonsku má mnoho učebnic řešení vytištěná červeně. Pod červenou fólií červená zmizí. Tak se opakuje učivo.',
+      done: 'Emoji. Právě jste přečetli své první slovo v japonštině.', doneCta: 'Pokračovat minilekcí'
+    },
+    goals: {
+      h2: 'Proč se chcete učit japonsky?',
+      items: [
+        ['tea', 590, 435, 'Abyste mluvili a četli', 'Začínáte od nuly nebo navazujete na to, co jste kdysi uměli. Vyprávíte mi japonsky o svém týdnu a z toho vychází gramatika. Později čteme povídky.', 'Podívat se na ceny', 'home#prices'],
+        ['torii', 610, 450, 'Abyste jeli do Japonska', 'Do Japonska jezdím nejméně jednou za rok. Přineste si plán cesty a nacvičíme, jak koupit jízdenku, rezervovat stůl a porozumět odpovědi.', 'Japonsko v šesti lekcích', 'contact?goal=1'],
+        ['brush', 570, 452, 'Abyste složili JLPT', 'Pracujeme s otázkami jako u zkoušky. Naučíte se vidět, která nápověda odpověď vylučuje.', 'Připravit se na zkoušku', 'contact?goal=2']
+      ]
+    },
+    me: {
+      h2: 'Dobrý den, jsem Mariko',
+      p: ['Vystudovala jsem japonskou literaturu na univerzitě Meidži v Tokiu. Žiji ve Španělsku a nejméně jednou za rok jezdím do Japonska.',
+        'V Mnichově jsem devět let učila na třech univerzitách. Moji studenti psali japonsky o restauracích, které znali. Jak se řekne „bylo to výborné“, si zapamatujete lépe, když to jídlo ještě vidíte před sebou.',
+        'Na lekcích mluvíme japonsky od prvního dne. Když něco není jasné, vysvětlím to anglicky nebo španělsky.'],
+      list: [['Jsem spoluautorkou <cite>Marugoto Gramática B1-2</cite>, gramatiky Japonské nadace ve španělštině', 'marugoto'],
+        ['Učila jsem v Evropském patentovém úřadu, na Technické univerzitě v Mnichově a na International School of Amsterdam', null],
+        ['Spolu s kolegy jsem redigovala tři sborníky učitelů japonštiny ve Španělsku', 'apje5']]
+    },
+    reviews: {
+      h2: 'Co říkají studenti',
+      quote: '„S jejími lekcemi na sebe pokroky nenechají dlouho čekat.“', by: 'Hodnocení na webu Tusclasesparticulares, říjen 2024. Přeloženo z francouzštiny.',
+      p: 'Studenti oceňují také trpělivost, praktické lekce a to, že mluvíme japonsky od začátku.',
+      line: '{rating} z 5 v {count} hodnoceních'
+    }
+  },
+  prices: {
+    h2: 'Ceny',
+    head: ['Lekce', '1 osoba', '2 osoby'], each: '{x} za lekci', pp: '{x} na osobu',
+    rows: [['Každý týden, v čase podle vás', '4 lekce po 60 minutách měsíčně', '{oneMonth}', '{twoMonth}'],
+      ['Jedna samostatná lekce', '60 minut', '{one}', '{two}'],
+      ['Japonsko v šesti lekcích', '6 lekcí po 60 minutách před cestou', '{oneTrip}', '{twoTrip}']],
+    more: [['group', 'Skupina 3 až 6 lidí.', '4 lekce po 60 minutách měsíčně. Cena za osobu.', '{groupMonth}', 'Čekací listina', 'contact?wait=group'],
+      ['club', 'Čtenářský klub v japonštině, od N2.', 'Jednou za měsíc, 90 minut, 4 až 8 lidí. Cena za osobu.', '{readingClub}', 'Čekací listina', 'contact?wait=club'],
+      ['kids', 'Děti a dospívající.', '4 lekce po 45 minutách měsíčně.', '{kidsMonth}', '', ''],
+      ['company', 'Firmy a školy.', '60 minut online, nejvýše 6 osob.', 'od {companyFrom}', 'Požádat o nabídku', 'contact?goal=6'],
+      ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o nabídku', 'contact?goal=6']],
+    next: 'Další skupina: {level}, {date}, {time} (španělský čas). Volná místa: {places}.',
+    note: 'Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.'
+  },
+  faqs: {
+    h2: 'Časté otázky',
+    items: [
+      ['Mohu začít, když neumím japonsky číst?', 'Ano. Začneme jednoduchým představením. První znaky přijdou se slovy, která už používáte.'],
+      ['V jakém jazyce lekce probíhají?', 'Procvičujeme v japonštině. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky. Česky nemluvím, ale napsat mi česky můžete.'],
+      ['A když má měsíc pět týdnů?', 'Plán obsahuje čtyři lekce. Pátý týden máte volno, nebo si přidáte lekci za {perLesson}.'],
+      ['Co potřebuji na online lekci?', 'Počítač nebo tablet s kamerou, připojení k internetu a sešit.'],
+      ['Je tu věková hranice?', 'Ne. Mým studentům bylo od 12 do 93 let.'],
+      ['A když musím lekci zrušit?', 'Nejpozději 24 hodin předem je to zdarma. Později platíte polovinu.'],
+      ['S jakou učebnicí pracujeme?', 'Záleží na vaší úrovni a cíli. Učebnici <cite>Marugoto</cite> znám velmi dobře, protože jsem spoluautorkou její gramatiky ve španělštině pro úroveň B1-2.'],
+      ['Jsme dva a nejsme na stejné úrovni. Můžeme se učit spolu?', 'Ano, pokud je rozdíl malý. Zjistíme to na první lekci.']
+    ]
+  },
+  steps: [['一', 'ichi', 'Napíšete mi', 'Řekněte mi, čeho chcete dosáhnout a které časy vám vyhovují.'],
+    ['二', 'ni', 'Máme první lekci', 'Je online, trvá {firstLessonMinutes} minut a je zdarma.'],
+    ['三', 'san', 'Dostanete plán', 'Navrhnu, na čem pracovat a kdy. Rozhodnutí je na vás.']],
+  talk: { h2: 'Co byste chtěli říct japonsky?', p: 'Napište mi svůj cíl, klidně česky. Odpovídám osobně.' },
+  mini: {
+    title: 'Minilekce japonštiny zdarma za 5 minut | Mariko Furuya',
+    desc: 'Trocha japonštiny za pět minut: přečtěte slovo, řekněte, jaký byl ramen, a nastupte do správného vlaku. Zdarma a bez registrace.',
+    h1: 'Minilekce japonštiny',
+    lead: 'Přečtěte slovo, řekněte, jaký byl ramen, a nastupte do správného vlaku. Trvá to pět minut, bez registrace.',
+    read: { h2: 'Přečtěte si slovo', p: 'Je to jídlo, které znáte. Podívejte se na znaky, zamyslete se a posuňte fólii.', long: 'dlouze', note: 'Tyto znaky se jmenují katakana. Píší se jimi slova z jiných jazyků.', done: 'Rāmen. Čárka prodlužuje předchozí samohlásku.' },
+    taste: { h2: 'Řekněte, jaké to bylo', p: 'Včera jste v Tokiu měli ramen. Dnes se vás někdo ptá, jaký byl. Vyberte větu a sledujte, jak se mění konec.' },
+    say: [['Byl výborný', 'おいし', 'かった', 'Rāmen wa oishikatta desu.', '<b lang="ja">おいしい</b> znamená „výborný“. Když mluvíme o včerejšku, poslední <b lang="ja">い</b> se změní na <b lang="ja">かった</b>.'],
+      ['Byl pálivý', 'から', 'かった', 'Rāmen wa karakatta desu.', '<b lang="ja">からい</b> znamená „pálivý“. Konec se mění stejně.'],
+      ['Nebyl pálivý', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'Pro zápor se poslední <b lang="ja">い</b> změní na <b lang="ja">くなかった</b>.'],
+      ['Nebyl dobrý', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'Konec je stejný jako u „nebyl pálivý“. Teď už umíte říct, jak vám jídlo chutnalo.']],
+    train: { h2: 'Nastupte do vlaku', p: 'Stojíte na nástupišti. Ptáte se, jestli tento vlak jede do Kjóta.', you: 'Vy', staff: 'Zaměstnanec stanice', q: 'Co uděláte?', opts: ['Nastoupím do tohoto vlaku', 'Počkám na další'], right: 'Správně. <b lang="ja">いいえ</b> je „ne“. <b lang="ja">次の電車</b> je „další vlak“.', wrong: 'Tento vlak do Kjóta nejede. Odpověď začíná slovem <b lang="ja">いいえ</b>, které znamená „ne“. Zkuste to znovu.' },
+    test: { h2: 'Ověřte si to', p: 'Jsou tu čtyři otázky. Když se některá nepovede, vrátíte se ke kroku, který ji vysvětluje.' },
+    start: 'Začít',
+    check: [['Jak se to čte?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['„Byl výborný“', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['„Nebyl pálivý“', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['Co to znamená?', '次の電車', ['další vlak', 'tento vlak', 'poslední vlak', 'vlak do Kjóta'], 3]],
+    ok: 'Správně!', no: 'Skoro. Odpověď je:', back: 'Zpět ke kroku {n}', done: 'Přečetli jste slovo, řekli svůj názor a nastoupili do vlaku. Všechno japonsky.', doneP: 'Na první lekci to řekneme nahlas. Je zdarma a trvá {firstLessonMinutes} minut.', again: 'Zopakovat otázky', next: 'Další'
+  },
+  test: { nojs: 'Tato část potřebuje JavaScript. Můžete ji také udělat se mnou na první lekci.' },
+  contact: {
+    title: 'Objednejte si první lekci japonštiny zdarma | Mariko Furuya',
+    desc: 'Objednejte si první lekci japonštiny s Mariko Furuya: {firstLessonMinutes} minut online, zdarma. Napište mi svůj cíl, úroveň a časy.',
+    goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu'],
+    level: 'Úroveň', levels: ['žádná', 'čtu kanu', 'N5', 'N4', 'N3', 'N2 nebo vyšší', 'nevím'],
+    people: 'Kdo se učí', peoples: ['jedna osoba', 'dvě osoby', 'skupina'], choose: 'Vyberte',
+    place: 'Město a země', tz: 'Časové pásmo', explain: 'Jazyk výkladu',
+    when: 'Mám čas', whens: ['dopoledne', 'odpoledne', 'večer', 'o víkendu'],
+    name: 'Jméno', email: 'E-mail', message: 'Zpráva', optional: 'nepovinné', hint: 'Například: v dubnu jedu se sestrou.',
+    any: 'Pište v kterémkoli jazyce. Zpráva obsahuje také shrnutí v japonštině pro mě.',
+    consent: 'Tyto údaje použiji jen k tomu, abych vám odpověděla.', privacy: 'Soukromí',
+    submit: 'Odeslat', byWa: 'Poslat přes WhatsApp', byMail: 'Poslat e-mailem', required: 'Vyplňte toto pole.', badEmail: 'Napište celou adresu, například anna@mail.cz.',
+    ready: 'Vaše zpráva je připravená', readyP: 'Pokud se nic neotevřelo, vyberte tady, jak ji poslat.', mail: 'E-mail', copy: 'Kopírovat zprávu', copied: 'Zkopírováno', edit: 'Něco změnit',
+    sent: 'Zpráva odeslána', sentP: 'Odpovím vám e-mailem.', failed: 'Zpráva neodešla. Vyberte tady jiný způsob.',
+    direct: 'Chcete raději napsat bez formuláře?', hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
+    waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
+    subject: 'První lekce japonštiny', subjectCompany: 'Japonština pro firmu'
+  },
+  privacy: {
+    title: 'Soukromí | Mariko Furuya', desc: 'Jaké údaje tento web používá a proč.',
+    h1: 'Soukromí', service: 'Formulář prochází službou Google, která mi ho překládá do japonštiny.',
+    items: [['Správkyně údajů', 'Mariko Furuya, učitelka japonštiny, Španělsko.'],
+      ['Jaké údaje', 'Jen to, co napíšete do formuláře. Slouží k tomu, abych vám odpověděla a naplánovala lekce. Když zvolíte WhatsApp nebo Gmail, zpráva jde přes tuto službu. Abych si ji přečetla japonsky, používám Překladač Google. Nikomu dalšímu vaše údaje nedávám.'],
+      ['Jak dlouho', 'Dokud trvá komunikace nebo kurz. Potom je smažu, kromě toho, co musím uchovat podle zákona.'],
+      ['Cookies', 'Tento web nepoužívá cookies a neměří vaše návštěvy. Když změníte velikost písma nebo tmavý režim, váš prohlížeč si to zapamatuje. Písma a obrázky jsou přímo z tohoto webu.'],
+      ['Hosting', 'Web běží na GitHub Pages. GitHub může z bezpečnostních důvodů zaznamenat IP adresu návštěvníků.'],
+      ['Vaše práva', 'Můžete mě požádat o náhled, opravu nebo smazání svých údajů. Můžete se také obrátit na španělský úřad pro ochranu údajů (AEPD).']]
+  },
+  kana: {
+    title: 'Tabulka hiragany a katakany k tisku | Mariko Furuya',
+    desc: 'Tabulka hiragany a katakany s výslovností, zdarma k tisku. Zakryjte čtení červenou fólií, poslechněte si každý znak a opakujte.',
+    h1: 'Tabulka hiragany a katakany',
+    lead: 'Je to 46 základních znaků každé slabičné abecedy se čtením v červené barvě. Tabulku si můžete zdarma vytisknout.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Zakryjte červenou barvu fólií a řekněte, jak se každý znak čte. Pokud má vaše zařízení japonský hlas, klepněte na znak a uslyšíte ho.',
+    print: 'Vytisknout tabulku', link: 'Přečíst první slovo',
+    h2: 'Jak se je naučit',
+    p: ['Začněte jednou řadou denně: a, i, u, e, o. Každý znak napište pětkrát a řekněte ho nahlas.',
+      'Hiragana slouží pro japonská slova a gramatiku. Katakana slouží pro slova z jiných jazyků, třeba <span lang="ja">ラーメン</span>.',
+      'Dvě čárky mění zvuk: <span lang="ja">か</span> (ka) se změní na <span lang="ja">が</span> (ga). Kroužek změní <span lang="ja">は</span> (ha) na <span lang="ja">ぱ</span> (pa).']
+  }
+};

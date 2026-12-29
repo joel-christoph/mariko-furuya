@@ -1,6 +1,6 @@
 # Sources of the facts on the site
 
-Checked on 29 December 2026.
+Checked on 29 and 30 December 2026.
 
 | Fact | Source |
 |---|---|
@@ -20,3 +20,4 @@ Checked on 29 December 2026.
 | Reviews: 5.0 from 11, the quoted review of October 2024, praise for patience and practical lessons | [Tusclasesparticulares](https://www.tusclasesparticulares.com/profesores/mariko-furuya.htm) |
 | Free cancellation up to 24 hours before, half price after that | [Superprof, Spanish page](https://www.superprof.es/profesora-nativa-titulada-con-anos-experiencia-preparacion-viaje-japon-noken-nivel-cero-hasta-literatura.html) |
 | The five JLPT levels and the three parts of the exam | [JLPT, official site](https://www.jlpt.jp/e/) |
+| Lives in Spain, goes to Japan at least once a year, speaks Japanese, Spanish, English, French, German and Dutch, teaches in Valencia on request | Joel Christoph, 29 December 2026 |

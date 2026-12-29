@@ -5,17 +5,20 @@ import { make } from './src/templates.mjs'; import { hanamaru } from './src/art.
 const S = JSON.parse(fs.readFileSync('settings.json', 'utf8'));
 const OUT = 'docs';
 const only = process.env.LANGS?.split(',');
-const CODES = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja'].filter(c => !only || only.includes(c));
+const CODES = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja', 'it', 'pt', 'pl', 'ro', 'cs', 'hu', 'sv', 'da', 'nb', 'fi', 'el', 'uk', 'ru'].filter(c => fs.existsSync(`src/content/${c}.mjs`) && (!only || only.includes(c)));
 const langs = [];
 for (const c of CODES) langs.push((await import(`./src/content/${c}.mjs`)).default);
 
-const money = (L, n) => ({ nl: `€\u00A0${n}`, en: `€${n}`, ja: `${n}ユーロ` })[L.code] || `${n}\u00A0€`;
+const money = (L, n) => {
+  const x = Number.isInteger(n) ? n : n.toFixed(2).replace('.', ['en', 'ja'].includes(L.code) ? '.' : ',');
+  return ({ nl: `€\u00A0${x}`, en: `€${x}`, ja: `${x}ユーロ` })[L.code] || `${x}\u00A0€`;
+};
 const values = { ...S.prices, perLesson: Math.round(S.prices.oneMonth / 4) };
 const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => k === 'firstLessonMinutes' ? values[k] : values[k] === undefined ? m : money(L, values[k]))
   .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
-const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|mp4|webm)$/i.test(f)) : [];
-const { pages, doc, abs, site } = make({ langs, S, fill, media });
+const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
+const { pages, doc, abs, site } = make({ langs, S, fill, money, media });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
@@ -36,10 +39,10 @@ const links = langs.map(L => `<li><a href="${L.code}/" lang="${L.code}" hreflang
 write('index.html', `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mariko Furuya | 古屋まり子</title>
 <meta name="description" content="Clases de japonés, Japanese lessons, Japanischunterricht, cours de japonais, Japanse les.">
-${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${site}">${langs.map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
+${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${site}">${langs.filter(L => S.searchLanguages.includes(L.code)).map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
 <meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
-<script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
+<script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
 <body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></div></body></html>
 `);
 
@@ -47,7 +50,7 @@ ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<link rel=
 const base = new URL(site).pathname, L0 = langs[0];
 write('404.html', doc(L0, 'missing', { up: base }, pages.missing({ up: base }, L0), { title: L0.notFound.title, desc: '' }));
 
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.filter(([L]) => S.searchLanguages.includes(L.code)).map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n${S.public ? `Sitemap: ${site}sitemap.xml\n` : ''}`);
 write('.nojekyll', '');
 
@@ -79,6 +82,16 @@ const T = 'fonts';
 sub(`${T}/texgyreschola-regular.otf`, 'schola-regular.woff2', `--unicodes=${latin}`, 'kern,liga,onum,lnum,pnum,tnum');
 sub(`${T}/texgyreschola-bold.otf`, 'schola-bold.woff2', `--unicodes=${latin}`, 'kern,liga,onum,lnum,pnum,tnum');
 sub(`${T}/texgyreschola-italic.otf`, 'schola-italic.woff2', `--unicodes=${latin}`, 'kern,liga,onum,lnum,pnum,tnum');
+const ext = 'U+0102-0111,U+0114-0129,U+012C-014B,U+014E-0151,U+0154-0169,U+016C-017E,U+0218-021B,U+2212', greek = 'U+0370-03FF', cyrillic = 'U+0400-045F,U+0490-0491,U+2116';
+const more = [];
+for (const [w, file, n] of [['regular', 'regular', 400], ['bold', 'bold', 700], ['italic', 'italic', 400]]) {
+  sub(`${T}/texgyreschola-${file}.otf`, `schola-${w}-ext.woff2`, `--unicodes=${ext}`, 'kern,liga,lnum,pnum');
+  more.push(`@font-face{font-family:Schola;src:url(fonts/schola-${w}-ext.woff2) format("woff2");font-weight:${n};${w === 'italic' ? 'font-style:italic;' : ''}font-display:swap;unicode-range:${ext}}`);
+}
+for (const [w, file, n] of [['regular', 'Roman', 400], ['bold', 'Bold', 700]]) for (const [script, r] of [['greek', greek], ['cyrillic', cyrillic]]) {
+  sub(`${T}/C059-${file}.otf`, `schola-${w}-${script}.woff2`, `--unicodes=${r}`, 'kern,liga,lnum,pnum');
+  more.push(`@font-face{font-family:Schola;src:url(fonts/schola-${w}-${script}.woff2) format("woff2");font-weight:${n};font-display:swap;unicode-range:${r}}`);
+}
 sub(`${T}/klee-one-600.woff2`, 'klee-600.woff2', `--text=${A.join('')}`, 'kern,vert,vrt2');
 sub(`${T}/klee-one-600.woff2`, 'klee-600-ja.woff2', `--text=${B.join('')}`, 'kern,vert,vrt2');
 const J = cjk(all.ja).join('');
@@ -91,7 +104,9 @@ const range = a => a.map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase()
 css = css.replace('@font-face{font-family:Klee;src:url(fonts/klee-600.woff2) format("woff2");font-weight:600;font-display:swap}',
   `@font-face{font-family:Klee;src:url(fonts/klee-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:${range(A)}}\n@font-face{font-family:Klee;src:url(fonts/klee-600-ja.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:${range(B)}}\n@font-face{font-family:Klee;src:url(fonts/klee-600-latin.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:${latin}}\n@font-face{font-family:Kaku;src:url(fonts/kaku-400-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:${latin}}\n@font-face{font-family:Kaku;src:url(fonts/kaku-700-latin.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:${latin}}`);
 css = css.replace(/(src:url\(fonts\/kaku-(?:400|700)\.woff2\) format\("woff2"\);font-weight:(?:400|700);font-display:swap)\}/g, `$1;unicode-range:${range(cjk(all.ja))}}`);
+css = css.replace(/(schola-(?:regular|bold|italic)\.woff2\) format\("woff2"\);font-weight:\d+;(?:font-style:italic;)?font-display:swap)\}/g, `$1;unicode-range:${latin}}`).replace('/* Stand-ins', more.join('\n') + '\n\n/* Stand-ins');
 write('assets/site.css', css);
+fs.copyFileSync(`${T}/AGPL-C059.txt`, `${OUT}/assets/fonts/AGPL-C059.txt`);
 fs.copyFileSync(`${T}/OFL-KleeOne.txt`, `${OUT}/assets/fonts/OFL-KleeOne.txt`);
 fs.copyFileSync(`${T}/OFL-ZenKakuGothicNew.txt`, `${OUT}/assets/fonts/OFL-ZenKakuGothicNew.txt`);
 fs.copyFileSync(`${T}/GUST-FONT-LICENSE.txt`, `${OUT}/assets/fonts/GUST-FONT-LICENSE.txt`);

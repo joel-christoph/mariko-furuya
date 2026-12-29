@@ -1,0 +1,139 @@
+export default {
+  code: 'sv', name: 'Svenska', og: 'sv_SE', compact: true,
+  slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'integritet' },
+  ui: {
+    skip: 'Hoppa till innehållet', menu: 'Meny', language: 'Språk', newTab: 'öppnas i en ny flik', more: 'Fler sidor', source: 'Källa',
+    place: 'Online och på plats i Spanien', size: 'Textstorlek', smaller: 'Mindre text', larger: 'Större text', dark: 'Mörkt läge', light: 'Ljust läge',
+    nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
+    cta: 'Gratis första lektion', ctaLong: 'Gratis lektion med mig, {firstLessonMinutes} minuter', tryMini: 'Minilektion på egen hand, 5 minuter',
+    sheetGrip: 'Dra i den röda plasten', sheetName: 'Röd plast', sheetOn: 'Lösningarna är täckta', sheetOff: 'Lösningarna syns', sheetCover: 'Täck det röda', sheetUncover: 'Ta bort plasten',
+    listen: 'Lyssna', voice: 'Rösten är den automatiska rösten i din enhet.', noVoice: 'Din enhet har ingen japansk röst. På första lektionen hör du mig.'
+  },
+  foot: { kana: 'Tabell med hiragana och katakana', mini: 'Minilektion', contact: 'Kontakt', privacy: 'Integritet' },
+  home: {
+    title: 'Lektioner i japanska online med infödd lärare | Mariko Furuya',
+    desc: 'Lektioner i japanska online med en infödd lärare, medförfattare till en grammatik från Japan Foundation i Madrid. För en eller två. Första lektionen är gratis.',
+    h1: 'Lektioner i japanska med Mariko Furuya',
+    lead: 'Jag kommer från Japan och har undervisat i mitt språk i 15 år. Jag förklarar på engelska, spanska, franska, tyska eller nederländska.',
+    after: 'En enstaka lektion kostar {one}. Fyra lektioner i månaden kostar {oneMonth}.', afterLink: 'Priser för två och för grupper',
+    proof: ['{rating} av 5 i {count} omdömen från elever', 'Medförfattare till <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
+    study: {
+      q: 'Det här ordet kan du redan. Vad står det?',
+      cells: [['え', 'e'], ['も', 'mo'], ['じ', 'ji']], pic: 'emoji', word: 'emoji',
+      note: 'I Japan har många läroböcker lösningarna tryckta i rött. Under en röd plast försvinner det röda. Så förhör man sig själv.',
+      done: 'Emoji. Du har precis läst ditt första ord på japanska.', doneCta: 'Fortsätt med minilektionen'
+    },
+    goals: {
+      h2: 'Varför vill du lära dig japanska?',
+      items: [
+        ['tea', 590, 435, 'För att tala och läsa', 'Du börjar från noll eller tar upp det du en gång kunde. Du berättar om din vecka på japanska, och därifrån kommer grammatiken. Senare läser vi noveller.', 'Se priserna', 'home#prices'],
+        ['torii', 610, 450, 'För att resa till Japan', 'Jag åker till Japan minst en gång om året. Ta med din resplan så övar vi på att köpa en biljett, boka ett bord och förstå svaret.', 'Japan på sex lektioner', 'contact?goal=1'],
+        ['brush', 570, 452, 'För att klara JLPT', 'Vi arbetar med frågor som på provet. Du lär dig se vilken ledtråd som utesluter ett svar.', 'Förbered dig för provet', 'contact?goal=2']
+      ]
+    },
+    me: {
+      h2: 'Hej, jag heter Mariko',
+      p: ['Jag har studerat japansk litteratur vid Meiji-universitetet i Tokyo. Jag bor i Spanien och åker till Japan minst en gång om året.',
+        'I München undervisade jag i nio år vid tre universitet. Mina studenter skrev på japanska om restauranger som de kände till. Det är lättare att minnas hur man säger ”det var gott” när man ser maträtten framför sig.',
+        'På lektionerna talar vi japanska från första dagen. Om något är oklart förklarar jag det på engelska eller spanska.'],
+      list: [['Jag är medförfattare till <cite>Marugoto Gramática B1-2</cite>, Japan Foundations grammatik på spanska', 'marugoto'],
+        ['Jag har undervisat vid Europeiska patentverket, Münchens tekniska universitet och International School of Amsterdam', null],
+        ['Jag har varit medredaktör för tre konferensvolymer av lärare i japanska i Spanien', 'apje5']]
+    },
+    reviews: {
+      h2: 'Vad eleverna säger',
+      quote: '”Med hennes undervisning låter framstegen inte vänta på sig.”', by: 'En elev på Tusclasesparticulares, oktober 2024. Översatt från franska.',
+      p: 'De uppskattar också tålamodet, de praktiska lektionerna och att vi talar japanska från början.',
+      line: '{rating} av 5 i {count} omdömen'
+    }
+  },
+  prices: {
+    h2: 'Priser',
+    head: ['Lektion', '1 person', '2 personer'], each: '{x} per lektion', pp: '{x} per person',
+    rows: [['Varje vecka, på en tid du väljer', '4 lektioner på 60 minuter i månaden', '{oneMonth}', '{twoMonth}'],
+      ['En enstaka lektion', '60 minuter', '{one}', '{two}'],
+      ['Japan på sex lektioner', '6 lektioner på 60 minuter före resan', '{oneTrip}', '{twoTrip}']],
+    more: [['group', 'Grupp med 3 till 6.', '4 lektioner på 60 minuter i månaden. Pris per person.', '{groupMonth}', 'Till väntelistan', 'contact?wait=group'],
+      ['club', 'Läsecirkel på japanska, från N2.', 'En gång i månaden, 90 minuter, 4 till 8 personer. Pris per person.', '{readingClub}', 'Till väntelistan', 'contact?wait=club'],
+      ['kids', 'Barn och tonåringar.', '4 lektioner på 45 minuter i månaden.', '{kidsMonth}', '', ''],
+      ['company', 'Företag och skolor.', '60 minuter online, upp till 6 personer.', 'från {companyFrom}', 'Be om en offert', 'contact?goal=6'],
+      ['workshop', 'Workshop i Valencia.', 'En halv dag för företag, skolor och föreningar.', 'från {workshopFrom}', 'Be om en offert', 'contact?goal=6']],
+    next: 'Nästa grupp: {level}, {date}, {time} (spansk tid). Platser: {places}.',
+    note: 'Du kan avboka en lektion gratis fram till 24 timmar före och avsluta planen i slutet av varje månad.'
+  },
+  faqs: {
+    h2: 'Vanliga frågor',
+    items: [
+      ['Kan jag börja om jag inte kan läsa japanska?', 'Ja. Vi börjar med en enkel presentation. De första tecknen kommer med orden som du redan använder.'],
+      ['Vilket språk är lektionerna på?', 'Vi övar på japanska. Jag förklarar på engelska, spanska, franska, tyska eller nederländska. Jag talar inte svenska, men du kan skriva till mig på svenska.'],
+      ['Och om månaden har fem veckor?', 'Planen innehåller fyra lektioner. Den femte veckan tar du paus eller lägger till en lektion för {perLesson}.'],
+      ['Vad behöver jag för en lektion online?', 'En dator eller surfplatta med kamera, internet och ett skrivhäfte.'],
+      ['Finns det en åldersgräns?', 'Nej. Mina elever har varit mellan 12 och 93 år.'],
+      ['Och om jag måste avboka en lektion?', 'Det är gratis fram till 24 timmar före. Säger du till senare betalar du hälften.'],
+      ['Vilken bok använder vi?', 'Det beror på din nivå och ditt mål. Läroboken <cite>Marugoto</cite> känner jag väl till, eftersom jag är medförfattare till dess grammatik på spanska för nivå B1-2.'],
+      ['Vi är två på olika nivå. Kan vi lära oss tillsammans?', 'Ja, om skillnaden är liten. Det ser vi på första lektionen.']
+    ]
+  },
+  steps: [['一', 'ichi', 'Du skriver till mig', 'Berätta vad du vill uppnå och vilka tider som passar.'],
+    ['二', 'ni', 'Vi har första lektionen', 'Den är online, tar {firstLessonMinutes} minuter och är gratis.'],
+    ['三', 'san', 'Du får en plan', 'Jag föreslår vad vi ska arbeta med och när. Du bestämmer.']],
+  talk: { h2: 'Vad skulle du vilja säga på japanska?', p: 'Berätta om ditt mål, gärna på svenska. Jag svarar själv.' },
+  mini: {
+    title: 'Gratis minilektion i japanska på 5 minuter | Mariko Furuya',
+    desc: 'Lite japanska på fem minuter: läs ett ord, säg hur din ramen var och ta rätt tåg. Gratis och utan registrering.',
+    h1: 'En minilektion i japanska',
+    lead: 'Läs ett ord, säg hur din ramen var och ta rätt tåg. Det tar fem minuter, utan registrering.',
+    read: { h2: 'Läs', p: 'Det är en maträtt som du känner till. Titta på tecknen, fundera och dra undan plasten.', long: 'långt', note: 'De här tecknen heter katakana. Med dem skriver man ord från andra språk.', done: 'Rāmen. Strecket gör vokalen före längre.' },
+    taste: { h2: 'Säg hur det var', p: 'I går åt du ramen i Tokyo. I dag frågar någon hur det var. Välj en mening och se hur slutet ändras.' },
+    say: [['Det var gott', 'おいし', 'かった', 'Rāmen wa oishikatta desu.', '<b lang="ja">おいしい</b> betyder ”god”. När det gäller i går blir sista <b lang="ja">い</b> till <b lang="ja">かった</b>.'],
+      ['Det var starkt', 'から', 'かった', 'Rāmen wa karakatta desu.', '<b lang="ja">からい</b> betyder ”stark”. Slutet ändras på samma sätt.'],
+      ['Det var inte starkt', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'För ”inte” blir sista <b lang="ja">い</b> till <b lang="ja">くなかった</b>.'],
+      ['Det var inte gott', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'Slutet är detsamma som i ”det var inte starkt”. Nu kan du säga vad du tyckte om en rätt.']],
+    train: { h2: 'Ta tåget', p: 'Du står på perrongen. Du frågar om det här tåget går till Kyoto.', you: 'Du', staff: 'Stationspersonal', q: 'Vad gör du?', opts: ['Jag går på det här tåget', 'Jag väntar på nästa'], right: 'Rätt. <b lang="ja">いいえ</b> betyder ”nej”. <b lang="ja">次の電車</b> betyder ”nästa tåg”.', wrong: 'Det tåget går inte till Kyoto. Svaret börjar med <b lang="ja">いいえ</b>, som betyder ”nej”. Försök igen.' },
+    test: { h2: 'Kontrollera', p: 'Det är fyra frågor. Missar du en tar jag dig till steget som förklarar den.' },
+    start: 'Börja',
+    check: [['Hur läser man det här?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['”Det var gott”', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['”Det var inte starkt”', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['Vad betyder det här?', '次の電車', ['nästa tåg', 'det här tåget', 'det sista tåget', 'tåget till Kyoto'], 3]],
+    ok: 'Rätt!', no: 'Nästan. Svaret är:', back: 'Tillbaka till steg {n}', done: 'Du har läst ett ord, sagt vad du tyckte och tagit tåget på japanska.', doneP: 'På första lektionen säger vi det högt. Den är gratis och tar {firstLessonMinutes} minuter.', again: 'Gör om frågorna', next: 'Nästa'
+  },
+  test: { nojs: 'Den här delen kräver JavaScript. Du kan också göra den med mig på första lektionen.' },
+  contact: {
+    title: 'Boka en gratis första lektion i japanska | Mariko Furuya',
+    desc: 'Boka din första lektion i japanska med Mariko Furuya: {firstLessonMinutes} minuter online, gratis. Berätta om ditt mål, din nivå och dina tider.',
+    goal: 'Jag vill lära mig japanska', goals: ['från noll', 'inför en resa', 'inför JLPT', 'för att samtala eller ta upp det igen', 'för att läsa litteratur', 'för mina barn', 'för mitt företag eller min skola', 'av ett annat skäl'],
+    level: 'Nivå', levels: ['ingen', 'jag läser kana', 'N5', 'N4', 'N3', 'N2 eller högre', 'jag vet inte'],
+    people: 'Vem lär sig', peoples: ['en person', 'två personer', 'en grupp'], choose: 'Välj',
+    place: 'Stad och land', tz: 'Tidszon', explain: 'Språk för förklaringar',
+    when: 'Jag kan', whens: ['förmiddagar', 'eftermiddagar', 'kvällar', 'helger'],
+    name: 'Namn', email: 'E-post', message: 'Meddelande', optional: 'valfritt', hint: 'Till exempel: jag reser i april med min syster.',
+    any: 'Skriv på vilket språk du vill. Meddelandet innehåller också en sammanfattning på japanska till mig.',
+    consent: 'Jag använder uppgifterna bara för att svara dig.', privacy: 'Integritet',
+    submit: 'Skicka', byWa: 'Skicka med WhatsApp', byMail: 'Skicka med e-post', required: 'Fyll i det här fältet.', badEmail: 'Skriv en fullständig adress, till exempel anna@mail.se.',
+    ready: 'Ditt meddelande är klart', readyP: 'Om inget har öppnats väljer du här hur du skickar det.', mail: 'E-post', copy: 'Kopiera meddelandet', copied: 'Kopierat', edit: 'Ändra något',
+    sent: 'Meddelandet är skickat', sentP: 'Jag svarar med e-post.', failed: 'Meddelandet gick inte iväg. Välj ett annat sätt här.',
+    direct: 'Vill du hellre skriva utan formulär?', hello: 'Hej Mariko! Jag vill lära mig japanska.',
+    waits: { group: 'Jag vill stå på väntelistan till en grupp.', club: 'Jag vill stå på väntelistan till läsecirkeln.' },
+    subject: 'Första lektionen i japanska', subjectCompany: 'Japanska för ett företag'
+  },
+  privacy: {
+    title: 'Integritet | Mariko Furuya', desc: 'Vilka uppgifter webbplatsen använder och varför.',
+    h1: 'Integritet', service: 'Formuläret går via en tjänst från Google som översätter det till japanska åt mig.',
+    items: [['Ansvarig', 'Mariko Furuya, lärare i japanska, Spanien.'],
+      ['Vilka uppgifter', 'Bara det du skriver i formuläret. Jag använder det för att svara dig och planera lektionerna. Väljer du WhatsApp eller Gmail går meddelandet via den tjänsten. För att läsa det på japanska använder jag Google Översätt. Jag ger inte dina uppgifter till någon annan.'],
+      ['Hur länge', 'Så länge samtalet eller kursen pågår. Sedan raderar jag dem, utom det som jag enligt lag måste spara.'],
+      ['Kakor', 'Webbplatsen använder inga kakor och mäter inte dina besök. Ändrar du textstorleken eller det mörka läget minns din webbläsare det. Typsnitt och bilder kommer från webbplatsen själv.'],
+      ['Webbhotell', 'Webbplatsen ligger på GitHub Pages. GitHub kan av säkerhetsskäl spara besökarnas IP-adress.'],
+      ['Dina rättigheter', 'Du kan be mig visa, rätta eller radera dina uppgifter. Du kan också klaga hos den spanska dataskyddsmyndigheten (AEPD).']]
+  },
+  kana: {
+    title: 'Tabell med hiragana och katakana att skriva ut | Mariko Furuya',
+    desc: 'Tabell med hiragana och katakana med uttal, gratis att skriva ut. Täck uttalet med den röda plasten, lyssna på varje tecken och repetera.',
+    h1: 'Tabell med hiragana och katakana',
+    lead: 'Det här är de 46 grundtecknen i varje stavelseskrift, med uttalet i rött. Du kan skriva ut tabellen gratis.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Täck det röda med plasten och säg varje uttal. Har din enhet en japansk röst kan du trycka på ett tecken för att höra det.',
+    print: 'Skriv ut tabellen', link: 'Läs ditt första ord',
+    h2: 'Så lär du dig dem',
+    p: ['Börja med en rad om dagen: a, i, u, e, o. Skriv varje tecken fem gånger och säg ljudet högt.',
+      'Hiragana används för japanska ord och grammatik. Katakana används för ord från andra språk, som <span lang="ja">ラーメン</span>.',
+      'Två små streck ändrar ljudet: <span lang="ja">か</span> (ka) blir <span lang="ja">が</span> (ga). En liten ring gör <span lang="ja">は</span> (ha) till <span lang="ja">ぱ</span> (pa).']
+  }
+};

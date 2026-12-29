@@ -1,0 +1,139 @@
+export default {
+  code: 'hu', name: 'Magyar', og: 'hu_HU', compact: true,
+  slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem' },
+  ui: {
+    skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
+    place: 'Online és személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
+    nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
+    cta: 'Ingyenes első óra', ctaLong: 'Ingyenes óra velem, {firstLessonMinutes} perc', tryMini: 'Minilecke önállóan, 5 perc',
+    sheetGrip: 'Húzd el a piros lapot', sheetName: 'Piros lap', sheetOn: 'A megoldások le vannak takarva', sheetOff: 'A megoldások láthatók', sheetCover: 'Takard le a pirosat', sheetUncover: 'Vedd le a lapot',
+    listen: 'Meghallgatom', voice: 'Ez a készüléked automatikus hangja.', noVoice: 'A készülékednek nincs japán hangja. Az első órán tőlem hallod.'
+  },
+  foot: { kana: 'Hiragana- és katakanatáblázat', mini: 'Minilecke', contact: 'Kapcsolat', privacy: 'Adatvédelem' },
+  home: {
+    title: 'Online japánórák anyanyelvi tanárral | Mariko Furuya',
+    desc: 'Online japánórák anyanyelvi tanárral, aki a madridi Japán Alapítvány nyelvtankönyvének társszerzője. Egy vagy két főnek. Az első óra ingyenes.',
+    h1: 'Japánórák Mariko Furuyával',
+    lead: 'Japán vagyok, és 15 éve tanítom az anyanyelvemet. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok.',
+    after: 'Egy óra ára {one}. Havi négy óra ára {oneMonth}.', afterLink: 'Árak két főnek és csoportoknak',
+    proof: ['{rating} az 5-ből {count} tanulói értékelés alapján', 'A <cite>Marugoto Gramática B1-2</cite> társszerzője, Japán Alapítvány, Madrid'],
+    study: {
+      q: 'Ezt a szót már ismered. Mi van ide írva?',
+      cells: [['え', 'e'], ['も', 'mo'], ['じ', 'ji']], pic: 'emoji', word: 'emodzsi',
+      note: 'Japánban sok tankönyvben pirossal nyomtatják a megoldásokat. Piros lap alatt a piros eltűnik. Így ellenőrzik magukat a tanulók.',
+      done: 'Emodzsi. Most olvastad el az első szavadat japánul.', doneCta: 'Tovább a minileckére'
+    },
+    goals: {
+      h2: 'Miért szeretnél japánul tanulni?',
+      items: [
+        ['tea', 590, 435, 'Hogy beszélj és olvass', 'Nulláról kezdesz, vagy felfrissíted, amit egykor tudtál. Japánul mesélsz a hetedről, és ebből jön a nyelvtan. Később novellákat olvasunk.', 'Nézd meg az árakat', 'home#prices'],
+        ['torii', 610, 450, 'Hogy Japánba utazz', 'Évente legalább egyszer Japánban vagyok. Hozd el az útitervedet, és elpróbáljuk, hogyan veszel jegyet, foglalsz asztalt és érted meg a választ.', 'Japán hat órában', 'contact?goal=1'],
+        ['brush', 570, 452, 'Hogy letedd a JLPT-t', 'Olyan kérdésekkel dolgozunk, mint a vizsgán. Megtanulod észrevenni, melyik jel zárja ki az egyes válaszokat.', 'Felkészülés a vizsgára', 'contact?goal=2']
+      ]
+    },
+    me: {
+      h2: 'Szia, Mariko vagyok',
+      p: ['Japán irodalmat tanultam a tokiói Meidzsi Egyetemen. Spanyolországban élek, és évente legalább egyszer Japánba utazom.',
+        'Münchenben kilenc évig tanítottam három egyetemen. A diákjaim japánul írtak olyan éttermekről, amelyeket ismertek. Könnyebb megjegyezni, hogyan mondják azt, hogy „finom volt”, ha még magad előtt látod az ételt.',
+        'Az órákon az első naptól japánul beszélünk. Ha valami nem világos, elmagyarázom angolul vagy spanyolul.'],
+      list: [['Társszerzője vagyok a <cite>Marugoto Gramática B1-2</cite> című könyvnek, a Japán Alapítvány spanyol nyelvű nyelvtanának', 'marugoto'],
+        ['Tanítottam az Európai Szabadalmi Hivatalban, a Müncheni Műszaki Egyetemen és az International School of Amsterdam iskolában', null],
+        ['Társszerkesztője voltam a spanyolországi japántanárok három konferenciakötetének', 'apje5']]
+    },
+    reviews: {
+      h2: 'Mit mondanak a tanulóim',
+      quote: '„Az ő óráival nem kell sokat várni a fejlődésre.”', by: 'Egy tanuló a Tusclasesparticulares oldalon, 2024. október. Franciából fordítva.',
+      p: 'A türelmet, a gyakorlatias órákat és azt is dicsérik, hogy az elejétől japánul beszélünk.',
+      line: '{rating} az 5-ből {count} értékelés alapján'
+    }
+  },
+  prices: {
+    h2: 'Árak',
+    head: ['Óra', '1 fő', '2 fő'], each: '{x} óránként', pp: '{x} fejenként',
+    rows: [['Minden héten, az általad választott időben', 'Havi 4 óra, egyenként 60 perc', '{oneMonth}', '{twoMonth}'],
+      ['Egyetlen óra', '60 perc', '{one}', '{two}'],
+      ['Japán hat órában', '6 darab 60 perces óra az utazás előtt', '{oneTrip}', '{twoTrip}']],
+    more: [['group', '3–6 fős csoport.', 'Havi 4 óra, egyenként 60 perc. Az ár fejenként értendő.', '{groupMonth}', 'Várólista', 'contact?wait=group'],
+      ['club', 'Japán nyelvű olvasókör, N2 szinttől.', 'Havonta egyszer, 90 perc, 4–8 fő. Az ár fejenként értendő.', '{readingClub}', 'Várólista', 'contact?wait=club'],
+      ['kids', 'Gyerekek és kamaszok.', 'Havi 4 óra, egyenként 45 perc.', '{kidsMonth}', '', ''],
+      ['company', 'Cégek és iskolák.', '60 perc online, legfeljebb 6 fő.', '{companyFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
+      ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6']],
+    next: 'Következő csoport: {level}, {date}, {time} (spanyolországi idő). Helyek: {places}.',
+    note: 'Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.'
+  },
+  faqs: {
+    h2: 'Gyakori kérdések',
+    items: [
+      ['Elkezdhetem, ha nem tudok japánul olvasni?', 'Igen. Egyszerű bemutatkozással kezdünk. Az első írásjelek azokkal a szavakkal jönnek, amelyeket már használsz.'],
+      ['Milyen nyelven zajlanak az órák?', 'Japánul gyakorlunk. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok. Magyarul nem beszélek, de írhatsz nekem magyarul.'],
+      ['És ha a hónap öt hétből áll?', 'A csomag négy órát tartalmaz. Az ötödik héten pihensz, vagy kérsz még egy órát {perLesson}-ért.'],
+      ['Mi kell egy online órához?', 'Kamerás számítógép vagy táblagép, internet és egy füzet.'],
+      ['Van korhatár?', 'Nincs. A tanulóim 12 és 93 év közöttiek voltak.'],
+      ['És ha le kell mondanom egy órát?', 'Legkésőbb 24 órával előtte ingyenes. Később a díj felét fizeted.'],
+      ['Milyen könyvből dolgozunk?', 'A szintedtől és a célodtól függ. A <cite>Marugoto</cite> tankönyvet jól ismerem, mert a B1-2 szint spanyol nyelvű nyelvtanának társszerzője vagyok.'],
+      ['Ketten vagyunk, és nem azonos a szintünk. Tanulhatunk együtt?', 'Igen, ha kicsi a különbség. Az első órán kiderül.']
+    ]
+  },
+  steps: [['一', 'ichi', 'Írsz nekem', 'Írd meg, mit szeretnél elérni, és melyik időpontok jók neked.'],
+    ['二', 'ni', 'Megtartjuk az első órát', 'Online van, {firstLessonMinutes} perces és ingyenes.'],
+    ['三', 'san', 'Kapsz egy tervet', 'Javaslom, min dolgozzunk és mikor. Te döntesz.']],
+  talk: { h2: 'Mit szeretnél japánul mondani?', p: 'Írd meg a célodat, akár magyarul is. Én magam válaszolok.' },
+  mini: {
+    title: 'Ingyenes japán minilecke 5 percben | Mariko Furuya',
+    desc: 'Egy kis japán öt percben: olvass el egy szót, mondd el, milyen volt a rámen, és szállj fel a jó vonatra. Ingyenes, regisztráció nélkül.',
+    h1: 'Egy japán minilecke',
+    lead: 'Olvass el egy szót, mondd el, milyen volt a rámen, és szállj fel a jó vonatra. Öt perc, regisztráció nélkül.',
+    read: { h2: 'Olvass', p: 'Ezt az ételt ismered. Nézd meg az írásjeleket, gondolkodj, és húzd el a lapot.', long: 'hosszú', note: 'Ezeket az írásjeleket katakanának hívják. Más nyelvekből származó szavakat írnak velük.', done: 'Rāmen. A vonal megnyújtja az előtte álló magánhangzót.' },
+    taste: { h2: 'Mondd el, milyen volt', p: 'Tegnap ráment ettél Tokióban. Ma valaki megkérdezi, milyen volt. Válassz egy mondatot, és figyeld, hogyan változik a vége.' },
+    say: [['Finom volt', 'おいし', 'かった', 'Rāmen wa oishikatta desu.', 'Az <b lang="ja">おいしい</b> azt jelenti: „finom”. Ha a tegnapról beszélünk, az utolsó <b lang="ja">い</b> helyére <b lang="ja">かった</b> kerül.'],
+      ['Csípős volt', 'から', 'かった', 'Rāmen wa karakatta desu.', 'A <b lang="ja">からい</b> azt jelenti: „csípős”. A vége ugyanúgy változik.'],
+      ['Nem volt csípős', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'Tagadásnál az utolsó <b lang="ja">い</b> helyére <b lang="ja">くなかった</b> kerül.'],
+      ['Nem volt finom', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'A vége ugyanaz, mint a „nem volt csípős” mondatban. Most már el tudod mondani, mit gondolsz egy ételről.']],
+    train: { h2: 'Szállj fel a vonatra', p: 'A peronon állsz. Megkérdezed, hogy ez a vonat Kiotóba megy-e.', you: 'Te', staff: 'Állomási dolgozó', q: 'Mit teszel?', opts: ['Felszállok erre a vonatra', 'Megvárom a következőt'], right: 'Így van. Az <b lang="ja">いいえ</b> azt jelenti: „nem”. A <b lang="ja">次の電車</b> azt jelenti: „a következő vonat”.', wrong: 'Ez a vonat nem megy Kiotóba. A válasz így kezdődik: <b lang="ja">いいえ</b>, ami azt jelenti: „nem”. Próbáld újra.' },
+    test: { h2: 'Ellenőrizd', p: 'Négy kérdés van. Ha valamelyik nem sikerül, visszaviszlek ahhoz a lépéshez, amelyik elmagyarázza.' },
+    start: 'Kezdés',
+    check: [['Hogyan olvasod ezt?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['„Finom volt”', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['„Nem volt csípős”', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['Mit jelent ez?', '次の電車', ['a következő vonat', 'ez a vonat', 'az utolsó vonat', 'a kiotói vonat'], 3]],
+    ok: 'Így van!', no: 'Majdnem. A válasz:', back: 'Vissza ide: {n}. lépés', done: 'Elolvastál egy szót, véleményt mondtál, és felszálltál a vonatra. Mindezt japánul.', doneP: 'Az első órán hangosan is kimondjuk. Ingyenes, és {firstLessonMinutes} percig tart.', again: 'Kérdések újra', next: 'Tovább'
+  },
+  test: { nojs: 'Ehhez a részhez JavaScript kell. Az első órán velem is megcsinálhatod.' },
+  contact: {
+    title: 'Foglald le az ingyenes első japánórát | Mariko Furuya',
+    desc: 'Foglald le az első japánórádat Mariko Furuyával: {firstLessonMinutes} perc online, ingyen. Írd meg a célodat, a szintedet és a jó időpontokat.',
+    goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból'],
+    level: 'Szint', levels: ['semmilyen', 'olvasok kanát', 'N5', 'N4', 'N3', 'N2 vagy magasabb', 'nem tudom'],
+    people: 'Ki tanul', peoples: ['egy fő', 'két fő', 'egy csoport'], choose: 'Válassz',
+    place: 'Város és ország', tz: 'Időzóna', explain: 'A magyarázat nyelve',
+    when: 'Ráérek', whens: ['délelőtt', 'délután', 'este', 'hétvégén'],
+    name: 'Név', email: 'E-mail', message: 'Üzenet', optional: 'nem kötelező', hint: 'Például: áprilisban utazom a nővéremmel.',
+    any: 'Írj bármilyen nyelven. Az üzenetben van egy japán összefoglaló is nekem.',
+    consent: 'Ezeket az adatokat csak arra használom, hogy válaszoljak neked.', privacy: 'Adatvédelem',
+    submit: 'Küldés', byWa: 'Küldés WhatsAppon', byMail: 'Küldés e-mailben', required: 'Töltsd ki ezt a mezőt.', badEmail: 'Írj be egy teljes címet, például anna@mail.hu.',
+    ready: 'Az üzeneted elkészült', readyP: 'Ha semmi sem nyílt meg, itt válaszd ki, hogyan küldöd el.', mail: 'E-mail', copy: 'Üzenet másolása', copied: 'Másolva', edit: 'Módosítok valamit',
+    sent: 'Üzenet elküldve', sentP: 'E-mailben válaszolok.', failed: 'Az üzenet nem ment el. Válassz itt másik módot.',
+    direct: 'Inkább űrlap nélkül írnál?', hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
+    waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
+    subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek'
+  },
+  privacy: {
+    title: 'Adatvédelem | Mariko Furuya', desc: 'Milyen adatokat használ ez az oldal, és miért.',
+    h1: 'Adatvédelem', service: 'Az űrlap egy Google-szolgáltatáson megy át, amely japánra fordítja nekem.',
+    items: [['Adatkezelő', 'Mariko Furuya, japántanár, Spanyolország.'],
+      ['Milyen adatok', 'Csak az, amit az űrlapba írsz. Arra használom, hogy válaszoljak, és megszervezzem az órákat. Ha a WhatsAppot vagy a Gmailt választod, az üzenet azon a szolgáltatáson megy át. Hogy japánul olvassam, a Google Fordítót használom. Másnak nem adom át az adataidat.'],
+      ['Meddig', 'Amíg a beszélgetés vagy a tanfolyam tart. Utána törlöm, kivéve azt, amit a törvény szerint meg kell őriznem.'],
+      ['Sütik', 'Ez az oldal nem használ sütiket, és nem méri a látogatásaidat. Ha megváltoztatod a betűméretet vagy a sötét módot, a böngésződ megjegyzi. A betűk és a képek magáról az oldalról töltődnek be.'],
+      ['Tárhely', 'Az oldal a GitHub Pagesen van. A GitHub biztonsági okból rögzítheti a látogatók IP-címét.'],
+      ['A jogaid', 'Kérheted tőlem az adataid megtekintését, javítását vagy törlését. Panaszt is tehetsz a spanyol adatvédelmi hatóságnál (AEPD).']]
+  },
+  kana: {
+    title: 'Nyomtatható hiragana- és katakanatáblázat | Mariko Furuya',
+    desc: 'Hiragana- és katakanatáblázat kiejtéssel, ingyen nyomtatható. Takard le a kiejtést a piros lappal, hallgasd meg az írásjeleket, és ismételj.',
+    h1: 'Hiragana- és katakanatáblázat',
+    lead: 'Ez a 46 alapvető írásjel mindkét szótagírásból, pirossal a kiejtésük. A táblázatot ingyen kinyomtathatod.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Takard le a pirosat a lappal, és mondd ki mindegyik írásjelet. Ha a készülékednek van japán hangja, koppints egy írásjelre, és meghallgathatod.',
+    print: 'Táblázat nyomtatása', link: 'Olvasd el az első szavadat',
+    h2: 'Hogyan tanuld meg őket',
+    p: ['Kezdd napi egy sorral: a, i, u, e, o. Írd le mindegyik írásjelet ötször, és mondd ki hangosan.',
+      'A hiraganát japán szavakhoz és a nyelvtanhoz használják, a katakanát más nyelvekből jött szavakhoz, mint a <span lang="ja">ラーメン</span>.',
+      'Két kis vonás megváltoztatja a hangot: <span lang="ja">か</span> (ka) helyett <span lang="ja">が</span> (ga) lesz. Egy kis körrel <span lang="ja">は</span> (ha) helyett <span lang="ja">ぱ</span> (pa) lesz.']
+  }
+};

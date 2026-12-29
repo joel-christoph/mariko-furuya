@@ -1,10 +1,12 @@
 # Website of Mariko Furuya
 
-Japanese teacher, 古屋まり子. Seven languages, 68 pages. No cookies, no paid service.
+Japanese teacher, 古屋まり子. Twenty languages, 139 pages. No cookies, no paid service.
 
 Address: https://joelchristoph.org/mariko-furuya/
 
 This repository is public. Anyone can read what is written here.
+
+日本語の説明は[下](#日本語の説明)にあります。
 
 ## Change a price, the contact details or the photo
 
@@ -15,22 +17,40 @@ This repository is public. Anyone can read what is written here.
 | Setting | Effect |
 |---|---|
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
+| `searchLanguages` | Languages that search engines may list. Add a code such as `"it"` after a speaker has read the texts. |
 | `siteUrl` | Web address of the site. Change it when there is a domain. |
-| `contact.email` | The form opens a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
-| `contact.whatsapp` | Adds a WhatsApp button to the form. Write the number with the country code. |
+| `contact.whatsapp` | Number of the WhatsApp buttons, with the country code. Empty: no WhatsApp buttons. |
+| `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
+| `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
 | `contact.bookingUrl` | Address of an online calendar. The red buttons then open it. |
-| `contact.formEndpoint` | Address of a form service. The form then sends the message by itself and also asks for an email address. |
 | `photo` | File name of the portrait. Upload the file first: https://github.com/joel-christoph/mariko-furuya/upload/main/photo |
 | `video` | File name of a short film. Upload the file first (25 MB at most): https://github.com/joel-christoph/mariko-furuya/upload/main/media |
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
 | `prices` | All prices on all pages, in euros. |
-| `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. |
+| `groups` | Groups with a date. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
+| `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "«…»", "en": "“…”"}}]` |
 | `legal` | Tax number and address, shown on the privacy page. |
 
-## Add your voice to the mini lesson
+## Receive every message in Japanese
 
-The mini lesson uses the automatic voice of the visitor's device. A recording replaces it. Upload the files with these names to https://github.com/joel-christoph/mariko-furuya/upload/main/media
+The form already adds a summary in Japanese to every message: goal, level, number of people, hours in Spanish time. A link under it opens the Japanese translation of the visitor's own words.
+
+One free step makes this automatic. A small script in Mariko's Google account then translates each message and sends it to her Gmail, Japanese first. Visitors no longer need an email program.
+
+1. Sign in to Mariko's Google account and open https://script.new
+2. Delete the sample text. Paste the text of this file: https://raw.githubusercontent.com/joel-christoph/mariko-furuya/main/service/form.gs
+3. Save. Choose the function `test` at the top and click "Run". Google asks for permission. It also warns that the app is not verified, because the script is your own. Continue with "Advanced". A sample message arrives in Gmail.
+4. Click "Deploy", "New deployment", type "Web app". Execute as "Me". Access: "Anyone". Click "Deploy" and copy the web address that ends in `/exec`.
+5. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and paste the address between the quotation marks of `formEndpoint`. Click "Commit changes".
+
+Google allows 100 emails a day and 5,000 translations a day in a free account: https://developers.google.com/apps-script/guides/services/quotas
+
+For messages that people write directly to Gmail, choose Japanese as the display language: https://mail.google.com/mail/u/0/#settings/general. Gmail then offers a translation above each message in another language and can always translate that language.
+
+## Add your voice
+
+The site uses the automatic voice of the visitor's device. Some devices have no Japanese voice. A recording works on all of them. Upload the files with these names to https://github.com/joel-christoph/mariko-furuya/upload/main/media (MP3, M4A or WAV).
 
 | File | Sentence |
 |---|---|
@@ -40,16 +60,12 @@ The mini lesson uses the automatic voice of the visitor's device. A recording re
 | `ramen3.mp3` | ラーメンはおいしくなかったです。 |
 | `kyoto-1.mp3` | この電車は京都に行きますか。 |
 | `kyoto-2.mp3` | いいえ、次の電車です。 |
+| `phrase-1.mp3` to `phrase-12.mp3` | The twelve travel phrases, in the order of the page |
+| `work-1.mp3` to `work-4.mp3` | The four phrases on the page for companies |
 
-## 料金・連絡先・写真の変え方
+## Languages and texts
 
-1. https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json を開きます。
-2. 数字、または引用符の中の文字を変えます。
-3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
-
-`public` を `true` にすると、Google などの検索に表示されます。ミニレッスンの音声は、上の表の名前で MP3 を `media` に入れると、自動音声からご本人の声に替わります。
-
-## Change a text
+Spanish, Valencian/Catalan, English, German, French, Dutch and Japanese have the full site. Thirteen more languages have a shorter one: Italian, Portuguese, Polish, Romanian, Czech, Hungarian, Swedish, Danish, Norwegian, Finnish, Greek, Ukrainian, Russian. No native speaker has read these thirteen yet, so search engines are asked not to list them.
 
 Each language has one file: https://github.com/joel-christoph/mariko-furuya/tree/main/src/content
 
@@ -68,6 +84,34 @@ The result is in the folder `docs`. The folder `share` holds the pictures that a
 
 ## Fonts and pictures
 
-TeX Gyre Schola (GUST Font License), Klee One and Zen Kaku Gothic New (SIL Open Font License). The licence texts are in the folder `fonts`.
+TeX Gyre Schola (GUST Font License), C059 for Greek and Cyrillic (AGPL with font exception), Klee One and Zen Kaku Gothic New (SIL Open Font License). The licence texts are in the folder `fonts`.
 
 Joel Christoph supplied the prints, the drawings and the portrait.
+
+## 日本語の説明
+
+### 料金・連絡先・写真の変え方
+
+1. https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json を開きます。
+2. 数字、または引用符の中の文字を変えます。
+3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
+
+`public` を `true` にすると、Google などの検索に表示されます。
+
+### お問い合わせを日本語で受け取る
+
+どの言語で書かれたメッセージにも、日本語のまとめ（ご用件、レベル、人数、スペイン時間での希望時間帯）が付きます。その下のリンクを開くと、本文の日本語訳が表示されます。
+
+次の設定を一度だけ行うと、日本語訳が先に書かれたメールが Gmail に自動で届きます。無料です。
+
+1. ご自分の Google アカウントで https://script.new を開きます。
+2. 初めから入っている文字を消し、https://raw.githubusercontent.com/joel-christoph/mariko-furuya/main/service/form.gs の内容を貼り付けて保存します。
+3. 上の関数の欄で「test」を選び、「実行」を押します。許可の画面では「詳細」から進みます。自作のスクリプトなので「確認されていません」と表示されます。見本のメールが届けば成功です。
+4. 「デプロイ」、「新しいデプロイ」、「ウェブアプリ」の順に選びます。実行するユーザーは「自分」、アクセスできるユーザーは「全員」にして「デプロイ」を押し、`/exec` で終わるアドレスをコピーします。
+5. `settings.json` の `formEndpoint` の引用符の中にそのアドレスを貼り付け、「Commit changes」を押します。
+
+Gmail に直接届くメールについては、表示言語を日本語にしておくと、外国語のメールの上に翻訳の案内が出ます。設定は https://mail.google.com/mail/u/0/#settings/general です。
+
+### 声を入れる
+
+上の表のファイル名で録音を `media` に入れると、自動音声からご本人の声に替わります。

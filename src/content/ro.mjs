@@ -1,0 +1,139 @@
+export default {
+  code: 'ro', name: 'Română', og: 'ro_RO', compact: true,
+  slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate' },
+  ui: {
+    skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
+    place: 'Online și față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
+    nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
+    cta: 'Prima lecție gratuită', ctaLong: 'Lecție gratuită cu mine, {firstLessonMinutes} de minute', tryMini: 'Mini-lecție pe cont propriu, 5 minute',
+    sheetGrip: 'Glisează folia roșie', sheetName: 'Folie roșie', sheetOn: 'Soluțiile sunt acoperite', sheetOff: 'Soluțiile sunt vizibile', sheetCover: 'Acoperă roșul', sheetUncover: 'Ia folia',
+    listen: 'Ascultă', voice: 'Vocea este vocea automată a dispozitivului tău.', noVoice: 'Dispozitivul tău nu are voce japoneză. La prima lecție mă auzi pe mine.'
+  },
+  foot: { kana: 'Tabel hiragana și katakana', mini: 'Mini-lecție', contact: 'Contact', privacy: 'Confidențialitate' },
+  home: {
+    title: 'Lecții de japoneză online cu profesoară nativă | Mariko Furuya',
+    desc: 'Lecții de japoneză online cu o profesoară nativă, coautoare a unei gramatici a Fundației Japonia din Madrid. Pentru una sau două persoane. Prima lecție e gratuită.',
+    h1: 'Lecții de japoneză cu Mariko Furuya',
+    lead: 'Sunt japoneză și îmi predau limba de 15 ani. Explic în engleză, spaniolă, franceză, germană sau neerlandeză.',
+    after: 'O singură lecție costă {one}. Patru lecții pe lună costă {oneMonth}.', afterLink: 'Prețuri pentru doi și pentru grupuri',
+    proof: ['{rating} din 5 în {count} recenzii ale elevilor', 'Coautoare a <cite>Marugoto Gramática B1-2</cite>, Fundația Japonia, Madrid'],
+    study: {
+      q: 'Cunoști deja acest cuvânt. Ce scrie?',
+      cells: [['え', 'e'], ['も', 'mo'], ['じ', 'ji']], pic: 'emoji', word: 'emoji',
+      note: 'În Japonia, multe manuale au soluțiile tipărite cu roșu. Sub o folie roșie, roșul dispare. Așa se recapitulează.',
+      done: 'Emoji. Tocmai ai citit primul tău cuvânt în japoneză.', doneCta: 'Continuă cu mini-lecția'
+    },
+    goals: {
+      h2: 'De ce vrei să înveți japoneza?',
+      items: [
+        ['tea', 590, 435, 'Ca să vorbești și să citești', 'Începi de la zero sau reiei ce știai. Îmi povestești în japoneză cum ți-a fost săptămâna și de acolo vine gramatica. Mai târziu citim povestiri.', 'Vezi prețurile', 'home#prices'],
+        ['torii', 610, 450, 'Ca să călătorești în Japonia', 'Merg în Japonia cel puțin o dată pe an. Adu-ți itinerarul și exersăm cum cumperi un bilet, rezervi o masă și înțelegi răspunsul.', 'Japonia în șase lecții', 'contact?goal=1'],
+        ['brush', 570, 452, 'Ca să treci examenul JLPT', 'Lucrăm cu întrebări ca la examen. Înveți să vezi ce indiciu exclude fiecare răspuns.', 'Pregătește examenul', 'contact?goal=2']
+      ]
+    },
+    me: {
+      h2: 'Bună, sunt Mariko',
+      p: ['Am studiat literatura japoneză la Universitatea Meiji din Tokyo. Locuiesc în Spania și merg în Japonia cel puțin o dată pe an.',
+        'La München am predat nouă ani la trei universități. Studenții mei scriau în japoneză despre restaurante pe care le cunoșteau. Ții minte mai bine cum se spune „a fost delicios” când îți amintești felul de mâncare.',
+        'La lecții vorbim japoneză din prima zi. Dacă ceva nu e clar, explic în engleză sau în spaniolă.'],
+      list: [['Sunt coautoare a <cite>Marugoto Gramática B1-2</cite>, gramatica în spaniolă a Fundației Japonia', 'marugoto'],
+        ['Am predat la Oficiul European de Brevete, la Universitatea Tehnică din München și la International School of Amsterdam', null],
+        ['Am coeditat trei volume ale profesorilor de japoneză din Spania', 'apje5']]
+    },
+    reviews: {
+      h2: 'Ce spun elevii mei',
+      quote: '„Cu lecțiile ei, progresele nu se lasă așteptate.”', by: 'Un elev pe Tusclasesparticulares, octombrie 2024. Tradus din franceză.',
+      p: 'Elevii apreciază și răbdarea, lecțiile practice și faptul că vorbim japoneză de la început.',
+      line: '{rating} din 5 în {count} recenzii'
+    }
+  },
+  prices: {
+    h2: 'Prețuri',
+    head: ['Lecție', '1 persoană', '2 persoane'], each: '{x} pe lecție', pp: '{x} de persoană',
+    rows: [['În fiecare săptămână, la ora aleasă de tine', '4 lecții de 60 de minute pe lună', '{oneMonth}', '{twoMonth}'],
+      ['O singură lecție', '60 de minute', '{one}', '{two}'],
+      ['Japonia în șase lecții', '6 lecții de 60 de minute înainte de călătorie', '{oneTrip}', '{twoTrip}']],
+    more: [['group', 'Grup de 3 până la 6.', '4 lecții de 60 de minute pe lună. Preț de persoană.', '{groupMonth}', 'Listă de așteptare', 'contact?wait=group'],
+      ['club', 'Club de lectură în japoneză, de la N2.', 'O dată pe lună, 90 de minute, 4 până la 8 persoane. Preț de persoană.', '{readingClub}', 'Listă de așteptare', 'contact?wait=club'],
+      ['kids', 'Copii și adolescenți.', '4 lecții de 45 de minute pe lună.', '{kidsMonth}', '', ''],
+      ['company', 'Companii și școli.', '60 de minute online, până la 6 persoane.', 'de la {companyFrom}', 'Cere o ofertă', 'contact?goal=6'],
+      ['workshop', 'Atelier la Valencia.', 'O jumătate de zi pentru companii, școli și asociații.', 'de la {workshopFrom}', 'Cere o ofertă', 'contact?goal=6']],
+    next: 'Următorul grup: {level}, {date}, {time} (ora Spaniei). Locuri: {places}.',
+    note: 'Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.'
+  },
+  faqs: {
+    h2: 'Întrebări frecvente',
+    items: [
+      ['Pot începe dacă nu știu să citesc japoneza?', 'Da. Începem cu o prezentare simplă. Primele semne vin odată cu cuvintele pe care deja le folosești.'],
+      ['În ce limbă sunt lecțiile?', 'Exersăm în japoneză. Explic în engleză, spaniolă, franceză, germană sau neerlandeză. Nu vorbesc română, dar îmi poți scrie în română.'],
+      ['Și dacă luna are cinci săptămâni?', 'Planul include patru lecții. În a cincea săptămână faci pauză sau adaugi o lecție cu {perLesson}.'],
+      ['De ce am nevoie pentru o lecție online?', 'De un computer sau o tabletă cu cameră, de internet și de un caiet.'],
+      ['Există o limită de vârstă?', 'Nu. Elevii mei au avut între 12 și 93 de ani.'],
+      ['Și dacă trebuie să anulez o lecție?', 'Este gratuit cu cel puțin 24 de ore înainte. Dacă anunți mai târziu, plătești jumătate.'],
+      ['Cu ce carte lucrăm?', 'Depinde de nivelul și de scopul tău. Cunosc bine metoda <cite>Marugoto</cite>, pentru că sunt coautoare a gramaticii ei în spaniolă pentru nivelul B1-2.'],
+      ['Suntem doi și nu avem același nivel. Putem învăța împreună?', 'Da, dacă diferența e mică. Vedem la prima lecție.']
+    ]
+  },
+  steps: [['一', 'ichi', 'Îmi scrii', 'Spune-mi ce vrei să obții și ce ore ți se potrivesc.'],
+    ['二', 'ni', 'Facem prima lecție', 'Este online, durează {firstLessonMinutes} de minute și e gratuită.'],
+    ['三', 'san', 'Primești un plan', 'Îți propun la ce să lucrăm și la ce oră. Tu decizi.']],
+  talk: { h2: 'Ce ai vrea să spui în japoneză?', p: 'Spune-mi scopul tău, chiar și în română. Îți răspund personal.' },
+  mini: {
+    title: 'Mini-lecție de japoneză gratuită, în 5 minute | Mariko Furuya',
+    desc: 'Puțină japoneză în cinci minute: citește un cuvânt, spune cum a fost ramenul și ia trenul potrivit. Gratuit și fără înregistrare.',
+    h1: 'O mini-lecție de japoneză',
+    lead: 'Citește un cuvânt, spune cum a fost ramenul și ia trenul potrivit. Durează cinci minute, fără înregistrare.',
+    read: { h2: 'Citește', p: 'Este un fel de mâncare pe care îl cunoști. Privește semnele, gândește-te și glisează folia.', long: 'lung', note: 'Aceste semne se numesc katakana. Se folosesc pentru cuvinte din alte limbi.', done: 'Rāmen. Linia lungește vocala dinainte.' },
+    taste: { h2: 'Spune cum a fost', p: 'Ieri ai mâncat ramen la Tokyo. Azi te întreabă cineva cum a fost. Alege o propoziție și vezi cum se schimbă finalul.' },
+    say: [['A fost delicios', 'おいし', 'かった', 'Rāmen wa oishikatta desu.', '<b lang="ja">おいしい</b> înseamnă „delicios”. Ca să vorbești despre ieri, ultimul <b lang="ja">い</b> devine <b lang="ja">かった</b>.'],
+      ['A fost picant', 'から', 'かった', 'Rāmen wa karakatta desu.', '<b lang="ja">からい</b> înseamnă „picant”. Finalul se schimbă la fel.'],
+      ['Nu a fost picant', 'から', 'くなかった', 'Rāmen wa karaku nakatta desu.', 'Ca să spui că nu, ultimul <b lang="ja">い</b> devine <b lang="ja">くなかった</b>.'],
+      ['Nu a fost bun', 'おいし', 'くなかった', 'Rāmen wa oishiku nakatta desu.', 'Finalul e același ca în „nu a fost picant”. Acum poți spune ce părere ai despre un fel de mâncare.']],
+    train: { h2: 'Ia trenul', p: 'Ești pe peron. Întrebi dacă trenul acesta merge la Kyoto.', you: 'Tu', staff: 'Angajat al gării', q: 'Ce faci?', opts: ['Urc în acest tren', 'Îl aștept pe următorul'], right: 'Corect. <b lang="ja">いいえ</b> înseamnă „nu”. <b lang="ja">次の電車</b> înseamnă „trenul următor”.', wrong: 'Trenul acela nu merge la Kyoto. Răspunsul începe cu <b lang="ja">いいえ</b>, care înseamnă „nu”. Mai încearcă.' },
+    test: { h2: 'Verifică', p: 'Sunt patru întrebări. Dacă greșești una, te duc la pasul care o explică.' },
+    start: 'Începe',
+    check: [['Cum se citește?', 'ラーメン', ['rāmen', 'tāmen', 'rāson', 'nāmen'], 1], ['„A fost delicios”', '', ['おいしかったです', 'おいしくなかったです', 'からかったです', 'おいしいです'], 2], ['„Nu a fost picant”', '', ['からくなかったです', 'からかったです', 'おいしくなかったです', 'からいです'], 2], ['Ce înseamnă?', '次の電車', ['trenul următor', 'trenul acesta', 'ultimul tren', 'trenul spre Kyoto'], 3]],
+    ok: 'Corect!', no: 'Aproape. Răspunsul este:', back: 'Înapoi la pasul {n}', done: 'Ai citit un cuvânt, ți-ai spus părerea și ai luat trenul în japoneză.', doneP: 'La prima lecție spunem totul cu voce tare. Este gratuită și durează {firstLessonMinutes} de minute.', again: 'Repetă întrebările', next: 'Mai departe'
+  },
+  test: { nojs: 'Această parte are nevoie de JavaScript. O poți face și cu mine la prima lecție.' },
+  contact: {
+    title: 'Rezervă prima lecție de japoneză gratuită | Mariko Furuya',
+    desc: 'Rezervă prima lecție de japoneză cu Mariko Furuya: {firstLessonMinutes} de minute online, gratuit. Spune-mi scopul, nivelul și orele tale.',
+    goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv'],
+    level: 'Nivel', levels: ['niciunul', 'citesc kana', 'N5', 'N4', 'N3', 'N2 sau mai sus', 'nu știu'],
+    people: 'Cine învață', peoples: ['o persoană', 'două persoane', 'un grup'], choose: 'Alege',
+    place: 'Oraș și țară', tz: 'Fus orar', explain: 'Limba explicațiilor',
+    when: 'Am timp', whens: ['dimineața', 'după-amiaza', 'seara', 'în weekend'],
+    name: 'Nume', email: 'E-mail', message: 'Mesaj', optional: 'opțional', hint: 'De exemplu: plec în aprilie cu sora mea.',
+    any: 'Scrie în orice limbă. Mesajul conține și un rezumat în japoneză pentru mine.',
+    consent: 'Folosesc aceste date doar ca să îți răspund.', privacy: 'Confidențialitate',
+    submit: 'Trimite', byWa: 'Trimite prin WhatsApp', byMail: 'Trimite prin e-mail', required: 'Completează acest câmp.', badEmail: 'Scrie o adresă completă, de exemplu ana@mail.ro.',
+    ready: 'Mesajul tău este gata', readyP: 'Dacă nu s-a deschis nimic, alege aici cum îl trimiți.', mail: 'E-mail', copy: 'Copiază mesajul', copied: 'Copiat', edit: 'Schimbă ceva',
+    sent: 'Mesaj trimis', sentP: 'Îți răspund prin e-mail.', failed: 'Mesajul nu a plecat. Alege aici alt mod de a-l trimite.',
+    direct: 'Preferi să scrii fără formular?', hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
+    waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
+    subject: 'Prima lecție de japoneză', subjectCompany: 'Japoneză pentru o companie'
+  },
+  privacy: {
+    title: 'Confidențialitate | Mariko Furuya', desc: 'Ce date folosește acest site și de ce.',
+    h1: 'Confidențialitate', service: 'Formularul trece printr-un serviciu Google care mi-l traduce în japoneză.',
+    items: [['Responsabil', 'Mariko Furuya, profesoară de japoneză, Spania.'],
+      ['Ce date', 'Doar ce scrii în formular. Le folosesc ca să îți răspund și să organizez lecțiile. Dacă alegi WhatsApp sau Gmail, mesajul trece prin acel serviciu. Ca să îl citesc în japoneză, folosesc Google Traducere. Nu dau datele tale nimănui altcuiva.'],
+      ['Cât timp', 'Cât durează conversația sau cursul. Apoi le șterg, în afară de ce îmi cere legea să păstrez.'],
+      ['Cookie-uri', 'Acest site nu folosește cookie-uri și nu îți măsoară vizitele. Dacă schimbi mărimea textului sau modul întunecat, browserul tău ține minte. Fonturile și imaginile vin chiar de pe site.'],
+      ['Găzduire', 'Site-ul este pe GitHub Pages. GitHub poate înregistra adresa IP a vizitatorilor din motive de securitate.'],
+      ['Drepturile tale', 'Îmi poți cere să vezi, să corectezi sau să ștergi datele tale. Poți face și o plângere la autoritatea spaniolă pentru protecția datelor (AEPD).']]
+  },
+  kana: {
+    title: 'Tabel hiragana și katakana de tipărit | Mariko Furuya',
+    desc: 'Tabel hiragana și katakana cu pronunție, de tipărit gratuit. Acoperă citirile cu folia roșie, ascultă fiecare semn și recapitulează.',
+    h1: 'Tabel hiragana și katakana',
+    lead: 'Sunt cele 46 de semne de bază ale fiecărui silabar, cu citirea în roșu. Poți tipări tabelul gratuit.',
+    hira: 'Hiragana', kata: 'Katakana', how: 'Acoperă roșul cu folia și spune fiecare citire. Dacă dispozitivul tău are voce japoneză, atinge un semn ca să îl auzi.',
+    print: 'Tipărește tabelul', link: 'Citește primul cuvânt',
+    h2: 'Cum le înveți',
+    p: ['Începe cu un rând pe zi: a, i, u, e, o. Scrie fiecare semn de cinci ori și spune sunetul cu voce tare.',
+      'Hiragana servește pentru cuvinte japoneze și gramatică. Katakana servește pentru cuvinte din alte limbi, ca <span lang="ja">ラーメン</span>.',
+      'Două liniuțe schimbă sunetul: <span lang="ja">か</span> (ka) devine <span lang="ja">が</span> (ga). Un cerculeț transformă <span lang="ja">は</span> (ha) în <span lang="ja">ぱ</span> (pa).']
+  }
+};
