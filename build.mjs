@@ -4,18 +4,18 @@ import { make } from './src/templates.mjs'; import { hanamaru } from './src/art.
 
 const S = JSON.parse(fs.readFileSync('settings.json', 'utf8'));
 const OUT = 'docs';
+const only = process.env.LANGS?.split(',');
+const CODES = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja'].filter(c => !only || only.includes(c));
 const langs = [];
-for (const c of ['es', 'en', 'de', 'fr', 'nl', 'ja']) langs.push((await import(`./src/content/${c}.mjs`)).default);
+for (const c of CODES) langs.push((await import(`./src/content/${c}.mjs`)).default);
 
-const money = (L, n) => ({ es: `${n}\u00A0€`, de: `${n}\u00A0€`, fr: `${n}\u00A0€`, nl: `€\u00A0${n}`, en: `€${n}`, ja: `${n}ユーロ` })[L.code];
-const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => {
-  const key = k === 'companyFrom' ? 'companyFrom' : k;
-  if (key === 'firstLessonMinutes') return S.prices.firstLessonMinutes;
-  if (S.prices[key] !== undefined) return money(L, S.prices[key]);
-  return m;
-}).replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
+const money = (L, n) => ({ nl: `€\u00A0${n}`, en: `€${n}`, ja: `${n}ユーロ` })[L.code] || `${n}\u00A0€`;
+const values = { ...S.prices, perLesson: Math.round(S.prices.oneMonth / 4) };
+const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => k === 'firstLessonMinutes' ? values[k] : values[k] === undefined ? m : money(L, values[k]))
+  .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
-const { pages, doc, abs, site } = make({ langs, S, fill });
+const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|mp4|webm)$/i.test(f)) : [];
+const { pages, doc, abs, site } = make({ langs, S, fill, media });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
@@ -37,10 +37,10 @@ write('index.html', `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mariko Furuya | 古屋まり子</title>
 <meta name="description" content="Clases de japonés, Japanese lessons, Japanischunterricht, cours de japonais, Japanse les.">
 ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${site}">${langs.map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
-<meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.png"><meta property="og:url" content="${site}">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
-<script>(function(){var h=['es','en','de','fr','nl','ja'],w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='ca'||c==='gl'||c==='eu')c='es';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
-<body><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></body></html>
+<meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
+<script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
+<body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></div></body></html>
 `);
 
 // Page not found. GitHub shows it at any depth, so its addresses start from the site address.
@@ -55,8 +55,17 @@ write('.nojekyll', '');
 let css = fs.readFileSync('src/assets/site.css', 'utf8');
 const js = fs.readFileSync('src/assets/site.js', 'utf8');
 write('assets/site.js', js);
-write('assets/icon.svg', hanamaru('', 13).replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
+write('assets/icon.svg', hanamaru('', 13).replaceAll('var(--red)', '#E5492A').replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
 if (S.photo) fs.copyFileSync(path.join('photo', S.photo), path.join(OUT, 'assets', S.photo));
+for (const [from, list] of [['pictures', fs.readdirSync('pictures').filter(f => /\.(avif|webp)$/.test(f))], ['media', media]]) {
+  fs.mkdirSync(`${OUT}/assets/${from}`, { recursive: true });
+  for (const f of list) fs.copyFileSync(`${from}/${f}`, `${OUT}/assets/${from}/${f}`);
+}
+
+// The dark version is written once in the style sheet. It applies by choice, or when the device asks for it.
+const DARK = ':root[data-theme=dark]', AUTO = ':root:not([data-theme=light])';
+css = css.replace(/\/\*DARK\{([\s\S]*?)\}DARK\*\//g, (m, b) => `${DARK}{${b}}\n@media (prefers-color-scheme:dark){${AUTO}{${b}}}`)
+  .replace(/\/\*DARK ([\s\S]*?) DARK\*\//g, (m, b) => { const on = r => b.replace(/(^|\})\s*(\.[^{]+)\{/g, (x, c, sel) => `${c}${r} ${sel}{`); return `${on(DARK)}\n@media (prefers-color-scheme:dark){${on(AUTO)}}`; });
 
 // Fonts: only the characters that the pages use
 const cjk = s => [...new Set([...s].filter(c => c.codePointAt(0) > 0x2E7F || /[\u3000-\u30FF]/.test(c)))].sort();

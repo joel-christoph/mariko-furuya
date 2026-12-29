@@ -1,21 +1,23 @@
-import { hanamaru, pics, arrows } from './art.mjs';
+import { hanamaru, pics, arrows, icons } from './art.mjs';
 
 export const LINKS = {
   superprof: { es: 'https://www.superprof.es/profesora-nativa-titulada-con-anos-experiencia-preparacion-viaje-japon-noken-nivel-cero-hasta-literatura.html', fr: 'https://www.superprof.fr/langue-culture-japonaise-professeur-autochtone-intitulee-niveaux-universite-meiji.html' },
-  voscours: 'https://www.voscours.fr/online/japonais/proffeseure-native-japonais-tous-niveaux-3322972',
+  tusclases: { es: 'https://www.tusclasesparticulares.com/profesores/mariko-furuya.htm', fr: 'https://www.voscours.fr/online/japonais/proffeseure-native-japonais-tous-niveaux-3322972' },
   marugoto: 'https://md.jpf.go.jp/userfiles/file/2018/Lengua%20Japonesa/Gramatica/B1-2-ES.pdf#page=53',
-  uab: 'https://portalrecerca.uab.cat/es/publications/uso-de-proverbios-japoneses-%E8%AB%BA-en-las-clases-de-nivel-b%C3%A1sico-selec',
+  apje3: 'https://apje.es/wordpress/wp-content/uploads/2016/03/Actas_APJE_IIIsimposio.pdf#page=48',
+  apje4: 'https://apje.es/wordpress/wp-content/uploads/2018/04/Actas2017_IVSimposio.pdf#page=83',
+  apje5: 'https://researchmap.jp/ohashi-hiro/published_papers/24744606/attachment_file.pdf#page=135',
   apje: 'https://www.apje.es/wordpress/ja/author/mariko-furuya/',
   koeln: 'https://co.jpf.go.jp/jp/japanische-sprache/fuer-japanischlehrkraefte/fortbildungskurse-fuer-lehrer/',
   jlpt: 'https://www.jlpt.jp/e/'
 };
-export const superprof = L => LINKS.superprof[L.code] || LINKS.superprof.es;
+const local = (o, L) => o[L.code] || o.es;
 
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/\u00AD/g, '');
 const attr = s => plain(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
-export function make({ langs, S, fill }) {
+export function make({ langs, S, fill, media }) {
   const M = (L, s) => fill(L, s);
   // Relative addresses, so the site works at any web address or folder.
   const url = (from, L, key, hash = '') => {
@@ -25,100 +27,175 @@ export function make({ langs, S, fill }) {
   };
   const go = (from, L, to) => { const [k, h] = to.split('#'); return url(from, L, k, h); };
   const ext = (href, text, L, cls = '') => `<a href="${href}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${text}<span class="vh"> (${L.ui.newTab})</span></a>`;
+  const book = (from, L, q = '') => S.contact.bookingUrl || `${url(from, L, 'contact')}${q}`;
+  const num = (L, n) => n.toFixed(1).replace('.', ['en', 'ja'].includes(L.code) ? '.' : ',');
 
+  const all = Object.values(S.reviews), count = all.reduce((n, r) => n + r.count, 0), rating = all.reduce((n, r) => n + r.count * r.rating, 0) / count;
+  const rated = (L, s) => s.replace('{rating}', num(L, rating)).replace('{count}', count);
+
+  const photo = (from, size, cls = '', lazy = true) => S.photo ? `<img class="face ${cls}" src="${from.up}assets/${S.photo}" alt="Mariko Furuya" width="${size}" height="${size}"${lazy ? ' loading="lazy"' : ''}>` : '';
+  // Every picture has a small modern copy and a copy for older browsers.
+  const pic = (from, name, w, h, sizes = '') => {
+    const p = `${from.up}assets/pictures/`;
+    const set = e => sizes ? `${p}${name}-900.${e} 900w, ${p}${name}-1536.${e} 1536w` : `${p}${name}.${e}`;
+    return { avif: set('avif'), webp: sizes ? `${p}${name}-1536.webp` : `${p}${name}.webp`, w, h };
+  };
+  const scene = (from, day, night, w, h, sizes, eager) => {
+    const d = pic(from, day, w, h, sizes), n = pic(from, night, w, h, sizes), s = sizes ? ` sizes="${sizes}"` : '';
+    return `<picture><source data-night media="(prefers-color-scheme:dark)" type="image/avif" srcset="${n.avif}"${s}><source data-night media="(prefers-color-scheme:dark)" type="image/webp" srcset="${n.webp}"><source data-day type="image/avif" srcset="${d.avif}"${s}><img src="${d.webp}" alt="" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}></picture>`;
+  };
+  const vignette = (from, name, w, h) => { const p = pic(from, name, w, h); return `<span class="vig"><picture><source type="image/avif" srcset="${p.avif}"><img src="${p.webp}" alt="" width="${w}" height="${h}" loading="lazy"></picture></span>`; };
+
+  const langLinks = (from, L, key) => langs.map(X => `<a href="${url(from, X, X.slugs[key] === undefined ? 'home' : key)}" lang="${X.code}" hreflang="${X.code}"${X === L ? ' aria-current="true"' : ''}>${X.name}</a>`);
+  const bar = (from, L, key) => `<div class="bar"><div class="wrap bar-in"><p>${L.ui.place}</p>
+<div class="tools"><div class="sizes" role="group" aria-label="${L.ui.size}"><button type="button" data-size="-1" aria-label="${L.ui.smaller}"><span aria-hidden="true">A</span></button><button type="button" data-size="1" aria-label="${L.ui.larger}"><span aria-hidden="true">A</span></button></div>
+<button type="button" class="theme" data-dark="${L.ui.dark}" data-light="${L.ui.light}" aria-label="${L.ui.dark}">${icons.moon}${icons.sun}</button>
+<details class="lang"><summary><span class="vh">${L.ui.language} </span>${L.name}</summary><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul></details></div></div></div>`;
   const nav = (from, L, key) => {
     const items = Object.entries(L.ui.nav).map(([k, t]) => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
-    const langLinks = langs.map(X => [X, `<a href="${url(from, X, X.slugs[key] === undefined ? 'home' : key)}" lang="${X.code}" hreflang="${X.code}"${X === L ? ' aria-current="true"' : ''}>${X.name}</a>`]);
-    const cta = key === 'contact' ? '' : `<a class="btn" href="${url(from, L, 'contact')}">${L.ui.cta}</a>`;
-    return `<header class="wrap top"><a class="brand" href="${url(from, L, 'home')}">${hanamaru('', 11)}<span>${L.code === 'ja' ? '古屋まり子' : `Mariko Furuya <span lang="ja">古屋まり子</span>`}</span></a>
-<nav class="nav nav-d" aria-label="${L.ui.menu}"><ul>${items}</ul><details class="lang"><summary><span class="vh">${L.ui.language} </span>${L.name}</summary><ul>${langLinks.map(l => `<li>${l[1]}</li>`).join('')}</ul></details>${cta}</nav>
-<details class="menu nav-m"><summary>${L.ui.menu}</summary><nav class="menu-panel" aria-label="${L.ui.menu}"><ul>${items}</ul>${cta}<div class="menu-langs" role="group" aria-label="${L.ui.language}">${langLinks.map(l => l[1]).join('')}</div></nav></details></header>`;
+    const cta = key === 'contact' ? '' : `<a class="btn" href="${book(from, L)}">${L.ui.cta}</a>`;
+    return `<header>${bar(from, L, key)}<div class="wrap top"><a class="brand" href="${url(from, L, 'home')}">${hanamaru('', 11)}<span>${L.code === 'ja' ? '古屋まり子' : `Mariko Furuya <span lang="ja">古屋まり子</span>`}</span></a>
+<nav class="nav nav-d" aria-label="${L.ui.menu}"><ul>${items}</ul>${cta}</nav>
+<details class="menu nav-m"><summary>${L.ui.menu}</summary><nav class="menu-panel" aria-label="${L.ui.menu}"><ul>${items}</ul>${cta}</nav></details></div></header>`;
   };
 
   const footer = (from, L, key) => {
-    const more = ['trip', 'exam', 'local', 'contact', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${plain(L[k].h1)}</a></li>`).join('');
-    const ls = langs.map(X => `<li><a href="${url(from, X, X.slugs[key] === undefined ? 'home' : key)}" lang="${X.code}" hreflang="${X.code}"${X === L ? ' aria-current="true"' : ''}>${X.name}</a></li>`).join('');
-    return `<footer class="wrap foot"><div class="who"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b>${L.ui.footerPlace}</div><nav aria-label="${L.ui.footerMore}"><ul style="columns:1">${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${ls}</ul></nav></footer>`;
+    const more = ['lessons', 'trip', 'exam', 'companies', 'local', 'mini', 'test', 'about', 'contact', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${L.foot[k]}</a></li>`).join('');
+    return `<footer class="deep"><div class="wrap foot"><div class="who" data-site="${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b><p>${L.ui.place}</p></div><nav aria-label="${L.ui.more}"><ul>${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul></nav></div></footer>`;
   };
-  const end = (from, L, key, goal = '') => {
-    const slim = key === 'contact' || key === 'privacy' || key === 'missing';
-    const cta = slim ? '' : `<section class="wrap end-cta" aria-labelledby="end"><h2 id="end">${L.home.end.h2}</h2><p class="lead">${L.home.end.p}</p><a class="btn" href="${url(from, L, 'contact')}${goal}">${L.ui.cta}</a></section>`;
-    return `<div class="end">${cta}${footer(from, L, key)}</div>`;
-  };
+  const end = (from, L, key, q = '') => `<section class="wrap end" aria-labelledby="end"><h2 id="end">${L.talk.h2}</h2><div><p class="lead">${L.talk.p}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div></section>`;
+  const dock = (from, L) => `<div class="dock" hidden><a class="btn" href="#talk">${L.ui.cta}</a></div>`;
 
+  /* The study page with the red sheet */
   const sheet = (L, mode, inner, tall) => `<div class="page${tall ? ' page-tall' : ''}" data-sheet="${mode}">${inner}<div class="sheet"></div>${mode === 'word' ? `<span class="grip-label" aria-hidden="true">${L.ui.sheetGrip}</span>` : ''}<button type="button" class="grip" role="slider" aria-label="${L.ui.sheetName}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="${L.ui.sheetOff}" data-on="${L.ui.sheetOn}" data-off="${L.ui.sheetOff}">${arrows}</button></div>`;
   const toggle = L => `<button type="button" class="btn btn-line" data-toggle data-cover="${L.ui.sheetCover}" data-uncover="${L.ui.sheetUncover}">${L.ui.sheetCover}</button>`;
   const phraseRows = rows => `<table class="rows"><tbody>${rows.map(([a, b, c]) => `<tr><th scope="row" class="jp" lang="ja">${a}</th><td class="ro" lang="ja-Latn">${b}</td><td class="me">${c}</td></tr>`).join('')}</tbody></table>`;
   const wordRows = (L, rows) => `<table class="rows"><tbody>${rows.map(([a, b, c]) => L.code === 'ja'
     ? `<tr><th scope="row" class="jp${/^[\x00-\x7F]/.test(a) ? ' latin' : ''}">${a}</th><td class="by">${b}</td><td class="me"${/^[\x00-\xFF]/.test(c) ? ' style="font-family:Schola,serif;font-size:1.7rem"' : ' lang="ja" '}>${c}</td></tr>`
     : `<tr><th scope="row" class="jp" lang="ja">${a}</th><td class="ro" lang="ja-Latn">${b}</td><td class="me">${c}</td></tr>`).join('')}</tbody></table>`;
+  const strip = (from, L, s, more) => {
+    const latin = s.latin;
+    const cells = s.cells.map(([k, r]) => `<div class="cell"><span class="kana${latin ? ' latin' : ''}" lang="${latin ? 'es' : 'ja'}">${k}</span><span class="ans" lang="${latin ? 'ja' : 'ja-Latn'}">${r}</span></div>`).join('');
+    const word = s.pic ? `<div class="cell cell-pic">${pics[s.pic]}<span class="ans"${latin ? ' lang="ja"' : ''}>${s.word}</span>${hanamaru('hana-wait', 8)}</div>` : `<div class="cell cell-pic cell-word"><span class="ans">${s.word}</span>${hanamaru('hana-wait', 8)}</div>`;
+    return `${sheet(L, 'word', `<div class="cells" style="--n:${s.cells.length + 1}">${cells}${word}</div>`)}
+<div class="wrap under"><p class="note">${s.note}</p><p class="done" role="status">${s.done}${more ? ` <a href="${more}">${s.doneCta}</a>` : ''}</p></div>`;
+  };
+  const study = (L, p, body) => `<section class="section" data-study><div class="wrap study-tools"><div><h2>${p.h2}</h2><p>${p.p}</p></div>${toggle(L)}</div>${sheet(L, 'list', body, true)}</section>`;
 
   const KANJI = [['一', 'ichi'], ['二', 'ni'], ['三', 'san'], ['四', 'yon'], ['五', 'go'], ['六', 'roku']];
   const ps = (L, a) => a.map(p => `<p>${M(L, p)}</p>`).join('');
-  const split = (h2, body, id = '') => `<section class="wrap section"${id ? ` id="${id}"` : ''}><div class="split"><h2>${h2}</h2><div>${body}</div></div></section>`;
-  const head = (L, p, extra = '') => `<div class="wrap hero"><h1>${p.h1}</h1><div><p class="lead">${M(L, p.lead || '')}</p>${extra}</div></div>`;
+  const split = (h2, body, id = '', cls = '') => `<section class="wrap section${cls}"${id ? ` id="${id}"` : ''}><div class="split"><h2>${h2}</h2><div>${body}</div></div></section>`;
+  const head = (L, p, extra = '') => `<div class="wrap head"><h1>${p.h1}</h1><div><p class="lead">${M(L, p.lead || '')}</p>${extra}</div></div>`;
+  const faq = (L, items) => `<div class="faq">${items.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${M(L, a)}</p></details>`).join('')}</div>`;
+
+  /* One price table for the whole site */
+  const prices = (from, L, full) => {
+    const p = L.prices;
+    return `<table class="prices"><thead><tr><th scope="col"><span class="vh">${p.head[0]}</span></th><th scope="col">${p.head[1]}</th><th scope="col">${p.head[2]}</th></tr></thead><tbody>${p.rows.map(([t, d, a, b]) => `<tr><th scope="row"><b>${t}</b><span>${M(L, d)}</span></th><td>${M(L, a)}</td><td>${M(L, b)}</td></tr>`).join('')}</tbody></table>
+${full ? `<ul class="also">${p.more.map(([id, t, d, c, to]) => `<li id="${id}"><span><b>${to ? `<a href="${go(from, L, to)}">${t}</a>` : t}</b> ${M(L, d)}</span><strong>${M(L, c)}</strong></li>`).join('')}</ul>` : ''}
+<p class="small note-p">${M(L, p.note)}</p>`;
+  };
+
+  /* Contact form. It writes an email in the program of the visitor, or sends by itself when there is a form service. */
+  const goalOf = { trip: 1, exam: 2, companies: 6 };
+  const form = (from, L) => {
+    const p = L.contact, c = S.contact;
+    const sel = (n, label, opts) => `<div class="field"><label for="${n}">${label}</label><select id="${n}" name="${n}">${opts.map(o => `<option>${o}</option>`).join('')}</select></div>`;
+    const text = { goal: p.goal, level: p.level, people: p.people, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, companyIndex: goalOf.companies, endpoint: c.formEndpoint, mail: c.email, mailed: p.mailed, manual: p.readyP };
+    return `<div class="talk-box"><form class="form" id="form" novalidate method="post" action="${c.formEndpoint || local(LINKS.superprof, L)}">
+${sel('goal', p.goal, p.goals)}<div class="pairs">${sel('level', p.level, p.levels)}${sel('people', p.people, p.peoples)}</div>
+<fieldset class="field"><legend>${p.when} <small>(${p.optional})</small></legend><div class="checks">${p.whens.map(w => `<label><input type="checkbox" name="when" value="${w}">${w}</label>`).join('')}</div></fieldset>
+<div class="field"><label for="name">${p.name}</label><input type="text" id="name" name="name" autocomplete="name" required data-need aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+${c.formEndpoint ? `<div class="field"><label for="email">${p.email}</label><input type="email" id="email" name="email" autocomplete="email" required data-need aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>` : ''}
+<div class="field"><label for="message">${p.message} <small>(${p.optional})</small></label><textarea id="message" name="message" placeholder="${attr(p.hint)}"></textarea></div>
+<div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+<div><button class="btn" type="submit">${c.formEndpoint ? p.submit : p.prepare}</button></div>
+<p class="small">${p.consent} <a href="${url(from, L, 'privacy')}">${p.privacy}</a></p></form>
+<div class="out" id="copybox" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.ready}</h3><p id="copy-lead">${p.readyP}</p><pre id="text"></pre><div class="btns"><a class="btn" id="by-mail" hidden>${p.mail}</a><a class="btn btn-line" id="by-gmail" target="_blank" rel="noopener" hidden>Gmail</a>${c.whatsapp ? `<a class="btn btn-line" id="by-wa" target="_blank" rel="noopener" data-wa="${c.whatsapp.replace(/\D/g, '')}">WhatsApp</a>` : ''}<button type="button" class="btn btn-line" id="copy">${p.copy}</button></div>${c.email ? `<p class="small"><span id="address"></span></p>` : `<p>${ext(local(LINKS.superprof, L), p.open, L)}</p>`}</div>
+<div class="out" id="sent" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.sent}</h3><p>${p.sentP}</p></div>
+<noscript><p>${ext(local(LINKS.superprof, L), p.open, L)}</p></noscript>
+<script type="application/json" id="form-text">${json(text)}</script></div>`;
+  };
+  const steps = (L, h) => `<ol class="next">${L.steps.map(([k, r, t, d]) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${k}</span></span><${h}>${t}</${h}><p>${M(L, d)}</p></li>`).join('')}</ol>`;
+  const talk = (from, L, h1) => `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div><${h1 ? 'h1' : 'h2'} id="talk-h">${L.talk.h2}</${h1 ? 'h1' : 'h2'}><p class="lead">${L.talk.p}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}${steps(L, h1 ? 'h2' : 'h3')}</div>${form(from, L)}</div></section>`;
+
+  const say = (L, key, text) => `<button type="button" class="say" data-say="${text}"${media.includes(key + '.mp3') ? ` data-audio="${key}"` : ''} hidden>${icons.play}<span>${L.ui.listen}</span></button>`;
 
   const pages = {
     home(from, L) {
-      const h = L.home, s = h.study, latin = L.code === 'ja';
-      const cells = s.cells.map(([k, r]) => `<div class="cell"><span class="kana${latin ? ' latin' : ''}" lang="${latin ? 'es' : 'ja'}">${k}</span><span class="ans" lang="${latin ? 'ja' : 'ja-Latn'}">${r}</span></div>`).join('');
-      const word = `<div class="cell cell-pic">${pics[s.pic]}<span class="ans"${latin ? ' lang="ja"' : ''}>${s.word}</span>${hanamaru('hana-wait', 8)}</div>`;
-      const who = S.photo ? `<img class="portrait side" src="${from.up}assets/${S.photo}" alt="Mariko Furuya" width="420" height="525" loading="lazy">` : `<p class="tate side" lang="ja">古屋まり子</p>`;
+      const h = L.home, next = L.slugs.mini === undefined ? 'lessons' : 'mini';
       return `<main id="main">
-<div class="wrap hero"><h1>${h.h1}</h1><div><p class="lead">${h.lead}</p><div class="btns"><a class="btn" href="${url(from, L, 'contact')}">${L.ui.cta}</a><a class="btn btn-line" href="${url(from, L, 'lessons')}">${L.ui.prices}</a></div></div></div>
-<section data-study aria-labelledby="q"><h2 class="wrap q" id="q">${s.q}</h2>${sheet(L, 'word', `<div class="cells" style="--n:${s.cells.length + 1}">${cells}${word}</div>`)}
-<div class="wrap under"><p class="note">${s.note}</p><p class="done" role="status">${s.done} <a href="${url(from, L, s.doneTo || 'contact')}">${s.doneCta}</a></p></div></section>
-${split(h.goals.h2, `<ul class="toc">${h.goals.items.map(([t, d, p, to]) => `<li><a href="${go(from, L, to)}"><span class="t">${t}</span><span class="dots" aria-hidden="true"></span><span class="p">${M(L, p)}</span><span class="d">${M(L, d)}</span></a></li>`).join('')}</ul>`)}
-<section class="tint"><div class="wrap split">${who}<div><h2 style="margin-bottom:.7em">${h.who.h2}</h2><div class="lead">${ps(L, h.who.p)}</div><a class="more" href="${url(from, L, 'about')}">${h.who.link}</a></div></div></section>
-<section class="section" data-study><div class="wrap study-tools"><div><h2 style="margin-bottom:.45em">${h.words.h2}</h2><p>${h.words.p}</p></div>${toggle(L)}</div>
-${sheet(L, 'list', `<div class="duo"><div><h3>${h.words.a}</h3>${wordRows(L, h.words.rowsA)}</div><div><h3>${h.words.b}</h3>${wordRows(L, h.words.rowsB)}</div></div>`, true)}</section>
-<section class="wrap section"><h2 style="margin-bottom:1.1em">${h.start.h2}</h2><ol class="steps">${h.start.steps.map(([k, r, t, p]) => `<li class="step"><span class="sq" aria-hidden="true"><span lang="ja">${k}</span></span>${r ? `<span class="ro" lang="ja-Latn" aria-hidden="true">${r}</span>` : ''}<h3>${t}</h3><p>${M(L, p)}</p></li>`).join('')}</ol></section>
-${split(h.reviews.h2, `<p>${h.reviews.p}</p><ul class="rev" style="margin-top:1.4em">${[['Superprof', S.reviews.superprof, superprof(L)], ['Vos Cours', S.reviews.voscours, LINKS.voscours]].map(([n, r, u]) => `<li><span><b>${n}</b> ${M(L, h.reviews.line).replace('{rating}', r.rating.toFixed(1).replace('.', ['en', 'ja'].includes(L.code) ? '.' : ',')).replace('{count}', r.count)}</span>${ext(u, h.reviews.link.replace('{site}', n), L)}</li>`).join('')}</ul>`)}
-</main>${end(from, L, 'home')}`;
+<section class="hero"><div class="art" aria-hidden="true">${scene(from, 'coast', 'night', 1536, 1024, '(min-width: 62rem) 73vw, 100vw', true)}</div>
+<div class="wrap hero-in"><div class="hero-text"><h1>${h.h1}</h1><p class="lead">${h.lead}</p><div class="btns"><a class="btn" href="${book(from, L)}" data-first>${L.ui.cta}</a><a class="btn btn-line" href="${url(from, L, next)}">${L.ui.tryMini}</a></div><p class="after">${M(L, h.after)}</p>
+<div class="proof">${photo(from, 84, 'round', false)}<p><b>${rated(L, h.proof[0])}</b><br>${h.proof[1]}</p></div></div></div></section>
+<section data-study aria-labelledby="q"><h2 class="wrap q" id="q">${h.study.q}</h2>${strip(from, L, h.study, url(from, L, next))}</section>
+<section class="wrap section"><h2 class="mid">${h.goals.h2}</h2><ul class="goals">${h.goals.items.map(([v, w, ht, t, p, a, to]) => `<li>${vignette(from, v, w, ht)}<h3>${t}</h3><p>${p}</p><a class="more" href="${go(from, L, to)}">${a}</a></li>`).join('')}</ul>
+<p class="lead goals-also">${h.goals.also.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, to) => `<a href="${go(from, L, to)}">${t}</a>`)}</p></section>
+<section class="tint" style="margin-top:var(--gap)"><div class="wrap split me"><div class="side">${photo(from, 300)}<p class="sign" lang="ja">古屋まり子</p></div><div><h2>${h.me.h2}</h2><div class="lead">${ps(L, h.me.p)}</div>${S.video ? `<video controls preload="none" playsinline src="${from.up}assets/media/${S.video}"></video>` : ''}<ul class="facts">${h.me.list.map(([t, k]) => `<li><span>${t}</span>${k ? ext(LINKS[k], L.ui.source, L) : ''}</li>`).join('')}</ul><a class="more" href="${url(from, L, 'about')}">${h.me.link}</a></div></div></section>
+${split(h.reviews.h2, `${S.testimonials.length ? S.testimonials.map(t => `<figure class="quote"><blockquote><p>${t.text[L.code] || t.text.es || Object.values(t.text)[0]}</p></blockquote><figcaption>${t.name}</figcaption></figure>`).join('') : `<figure class="quote"><blockquote><p>${h.reviews.quote}</p></blockquote><figcaption>${h.reviews.by}</figcaption></figure>`}<p>${h.reviews.p}</p><ul class="rev">${[['Superprof', S.reviews.superprof, local(LINKS.superprof, L)], [L.code === 'fr' ? 'Vos Cours' : 'Tusclasesparticulares', S.reviews.tusclases, local(LINKS.tusclases, L)]].map(([n, r, u]) => `<li>${ext(u, n, L)} <span>${h.reviews.line.replace('{rating}', num(L, r.rating)).replace('{count}', r.count)}</span></li>`).join('')}</ul>`)}
+${split(L.prices.h2, `${prices(from, L)}<a class="more" href="${url(from, L, 'lessons')}">${L.ui.prices}</a>`, 'prices')}
+${split(L.faqs.h2, faq(L, L.faqs.items.slice(0, 5)))}
+</main>${talk(from, L)}${footer(from, L, 'home')}`;
     },
     lessons(from, L) {
       const p = L.lessons;
-      return `<main id="main">${head(L, p)}
-<div class="wrap"><table class="prices"><thead><tr>${p.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${p.rows.map(([id, n, w, c, note, to]) => `<tr id="${id}"><th scope="row" class="n">${to ? `<a href="${go(from, L, to)}">${n}</a>` : n}</th><td class="w">${M(L, w)}</td><td class="c"><b>${M(L, c)}</b>${M(L, note)}</td></tr>`).join('')}</tbody></table><div class="btns"><a class="btn" href="${url(from, L, 'contact')}">${L.ui.cta}</a></div></div>
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${book(from, L)}">${L.ui.cta}</a></div>`)}
+<div class="wrap">${prices(from, L, true)}</div>
+${split(p.paths.h2, `<ul class="list">${p.paths.items.map(([t, d, a, to]) => `<li><h3>${t}</h3><p>${d}</p>${a ? `<a class="more" href="${go(from, L, to)}">${a}</a>` : ''}</li>`).join('')}</ul>`)}
 ${split(p.method.h2, `<div class="lead">${ps(L, p.method.p)}</div>`)}
-${split(p.rules.h2, ps(L, p.rules.p))}
-${split(p.faq.h2, `<dl class="faq">${p.faq.items.map(([q, a]) => `<dt>${q}</dt><dd>${M(L, a)}</dd>`).join('')}</dl>`)}
-</main>${end(from, L, 'lessons')}`;
+${split(p.rules.h2, `<div class="lead">${ps(L, p.rules.p)}</div>`)}
+${split(L.faqs.h2, faq(L, L.faqs.items))}
+${end(from, L, 'lessons')}</main>${footer(from, L, 'lessons')}`;
     },
     trip(from, L) {
-      const p = L.trip;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${url(from, L, 'contact')}?goal=0">${L.ui.cta}</a></div>`)}
-<div class="wrap"><p class="price-line">${M(L, p.price)}</p><p style="margin-top:16px">${p.alt}</p></div>
-<section class="section" data-study><div class="wrap study-tools"><div><h2 style="margin-bottom:.45em">${p.phrases.h2}</h2><p>${p.phrases.p}</p></div>${toggle(L)}</div>${sheet(L, 'list', phraseRows(p.phrases.rows), true)}</section>
+      const p = L.trip, q = `?goal=${goalOf.trip}`;
+      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'torii', 610, 450)}</div>
+<div class="wrap"><p class="price-line">${M(L, p.price)}</p><p class="alt">${p.alt}</p></div>
+${study(L, p.phrases, phraseRows(p.phrases.rows))}
+<div class="wrap print-row"><button type="button" class="btn btn-line" data-print>${p.print}</button></div>
 ${split(p.plan.h2, `<ol class="plan">${p.plan.items.map((t, i) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${KANJI[i][0]}</span></span><span class="ro" lang="ja-Latn" aria-hidden="true">${KANJI[i][1]}</span><span>${t}</span></li>`).join('')}</ol>`)}
-</main>${end(from, L, 'trip', '?goal=0')}`;
+${end(from, L, 'trip', q)}</main>${footer(from, L, 'trip')}`;
     },
     exam(from, L) {
-      const p = L.exam;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${url(from, L, 'contact')}?goal=2">${L.ui.cta}</a></div>`)}
-<div class="wrap"><p class="price-line">${M(L, p.price)}</p><p style="margin-top:16px">${p.alt}</p></div>
+      const p = L.exam, q = `?goal=${goalOf.exam}`;
+      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'brush', 570, 452)}</div>
+<div class="wrap"><p class="price-line">${M(L, p.price)}</p><p class="alt">${p.alt}</p></div>
 ${split(p.levels.h2, `<table class="levels"><thead><tr><th scope="col">${p.levels.head[0]}</th><th scope="col">${p.levels.head[1]}</th></tr></thead><tbody>${p.levels.rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td class="lead">${b}</td></tr>`).join('')}</tbody></table><p style="margin-top:1.6em">${p.levels.after} <a href="${url(from, L, 'test')}">${p.levels.link}</a></p>`)}
 ${split(p.work.h2, `<div class="lead">${ps(L, p.work.p)}</div>${ext(LINKS.jlpt, p.work.link, L, 'more')}`)}
-</main>${end(from, L, 'exam', '?goal=2')}`;
+${end(from, L, 'exam', q)}</main>${footer(from, L, 'exam')}`;
+    },
+    mini(from, L) {
+      const p = L.mini, no = (i, t) => `<div class="step-h"><span class="sq" aria-hidden="true"><span lang="ja">${KANJI[i][0]}</span></span><h2>${t}</h2></div>`;
+      const text = { say: p.say, right: p.train.right, wrong: p.train.wrong, check: p.check, ok: p.ok, no: p.no, back: p.back, done: p.done, doneP: M(L, p.doneP), cta: L.ui.cta, contact: book(from, L), again: p.again, next: p.next };
+      return `<main id="main">${head(L, p)}
+<section id="s1" data-study class="mini"><div class="wrap">${no(0, p.read.h2)}<p class="lead">${p.read.p}</p></div>${strip(from, L, { cells: [['ラ', 'ra'], ['ー', p.read.long], ['メ', 'me'], ['ン', 'n']], word: 'rāmen', note: p.read.note, done: p.read.done }, '')}</section>
+<section id="s2" class="mini"><div class="wrap">${no(1, p.taste.h2)}<p class="lead">${p.taste.p}</p>
+<div class="taste">${vignette(from, 'ramen', 548, 504)}<div><div class="picks" role="group" aria-label="${attr(p.taste.h2)}">${p.say.map((s, i) => `<button type="button" data-pick="${i}" aria-pressed="${i ? 'false' : 'true'}">${s[0]}</button>`).join('')}</div>
+<div aria-live="polite"><p class="line" lang="ja">ラーメンは <span id="stem">${p.say[0][1]}</span><span class="gap-in" id="tail">${p.say[0][2]}</span>です。</p><p class="ro" lang="ja-Latn" id="roma">${p.say[0][3]}</p><p class="tip" id="tip">${p.say[0][4]}</p></div>${say(L, 'ramen', `ラーメンは${p.say[0][1]}${p.say[0][2]}です。`)}</div></div></div></section>
+<section id="s3" class="mini"><div class="wrap">${no(2, p.train.h2)}<p class="lead">${p.train.p}</p>
+<div class="train"><div class="art-train" aria-hidden="true">${scene(from, 'train', 'train-night', 836, 470, '', false)}</div><div><dl class="talkline"><dt>${p.train.you}</dt><dd><span lang="ja">この電車は京都に行きますか。</span><i lang="ja-Latn">Kono densha wa Kyōto ni ikimasu ka.</i>${say(L, 'kyoto-1', 'この電車は京都に行きますか。')}</dd><dt>${p.train.staff}</dt><dd><span lang="ja">いいえ、次の電車です。</span><i lang="ja-Latn">Iie, tsugi no densha desu.</i>${say(L, 'kyoto-2', 'いいえ、次の電車です。')}</dd></dl>
+<p class="ask-s">${p.train.q}</p><div class="btns" id="board"><button type="button" class="btn btn-line" data-board="0">${p.train.opts[0]}</button><button type="button" class="btn btn-line" data-board="1">${p.train.opts[1]}</button></div><p class="tip" id="board-tip" role="status"></p></div></div></div></section>
+<section id="s4" class="mini"><div class="wrap">${no(3, p.test.h2)}<p class="lead">${p.test.p}</p><div class="quiz quiz-s" id="check" aria-live="polite"><button type="button" class="btn" id="check-start">${p.start}</button><noscript><p>${L.test.nojs}</p></noscript></div><p class="small" id="voice-note" hidden>${L.ui.voice}</p></div></section>
+${study(L, L.words, `<div class="duo"><div><h3>${L.words.a}</h3>${wordRows(L, L.words.rowsA)}</div><div><h3>${L.words.b}</h3>${wordRows(L, L.words.rowsB)}</div></div>`)}
+<script type="application/json" id="mini-text">${json(text)}</script><template id="flower">${hanamaru('hana-wait', 8)}</template>
+${end(from, L, 'mini')}</main>${footer(from, L, 'mini')}`;
     },
     companies(from, L) {
-      const p = L.companies, goal = `?goal=${L.code === 'ja' ? 4 : 5}`;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${url(from, L, 'contact')}${goal}">${p.cta}</a></div>`)}
+      const p = L.companies, q = `?goal=${goalOf.companies}`;
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${url(from, L, 'contact')}${q}">${p.cta}</a></div>`)}
 <div class="wrap"><p class="price-line">${M(L, p.price)}</p></div>
-${p.phrases ? `<section class="section" data-study><div class="wrap study-tools"><div><h2 style="margin-bottom:.45em">${p.phrases.h2}</h2><p>${p.phrases.p}</p></div>${toggle(L)}</div>${sheet(L, 'list', phraseRows(p.phrases.rows), true)}</section>` : ''}
+${p.phrases ? study(L, p.phrases, phraseRows(p.phrases.rows)) : ''}
 ${split(p.use.h2, `<ul class="list">${p.use.items.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul>`)}
 ${split(p.proof.h2, `<div class="lead">${ps(L, p.proof.p)}</div>`)}
-${split(p.schools.h2, ps(L, p.schools.p), 'schools')}
-</main>${end(from, L, 'companies', goal)}`;
+${split(p.schools.h2, `<div class="lead">${ps(L, p.schools.p)}</div>`, 'schools')}
+<section class="wrap end" aria-labelledby="end"><h2 id="end">${p.end}</h2><div><p class="lead">${p.endP}</p><div class="btns"><a class="btn" href="${url(from, L, 'contact')}${q}">${p.cta}</a></div></div></section></main>${footer(from, L, 'companies')}`;
     },
     about(from, L) {
       const p = L.about;
-      const face = S.photo ? `<img class="portrait side" src="${from.up}assets/${S.photo}" alt="Mariko Furuya" width="420" height="525">` : L.code === 'ja' ? `<p class="lead side" lang="en" style="font-family:var(--serif)">Mariko Furuya</p>` : `<p class="tate side" lang="ja">古屋まり子</p>`;
-      return `<main id="main"><div class="wrap hero" style="display:block"><h1>${p.h1}</h1></div>
-<div class="wrap split">${face}<div class="lead">${ps(L, p.p)}</div></div>
+      return `<main id="main"><div class="wrap split me head"><div class="side">${photo(from, 300, '', false)}<p class="sign" lang="ja">古屋まり子</p></div><div><h1>${p.h1}</h1><div class="lead">${ps(L, p.p)}</div></div></div>
 ${split(p.works.h2, `<table class="works"><tbody>${p.works.rows.map(([y, t, k]) => `<tr><th scope="row" class="y">${y}</th><td>${t}</td><td class="s">${ext(LINKS[k], L.ui.source, L)}</td></tr>`).join('')}</tbody></table>`)}
 ${split(p.taught.h2, `<ul class="plain">${p.taught.items.map(t => `<li>${t}</li>`).join('')}</ul>`)}
-</main>${end(from, L, 'about')}`;
+${end(from, L, 'about')}</main>${footer(from, L, 'about')}`;
     },
     test(from, L) {
       const p = L.test;
@@ -126,59 +203,40 @@ ${split(p.taught.h2, `<ul class="plain">${p.taught.items.map(t => `<li>${t}</li>
       return `<main id="main">${head(L, p)}
 <div class="wrap"><div class="quiz" id="quiz" aria-live="polite"><div class="quiz-q"><p class="ask big" lang="ja">日本語</p><div><noscript><p>${p.nojs}</p></noscript><button type="button" class="btn" id="start">${p.start}</button></div></div></div><p style="margin-top:18px">${p.note}</p></div>
 <script type="application/json" id="quiz-text">${json(text)}</script><template id="flower">${hanamaru('hana-wait', 8)}</template>
-</main>${end(from, L, 'test')}`;
+</main>${footer(from, L, 'test')}`;
     },
     contact(from, L) {
-      const p = L.contact, c = S.contact;
-      const sel = (n, label, opts) => `<div class="field"><label for="${n}">${label}</label><select id="${n}" name="${n}">${opts.map(o => `<option>${o}</option>`).join('')}</select></div>`;
-      const direct = [c.whatsapp && `<a class="btn btn-line" href="https://wa.me/${c.whatsapp.replace(/\D/g, '')}">${p.whatsapp}</a>`, c.email && `<a class="btn btn-line" href="mailto:${c.email}">${p.mail}</a>`].filter(Boolean).join('');
-      const text = { goal: p.goal, level: p.level, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, companyIndex: L.code === 'ja' ? 4 : 5, endpoint: c.formEndpoint, mail: c.email };
-      return `<main id="main">${head(L, p, direct ? `<div class="btns">${direct}</div>` : '')}
-<div class="wrap talk"><div><form class="form" id="form" novalidate method="post" action="${c.formEndpoint || (c.email ? `mailto:${c.email}` : superprof(L))}">
-${sel('goal', p.goal, p.goals)}${sel('level', p.level, p.levels)}
-<fieldset class="field"><legend>${p.when} <small>(${p.optional})</small></legend><div class="checks">${p.whens.map(w => `<label><input type="checkbox" name="when" value="${w}">${w}</label>`).join('')}</div></fieldset>
-<div class="field"><label for="name">${p.name}</label><input type="text" id="name" name="name" autocomplete="name" required data-need aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
-<div class="field"><label for="email">${p.email}</label><input type="email" id="email" name="email" autocomplete="email" required data-need aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
-<div class="field"><label for="message">${p.message} <small>(${p.optional})</small></label><textarea id="message" name="message"></textarea></div>
-<div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-<p>${p.consent} <a href="${url(from, L, 'privacy')}">${p.privacy}</a></p>
-<div><button class="btn" type="submit">${c.formEndpoint ? p.submit : p.prepare}</button></div></form>
-<div class="out" id="copybox" hidden>${hanamaru('hana-wait', 8)}<h2 tabindex="-1">${p.ready}</h2><p id="copy-lead">${p.readyP}</p><pre id="text"></pre><div class="btns" style="margin:0"><button type="button" class="btn" id="copy">${p.copy}</button>${c.email ? '' : ext(superprof(L), p.open, L, 'btn btn-line')}</div></div>
-<div class="out" id="sent" hidden>${hanamaru('hana-wait', 8)}<h2 tabindex="-1">${p.sent}</h2><p>${p.sentP}</p></div>
-<noscript><p style="margin-top:20px">${ext(superprof(L), p.open, L)}</p></noscript></div>
-<aside><h2 class="vh">${L.home.start.h2}</h2><ol class="next">${L.home.start.steps.map(([k, , t, d]) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${k}</span></span><h3>${t}</h3><p>${M(L, d)}</p></li>`).join('')}</ol></aside></div>
-<script type="application/json" id="form-text">${json(text)}</script>
-</main>${end(from, L, 'contact')}`;
+      return `<main id="main">${talk(from, L, true)}</main>${footer(from, L, 'contact')}`;
     },
     privacy(from, L) {
       const p = L.privacy;
       const legal = S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>` : '';
-      return `<main id="main"><div class="wrap hero" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="faq">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${end(from, L, 'privacy')}`;
+      return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
     },
     local(from, L) {
       const p = L.local;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${url(from, L, 'contact')}">${L.ui.cta}</a></div>`)}
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${book(from, L)}">${L.ui.cta}</a></div>`)}
 <div class="wrap"><p class="price-line">${M(L, p.price)}</p></div>
 ${split(p.h2, `<div class="lead">${ps(L, p.p)}</div><a class="more" href="${url(from, L, 'lessons')}">${L.ui.prices}</a>`)}
-</main>${end(from, L, 'local')}`;
+${end(from, L, 'local')}</main>${footer(from, L, 'local')}`;
     },
     missing(from, L) {
       const p = L.notFound;
-      return `<main id="main"><div class="wrap hero" style="display:block"><h1>${p.h1}</h1><p lang="ja" style="font-size:clamp(3rem,11vw,8rem);line-height:1.2;margin-top:.4em">${p.kana}</p><p class="lead">${[p.romaji, p.meaning].filter(Boolean).join(', ')}</p><div class="btns"><a class="btn" href="${url(from, L, 'home')}">${p.link}</a></div></div></main>${end(from, L, 'missing')}`;
+      return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1><p lang="ja" style="font-size:clamp(3rem,11vw,8rem);line-height:1.2;margin-top:.4em">${p.kana}</p><p class="lead">${[p.romaji, p.meaning].filter(Boolean).join(', ')}</p><div class="btns"><a class="btn" href="${url(from, L, 'home')}">${p.link}</a></div></div></main>${footer(from, L, 'missing')}`;
     }
   };
 
   const site = S.siteUrl.replace(/\/?$/, '/');
   const abs = (L, key) => `${site}${L.code}/${L.slugs[key] ? L.slugs[key] + '/' : ''}`;
-  const person = { '@type': 'Person', '@id': site + '#mariko', name: 'Mariko Furuya', alternateName: '古屋まり子', jobTitle: 'Japanese teacher', url: site, knowsLanguage: ['ja', 'es', 'en', 'fr', 'de', 'nl'], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Meiji University' }, sameAs: [LINKS.superprof.es, LINKS.voscours, LINKS.apje] };
+  const person = { '@type': 'Person', '@id': site + '#mariko', name: 'Mariko Furuya', alternateName: '古屋まり子', jobTitle: 'Japanese teacher', url: site, knowsLanguage: ['ja', 'es', 'en', 'fr', 'de', 'nl'], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Meiji University' }, sameAs: [LINKS.superprof.es, LINKS.tusclases.es, LINKS.apje], ...(S.photo ? { image: site + 'assets/' + S.photo } : {}) };
   const ld = (L, key) => {
-    if (key === 'home' || key === 'about') return { '@context': 'https://schema.org', ...person, ...(S.photo ? { image: site + 'assets/' + S.photo } : {}), workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Alcossebre', addressRegion: 'Castellón', addressCountry: 'ES' } } };
-    const offer = (p, c = 'EUR') => ({ '@type': 'Offer', price: p, priceCurrency: c, category: 'Paid' });
-    const course = (name, description, price, load) => ({ '@type': 'Course', name: plain(name), description: plain(fill(L, description)), inLanguage: L.code, provider: { '@id': site + '#mariko', '@type': 'Person', name: 'Mariko Furuya' }, offers: offer(price), hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: load } });
-    const P = S.prices, row = id => L.lessons.rows.find(r => r[0] === id);
-    if (key === 'trip') return { '@context': 'https://schema.org', ...course(L.trip.h1, L.trip.lead, P.trip6, 'PT6H') };
-    if (key === 'exam') return { '@context': 'https://schema.org', ...course(L.exam.h1, L.exam.lead, P.exam12, 'PT12H') };
-    if (key === 'lessons') return { '@context': 'https://schema.org', '@graph': [person, course(row('group')[1], row('group')[2], P.group10, 'PT10H'), course(row('trip')[1], row('trip')[2], P.trip6, 'PT6H'), course(row('exam')[1], row('exam')[2], P.exam12, 'PT12H'), { '@type': 'Service', name: plain(row('private')[1]), provider: { '@id': site + '#mariko' }, areaServed: 'Europe', offers: offer(P.private) }] };
+    const P = S.prices, offer = (name, price) => ({ '@type': 'Offer', name: plain(name), price, priceCurrency: 'EUR' });
+    if (key === 'home' || key === 'about') return { '@context': 'https://schema.org', ...person, workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Alcossebre', addressRegion: 'Castellón', addressCountry: 'ES' } } };
+    const service = (name, description, offers) => ({ '@context': 'https://schema.org', '@type': 'Service', name: plain(name), description: plain(fill(L, description)), serviceType: 'Japanese lessons', areaServed: 'Europe', provider: person, offers });
+    const r = L.prices.rows;
+    if (key === 'lessons') return service(L.lessons.h1, L.lessons.lead, [offer(r[0][0], P.oneMonth), offer(r[1][0], P.one), offer(r[2][0], P.oneTrip)]);
+    if (key === 'trip') return service(L.trip.h1, L.trip.lead, [offer(L.trip.h1, P.oneTrip)]);
+    if (key === 'exam') return service(L.exam.h1, L.exam.lead, [offer(L.exam.h1, P.oneMonth)]);
     return null;
   };
 
@@ -193,19 +251,21 @@ ${split(p.h2, `<div class="lead">${ps(L, p.p)}</div><a class="more" href="${url(
 <title>${attr(meta.title)}</title>
 <meta name="description" content="${attr(fill(L, meta.desc || ''))}">
 ${S.public && key !== 'missing' ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${key === 'missing' ? '' : `<link rel="canonical" href="${abs(L, key)}">${alts}
-<meta property="og:type" content="website"><meta property="og:locale" content="${L.og}"><meta property="og:site_name" content="Mariko Furuya"><meta property="og:title" content="${attr(meta.title)}"><meta property="og:description" content="${attr(fill(L, meta.desc))}"><meta property="og:url" content="${abs(L, key)}"><meta property="og:image" content="${site}assets/share-${L.code}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-`}<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:locale" content="${L.og}"><meta property="og:site_name" content="Mariko Furuya"><meta property="og:title" content="${attr(meta.title)}"><meta property="og:description" content="${attr(fill(L, meta.desc))}"><meta property="og:url" content="${abs(L, key)}"><meta property="og:image" content="${site}assets/share-${L.code}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+`}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#051B2C" media="(prefers-color-scheme:dark)">
+<script>(function(d){try{var l=localStorage,t=l.getItem('theme'),z=l.getItem('size');if(t)d.dataset.theme=t;if(z)d.style.setProperty('--z',z)}catch(e){}d.classList.add('js')})(document.documentElement)</script>
 <link rel="icon" href="${from.up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${from.up}assets/icon-180.png">
 ${(L.code === 'ja' ? ['klee-600', 'klee-600-ja', 'kaku-400'] : ['schola-regular', 'schola-bold', 'klee-600']).map(f => `<link rel="preload" href="${from.up}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
 <link rel="stylesheet" href="${from.up}assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
 <script src="${from.up}assets/site.js" defer></script>
 ${data ? `<script type="application/ld+json">${json(data)}</script>\n` : ''}</head>
-<body>
+<body data-up="${from.up}">
 <a class="skip" href="#main">${L.ui.skip}</a>
+<div class="all">
 ${nav(from, L, key)}
 ${body}
-</body>
+</div>
+${key === 'home' ? dock(from, L) + '\n' : ''}</body>
 </html>
 `;
   };
