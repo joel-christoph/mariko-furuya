@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'You already know this word. What does it say?',
       cells: [['え', 'e'], ['も', 'mo'], ['じ', 'ji']], pic: 'emoji', word: 'emoji',
-      note: 'Study books in Japan print the solutions in red. Under a red sheet, the red disappears. Students test themselves this way.',
+      note: 'Many study books in Japan print the solutions in red. Under a red sheet, the red disappears. Students test themselves this way.',
       done: 'Emoji. You have read your first word in Japanese.', doneCta: 'Read the next one in the first lesson'
     },
     goals: {
@@ -80,7 +80,7 @@ export default {
       items: [
         ['Do I have to read Japanese before I start?', 'No. You start from zero, writing included.'],
         ['What do I need for an online lesson?', 'A computer or tablet with a camera, an internet connection and a notebook.'],
-        ['Which book do we use?', 'That depends on your level and your goal. Mariko knows the <cite>Marugoto</cite> course from the inside. She co-wrote its Spanish grammar for level B1-2.'],
+        ['Which book do we use?', 'That depends on your level and your goal. Mariko knows the <cite>Marugoto</cite> course from the inside. She co-wrote the Japanese grammar in Spanish that goes with level B1-2.'],
         ['Am I too old to start?', 'No. Her students have been between 12 and 93 years old.']
       ]
     }
@@ -111,7 +111,7 @@ export default {
     title: 'JLPT preparation online, N5 to N1 | Mariko Furuya',
     desc: 'Online JLPT preparation with a native teacher: grammar, kanji, texts and listening. 12 lessons in a group at your level, or private lessons.',
     h1: 'Prepare for the JLPT',
-    lead: 'The Japanese-Language Proficiency Test is the best-known official exam of Japanese. It has five levels. It takes place in July and December.',
+    lead: 'The Japanese-Language Proficiency Test is the best-known official exam of Japanese. It has five levels. Depending on the city, it takes place in July, in December or in both months.',
     price: '{exam12} per person, 12 lessons of 60 minutes', alt: 'Private preparation is also possible.',
     levels: {
       h2: 'What each level asks', head: ['Level', 'What you understand'],

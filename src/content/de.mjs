@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Dieses Wort kennen Sie schon. Was steht hier?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'Kaki',
-      note: 'In japanischen Lernbüchern sind die Lösungen rot gedruckt. Unter einer roten Folie verschwindet das Rot. So fragen sich Lernende selbst ab.',
+      note: 'In vielen japanischen Lernbüchern sind die Lösungen rot gedruckt. Unter einer roten Folie verschwindet das Rot. So fragen sich Lernende selbst ab.',
       done: 'Kaki. Sie haben gerade Ihr erstes Wort auf Japanisch gelesen.', doneCta: 'Das nächste lesen Sie in der Probestunde'
     },
     goals: {
@@ -46,7 +46,7 @@ export default {
     start: {
       h2: 'So fangen Sie an',
       steps: [['一', 'ichi', 'Sie schreiben Mariko', 'Nennen Sie Ihr Ziel, Ihr Niveau und Ihre freien Zeiten.'],
-        ['二', 'ni', 'Sie haben die Probestunde', 'Sie ist online, dauert {firstLessonMinutes} Minuten und ist kostenlos.'],
+        ['二', 'ni', 'Sie machen die Probestunde', 'Sie ist online, dauert {firstLessonMinutes} Minuten und ist kostenlos.'],
         ['三', 'san', 'Sie entscheiden, wie es weitergeht', 'Mariko schlägt einen Plan vor. Das Format wählen Sie.']]
     },
     reviews: { h2: 'Bewertungen', p: 'Sie stehen auf zwei Portalen für Privatunterricht.', line: '{rating} von 5 bei {count} Bewertungen', link: 'Auf {site} lesen' },
@@ -80,7 +80,7 @@ export default {
       items: [
         ['Muss ich vorher schon Japanisch lesen können?', 'Nein. Sie fangen bei null an, auch mit der Schrift.'],
         ['Was brauche ich für den Online-Unterricht?', 'Einen Computer oder ein Tablet mit Kamera, eine Internetverbindung und ein Heft.'],
-        ['Mit welchem Buch wird gearbeitet?', 'Das hängt von Ihrem Niveau und Ihrem Ziel ab. Das Lehrwerk <cite>Marugoto</cite> kennt Mariko aus erster Hand. Sie hat seine spanische Grammatik für die Stufe B1-2 mitverfasst.'],
+        ['Mit welchem Buch wird gearbeitet?', 'Das hängt von Ihrem Niveau und Ihrem Ziel ab. Das Lehrwerk <cite>Marugoto</cite> kennt Mariko aus erster Hand. Sie hat die japanische Grammatik auf Spanisch mitverfasst, die zur Stufe B1-2 gehört.'],
         ['Gibt es eine Altersgrenze?', 'Nein. Ihre Schülerinnen und Schüler waren zwischen 12 und 93 Jahre alt.']
       ]
     }
@@ -111,7 +111,7 @@ export default {
     title: 'JLPT-Vorbereitung online, N5 bis N1 | Mariko Furuya',
     desc: 'Online-Vorbereitung auf den JLPT mit Muttersprachlerin: Grammatik, Kanji, Lesen und Hören. 12 Termine in der Gruppe auf Ihrem Niveau oder Einzelunterricht.',
     h1: 'Vorbereitung auf den JLPT',
-    lead: 'Der Japanese-Language Proficiency Test ist die bekannteste offizielle Japanischprüfung. Er hat fünf Stufen und findet im Juli und im Dezember statt.',
+    lead: 'Der Japanese-Language Proficiency Test ist die bekannteste offizielle Japanischprüfung. Er hat fünf Stufen. Je nach Stadt findet er im Juli, im Dezember oder in beiden Monaten statt.',
     price: '{exam12} pro Person, 12 Termine mit je 60 Minuten', alt: 'Die Vorbereitung ist auch als Einzelunterricht möglich.',
     levels: {
       h2: 'Was jede Stufe verlangt', head: ['Stufe', 'Das verstehen Sie'],

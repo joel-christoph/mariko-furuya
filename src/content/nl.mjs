@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Dit woord ken je al. Wat staat er?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'kaki',
-      note: 'In Japanse studieboeken staan de oplossingen in het rood. Onder een rood vel verdwijnt het rood. Zo overhoor je jezelf.',
+      note: 'In veel Japanse studieboeken staan de oplossingen in het rood. Onder een rood vel verdwijnt het rood. Zo overhoor je jezelf.',
       done: 'Kaki. Je hebt net je eerste woord in het Japans gelezen.', doneCta: 'Het volgende lees je in de proefles'
     },
     goals: {
@@ -80,7 +80,7 @@ export default {
       items: [
         ['Moet ik al Japans kunnen lezen?', 'Nee. Je begint bij nul, ook met het schrift.'],
         ['Wat heb ik nodig voor een online les?', 'Een computer of tablet met camera, een internetverbinding en een schrift.'],
-        ['Met welk boek werken we?', 'Dat hangt af van je niveau en je doel. Mariko kent de methode <cite>Marugoto</cite> van binnenuit. Ze schreef mee aan de Spaanse grammatica voor niveau B1-2.'],
+        ['Met welk boek werken we?', 'Dat hangt af van je niveau en je doel. Mariko kent de methode <cite>Marugoto</cite> van binnenuit. Ze schreef mee aan de Japanse grammatica in het Spaans die bij niveau B1-2 hoort.'],
         ['Ben ik te oud om te beginnen?', 'Nee. Haar leerlingen waren tussen de 12 en 93 jaar oud.']
       ]
     }
@@ -111,7 +111,7 @@ export default {
     title: 'Voorbereiding op de JLPT online, N5 tot N1 | Mariko Furuya',
     desc: 'Online voorbereiding op de JLPT met een Japanse docent: grammatica, kanji, lezen en luisteren. 12 lessen in een groep op jouw niveau of privéles.',
     h1: 'Voorbereiden op de JLPT',
-    lead: 'De Japanese-Language Proficiency Test is het bekendste officiële examen Japans. Het heeft vijf niveaus en vindt plaats in juli en december.',
+    lead: 'De Japanese-Language Proficiency Test is het bekendste officiële examen Japans. Het heeft vijf niveaus. Afhankelijk van de stad is het in juli, in december of in beide maanden.',
     price: '{exam12} per persoon, 12 lessen van 60 minuten', alt: 'Voorbereiden kan ook in privélessen.',
     levels: {
       h2: 'Wat elk niveau vraagt', head: ['Niveau', 'Wat je begrijpt'],

@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Vous connaissez déjà ce mot. Que lisez-vous ?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'kaki',
-      note: 'Dans les manuels japonais, les solutions sont imprimées en rouge. Sous une feuille rouge, le rouge disparaît. C’est ainsi que l’on révise.',
+      note: 'Dans beaucoup de manuels japonais, les solutions sont imprimées en rouge. Sous une feuille rouge, le rouge disparaît. C’est ainsi que l’on révise.',
       done: 'Kaki. Vous venez de lire votre premier mot en japonais.', doneCta: 'Le suivant, au premier cours'
     },
     goals: {
@@ -80,7 +80,7 @@ export default {
       items: [
         ['Faut-il savoir lire le japonais avant de commencer ?', 'Non. On part de zéro, y compris pour l’écriture.'],
         ['Que faut-il pour un cours en ligne ?', 'Un ordinateur ou une tablette avec caméra, une connexion internet et un cahier.'],
-        ['Avec quel livre travaille-t-on ?', 'Cela dépend de votre niveau et de votre objectif. Mariko connaît la méthode <cite>Marugoto</cite> de l’intérieur. Elle est coautrice de sa grammaire en espagnol pour le niveau B1-2.'],
+        ['Avec quel livre travaille-t-on ?', 'Cela dépend de votre niveau et de votre objectif. Mariko connaît la méthode <cite>Marugoto</cite> de l’intérieur. Elle est coautrice de la grammaire japonaise en espagnol qui accompagne le niveau B1-2.'],
         ['Y a-t-il un âge limite ?', 'Non. Ses élèves ont eu entre 12 et 93 ans.']
       ]
     }
@@ -111,7 +111,7 @@ export default {
     title: 'Préparation au JLPT en ligne, du N5 au N1 | Mariko Furuya',
     desc: 'Préparation au JLPT en ligne avec une professeure native : grammaire, kanji, lecture et écoute. 12 cours en groupe de votre niveau ou cours particuliers.',
     h1: 'Préparer le JLPT',
-    lead: 'Le Japanese-Language Proficiency Test est l’examen officiel de japonais le plus connu. Il compte cinq niveaux et a lieu en juillet et en décembre.',
+    lead: 'Le Japanese-Language Proficiency Test est l’examen officiel de japonais le plus connu. Il compte cinq niveaux. Selon la ville, il a lieu en juillet, en décembre ou aux deux dates.',
     price: '{exam12} par personne, 12 cours de 60 minutes', alt: 'La préparation existe aussi en cours particulier.',
     levels: {
       h2: 'Ce que demande chaque niveau', head: ['Niveau', 'Ce que vous comprenez'],

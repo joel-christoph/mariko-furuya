@@ -16,7 +16,7 @@ export default {
     study: {
       q: 'Ya conoces esta palabra. ¿Qué dice?',
       cells: [['か', 'ka'], ['き', 'ki']], pic: 'kaki', word: 'caqui',
-      note: 'En Japón, los libros de estudio llevan las soluciones en rojo. Con una lámina roja encima, el rojo desaparece. Así se repasa.',
+      note: 'En Japón, muchos libros de estudio llevan las soluciones en rojo. Con una lámina roja encima, el rojo desaparece. Así se repasa.',
       done: 'Caqui. Acabas de leer tu primera palabra en japonés.', doneCta: 'La segunda, en la primera clase'
     },
     goals: {
@@ -111,7 +111,7 @@ export default {
     title: 'Preparar el Noken (JLPT) online, del N5 al N1 | Mariko Furuya',
     desc: 'Preparación online del examen Noken (JLPT) con profesora nativa: gramática, kanji, lectura y audio. 12 clases en grupo de tu nivel o clases particulares.',
     h1: 'Preparar el examen Noken (JLPT)',
-    lead: 'El JLPT es el examen oficial de japonés más conocido. En España se llama Noken. Se celebra en julio y en diciembre.',
+    lead: 'El JLPT es el examen oficial de japonés más conocido. En España se llama Noken. Según la ciudad, se celebra en julio, en diciembre o en los dos meses.',
     price: '{exam12} por persona, 12 clases de 60 minutos', alt: 'También hay preparación en clases particulares.',
     levels: {
       h2: 'Qué pide cada nivel', head: ['Nivel', 'Lo que entiendes'],
