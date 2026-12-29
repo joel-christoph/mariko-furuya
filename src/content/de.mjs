@@ -173,7 +173,7 @@ export default {
   },
   contact: {
     title: 'Kostenlose Probestunde Japanisch buchen | Mariko Furuya',
-    desc: 'Buchen Sie Ihre Probestunde Japanisch mit Mariko Furuya: 30 Minuten online, kostenlos. Nennen Sie Ziel, Niveau und Zeiten.',
+    desc: 'Buchen Sie Ihre Probestunde Japanisch mit Mariko Furuya: {firstLessonMinutes} Minuten online, kostenlos. Nennen Sie Ziel, Niveau und Zeiten.',
     h1: 'Kostenlose Probestunde',
     lead: 'Sie dauert {firstLessonMinutes} Minuten und findet online statt. Schreiben Sie Mariko, was Sie suchen. Die Sprache wählen Sie.',
     goal: 'Ich möchte Japanisch lernen', goals: ['für eine Reise', 'von Anfang an', 'für den JLPT', 'für Gespräche', 'für meine Kinder', 'für Beruf oder Unternehmen', 'aus einem anderen Grund'],

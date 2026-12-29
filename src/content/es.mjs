@@ -173,7 +173,7 @@ export default {
   },
   contact: {
     title: 'Reserva la primera clase de japonés gratis | Mariko Furuya',
-    desc: 'Reserva la primera clase de japonés con Mariko Furuya: 30 minutos online, gratis. Cuéntale tu objetivo, tu nivel y tus horarios.',
+    desc: 'Reserva la primera clase de japonés con Mariko Furuya: {firstLessonMinutes} minutos online, gratis. Cuéntale tu objetivo, tu nivel y tus horarios.',
     h1: 'Primera clase gratis',
     lead: 'Dura {firstLessonMinutes} minutos y es online. Cuéntale a Mariko qué buscas. Puedes escribir en el idioma que prefieras.',
     goal: 'Quiero aprender japonés', goals: ['para un viaje', 'desde cero', 'para el Noken (JLPT)', 'para conversar', 'para mis hijos', 'para mi trabajo o mi empresa', 'por otro motivo'],

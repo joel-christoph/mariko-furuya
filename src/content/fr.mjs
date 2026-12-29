@@ -173,7 +173,7 @@ export default {
   },
   contact: {
     title: 'Réservez votre premier cours de japonais offert | Mariko Furuya',
-    desc: 'Réservez votre premier cours de japonais avec Mariko Furuya : 30 minutes en ligne, offertes. Indiquez votre objectif, votre niveau et vos horaires.',
+    desc: 'Réservez votre premier cours de japonais avec Mariko Furuya : {firstLessonMinutes} minutes en ligne, offertes. Indiquez votre objectif, votre niveau et vos horaires.',
     h1: 'Premier cours offert',
     lead: 'Il dure {firstLessonMinutes} minutes et a lieu en ligne. Dites à Mariko ce que vous cherchez, dans la langue de votre choix.',
     goal: 'Je veux apprendre le japonais', goals: ['pour un voyage', 'à partir de zéro', 'pour le JLPT', 'pour converser', 'pour mes enfants', 'pour mon travail ou mon entreprise', 'pour une autre raison'],

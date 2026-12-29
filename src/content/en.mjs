@@ -173,7 +173,7 @@ export default {
   },
   contact: {
     title: 'Book your free first Japanese lesson | Mariko Furuya',
-    desc: 'Book your first Japanese lesson with Mariko Furuya: 30 minutes online, free. Tell her your goal, your level and your times.',
+    desc: 'Book your first Japanese lesson with Mariko Furuya: {firstLessonMinutes} minutes online, free. Tell her your goal, your level and your times.',
     h1: 'Free first lesson',
     lead: 'It takes {firstLessonMinutes} minutes and is online. Tell Mariko what you are looking for. You can write in the language you prefer.',
     goal: 'I want to learn Japanese', goals: ['for a trip', 'from zero', 'for the JLPT', 'for conversation', 'for my children', 'for my job or company', 'for another reason'],

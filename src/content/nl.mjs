@@ -173,7 +173,7 @@ export default {
   },
   contact: {
     title: 'Boek je gratis proefles Japans | Mariko Furuya',
-    desc: 'Boek je proefles Japans met Mariko Furuya: 30 minuten online, gratis. Vertel je doel, je niveau en je vrije tijden.',
+    desc: 'Boek je proefles Japans met Mariko Furuya: {firstLessonMinutes} minuten online, gratis. Vertel je doel, je niveau en je vrije tijden.',
     h1: 'Gratis proefles',
     lead: 'De proefles duurt {firstLessonMinutes} minuten en is online. Vertel Mariko wat je zoekt. Schrijf in de taal die je het liefst gebruikt.',
     goal: 'Ik wil Japans leren', goals: ['voor een reis', 'vanaf nul', 'voor de JLPT', 'om te praten', 'voor mijn kinderen', 'voor mijn werk of bedrijf', 'om een andere reden'],
