@@ -152,7 +152,7 @@ ${c.formEndpoint ? `<div class="field"><label for="email">${p.email}</label><inp
 
   /* Gift card. The page about gifts shows a sample. The page "card" lets Mariko write a real one and save it as a PDF. */
   const dateOf = (L, d) => new Intl.DateTimeFormat(L.tag || L.code, { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
-  const cardBody = (up, c, v) => `<div class="card"><img src="${up}assets/pictures/coast-1536.webp" alt="" width="1536" height="1024">${hanamaru('', 12)}<div class="card-in"><p class="card-top">${c.top}</p><p class="card-kana" lang="ja" style="--n:${v.kana.length}">${v.kana}</p><p class="card-to">${v.to}</p><p class="card-what">${v.what}</p><p class="card-by">${v.by}</p><p class="card-foot"><span class="card-no">${v.no || ''}</span><span class="card-until">${v.until}</span></p></div><p class="card-sign"><span lang="ja">古屋まり子</span><span>${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</span></p></div>`;
+  const cardBody = (up, c, v, print) => `<div class="card">${print ? '' : `<picture><source type="image/avif" srcset="${up}assets/pictures/coast-900.avif 900w, ${up}assets/pictures/coast-1536.avif 1536w" sizes="(min-width:56rem) 38vw, 60vw">`}<img src="${up}assets/pictures/coast-1536.webp" alt="" width="1536" height="1024"${print ? '>' : ' fetchpriority="high"></picture>'}${hanamaru('', 12)}<div class="card-in"><p class="card-top">${c.top}</p><p class="card-kana" lang="ja" style="--n:${v.kana.length}">${v.kana}</p><p class="card-to">${v.to}</p><p class="card-what">${v.what}</p><p class="card-by">${v.by}</p><p class="card-foot"><span class="card-no">${v.no || ''}</span><span class="card-until">${v.until}</span></p></div><p class="card-sign"><span lang="ja">古屋まり子</span><span>${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</span></p></div>`;
   const sampleCard = L => { const c = L.gift.card, [to, kana, by] = c.sample; return { kana: kana || '日本語', to: c.to.replace('{x}', to), what: c.whats[1], by: c.by.replace('{x}', by), until: c.until.replace('{x}', dateOf(L, new Date('2030-01-31T12:00:00'))) }; };
   const card = (from, L) => cardBody(from.up, L.gift.card, sampleCard(L));
   const cardPage = () => {
@@ -173,7 +173,7 @@ ${c.formEndpoint ? `<div class="field"><label for="email">${p.email}</label><inp
 <div class="field"><label for="until">有効期限（今日から3年）</label><input type="date" id="until"></div>
 <div class="field"><label for="no">番号</label><input type="text" id="no"></div>
 <div class="btns"><button type="submit" class="btn">印刷・PDF保存</button></div></form>
-${cardBody('../', own[0].gift.card, sampleCard(own[0]))}</main></div>
+${cardBody('../', own[0].gift.card, sampleCard(own[0]), true)}</main></div>
 <script>(() => {
   const T = ${json(text)}, $ = s => document.querySelector(s), f = $('#make').elements, d = new Date(), two = n => String(n).padStart(2, '0'), day = x => x.getFullYear() + '-' + two(x.getMonth() + 1) + '-' + two(x.getDate());
   f.no.value = day(d).slice(2).replace(/-/g, '') + '-1'; d.setFullYear(d.getFullYear() + 3); f.until.value = day(d);

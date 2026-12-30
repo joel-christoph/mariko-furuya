@@ -465,7 +465,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 @container page (min-width:56rem){.head-card{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}}
 .head-card .lead{margin-top:1em}
 .card{container:card/inline-size;position:relative;isolation:isolate;aspect-ratio:1.42;overflow:hidden;background:#fff;color:#1B2A72;border:2px solid #1B2A72;width:100%;--red:#E5492A;font-family:var(--serif)}
-.card>img{position:absolute;z-index:-1;right:0;top:0;height:100%;width:62%;max-width:none;object-fit:cover;object-position:80% 50%;-webkit-mask:linear-gradient(90deg,transparent 8%,#000 52%);mask:linear-gradient(90deg,transparent 8%,#000 52%)}
+.card img{position:absolute;z-index:-1;right:0;top:0;height:100%;width:62%;max-width:none;object-fit:cover;object-position:80% 50%;-webkit-mask:linear-gradient(90deg,transparent 8%,#000 52%);mask:linear-gradient(90deg,transparent 8%,#000 52%)}
 .card>.hana{position:absolute;right:4.5cqi;top:4.5cqi;width:15cqi;height:auto;background:#fff;border-radius:50%;padding:1.4cqi}
 .card-in{padding:6cqi 5.5cqi;line-height:1.25}
 .card p{max-width:none;margin:0}
