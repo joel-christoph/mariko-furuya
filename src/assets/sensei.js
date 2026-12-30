@@ -107,10 +107,10 @@
     const g = +h.get('g'), present = h.has('g') && T.items.filter(x => x[3])[g], to = (h.get('to') || '').slice(0, 60), d = h.get('d'), full = (h.get('n') || '').slice(0, 80), who = `${full ? full + 'さん' : 'お客さま'}（${T.names[code]}）`;
     const by = /^\d{4}-\d\d-\d\d$/.test(d) ? `${new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' }).format(Date.parse(d + 'T12:00Z'))}までに必要です。` : '';
     /* A company or a waiting list: the kind of message that comes next. Mariko writes offers in the languages that she speaks. */
-    const next = h.has('c') ? 'quote' : h.get('w') === 'group' ? 'group' : '';
+    const next = h.has('c') ? 'quote' : h.get('w') === 'group' && !h.has('x') ? 'group' : '';
     if (next && T.langs[code][next]) { f.type.value = next; $(`[name=type][value=${next}]`).closest('label').classList.remove('full'); }
-    if (h.has('c')) { const n = h.get('c').slice(0, 20); f.form.value = '1'; $('#asked-who').textContent = `${who}から、会社や学校のレッスンの問い合わせです。${n ? `人数は${/^\d+$/.test(n) ? n + '名' : n}。` : ''}${by}`; }
-    if (h.has('w')) $('#asked-who').textContent = `${who}から、${h.get('w') === 'club' ? '読書会' : 'グループ'}の順番待ちの申し込みです。${h.get('w') === 'club' ? '' : '下の文章は、グループが始まるときに送ります。'}`;
+    if (h.has('c')) { const n = h.get('c').slice(0, 20); f.form.value = '1'; $('#asked-who').textContent = `${who}から、${h.has('k') ? 'バレンシアでのワークショップ' : '会社や学校のレッスン'}の問い合わせです。${n ? `人数は${/^\d+$/.test(n) ? n + '名' : n}。` : ''}${by}${h.has('k') ? `料金は${T.prices.workshopFrom}ユーロからです。下の文章はオンライン授業の見積もりなので、直してから送ってください。` : ''}`; }
+    if (h.has('w')) $('#asked-who').textContent = `${who}から、${h.get('w') === 'club' ? '読書会' : 'グループ'}の順番待ちの申し込みです。${T.names[h.get('x')] ? `習いたい言葉は${T.names[h.get('x')]}です。` : ''}${next ? '下の文章は、グループが始まるときに送ります。' : ''}`;
     if (h.has('g')) {
       f.type.value = 'pay'; if (present && h.get('g') !== '') f.what.value = T.items.indexOf(present);
       $('#asked-who').textContent = `${who}からギフト券の申し込みです。${h.get('g') !== '' && present ? `${present[1].replace('ギフト券、', '')}、${T.prices[present[0]]}ユーロ。` : ''}${to ? `受け取る方は${to}さん。` : ''}${by}`;

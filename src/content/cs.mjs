@@ -128,6 +128,7 @@ export default {
     },
     gifts: ['Jedna lekce', 'Měsíc, 4 lekce', 'Japonsko v šesti lekcích', 'Japonsko v šesti lekcích, pro dva'],
     hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
+    wait: 'Čekací listina', waitHint: 'Například: mohu v úterý a ve čtvrtek večer, od března.',
     waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
     subject: 'První lekce japonštiny', subjectCompany: 'Japonština pro firmu'
   },

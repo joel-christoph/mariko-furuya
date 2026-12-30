@@ -1,5 +1,6 @@
 /* Payment page. It works out the total and opens the chosen way to pay.
-   The end of the address can carry the choice, so Mariko can send a finished link: pay/#twoMonth or pay/#85 */
+   The end of the address carries the choice, so Mariko can send a finished link: pay/#twoMonth or pay/#85.
+   When the visitor chooses something else, the address changes with it. So a reload and a copied link keep the choice. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -46,9 +47,12 @@
     if (to) { email.href = mail(c.subject + (c.code === 'ja' ? '' : '（お支払い）'), text); email.hidden = false; }
     /* Without a clear amount, no button leads anywhere. */
     ways.forEach(a => { if (s.sum) a.removeAttribute('aria-disabled'); else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); a.tabIndex = 0; } });
-    /* The links to the other languages keep the choice: pay/#twoMonth or pay/#85 */
-    others.forEach(a => { a.hash = s.key || String(s.sum || ''); });
+    /* The links to the other languages keep the choice. */
+    others.forEach(a => { a.hash = end(s); });
   };
+  /* The choice at the end of an address: twoMonth, 85 or, before an amount is there, other */
+  const end = s => s.key || String(s.sum || 'other');
+  const follow = () => { show(); const h = `#${end(now())}`; if (location.hash !== h) try { history.replaceState(null, '', h); } catch { /* Safari allows 100 changes in 30 seconds. The next one brings the address up to date. */ } };
   const error = t => { $('#e-amount').textContent = t; f.amount.setAttribute('aria-invalid', !!t); };
   const complain = () => { error(f.amount.value.trim() ? c.badAmount : c.required); };
   const ways = [card, paypal, wa, email].filter(Boolean), others = $$('a[hreflang]');
@@ -58,16 +62,18 @@
   });
   f.amount.addEventListener('blur', () => { if (f.amount.value.trim() && !now().sum) complain(); });
   form.addEventListener('submit', e => e.preventDefault());
-  form.addEventListener('input', show);
-  form.addEventListener('change', show);
+  form.addEventListener('input', follow);
+  form.addEventListener('change', follow);
 
   const fromAddress = () => {
     const h = decodeURIComponent(location.hash.slice(1)), i = c.items.findIndex(x => h && (x[1] === h || x[2] === h));
     if (i > -1) { f.what.value = i; if (c.items[i][2]) f.people.value = c.items[i][2] === h ? '1' : '0'; }
+    else if (h === 'other') f.what.value = c.items.length - 1;
     else if (number(h)) { f.what.value = c.items.length - 1; const n = number(h); f.amount.value = Number.isInteger(n) ? n : n.toFixed(2).replace('.', c.comma ? ',' : '.'); }
     show();
   };
-  addEventListener('hashchange', fromAddress);
+  /* A link inside the page, such as the one to the main text, takes the place of the choice in the address. The choice goes back in. */
+  addEventListener('hashchange', () => { fromAddress(); follow(); });
   fromAddress();
 
   /* Stop the plan, or withdraw. The message goes from the student's own WhatsApp or email, so both sides keep a copy with the date. */

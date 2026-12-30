@@ -128,6 +128,7 @@ export default {
     },
     gifts: ['O lecție', 'O lună, 4 lecții', 'Japonia în șase lecții', 'Japonia în șase lecții, pentru doi'],
     hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
+    wait: 'Listă de așteptare', waitHint: 'De exemplu: pot marțea și joia seara, din martie.',
     waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
     subject: 'Prima lecție de japoneză', subjectCompany: 'Japoneză pentru o companie'
   },

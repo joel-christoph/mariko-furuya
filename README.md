@@ -81,7 +81,7 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 ## Take payments
 
-Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros.
+Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it.
 
 Without an account, the page asks Mariko for the bank details by WhatsApp or email. She sends them herself, so no account number is on the site. The other ways appear as soon as they are set:
 
@@ -135,6 +135,8 @@ The form asks for what the request needs. The end of the address chooses it, and
 | Gift | `contact/?goal=9&gift=1` | Gift, for whom, from whom, day |
 | Waiting list | `contact/?wait=group` or `contact/?wait=club` | Level, number of people |
 | Another language | `contact/?goal=10`, with a choice `contact/?goal=10&language=fr` | Times, language, level from A1 to B2, number of people |
+
+A waiting list or a workshop appears at the top of the form, with its price. In the message it is a line of its own, in the visitor's language and in Japanese: `Waiting list: Group of 3 to 6` and `順番待ち：グループ`. The note belongs to the visitor alone. So a deleted or changed note takes nothing away from the request.
 
 The three steps next to the form change with the request. Their texts are in `src/content` under `contact.next`.
 

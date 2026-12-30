@@ -128,6 +128,7 @@ export default {
     },
     gifts: ['En lektion', 'En månad, 4 lektioner', 'Japan på sex lektioner', 'Japan på sex lektioner, för två'],
     hello: 'Hej Mariko! Jag vill lära mig japanska.',
+    wait: 'Väntelista', waitHint: 'Till exempel: jag kan på tisdags- och torsdagskvällar, från mars.',
     waits: { group: 'Jag vill stå på väntelistan till en grupp.', club: 'Jag vill stå på väntelistan till läsecirkeln.' },
     subject: 'Första lektionen i japanska', subjectCompany: 'Japanska för ett företag'
   },

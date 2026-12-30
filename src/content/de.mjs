@@ -264,6 +264,7 @@ export default {
       wait: [['Sie schreiben mir', 'Sagen Sie mir, welches Niveau Sie haben und wann Sie Zeit haben.'], ['Die Gruppe kommt zusammen', 'Sobald genug Personen auf Ihrem Niveau da sind, schreibe ich Ihnen Tag und Uhrzeit.'], ['Sie entscheiden', 'Dann sagen Sie zu oder ab. Die Warteliste kostet nichts.']]
     },
     hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
+    wait: 'Warteliste', waitHint: 'Zum Beispiel: Ich habe dienstags und donnerstags abends Zeit, ab März.',
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'
   },

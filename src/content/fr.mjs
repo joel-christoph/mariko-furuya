@@ -267,6 +267,7 @@ export default {
       wait: [['Vous m’écrivez', 'Dites-moi votre niveau et les horaires qui vous arrangent.'], ['Le groupe se forme', 'Dès qu’il y a assez de personnes de votre niveau, je vous écris le jour et l’heure.'], ['Vous décidez', 'Vous dites alors oui ou non. La liste d’attente est gratuite.']]
     },
     hello: 'Bonjour Mariko, je voudrais apprendre le japonais.',
+    wait: 'Liste d’attente', waitHint: 'Par exemple : je suis libre le mardi et le jeudi soir, à partir de mars.',
     waits: { group: 'Je voudrais m’inscrire sur la liste d’attente pour un groupe.', club: 'Je voudrais m’inscrire sur la liste d’attente du club de lecture.' },
     subject: 'Premier cours de japonais', subjectCompany: 'Japonais en entreprise'
   },

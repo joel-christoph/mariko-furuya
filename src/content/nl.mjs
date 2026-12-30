@@ -264,6 +264,7 @@ export default {
       wait: [['Je schrijft me', 'Vertel me welk niveau je hebt en welke tijden je goed uitkomen.'], ['De groep komt bij elkaar', 'Zodra er genoeg mensen van jouw niveau zijn, schrijf ik je de dag en de tijd.'], ['Jij beslist', 'Dan zeg je ja of nee. De wachtlijst kost niets.']]
     },
     hello: 'Hallo Mariko, ik wil graag Japans leren.',
+    wait: 'Wachtlijst', waitHint: 'Bijvoorbeeld: ik kan op dinsdag- en donderdagavond, vanaf maart.',
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
   },

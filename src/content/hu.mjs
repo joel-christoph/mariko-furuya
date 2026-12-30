@@ -128,6 +128,7 @@ export default {
     },
     gifts: ['Egy óra', 'Egy hónap, 4 óra', 'Japán hat órában', 'Japán hat órában, két főnek'],
     hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
+    wait: 'Várólista', waitHint: 'Például: kedden és csütörtökön este érek rá, márciustól.',
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
     subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek'
   },
