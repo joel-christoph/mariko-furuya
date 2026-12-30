@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem' },
   ui: {
     skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
-    place: 'Online és személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
+    place: 'Online a világ bármely pontjáról, személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
     nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
     cta: 'Ingyenes első óra', ctaLong: 'Ingyenes óra velem, {firstLessonMinutes} perc', tryMini: 'Minilecke önállóan, 5 perc',
     sheetGrip: 'Húzd el a piros lapot', sheetName: 'Piros lap', sheetOn: 'A megoldások le vannak takarva', sheetOff: 'A megoldások láthatók', sheetCover: 'Takard le a pirosat', sheetUncover: 'Vedd le a lapot',

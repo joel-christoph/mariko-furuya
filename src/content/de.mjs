@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', kana: 'hiragana-katakana-tabelle' },
   ui: {
     skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', more: 'Weitere Seiten', source: 'Quelle',
-    place: 'Online und vor Ort in Spanien',
+    place: 'Online weltweit, vor Ort in Spanien',
     size: 'Schriftgröße', smaller: 'Kleinere Schrift', larger: 'Größere Schrift', dark: 'Dunkler Modus', light: 'Heller Modus',
     nav: { lessons: 'Unterricht und Preise', mini: 'Minilektion', about: 'Über mich', companies: 'Unternehmen' },
     cta: 'Kostenlose Probestunde', ctaLong: 'Kostenlose Probestunde mit mir, {firstLessonMinutes} Minuten', tryMini: 'Minilektion allein, 5 Minuten', prices: 'Kinder, Gruppen und Unternehmen',
@@ -69,6 +69,7 @@ export default {
     items: [
       ['Kann ich anfangen, ohne Japanisch zu lesen?', 'Ja. Wir beginnen mit einer einfachen Vorstellung. Die ersten Zeichen kommen mit den Wörtern, die Sie schon benutzen.'],
       ['In welcher Sprache erklären Sie?', 'Wir üben auf Japanisch. Erklären kann ich auf Deutsch, Englisch, Französisch, Spanisch oder Niederländisch.'],
+      ['Kann ich aus einem anderen Land teilnehmen?', 'Ja, aus jedem Land. Das Formular zeigt mir Ihre Zeiten in spanischer Zeit. Der Preis ist überall gleich.'],
       ['Und wenn der Monat fünf Wochen hat?', 'Der Plan enthält vier Termine. In der fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu.'],
       ['Was brauche ich für den Online-Unterricht?', 'Einen Computer oder ein Tablet mit Kamera, eine Internetverbindung und ein Heft.'],
       ['Gibt es eine Altersgrenze?', 'Nein. Meine Schülerinnen und Schüler waren zwischen 12 und 93 Jahre alt.'],
@@ -85,7 +86,7 @@ export default {
     title: 'Japanischunterricht online: Preise und Formate | Mariko Furuya',
     desc: 'Preise für meinen Japanischunterricht, ab {perLesson} pro Termin. Für eine oder zwei Personen, für Reise, JLPT, Kinder und Unternehmen. Kostenlose Probestunde.',
     h1: 'Unterricht und Preise',
-    lead: 'Der Unterricht findet online statt, auf Anfrage auch vor Ort in Spanien.',
+    lead: 'Der Unterricht findet online statt, egal in welchem Land Sie leben. Auf Anfrage komme ich in Spanien auch vor Ort.',
     paths: {
       h2: 'Was Sie erreichen können',
       items: [

@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-aula', kana: 'tabela-hiragana-katakana', contact: 'contacto', privacy: 'privacidade' },
   ui: {
     skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
-    place: 'Online e presencial em Espanha', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
+    place: 'Online em todo o mundo, presencial em Espanha', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
     nav: { 'home#prices': 'Preços', mini: 'Miniaula', 'home#me': 'Sobre mim', kana: 'Hiragana' },
     cta: 'Primeira aula grátis', ctaLong: 'Aula grátis comigo, {firstLessonMinutes} minutos', tryMini: 'Miniaula ao seu ritmo, 5 minutos',
     sheetGrip: 'Deslize a folha vermelha', sheetName: 'Folha vermelha', sheetOn: 'As soluções estão tapadas', sheetOff: 'As soluções estão visíveis', sheetCover: 'Tapar o vermelho', sheetUncover: 'Retirar a folha',

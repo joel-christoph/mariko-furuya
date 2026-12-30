@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'minitime', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'personvern' },
   ui: {
     skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', more: 'Flere sider', source: 'Kilde',
-    place: 'På nett og på stedet i Spania', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
+    place: 'På nett i hele verden, på stedet i Spania', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
     nav: { 'home#prices': 'Priser', mini: 'Minitime', 'home#me': 'Om meg', kana: 'Hiragana' },
     cta: 'Gratis første time', ctaLong: 'Gratis time med meg, {firstLessonMinutes} minutter', tryMini: 'Minitime på egen hånd, 5 minutter',
     sheetGrip: 'Dra i den røde folien', sheetName: 'Rød folie', sheetOn: 'Løsningene er dekket', sheetOff: 'Løsningene vises', sheetCover: 'Dekk det røde', sheetUncover: 'Ta bort folien',

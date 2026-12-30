@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lekcja', kana: 'tabela-hiragana-katakana', contact: 'kontakt', privacy: 'prywatnosc' },
   ui: {
     skip: 'Przejdź do treści', menu: 'Menu', language: 'Język', newTab: 'otwiera się w nowej karcie', more: 'Więcej stron', source: 'Źródło',
-    place: 'Online i na miejscu w Hiszpanii', size: 'Wielkość tekstu', smaller: 'Mniejszy tekst', larger: 'Większy tekst', dark: 'Tryb ciemny', light: 'Tryb jasny',
+    place: 'Online na całym świecie, na miejscu w Hiszpanii', size: 'Wielkość tekstu', smaller: 'Mniejszy tekst', larger: 'Większy tekst', dark: 'Tryb ciemny', light: 'Tryb jasny',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekcja', 'home#me': 'O mnie', kana: 'Hiragana' },
     cta: 'Pierwsza lekcja gratis', ctaLong: 'Darmowa lekcja ze mną, {firstLessonMinutes} minut', tryMini: 'Samodzielna minilekcja, 5 minut',
     sheetGrip: 'Przesuń czerwoną folię', sheetName: 'Czerwona folia', sheetOn: 'Rozwiązania są zakryte', sheetOff: 'Rozwiązania są widoczne', sheetCover: 'Zakryj czerwone', sheetUncover: 'Zdejmij folię',

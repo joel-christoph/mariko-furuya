@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-mathima', kana: 'pinakas-hiragana-katakana', contact: 'epikoinonia', privacy: 'aporrito' },
   ui: {
     skip: 'Μετάβαση στο περιεχόμενο', menu: 'Μενού', language: 'Γλώσσα', newTab: 'ανοίγει σε νέα καρτέλα', more: 'Περισσότερες σελίδες', source: 'Πηγή',
-    place: 'Online και διά ζώσης στην Ισπανία', size: 'Μέγεθος γραμμάτων', smaller: 'Μικρότερα γράμματα', larger: 'Μεγαλύτερα γράμματα', dark: 'Σκούρα λειτουργία', light: 'Φωτεινή λειτουργία',
+    place: 'Online σε όλο τον κόσμο, διά ζώσης στην Ισπανία', size: 'Μέγεθος γραμμάτων', smaller: 'Μικρότερα γράμματα', larger: 'Μεγαλύτερα γράμματα', dark: 'Σκούρα λειτουργία', light: 'Φωτεινή λειτουργία',
     nav: { 'home#prices': 'Τιμές', mini: 'Μίνι μάθημα', 'home#me': 'Για μένα', kana: 'Hiragana' },
     cta: 'Δωρεάν πρώτο μάθημα', ctaLong: 'Δωρεάν μάθημα μαζί μου, {firstLessonMinutes} λεπτά', tryMini: 'Μίνι μάθημα χωρίς δασκάλα, 5 λεπτά',
     sheetGrip: 'Σύρετε το κόκκινο φύλλο', sheetName: 'Κόκκινο φύλλο', sheetOn: 'Οι λύσεις είναι καλυμμένες', sheetOff: 'Οι λύσεις φαίνονται', sheetCover: 'Καλύψτε το κόκκινο', sheetUncover: 'Αφαιρέστε το φύλλο',

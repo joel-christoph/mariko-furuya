@@ -4,7 +4,7 @@ export default {
   slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana' },
   ui: {
     skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', more: 'Més pàgines', source: 'Font',
-    place: 'En línia i en persona a Espanya',
+    place: 'En línia a tot el món, en persona a Espanya',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
     cta: 'Primera classe gratuïta', ctaLong: 'Classe gratuïta amb mi, {firstLessonMinutes} minuts', tryMini: 'Miniclasse pel teu compte, 5 minuts', prices: 'Infants, grups i empreses',
@@ -70,6 +70,7 @@ export default {
     items: [
       ['Puc començar sense saber llegir japonès?', 'Sí. Comencem amb una presentació senzilla. Els primers signes arriben amb les paraules que ja fas servir.'],
       ['En quin idioma són les explicacions?', 'Practiquem en japonès. Les explicacions poden ser en castellà, anglès, francès, alemany o neerlandès.'],
+      ['Puc fer classe des d’un altre país?', 'Sí, des de qualsevol país. El formulari em mostra les teues hores en l’hora d’Espanya. El preu és el mateix a tot arreu.'],
       ['I si el mes té cinc setmanes?', 'El pla inclou quatre classes. La cinquena setmana descanses o afegeixes una classe per {perLesson}.'],
       ['Què cal per a una classe en línia?', 'Un ordinador o una tauleta amb càmera, connexió a internet i una llibreta.'],
       ['Hi ha una edat màxima?', 'No. Els meus alumnes han tingut entre 12 i 93 anys.'],
@@ -86,7 +87,7 @@ export default {
     title: 'Classes de japonès en línia: preus i formats | Mariko Furuya',
     desc: 'Preus de les classes de japonès, des de {perLesson} per classe. Per a una o dues persones, viatge al Japó, Noken, infants i empreses. Primera classe gratuïta.',
     h1: 'Classes i preus',
-    lead: 'Les classes són en línia. També en puc fer en persona a Espanya, si m’ho demanes.',
+    lead: 'Les classes són en línia, des de qualsevol país. També en puc fer en persona a Espanya, si m’ho demanes.',
     paths: {
       h2: 'Què pots aconseguir',
       items: [

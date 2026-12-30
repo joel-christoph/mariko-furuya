@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-urok', kana: 'tablytsia-hiragana-katakana', contact: 'kontakt', privacy: 'pryvatnist' },
   ui: {
     skip: 'Перейти до вмісту', menu: 'Меню', language: 'Мова', newTab: 'відкривається в новій вкладці', more: 'Інші сторінки', source: 'Джерело',
-    place: 'Онлайн і особисто в Іспанії', size: 'Розмір тексту', smaller: 'Менший текст', larger: 'Більший текст', dark: 'Темний режим', light: 'Світлий режим',
+    place: 'Онлайн у всьому світі, особисто в Іспанії', size: 'Розмір тексту', smaller: 'Менший текст', larger: 'Більший текст', dark: 'Темний режим', light: 'Світлий режим',
     nav: { 'home#prices': 'Ціни', mini: 'Мініурок', 'home#me': 'Про мене', kana: 'Хірагана' },
     cta: 'Перший урок безкоштовно', ctaLong: 'Безкоштовний урок зі мною, {firstLessonMinutes} хвилин', tryMini: 'Мініурок самостійно, 5 хвилин',
     sheetGrip: 'Посуньте червону плівку', sheetName: 'Червона плівка', sheetOn: 'Розв’язки закрито', sheetOff: 'Розв’язки видно', sheetCover: 'Закрити червоне', sheetUncover: 'Прибрати плівку',

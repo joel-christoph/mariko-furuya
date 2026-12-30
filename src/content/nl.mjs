@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-tabel' },
   ui: {
     skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', more: 'Meer pagina’s', source: 'Bron',
-    place: 'Online en ter plaatse in Spanje',
+    place: 'Online wereldwijd, ter plaatse in Spanje',
     size: 'Lettergrootte', smaller: 'Kleinere letters', larger: 'Grotere letters', dark: 'Donkere modus', light: 'Lichte modus',
     nav: { lessons: 'Lessen en prijzen', mini: 'Minilesje', about: 'Over mij', companies: 'Bedrijven' },
     cta: 'Gratis proefles', ctaLong: 'Gratis proefles met mij, {firstLessonMinutes} minuten', tryMini: 'Minilesje in je eentje, 5 minuten', prices: 'Kinderen, groepen en bedrijven',
@@ -69,6 +69,7 @@ export default {
     items: [
       ['Kan ik beginnen als ik geen Japans kan lezen?', 'Ja. We beginnen met jezelf voorstellen. De eerste tekens komen met de woorden die je al gebruikt.'],
       ['In welke taal leg je uit?', 'We oefenen in het Japans. Uitleg geef ik in het Nederlands, Engels, Duits, Frans of Spaans.'],
+      ['Kan ik vanuit een ander land les volgen?', 'Ja, vanuit elk land. Het formulier toont mij jouw uren in Spaanse tijd. De prijs is overal gelijk.'],
       ['En als de maand vijf weken heeft?', 'Het plan bevat vier lessen. In de vijfde week neem je pauze of een extra les voor {perLesson}.'],
       ['Wat heb ik nodig voor een online les?', 'Een computer of tablet met camera, een internetverbinding en een schrift.'],
       ['Is er een leeftijdsgrens?', 'Nee. Mijn leerlingen waren tussen de 12 en 93 jaar oud.'],
@@ -85,7 +86,7 @@ export default {
     title: 'Japanse les online: prijzen en lesvormen | Mariko Furuya',
     desc: 'Prijzen van mijn Japanse lessen, vanaf {perLesson} per les. Voor één of twee personen, op reis, JLPT, kinderen en bedrijven. Gratis proefles.',
     h1: 'Lessen en prijzen',
-    lead: 'De lessen zijn online. Op verzoek geef ik ook ter plaatse les in Spanje.',
+    lead: 'De lessen zijn online, waar je ook woont. Op verzoek geef ik ook ter plaatse les in Spanje.',
     paths: {
       h2: 'Wat je kunt bereiken',
       items: [

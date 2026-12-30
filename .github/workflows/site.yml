@@ -27,9 +27,14 @@ jobs:
           python-version: '3.13'
       - run: pip install fonttools brotli
       - run: node build.mjs
+      # The marks of the pages that are online now, to find out which pages change
+      - run: curl -fsS --max-time 20 "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).siteUrl")pages.json" -o before.json || echo '{}' > before.json
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
       - id: deploy
         uses: actions/deploy-pages@v5
+      - name: Tell search engines which pages have changed
+        continue-on-error: true
+        run: sleep 20 && node notify.mjs

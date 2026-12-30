@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'integritet' },
   ui: {
     skip: 'Hoppa till innehållet', menu: 'Meny', language: 'Språk', newTab: 'öppnas i en ny flik', more: 'Fler sidor', source: 'Källa',
-    place: 'Online och på plats i Spanien', size: 'Textstorlek', smaller: 'Mindre text', larger: 'Större text', dark: 'Mörkt läge', light: 'Ljust läge',
+    place: 'Online i hela världen, på plats i Spanien', size: 'Textstorlek', smaller: 'Mindre text', larger: 'Större text', dark: 'Mörkt läge', light: 'Ljust läge',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
     cta: 'Gratis första lektion', ctaLong: 'Gratis lektion med mig, {firstLessonMinutes} minuter', tryMini: 'Minilektion på egen hand, 5 minuter',
     sheetGrip: 'Dra i den röda plasten', sheetName: 'Röd plast', sheetOn: 'Lösningarna är täckta', sheetOff: 'Lösningarna syns', sheetCover: 'Täck det röda', sheetUncover: 'Ta bort plasten',

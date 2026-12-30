@@ -1,5 +1,5 @@
 // Builds the whole site into ./docs. Run: node build.mjs   (needs Node 20+, Python 3 with fonttools and brotli for the fonts)
-import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
+import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto'; import { execFileSync } from 'child_process';
 import { make } from './src/templates.mjs'; import { hanamaru } from './src/art.mjs';
 
 const S = JSON.parse(fs.readFileSync('settings.json', 'utf8'));
@@ -24,12 +24,13 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
 
-const all = { ja: '', rest: '' }, list = [];
+const all = { ja: '', rest: '' }, list = [], marks = {};
 for (const L of langs) for (const key of Object.keys(L.slugs)) {
   const slug = L.slugs[key], from = { up: slug ? '../../' : '../' };
   const html = fixFr(L, doc(L, key, from, pages[key](from, L), L[key]));
   write(`${L.code}/${slug ? slug + '/' : ''}index.html`, html);
   list.push([L, key]);
+  if (S.searchLanguages.includes(L.code)) marks[abs(L, key)] = createHash('sha1').update(html).digest('hex').slice(0, 10);
   const text = html.replace(/<script(?! type="application\/json")[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, ' ');
   L.code === 'ja' ? all.ja += text : all.rest += text;
 }
@@ -56,6 +57,8 @@ write('404.html', doc(L0, 'missing', { up: base }, pages.missing({ up: base }, L
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.filter(([L]) => S.searchLanguages.includes(L.code)).map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n${S.public ? `Sitemap: ${site}sitemap.xml\n` : ''}`);
 write('.nojekyll', '');
+// For notify.mjs: the key that proves the ownership, and one mark per page that changes with its text
+if (S.public && S.indexNowKey) { write(`${S.indexNowKey}.txt`, S.indexNowKey); write('pages.json', JSON.stringify(marks)); }
 
 // Files
 let css = fs.readFileSync('src/assets/site.css', 'utf8');

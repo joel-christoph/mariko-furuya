@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', lessons: 'lessons', trip: 'japanese-for-travel', exam: 'jlpt', companies: 'companies', mini: 'mini-lesson', test: 'level-test', about: 'about', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-chart' },
   ui: {
     skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', more: 'More pages', source: 'Source',
-    place: 'Online and in person in Spain',
+    place: 'Online worldwide, in person in Spain',
     size: 'Text size', smaller: 'Smaller text', larger: 'Larger text', dark: 'Dark mode', light: 'Light mode',
     nav: { lessons: 'Lessons and prices', mini: 'Mini lesson', about: 'About me', companies: 'Companies' },
     cta: 'Free first lesson', ctaLong: 'Free lesson with me, {firstLessonMinutes} minutes', tryMini: 'Mini lesson on your own, 5 minutes', prices: 'Children, groups and companies',
@@ -69,6 +69,7 @@ export default {
     items: [
       ['Can I start if I cannot read Japanese?', 'Yes. We begin with a simple introduction. The first characters come with the words you are already using.'],
       ['Which language do you explain in?', 'We practise in Japanese. I can explain in English, Spanish, French, German or Dutch.'],
+      ['Can I take lessons from another country?', 'Yes, from any country. The form shows me your hours in Spanish time. The price is the same everywhere.'],
       ['What if the month has five weeks?', 'The plan includes four lessons. In the fifth week you rest or add a lesson for {perLesson}.'],
       ['What do I need for an online lesson?', 'A computer or tablet with a camera, an internet connection and a notebook.'],
       ['Is there an age limit?', 'No. My students have been between 12 and 93 years old.'],
@@ -85,7 +86,7 @@ export default {
     title: 'Online Japanese lessons: prices and formats | Mariko Furuya',
     desc: 'Prices of my Japanese lessons, from {perLesson} per lesson. For one or two people, travel, the JLPT, children and companies. Free first lesson.',
     h1: 'Lessons and prices',
-    lead: 'Lessons are online. I can also teach in person in Spain if you ask me.',
+    lead: 'Lessons are online, wherever you live. I can also teach in person in Spain if you ask me.',
     paths: {
       h2: 'What you can achieve',
       items: [

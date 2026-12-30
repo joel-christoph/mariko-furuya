@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi' },
   ui: {
     skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
-    place: 'Online i osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
+    place: 'Online po celém světě, osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
     cta: 'První lekce zdarma', ctaLong: 'Lekce zdarma se mnou, {firstLessonMinutes} minut', tryMini: 'Samostatná minilekce, 5 minut',
     sheetGrip: 'Posuňte červenou fólii', sheetName: 'Červená fólie', sheetOn: 'Řešení jsou zakrytá', sheetOff: 'Řešení jsou vidět', sheetCover: 'Zakrýt červenou', sheetUncover: 'Odebrat fólii',

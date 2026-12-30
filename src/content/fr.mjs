@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite', kana: 'tableau-hiragana-katakana' },
   ui: {
     skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', more: 'Autres pages', source: 'Source',
-    place: 'En ligne et sur place en Espagne',
+    place: 'En ligne partout dans le monde, sur place en Espagne',
     size: 'Taille du texte', smaller: 'Texte plus petit', larger: 'Texte plus grand', dark: 'Mode sombre', light: 'Mode clair',
     nav: { lessons: 'Cours et tarifs', mini: 'Mini-leçon', about: 'Qui je suis', companies: 'Entreprises' },
     cta: 'Premier cours offert', ctaLong: 'Cours offert avec moi, {firstLessonMinutes} minutes', tryMini: 'Mini-leçon en autonomie, 5 minutes', prices: 'Enfants, groupes et entreprises',
@@ -69,6 +69,7 @@ export default {
     items: [
       ['Puis-je commencer sans savoir lire le japonais ?', 'Oui. Nous commençons par une présentation simple. Les premiers signes arrivent avec les mots que vous utilisez déjà.'],
       ['Dans quelle langue expliquez-vous ?', 'Nous pratiquons en japonais. Je peux expliquer en français, anglais, espagnol, allemand ou néerlandais.'],
+      ['Puis-je suivre les cours depuis un autre pays ?', 'Oui, depuis n’importe quel pays. Le formulaire me montre vos heures à l’heure espagnole. Le tarif est le même partout.'],
       ['Et si le mois compte cinq semaines ?', 'La formule comprend quatre cours. La cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}.'],
       ['Que faut-il pour un cours en ligne ?', 'Un ordinateur ou une tablette avec caméra, une connexion internet et un cahier.'],
       ['Y a-t-il un âge limite ?', 'Non. Mes élèves ont eu entre 12 et 93 ans.'],
@@ -85,7 +86,7 @@ export default {
     title: 'Cours de japonais en ligne : tarifs et formats | Mariko Furuya',
     desc: 'Tarifs de mes cours de japonais, dès {perLesson} par cours. Seul ou à deux, voyage, JLPT, enfants et entreprises. Premier cours offert.',
     h1: 'Cours et tarifs',
-    lead: 'Les cours ont lieu en ligne. Je peux aussi enseigner sur place en Espagne, sur demande.',
+    lead: 'Les cours ont lieu en ligne, quel que soit votre pays. Je peux aussi enseigner sur place en Espagne, sur demande.',
     paths: {
       h2: 'Ce que vous pouvez réussir',
       items: [

@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabel', contact: 'kontakt', privacy: 'privatliv' },
   ui: {
     skip: 'Gå til indholdet', menu: 'Menu', language: 'Sprog', newTab: 'åbner i en ny fane', more: 'Flere sider', source: 'Kilde',
-    place: 'Online og ved fremmøde i Spanien', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
+    place: 'Online i hele verden, ved fremmøde i Spanien', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
     cta: 'Gratis første lektion', ctaLong: 'Gratis lektion med mig, {firstLessonMinutes} minutter', tryMini: 'Minilektion på egen hånd, 5 minutter',
     sheetGrip: 'Træk i den røde folie', sheetName: 'Rød folie', sheetOn: 'Løsningerne er dækket', sheetOff: 'Løsningerne kan ses', sheetCover: 'Dæk det røde', sheetUncover: 'Fjern folien',

@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'minitunti', kana: 'hiragana-katakana-taulukko', contact: 'yhteys', privacy: 'tietosuoja' },
   ui: {
     skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
-    place: 'Verkossa ja paikan päällä Espanjassa', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
+    place: 'Verkossa kaikkialla maailmassa, paikan päällä Espanjassa', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
     nav: { 'home#prices': 'Hinnat', mini: 'Minitunti', 'home#me': 'Minusta', kana: 'Hiragana' },
     cta: 'Ilmainen ensitunti', ctaLong: 'Ilmainen tunti kanssani, {firstLessonMinutes} minuuttia', tryMini: 'Minitunti itsenäisesti, 5 minuuttia',
     sheetGrip: 'Siirrä punaista kalvoa', sheetName: 'Punainen kalvo', sheetOn: 'Ratkaisut on peitetty', sheetOff: 'Ratkaisut näkyvät', sheetCover: 'Peitä punainen', sheetUncover: 'Poista kalvo',

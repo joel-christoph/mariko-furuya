@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate' },
   ui: {
     skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
-    place: 'Online și față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
+    place: 'Online în toată lumea, față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
     nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
     cta: 'Prima lecție gratuită', ctaLong: 'Lecție gratuită cu mine, {firstLessonMinutes} de minute', tryMini: 'Mini-lecție pe cont propriu, 5 minute',
     sheetGrip: 'Glisează folia roșie', sheetName: 'Folie roșie', sheetOn: 'Soluțiile sunt acoperite', sheetOff: 'Soluțiile sunt vizibile', sheetCover: 'Acoperă roșul', sheetUncover: 'Ia folia',

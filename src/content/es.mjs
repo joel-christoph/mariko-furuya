@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', lessons: 'clases', trip: 'japones-para-viajar', exam: 'examen-noken-jlpt', companies: 'empresas', mini: 'miniclase', test: 'prueba-de-nivel', about: 'sobre-mariko', contact: 'contacto', privacy: 'privacidad', local: 'clases-de-japones-valencia', kana: 'tabla-hiragana-katakana' },
   ui: {
     skip: 'Ir al contenido', menu: 'Menú', language: 'Idioma', newTab: 'se abre en otra pestaña', more: 'Más páginas', source: 'Fuente',
-    place: 'Online y en persona en España',
+    place: 'Online en todo el mundo, en persona en España',
     size: 'Tamaño de la letra', smaller: 'Letra más pequeña', larger: 'Letra más grande', dark: 'Modo oscuro', light: 'Modo claro',
     nav: { lessons: 'Clases y precios', mini: 'Miniclase', about: 'Sobre mí', companies: 'Empresas' },
     cta: 'Primera clase gratis', ctaLong: 'Clase gratis conmigo, {firstLessonMinutes} minutos', tryMini: 'Miniclase por libre, 5 minutos', prices: 'Niños, grupos y empresas',
@@ -69,6 +69,7 @@ export default {
     items: [
       ['¿Puedo empezar sin saber leer japonés?', 'Sí. Empezamos con una presentación sencilla. Los primeros signos llegan con las palabras que vas usando.'],
       ['¿En qué idioma explicas?', 'Practicamos en japonés. Las explicaciones pueden ser en español, inglés, francés, alemán o neerlandés.'],
+      ['¿Puedo dar clase desde otro país?', 'Sí, desde cualquier país. El formulario me muestra tus horas en la hora de España. El precio es el mismo en todas partes.'],
       ['¿Y si el mes tiene cinco semanas?', 'El plan incluye cuatro clases. La quinta semana descansas o añades una clase por {perLesson}.'],
       ['¿Qué necesito para una clase online?', 'Un ordenador o una tableta con cámara, conexión a internet y un cuaderno.'],
       ['¿Hay una edad máxima?', 'No. Mis alumnos han tenido entre 12 y 93 años.'],
@@ -85,7 +86,7 @@ export default {
     title: 'Clases de japonés online: precios y formatos | Mariko Furuya',
     desc: 'Precios de mis clases de japonés, desde {perLesson} por clase. Para una persona o para dos, viaje a Japón, Noken, niños y empresas. Primera clase gratis.',
     h1: 'Clases y precios',
-    lead: 'Las clases son online. También puedo dar clase en persona en España, si me lo pides.',
+    lead: 'Las clases son online, desde cualquier país. También puedo dar clase en persona en España, si me lo pides.',
     paths: {
       h2: 'Qué puedes conseguir',
       items: [

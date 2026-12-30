@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-urok', kana: 'tablitsa-hiragana-katakana', contact: 'kontakt', privacy: 'konfidentsialnost' },
   ui: {
     skip: 'Перейти к содержанию', menu: 'Меню', language: 'Язык', newTab: 'откроется в новой вкладке', more: 'Другие страницы', source: 'Источник',
-    place: 'Онлайн и очно в Испании', size: 'Размер текста', smaller: 'Текст меньше', larger: 'Текст больше', dark: 'Тёмный режим', light: 'Светлый режим',
+    place: 'Онлайн по всему миру, очно в Испании', size: 'Размер текста', smaller: 'Текст меньше', larger: 'Текст больше', dark: 'Тёмный режим', light: 'Светлый режим',
     nav: { 'home#prices': 'Цены', mini: 'Мини-урок', 'home#me': 'Обо мне', kana: 'Хирагана' },
     cta: 'Первый урок бесплатно', ctaLong: 'Бесплатный урок со мной, {firstLessonMinutes} минут', tryMini: 'Мини-урок самостоятельно, 5 минут',
     sheetGrip: 'Сдвиньте красную плёнку', sheetName: 'Красная плёнка', sheetOn: 'Ответы закрыты', sheetOff: 'Ответы видны', sheetCover: 'Закрыть красное', sheetUncover: 'Убрать плёнку',

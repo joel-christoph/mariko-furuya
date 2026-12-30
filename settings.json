@@ -1,7 +1,8 @@
 {
-  "public": false,
+  "public": true,
   "searchLanguages": ["es", "ca", "en", "de", "fr", "nl", "ja"],
   "siteUrl": "https://joelchristoph.org/mariko-furuya/",
+  "indexNowKey": "b66974d188c67da94a81ec86546bf961",
   "contact": {
     "email": "bWFyaWtvLmZ1cnV5YUBnbWFpbC5jb20=",
     "whatsapp": "",

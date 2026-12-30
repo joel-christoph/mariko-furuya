@@ -256,7 +256,7 @@ ${end(from, L, 'about')}</main>${footer(from, L, 'about')}`;
       /* Spanish law asks for name, tax number, address and email. The script turns the encoded address into a link. */
       const wa = S.contact.whatsapp.replace(/\D/g, '');
       const mail = S.contact.email ? `<dt>${L.contact.email}</dt><dd><a data-mail="${S.contact.email}"${wa ? ` href="https://wa.me/${wa}">WhatsApp` : '>'}</a></dd>` : '';
-      const legal = S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>${mail}` : '';
+      const legal = (S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>` : '') + mail;
       return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}${i === 1 && S.contact.formEndpoint ? ' ' + p.service : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
     },
     local(from, L) {
@@ -287,7 +287,7 @@ ${end(from, L, 'kana')}</main>${footer(from, L, 'kana')}`;
   const ld = (L, key) => {
     const P = S.prices, offer = (name, price) => ({ '@type': 'Offer', name: plain(name), price, priceCurrency: 'EUR' });
     if (key === 'home' || key === 'about') return { '@context': 'https://schema.org', ...person, workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'ES' } } };
-    const service = (name, description, offers) => ({ '@context': 'https://schema.org', '@type': 'Service', name: plain(name), description: plain(fill(L, description)), serviceType: 'Japanese lessons', areaServed: 'Europe', provider: person, offers });
+    const service = (name, description, offers) => ({ '@context': 'https://schema.org', '@type': 'Service', name: plain(name), description: plain(fill(L, description)), serviceType: 'Japanese lessons', areaServed: { '@type': 'Place', name: 'Worldwide' }, availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(L, 'contact') }, provider: person, offers });
     const r = L.prices.rows;
     if (key === 'lessons') return service(L.lessons.h1, L.lessons.lead, [offer(r[0][0], P.oneMonth), offer(r[1][0], P.one), offer(r[2][0], P.oneTrip)]);
     if (key === 'trip') return service(L.trip.h1, L.trip.lead, [offer(L.trip.h1, P.oneTrip)]);

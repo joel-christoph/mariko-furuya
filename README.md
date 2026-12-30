@@ -19,6 +19,7 @@ This repository is public. Anyone can read what is written here.
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
 | `searchLanguages` | Languages that search engines may list. Add a code such as `"it"` after a speaker has read the texts. |
 | `siteUrl` | Web address of the site. Change it when there is a domain. |
+| `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
 | `contact.whatsapp` | Number of the WhatsApp buttons, with the country code. Empty: no WhatsApp buttons. |
 | `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
 | `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
@@ -30,7 +31,7 @@ This repository is public. Anyone can read what is written here.
 | `groups` | Groups with a date. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "«…»", "en": "“…”"}}]` |
-| `legal` | Tax number and address. With a tax number, the privacy page shows both and the email address. |
+| `legal` | Tax number and address, shown on the privacy page below the name. The email address is always there. |
 
 ## Receive every message in Japanese
 
@@ -50,9 +51,9 @@ For messages that people write directly to Gmail, choose Japanese as the display
 
 ## Let Google list the site
 
-1. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and fill in `legal`. Spanish law asks a business website for the name, the tax number and an address (Law 34/2002, article 10: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758).
-2. Change `public` to `true` and click "Commit changes".
-3. Open https://search.google.com/search-console, add `https://joelchristoph.org/mariko-furuya/` as a URL prefix and submit `sitemap.xml`.
+1. Search engines may list the site since 30 December 2026 (`public` is `true`).
+2. Open https://search.google.com/search-console, add `https://joelchristoph.org/mariko-furuya/` as a URL prefix and submit `sitemap.xml`. Google then finds all pages within days.
+3. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and fill in `legal`. Spanish law asks a business website for the name, the email address, the tax number and an address (Law 34/2002, article 10: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758). Name and email are on the privacy page already.
 
 Search engines then list the languages in `searchLanguages`. The other languages stay open to visitors.
 
@@ -119,7 +120,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 2. 数字、または引用符の中の文字を変えます。
 3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
 
-`public` を `true` にすると、Google などの検索に表示されます。その前に、`legal` に税番号（NIF）と住所を入れてください。
+2026年12月30日から、Google などの検索に表示される設定です（`public` が `true`）。スペインの法律で必要な税番号（NIF）と住所を `legal` に入れてください。
 
 ### お問い合わせを日本語で受け取る
 
