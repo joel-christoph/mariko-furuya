@@ -22,9 +22,12 @@
   const ROUNDS = 1000000, derive = async (words, salt, rounds) => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: rounds }, await crypto.subtle.importKey('raw', new TextEncoder().encode(letters(words)), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
   const lock = async (token, words) => { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await derive(words, salt, ROUNDS), new TextEncoder().encode(token)); return { note: 'The key of the editing page, encrypted with the password. See README.md.', rounds: ROUNDS, salt: S.base64(salt), iv: S.base64(iv), data: S.base64(data) }; };
   const unlock = async (box, words) => new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: S.bytes(box.iv) }, await derive(words, S.bytes(box.salt), box.rounds), S.bytes(box.data)));
+  /* A new domain can work for up to a day before it has https. Until then the browser gives the page neither encryption nor a microphone. */
+  if (!window.isSecureContext) { const safe = location.href.replace(/^http:/, 'https:'); fetch(new URL('version.json', safe), { mode: 'no-cors' }).then(() => location.replace(safe), () => {}); }
   /* The copy on the site can be a minute older than the one in the repository. */
   const boxes = [async () => { const r = await fetch('key.json', { cache: 'no-store' }); return r.ok ? r.json() : null; }, async () => S.json('key.json', null)];
   const signIn = async words => {
+    if (!crypto.subtle) return 'このページは、安全な接続（https）になってから使えます。1時間ほどたってから、もう一度開いてください。';
     let found = false;
     for (const get of boxes) { const box = await get().catch(() => null); if (!box) continue; found = true; try { S.store('site-key', await unlock(box, words)); return ''; } catch { /* another password, or an older copy */ } }
     return found ? '合言葉が違います。ひらがなかローマ字で、六つの言葉を続けて入れてください。' : 'このページは、まだ準備中です。Joelに知らせてください。';
@@ -249,7 +252,7 @@
     const token = el('input', { type: 'password', autocomplete: 'off', spellcheck: false, placeholder: 'github_pat_…' }), say = el('p', { role: 'status', className: 'err' }), out = el('div');
     const url = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({ name: 'Mariko edits her site', description: `Editing page of ${S.REPO}. Only this repository, only Contents.`, target_name: S.REPO.split('/')[0], expires_in: 'none', contents: 'write' })}`;
     const make = async () => {
-      const t = token.value.trim() || S.key(); if (!t) { token.focus(); return; } go.disabled = true; say.textContent = ''; out.replaceChildren(el('p', {}, 'Checking the token and saving the encrypted key…')); const before = S.key();
+      const t = token.value.trim() || S.key(); if (!t) { token.focus(); return; } if (!crypto.subtle) { say.textContent = 'This page needs https. Tick "Enforce HTTPS" in the settings of GitHub Pages first. GitHub needs up to a day for a new domain.'; return; } go.disabled = true; say.textContent = ''; out.replaceChildren(el('p', {}, 'Checking the token and saving the encrypted key…')); const before = S.key();
       const pick = crypto.getRandomValues(new Uint8Array(6)), words = [...pick].map(i => WORDS[i]), address = words.map(roman).join('-');
       try {
         S.store('site-key', t); await S.save('key', '編集ページの合言葉を作った', async () => ({ 'key.json': S.write({ ...await lock(t, address) }) })); token.value = '';
