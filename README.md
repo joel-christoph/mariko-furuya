@@ -152,7 +152,7 @@ The address https://marikofuruya.com/ opens the language of the browser. A page 
 - The holidays in the calendar, the date on the sample gift card, the groups whose first day is over.
 - The exchange rates, every Monday.
 
-GitHub stops the weekly run of a public repository after 60 days without a change. The run therefore switches itself on again each time (last step in `.github/workflows/site.yml`). If it ever stops, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Enable workflow".
+GitHub stops the weekly run of a public repository after 60 days without a change. The run therefore switches itself on again each time (job `weekly` in `.github/workflows/site.yml`). If it ever stops, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Enable workflow".
 
 ## Receive every message in Japanese
 
