@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Mit mondanak a tanulóim',
-      quote: '„Az ő óráival nem kell sokat várni a fejlődésre.”', by: 'Egy tanuló a Tusclasesparticulares oldalon, 2024. október. Franciából fordítva.',
+      quote: '„Az ő óráival nem kell sokat várni a fejlődésre.”', by: 'Egy tanuló a Tusclasesparticulares oldalon. Franciából fordítva.',
       p: 'A türelmet, a gyakorlatias órákat és azt is dicsérik, hogy az elejétől japánul beszélünk.',
       line: '{rating} az 5-ből {count} értékelés alapján'
     }

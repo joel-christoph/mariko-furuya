@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Mitä oppilaat sanovat',
-      quote: '”Hänen opetuksessaan edistystä ei tarvitse odottaa.”', by: 'Oppilaan arvio Tusclasesparticulares-sivustolla, lokakuu 2024. Käännetty ranskasta.',
+      quote: '”Hänen opetuksessaan edistystä ei tarvitse odottaa.”', by: 'Oppilaan arvio Tusclasesparticulares-sivustolla. Käännetty ranskasta.',
       p: 'He kiittävät myös kärsivällisyyttä, käytännönläheisiä tunteja ja sitä, että puhumme japania alusta asti.',
       line: '{rating}/5, {count} arviota'
     }

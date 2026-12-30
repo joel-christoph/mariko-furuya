@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Vad eleverna säger',
-      quote: '”Med hennes undervisning låter framstegen inte vänta på sig.”', by: 'En elev på Tusclasesparticulares, oktober 2024. Översatt från franska.',
+      quote: '”Med hennes undervisning låter framstegen inte vänta på sig.”', by: 'En elev på Tusclasesparticulares. Översatt från franska.',
       p: 'De uppskattar också tålamodet, de praktiska lektionerna och att vi talar japanska från början.',
       line: '{rating} av 5 i {count} omdömen'
     }

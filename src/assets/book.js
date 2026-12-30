@@ -30,10 +30,11 @@
   /* The moment at which a clock in this zone shows this time. The second step corrects the days on which the clocks change. */
   const moment = (y, m, d, minutes, zone) => { const guess = Date.UTC(y, m - 1, d, 0, minutes), t = guess - ahead(guess, zone) * MIN; return guess - ahead(t, zone) * MIN; };
   const zones = () => { try { return Intl.supportedValuesOf('timeZone'); } catch { return []; } };
-  /* A city is enough: "Lima" finds America/Lima. */
-  const zoneOf = s => { const t = s.replace(/\s*\(.*$/, '').trim().replace(/ /g, '_').toLowerCase(), z = zones().find(x => x.toLowerCase() === t || x.toLowerCase().endsWith('/' + t)) || t; try { clock(z); return z; } catch { return ''; } };
-  const city = z => z.split('/').pop().replace(/_/g, ' ');
-  const shownZone = z => { const m = ahead(Date.now(), z), a = Math.abs(m); return `${city(z)} (UTC${m < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''})`; };
+  const city = (z, names = c.cities) => { const s = z.split('/').pop().replace(/_/g, ' '); return names[s] || s; };
+  /* A city is enough, in English or in the language of the page, with or without accents: "Lima" and "Bruselas" find their zones. */
+  const bare = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const zoneOf = s => { const t = bare(s.replace(/\s*\(.*$/, '').trim()), u = t.replace(/ /g, '_'), z = zones().find(x => bare(city(x)) === t || x.toLowerCase() === u || x.toLowerCase().endsWith('/' + u)) || u; try { clock(z); return z; } catch { return ''; } };
+  const shownZone = (z, names) => { const m = ahead(Date.now(), z), a = Math.abs(m); return `${city(z, names)} (UTC${m < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''})`; };
   let zone = SPAIN;
   try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; clock(z); zone = z || SPAIN; } catch { /* old browser: Spanish time, and the visitor can change it */ }
   /* A visitor from Mexico or the United States reads times as usual there. */
@@ -170,7 +171,7 @@
   f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); if (B.cal && !asked && needsTime()) fill(); });
 
   f.tz.value = shownZone(zone);
-  f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: z.replace(/_/g, ' ') }))); f.tz.select(); });
+  f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: c.cities[z.split('/').pop().replace(/_/g, ' ')] || z.replace(/_/g, ' ') }))); f.tz.select(); });
   f.tz.addEventListener('change', () => { const z = zoneOf(f.tz.value); if (z && z !== zone) { zone = z; showCal(); } f.tz.value = shownZone(zone); });
   $('#zone-edit').addEventListener('click', e => { const z = $('#zone-box'); z.hidden = !z.hidden; e.currentTarget.setAttribute('aria-expanded', !z.hidden); if (!z.hidden) f.tz.focus(); });
   slots = usual();
@@ -228,7 +229,7 @@
     const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], date] : isCompany() ? [[J.people, /^\d+$/.test(size()) ? `${size()}名` : size()], date, explain, [J.company, typed('name')]] : [...(isOther() ? [[J.language, J.langs[f.language.value]], [J.level, at(J.steps, 'step')]] : [[J.level, at(J.levels, 'level')]]), [J.people, at(J.peoples, 'people')], explain];
     const facts = [at(J.goals, 'goal'), ...present.slice(0, 2).map(x => x[1]), time];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time], [J.tz, needsTime() ? `${shownZone(zone, J.cities)}（${far}）` : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
   const compose = brief => visitorPart() + japanesePart(brief);

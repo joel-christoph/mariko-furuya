@@ -45,7 +45,7 @@ export default {
     },
     reviews: {
       h2: 'Wat leerlingen zeggen',
-      quote: '‘Met haar lessen laat de vooruitgang niet op zich wachten.’', by: 'Beoordeling op Tusclasesparticulares, oktober 2024. Vertaald uit het Frans.',
+      quote: '‘Met haar lessen laat de vooruitgang niet op zich wachten.’', by: 'Beoordeling op Tusclasesparticulares. Vertaald uit het Frans.',
       p: 'Ook het geduld, de praktische lessen en het spreken vanaf het begin worden geprezen.',
       line: '{rating} van 5 bij {count} beoordelingen'
     }

@@ -46,7 +46,7 @@ export default {
     },
     reviews: {
       h2: 'Què diuen els meus alumnes',
-      quote: '«Amb les seues classes, els progressos no es fan esperar.»', by: 'Opinió publicada a Tusclasesparticulares, octubre de 2024. Traduïda del francès.',
+      quote: '«Amb les seues classes, els progressos no es fan esperar.»', by: 'Opinió publicada a Tusclasesparticulares. Traduïda del francès.',
       p: 'També destaquen la paciència, les classes pràctiques i que parlem japonès des del principi.',
       line: '{rating} de 5 en {count} opinions'
     }

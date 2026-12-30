@@ -45,7 +45,7 @@ export default {
     },
     reviews: {
       h2: 'Ce que disent mes élèves',
-      quote: '« Avec son enseignement, les progrès ne se font pas attendre. »', by: 'Avis publié sur Tusclasesparticulares (Vos Cours), octobre 2024.',
+      quote: '« Avec son enseignement, les progrès ne se font pas attendre. »', by: 'Avis publié sur Tusclasesparticulares (Vos Cours).',
       p: 'On y salue aussi la patience, les cours pratiques et le japonais parlé dès le début.',
       line: '{rating} sur 5 pour {count} avis'
     }

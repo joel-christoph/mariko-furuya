@@ -45,7 +45,7 @@ export default {
     },
     reviews: {
       h2: 'Was Lernende sagen',
-      quote: '„Mit ihrem Unterricht lassen die Fortschritte nicht auf sich warten.“', by: 'Bewertung auf Tusclasesparticulares, Oktober 2024. Aus dem Französischen übersetzt.',
+      quote: '„Mit ihrem Unterricht lassen die Fortschritte nicht auf sich warten.“', by: 'Bewertung auf Tusclasesparticulares. Aus dem Französischen übersetzt.',
       p: 'Gelobt werden auch die Geduld, der praktische Unterricht und das Sprechen von Anfang an.',
       line: '{rating} von 5 bei {count} Bewertungen'
     }

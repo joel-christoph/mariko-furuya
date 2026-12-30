@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Co říkají studenti',
-      quote: '„S jejími lekcemi na sebe pokroky nenechají dlouho čekat.“', by: 'Hodnocení na webu Tusclasesparticulares, říjen 2024. Přeloženo z francouzštiny.',
+      quote: '„S jejími lekcemi na sebe pokroky nenechají dlouho čekat.“', by: 'Hodnocení na webu Tusclasesparticulares. Přeloženo z francouzštiny.',
       p: 'Studenti oceňují také trpělivost, praktické lekce a to, že mluvíme japonsky od začátku.',
       line: '{rating} z 5 v {count} hodnoceních'
     }

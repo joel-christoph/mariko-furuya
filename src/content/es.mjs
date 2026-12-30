@@ -45,7 +45,7 @@ export default {
     },
     reviews: {
       h2: 'Lo que dicen mis alumnos',
-      quote: '«Con su enseñanza, los progresos no se hacen esperar.»', by: 'Un alumno en Tusclasesparticulares, octubre de 2024. Traducido del francés.',
+      quote: '«Con su enseñanza, los progresos no se hacen esperar.»', by: 'Un alumno en Tusclasesparticulares. Traducido del francés.',
       p: 'También destacan la paciencia, las clases prácticas y que hablamos japonés desde el principio.',
       line: '{rating} de 5 en {count} opiniones'
     }

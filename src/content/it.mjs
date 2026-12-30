@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Che cosa dicono gli studenti',
-      quote: '«Con le sue lezioni i progressi non si fanno attendere.»', by: 'Uno studente su Tusclasesparticulares, ottobre 2024. Tradotto dal francese.',
+      quote: '«Con le sue lezioni i progressi non si fanno attendere.»', by: 'Uno studente su Tusclasesparticulares. Tradotto dal francese.',
       p: 'Apprezzano anche la pazienza, le lezioni pratiche e il fatto di parlare giapponese fin dall’inizio.',
       line: '{rating} su 5 in {count} recensioni'
     }

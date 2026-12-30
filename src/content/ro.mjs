@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Ce spun elevii mei',
-      quote: '„Cu lecțiile ei, progresele nu se lasă așteptate.”', by: 'Un elev pe Tusclasesparticulares, octombrie 2024. Tradus din franceză.',
+      quote: '„Cu lecțiile ei, progresele nu se lasă așteptate.”', by: 'Un elev pe Tusclasesparticulares. Tradus din franceză.',
       p: 'Elevii apreciază și răbdarea, lecțiile practice și faptul că vorbim japoneză de la început.',
       line: '{rating} din 5 în {count} recenzii'
     }

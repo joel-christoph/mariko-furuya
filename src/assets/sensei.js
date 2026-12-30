@@ -100,7 +100,7 @@
     const code = T.langs[h.get('l')] ? h.get('l') : 'es', z = h.get('z'), at = (h.get('t') || '').split('-').map(x => parseInt(x, 36) * MIN).filter(x => x > 1.7e12 && x < 4e12);
     /* "Ana Pérez, ACME": the greeting needs only the first part. */
     f.lang.value = code; f.name.value = (h.has('c') ? (h.get('n') || '').split(/\s*[,;(/|–—、（]/)[0] : h.get('n') || '').slice(0, 80); if (code === 'de' || code === 'fr') f.form.value = '1';
-    if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) f.zone.add(new Option(z.split('/').pop().replace(/_/g, ' '), z)); f.zone.value = z; } catch { /* unknown zone */ } }
+    if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) { const s = z.split('/').pop().replace(/_/g, ' '); f.zone.add(new Option(T.cities[s] || s, z)); } f.zone.value = z; } catch { /* unknown zone */ } }
     $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}${T.names[h.get('x')] ? `習いたい言葉は${T.names[h.get('x')]}です。` : ''}`;
     $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja') + (mine(ms) ? `（${mine(ms)}）` : ''); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
     /* A gift: ask for the payment first, then make the card with the same names. */

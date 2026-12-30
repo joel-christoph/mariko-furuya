@@ -42,7 +42,7 @@ export default {
     },
     reviews: {
       h2: 'Co mówią uczniowie',
-      quote: '„Dzięki jej lekcjom na postępy nie trzeba długo czekać.”', by: 'Opinia w serwisie Tusclasesparticulares, październik 2024. Przetłumaczona z francuskiego.',
+      quote: '„Dzięki jej lekcjom na postępy nie trzeba długo czekać.”', by: 'Opinia w serwisie Tusclasesparticulares. Przetłumaczona z francuskiego.',
       p: 'Uczniowie chwalą też cierpliwość, praktyczne lekcje i mówienie po japońsku od samego początku.',
       line: '{rating} na 5 w {count} opiniach'
     }

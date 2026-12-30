@@ -45,7 +45,7 @@ export default {
     },
     reviews: {
       h2: 'What my students say',
-      quote: '“With her teaching, progress is not long in coming.”', by: 'A student on Tusclasesparticulares, October 2024. Translated from French.',
+      quote: '“With her teaching, progress is not long in coming.”', by: 'A student on Tusclasesparticulares. Translated from French.',
       p: 'They also mention patience, practical lessons and speaking Japanese from the start.',
       line: '{rating} out of 5 in {count} reviews'
     }

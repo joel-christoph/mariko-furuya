@@ -3,7 +3,7 @@
    Nobody finds it with a search engine, but the address is not secret. Keep private facts out of it. */
 import { hanamaru } from './art.mjs';
 import { REPLIES } from './replies.mjs';
-import { GIFTS, LINKS } from './templates.mjs';
+import { CITIES, GIFTS, LINKS } from './templates.mjs';
 
 const NAMES = { es: 'スペイン語', ca: 'バレンシア語', en: '英語', de: 'ドイツ語', fr: 'フランス語', nl: 'オランダ語', ja: '日本語', it: 'イタリア語', pt: 'ポルトガル語', pl: 'ポーランド語', ro: 'ルーマニア語', cs: 'チェコ語', hu: 'ハンガリー語', sv: 'スウェーデン語', da: 'デンマーク語', nb: 'ノルウェー語', fi: 'フィンランド語', el: 'ギリシャ語', uk: 'ウクライナ語', ru: 'ロシア語' };
 /* How a language says "you" to a friend and to someone else */
@@ -19,6 +19,7 @@ export function sensei({ langs, S, money }) {
     /* A gift is paid once, also a whole month, so its link carries only the amount. */
     ...GIFTS.map((k, i) => [k, `ギフト券、${['1回のレッスン', '1か月（4回）', '旅行の6回コース', '旅行の6回コース、2名'][i]}`, 0, 1])];
   const data = {
+    cities: CITIES.ja,
     site: S.siteUrl.replace(/\/?$/, '/'), prices: P, minutes: P.firstLessonMinutes, items: ITEMS, forms: FORMS, names: NAMES,
     langs: Object.fromEntries(langs.map(L => {
       const r = L.prices.rows.map(x => plain(x[0])), two = plain(L.prices.head[2]), pair = t => [t, `${t}, ${two}`];

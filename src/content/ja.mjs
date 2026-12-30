@@ -46,7 +46,7 @@ export default {
     },
     reviews: {
       h2: '受講者の声',
-      quote: '「先生の授業では、上達がすぐに表れます。」', by: 'Tusclasesparticulares の口コミ（2024年10月、フランス語から翻訳）',
+      quote: '「先生の授業では、上達がすぐに表れます。」', by: 'Tusclasesparticulares の口コミ（フランス語から翻訳）',
       p: 'ほかの口コミでは、辛抱強い教え方、実践的な内容、初めから日本語で話す点が評価されています。',
       line: '5点満点中{rating}（{count}件）'
     }
