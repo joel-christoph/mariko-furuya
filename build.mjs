@@ -19,7 +19,8 @@ const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => k === 'firstLessonMinut
 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
 const handouts = fs.existsSync('handouts') ? fs.readdirSync('handouts').filter(f => /^[a-z]{2}-[a-z]+\.pdf$/.test(f)) : [];
-const { pages, doc, abs, site, poster } = make({ langs, S, fill, money, media, handouts });
+const sheets = fs.readdirSync('pictures').filter(f => f.startsWith('kana-'));
+const { pages, doc, abs, site, poster, cardPage } = make({ langs, S, fill, money, media, handouts, sheets });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
@@ -35,6 +36,7 @@ for (const L of langs) for (const key of Object.keys(L.slugs)) {
   L.code === 'ja' ? all.ja += text : all.rest += text;
 }
 
+if (langs.some(L => L.gift)) { const html = cardPage(); write('card/index.html', html); all.ja += html; }
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
 
 // First page: sends each visitor to the version in the language of the browser. Without scripts it is a list.
@@ -43,7 +45,7 @@ const links = langs.map(L => `<li><a href="${L.code}/" lang="${L.code}" hreflang
 write('index.html', `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mariko Furuya | 古屋まり子</title>
 <meta name="description" content="Clases de japonés, Japanese lessons, Japanischunterricht, cours de japonais, Japanse les.">
-${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${site}">${langs.filter(L => S.searchLanguages.includes(L.code)).map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
+${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.googleVerification ? `<meta name="google-site-verification" content="${S.googleVerification}">\n` : ''}<link rel="canonical" href="${site}">${langs.filter(L => S.searchLanguages.includes(L.code)).map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
 <meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
 <script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
@@ -62,8 +64,9 @@ if (S.public && S.indexNowKey) { write(`${S.indexNowKey}.txt`, S.indexNowKey); w
 
 // Files
 let css = fs.readFileSync('src/assets/site.css', 'utf8');
-const js = fs.readFileSync('src/assets/site.js', 'utf8');
+const js = fs.readFileSync('src/assets/site.js', 'utf8').replace('/*RATES*/{}', JSON.stringify(JSON.parse(fs.readFileSync('rates.json', 'utf8')).rates));
 write('assets/site.js', js);
+fs.copyFileSync('src/assets/names.js', `${OUT}/assets/names.js`);
 write('assets/icon.svg', hanamaru('', 13).replaceAll('var(--red)', '#E5492A').replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
 if (S.photo) fs.copyFileSync(path.join('photo', S.photo), path.join(OUT, 'assets', S.photo));
 for (const [from, list] of [['pictures', fs.readdirSync('pictures').filter(f => /\.(avif|webp)$/.test(f))], ['media', media]]) {
@@ -82,7 +85,8 @@ css = css.replace(/\/\*DARK\{([\s\S]*?)\}DARK\*\//g, (m, b) => `${DARK}{${b}}\n@
 // Fonts: only the characters that the pages use
 const cjk = s => [...new Set([...s].filter(c => c.codePointAt(0) > 0x2E7F || /[\u3000-\u30FF]/.test(c)))].sort();
 const quiz = js.match(/const bands = [\s\S]*?;\n/)[0];
-const A = cjk(all.rest + quiz + '古屋まり子日本語');
+const katakana = String.fromCodePoint(...Array.from({ length: 90 }, (_, i) => 0x30A1 + i)) + '・ー';   // the name page and the gift card can need any of them
+const A = cjk(all.rest + quiz + '古屋まり子日本語' + katakana);
 const B = cjk(all.ja).filter(c => !A.includes(c));
 const latin = 'U+0020-007E,U+00A0-00FF,U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+0152-0153,U+016A-016B,U+2013-2014,U+2018-201E,U+2026,U+2032,U+20AC,U+00D7';
 fs.mkdirSync(`${OUT}/assets/fonts`, { recursive: true });

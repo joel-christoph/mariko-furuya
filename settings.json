@@ -1,8 +1,9 @@
 {
   "public": true,
-  "searchLanguages": ["es", "ca", "en", "de", "fr", "nl", "ja"],
+  "searchLanguages": ["es", "ca", "en", "de", "fr", "nl", "ja", "it", "pt", "pl", "ro", "cs", "hu", "sv", "da", "nb", "fi", "el", "uk", "ru"],
   "siteUrl": "https://joelchristoph.org/mariko-furuya/",
   "indexNowKey": "b66974d188c67da94a81ec86546bf961",
+  "googleVerification": "",
   "contact": {
     "email": "bWFyaWtvLmZ1cnV5YUBnbWFpbC5jb20=",
     "whatsapp": "",
@@ -23,6 +24,10 @@
     "groupMonth": 60,
     "readingClub": 18,
     "kidsMonth": 96,
+    "kidsTwo": 144,
+    "oneLive": 360,
+    "twoLive": 540,
+    "textHour": 45,
     "companyFrom": 80,
     "workshopFrom": 320
   },

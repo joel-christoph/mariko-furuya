@@ -52,20 +52,24 @@ export default {
     head: ['Tunti', '1 henkilö', '2 henkilöä'], each: '{x} tunnilta', pp: '{x} hengeltä',
     rows: [['Joka viikko, valitsemaasi aikaan', '4 kertaa 60 minuuttia kuussa', '{oneMonth}', '{twoMonth}'],
       ['Yksittäinen tunti', '60 minuuttia', '{one}', '{two}'],
-      ['Japani kuudella oppitunnilla', '6 kertaa 60 minuuttia ennen matkaa', '{oneTrip}', '{twoTrip}']],
+      ['Japani kuudella oppitunnilla', '6 kertaa 60 minuuttia ennen matkaa', '{oneTrip}', '{twoTrip}'],
+      ['Elämää Japanissa, kaksitoista oppituntia', '12 kertaa 60 minuuttia ennen muuttoa', '{oneLive}', '{twoLive}']],
     more: [['group', '3–6 hengen ryhmä.', '4 kertaa 60 minuuttia kuussa. Hinta henkilöltä.', '{groupMonth}', 'Jonotuslistalle', 'contact?wait=group'],
       ['club', 'Japaninkielinen lukupiiri, tasosta N2.', 'Kerran kuussa, 90 minuuttia, 4–8 henkilöä. Hinta henkilöltä.', '{readingClub}', 'Jonotuslistalle', 'contact?wait=club'],
       ['kids', 'Lapset ja nuoret.', '4 kertaa 45 minuuttia kuussa.', '{kidsMonth}', '', ''],
       ['company', 'Yritykset ja koulut.', '60 minuuttia verkossa, enintään 6 henkilöä.', 'alkaen {companyFrom}', 'Pyydä tarjous', 'contact?goal=6'],
-      ['workshop', 'Työpaja Valenciassa.', 'Puoli päivää yrityksille, kouluille ja yhdistyksille.', 'alkaen {workshopFrom}', 'Pyydä tarjous', 'contact?goal=6']],
+      ['workshop', 'Työpaja Valenciassa.', 'Puoli päivää yrityksille, kouluille ja yhdistyksille.', 'alkaen {workshopFrom}', 'Pyydä tarjous', 'contact?goal=6'],
+      ['gift', 'Lahjakortti.', 'Yksi tunti, kuukausi tai kurssi. Voimassa kolme vuotta.', 'alkaen {one}', 'Tilaa lahjakortti', 'contact?goal=9']],
     next: 'Seuraava ryhmä: {level}, {date}, {time} (Espanjan aikaa). Paikkoja: {places}.',
-    note: 'Voit perua tunnin maksutta viimeistään 24 tuntia ennen ja lopettaa kuukausisopimuksen jokaisen kuun lopussa.'
+    note: 'Voit perua tunnin maksutta viimeistään 24 tuntia ennen ja lopettaa kuukausisopimuksen jokaisen kuun lopussa.',
+    fx: 'Maksu tapahtuu euroissa. Summa omassa valuutassasi on suuntaa antava.'
   },
   faqs: {
     h2: 'Usein kysyttyä',
     items: [
       ['Voinko aloittaa, jos en osaa lukea japania?', 'Kyllä. Aloitamme yksinkertaisella esittelyllä. Ensimmäiset merkit tulevat niiden sanojen mukana, joita jo käytät.'],
       ['Millä kielellä tunnit pidetään?', 'Harjoittelemme japaniksi. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi. En puhu suomea, mutta voit kirjoittaa minulle suomeksi.'],
+      ['Voinko opiskella toisesta maasta käsin?', 'Kyllä, mistä maasta tahansa. Lomake muuntaa aikasi minulle Espanjan aikaan. Hinta on kaikkialla sama.'],
       ['Entä jos kuussa on viisi viikkoa?', 'Kuukausihintaan kuuluu neljä tuntia. Viidennellä viikolla pidät taukoa tai otat lisätunnin hintaan {perLesson}.'],
       ['Mitä tarvitsen verkkotuntia varten?', 'Tietokoneen tai tabletin, jossa on kamera, sekä internetyhteyden ja vihkon.'],
       ['Onko ikärajaa?', 'Ei. Oppilaani ovat olleet 12–93-vuotiaita.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Kirjoitat minulle', 'Kerro, mitä haluat saavuttaa ja mitkä ajat sopivat sinulle.'],
     ['二', 'ni', 'Pidämme ensimmäisen tunnin', 'Se on verkossa, kestää {firstLessonMinutes} minuuttia ja on ilmainen.'],
     ['三', 'san', 'Saat suunnitelman', 'Ehdotan, mitä harjoittelemme ja milloin. Sinä päätät.']],
-  talk: { h2: 'Mitä haluaisit sanoa japaniksi?', p: 'Kerro tavoitteestasi, vaikka suomeksi. Vastaan itse.' },
+  talk: { h2: 'Mitä haluaisit sanoa japaniksi?', p: 'Kerro tavoitteestasi, vaikka suomeksi. Vastaan itse.', fast: 'Superprofissa vastaan keskimäärin tunnin kuluessa.' },
   mini: {
     title: 'Ilmainen japanin minitunti 5 minuutissa | Mariko Furuya',
     desc: 'Vähän japania viidessä minuutissa: lue sana, kerro, millaista ramen oli, ja nouse oikeaan junaan. Ilmainen, ilman rekisteröitymistä.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Varaa ilmainen japanin ensitunti | Mariko Furuya',
     desc: 'Varaa ensimmäinen japanin tuntisi Mariko Furuyan kanssa: {firstLessonMinutes} minuuttia verkossa, ilmaiseksi. Kerro tavoitteesi, tasosi ja aikasi.',
-    goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä'],
+    goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä', 'Japanissa asumista varten', 'lahjaksi jollekin'],
     level: 'Taso', levels: ['ei mitään', 'luen kanaa', 'N5', 'N4', 'N3', 'N2 tai korkeampi', 'en tiedä'],
     people: 'Kuka opiskelee', peoples: ['yksi henkilö', 'kaksi henkilöä', 'ryhmä'], choose: 'Valitse',
     place: 'Kaupunki ja maa', tz: 'Aikavyöhyke', explain: 'Selitysten kieli',

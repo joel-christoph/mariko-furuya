@@ -52,20 +52,24 @@ export default {
     head: ['Lecție', '1 persoană', '2 persoane'], each: '{x} pe lecție', pp: '{x} de persoană',
     rows: [['În fiecare săptămână, la ora aleasă de tine', '4 lecții de 60 de minute pe lună', '{oneMonth}', '{twoMonth}'],
       ['O singură lecție', '60 de minute', '{one}', '{two}'],
-      ['Japonia în șase lecții', '6 lecții de 60 de minute înainte de călătorie', '{oneTrip}', '{twoTrip}']],
+      ['Japonia în șase lecții', '6 lecții de 60 de minute înainte de călătorie', '{oneTrip}', '{twoTrip}'],
+      ['Viața în Japonia, douăsprezece lecții', '12 lecții de 60 de minute înainte de mutare', '{oneLive}', '{twoLive}']],
     more: [['group', 'Grup de 3 până la 6.', '4 lecții de 60 de minute pe lună. Preț de persoană.', '{groupMonth}', 'Listă de așteptare', 'contact?wait=group'],
       ['club', 'Club de lectură în japoneză, de la N2.', 'O dată pe lună, 90 de minute, 4 până la 8 persoane. Preț de persoană.', '{readingClub}', 'Listă de așteptare', 'contact?wait=club'],
       ['kids', 'Copii și adolescenți.', '4 lecții de 45 de minute pe lună.', '{kidsMonth}', '', ''],
       ['company', 'Companii și școli.', '60 de minute online, până la 6 persoane.', 'de la {companyFrom}', 'Cere o ofertă', 'contact?goal=6'],
-      ['workshop', 'Atelier la Valencia.', 'O jumătate de zi pentru companii, școli și asociații.', 'de la {workshopFrom}', 'Cere o ofertă', 'contact?goal=6']],
+      ['workshop', 'Atelier la Valencia.', 'O jumătate de zi pentru companii, școli și asociații.', 'de la {workshopFrom}', 'Cere o ofertă', 'contact?goal=6'],
+      ['gift', 'Card cadou.', 'O lecție, o lună sau un curs. Valabil trei ani.', 'de la {one}', 'Cere un card', 'contact?goal=9']],
     next: 'Următorul grup: {level}, {date}, {time} (ora Spaniei). Locuri: {places}.',
-    note: 'Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.'
+    note: 'Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.',
+    fx: 'Plata se face în euro. Suma în moneda ta este aproximativă.'
   },
   faqs: {
     h2: 'Întrebări frecvente',
     items: [
       ['Pot începe dacă nu știu să citesc japoneza?', 'Da. Începem cu o prezentare simplă. Primele semne vin odată cu cuvintele pe care deja le folosești.'],
       ['În ce limbă sunt lecțiile?', 'Exersăm în japoneză. Explic în engleză, spaniolă, franceză, germană sau neerlandeză. Nu vorbesc română, dar îmi poți scrie în română.'],
+      ['Pot lua lecții din altă țară?', 'Da, din orice țară. Formularul îmi arată orele tale în ora Spaniei. Prețul este același peste tot.'],
       ['Și dacă luna are cinci săptămâni?', 'Planul include patru lecții. În a cincea săptămână faci pauză sau adaugi o lecție cu {perLesson}.'],
       ['De ce am nevoie pentru o lecție online?', 'De un computer sau o tabletă cu cameră, de internet și de un caiet.'],
       ['Există o limită de vârstă?', 'Nu. Elevii mei au avut între 12 și 93 de ani.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Îmi scrii', 'Spune-mi ce vrei să obții și ce ore ți se potrivesc.'],
     ['二', 'ni', 'Facem prima lecție', 'Este online, durează {firstLessonMinutes} de minute și e gratuită.'],
     ['三', 'san', 'Primești un plan', 'Îți propun la ce să lucrăm și la ce oră. Tu decizi.']],
-  talk: { h2: 'Ce ai vrea să spui în japoneză?', p: 'Spune-mi scopul tău, chiar și în română. Îți răspund personal.' },
+  talk: { h2: 'Ce ai vrea să spui în japoneză?', p: 'Spune-mi scopul tău, chiar și în română. Îți răspund personal.', fast: 'Pe Superprof răspund, în medie, într-o oră.' },
   mini: {
     title: 'Mini-lecție de japoneză gratuită, în 5 minute | Mariko Furuya',
     desc: 'Puțină japoneză în cinci minute: citește un cuvânt, spune cum a fost ramenul și ia trenul potrivit. Gratuit și fără înregistrare.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Rezervă prima lecție de japoneză gratuită | Mariko Furuya',
     desc: 'Rezervă prima lecție de japoneză cu Mariko Furuya: {firstLessonMinutes} de minute online, gratuit. Spune-mi scopul, nivelul și orele tale.',
-    goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv'],
+    goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv', 'ca să locuiesc în Japonia', 'drept cadou pentru cineva'],
     level: 'Nivel', levels: ['niciunul', 'citesc kana', 'N5', 'N4', 'N3', 'N2 sau mai sus', 'nu știu'],
     people: 'Cine învață', peoples: ['o persoană', 'două persoane', 'un grup'], choose: 'Alege',
     place: 'Oraș și țară', tz: 'Fus orar', explain: 'Limba explicațiilor',

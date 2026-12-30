@@ -203,6 +203,8 @@
     for (const k of ['goal', 'level', 'people']) pick(k, q.get(k));
     if (q.get('goal') === String(c.companyIndex)) pick('people', '2');
     const wait = q.get('wait'); if (c.waits[wait]) { f.text.value = c.waits[wait]; pick('people', '0'); }
+    /* A link from the page about gifts brings the chosen gift. */
+    const gift = c.gifts?.[q.get('gift')]; if (gift) f.text.value = c.giftText.replace('{x}', gift);
     f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; if (f.goal.value === String(c.companyIndex) && !f.people.value) f.people.value = '2'; });
 
     /* Time zone of the visitor and its distance from Spain. A city is enough: "Lima" finds America/Lima. */
@@ -372,4 +374,25 @@
   }
 
   $('[data-print]')?.addEventListener('click', () => print());
+
+  /* Prices are in euros. A visitor whose device is set to another currency area also sees the approximate amount there. */
+  const amounts = $$('[data-eur]');
+  if (amounts.length) {
+    const RATES = /*RATES*/{}, AREAS = {
+      GBP: 'Europe/London Europe/Belfast Europe/Jersey Europe/Guernsey Europe/Isle_of_Man', CHF: 'Europe/Zurich Europe/Vaduz', SEK: 'Europe/Stockholm', DKK: 'Europe/Copenhagen Atlantic/Faroe', NOK: 'Europe/Oslo Arctic/Longyearbyen', ISK: 'Atlantic/Reykjavik', PLN: 'Europe/Warsaw', CZK: 'Europe/Prague', HUF: 'Europe/Budapest', RON: 'Europe/Bucharest', TRY: 'Europe/Istanbul',
+      CAD: 'America/Toronto America/Vancouver America/Edmonton America/Winnipeg America/Halifax America/Regina America/St_Johns America/Montreal America/Moncton America/Glace_Bay America/Whitehorse America/Yellowknife America/Iqaluit America/Swift_Current America/Dawson_Creek',
+      MXN: 'America/Mexico_City America/Monterrey America/Tijuana America/Cancun America/Merida America/Chihuahua America/Ciudad_Juarez America/Hermosillo America/Mazatlan America/Matamoros America/Ojinaga America/Bahia_Banderas',
+      BRL: 'America/Sao_Paulo America/Bahia America/Fortaleza America/Recife America/Maceio America/Belem America/Manaus America/Cuiaba America/Campo_Grande America/Porto_Velho America/Boa_Vista America/Rio_Branco America/Araguaina America/Santarem America/Noronha',
+      EUR: 'America/Cayenne America/Guadeloupe America/Martinique America/Miquelon America/St_Barthelemy America/Marigot',
+      JPY: 'Asia/Tokyo', KRW: 'Asia/Seoul', CNY: 'Asia/Shanghai Asia/Urumqi', HKD: 'Asia/Hong_Kong', SGD: 'Asia/Singapore', MYR: 'Asia/Kuala_Lumpur Asia/Kuching', THB: 'Asia/Bangkok', PHP: 'Asia/Manila', IDR: 'Asia/Jakarta Asia/Makassar Asia/Jayapura Asia/Pontianak', INR: 'Asia/Kolkata Asia/Calcutta', ILS: 'Asia/Jerusalem Asia/Tel_Aviv', NZD: 'Pacific/Auckland Pacific/Chatham', ZAR: 'Africa/Johannesburg', USD: 'Pacific/Honolulu Pacific/Guam'
+    };
+    let zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* old browser */ }
+    /* In the rest of America, dollars are the most familiar second price. */
+    const code = Object.keys(AREAS).find(k => AREAS[k].split(' ').includes(zone)) || (/^Australia\//.test(zone) ? 'AUD' : /^America\//.test(zone) ? 'USD' : '');
+    if (RATES[code]) {
+      const show = new Intl.NumberFormat(root.lang, { style: 'currency', currency: code, maximumFractionDigits: 0 });
+      amounts.forEach(n => { const v = n.dataset.eur * RATES[code]; n.append(el('small', { className: 'fx' }, ` ≈\u00A0${show.format(+v.toPrecision(3))}`)); });
+      $$('.fx-note').forEach(n => { n.hidden = false; });
+    }
+  }
 })();

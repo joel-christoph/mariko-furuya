@@ -47,7 +47,14 @@ export const emoji = `<svg class="pic" viewBox="0 0 240 240" aria-hidden="true" 
 <path fill="${PAPER}" d="M44 110c5-24 18-41 38-50 4-2 6 2 3 5-15 13-24 28-28 48-2 8-14 6-13-3z"/>
 <g fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"><path d="M88 94v20M152 94v20M74 146c10 26 28 38 46 38s36-12 46-38"/></g></svg>`;
 
-export const pics = { kaki, emoji };
+export const sushi = `<svg class="pic" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+<path fill="${PAPER}" stroke="${INK}" stroke-width="7" stroke-linejoin="round" d="M46 118c-6 30 6 56 40 59 50 5 100 5 150 0 34-3 46-29 40-59z"/>
+<g fill="${INK}"><ellipse cx="78" cy="146" rx="9" ry="4.5" transform="rotate(-18 78 146)"/><ellipse cx="112" cy="160" rx="9" ry="4.5" transform="rotate(12 112 160)"/><ellipse cx="212" cy="158" rx="9" ry="4.5" transform="rotate(-10 212 158)"/><ellipse cx="246" cy="142" rx="9" ry="4.5" transform="rotate(20 246 142)"/></g>
+<path fill="${RED}" d="M22 116C28 62 84 24 162 24s132 36 138 88c1 12-8 18-20 16-78-14-158-14-238 2-12 2-22-4-20-14z"/>
+<g fill="none" stroke="${PAPER}" stroke-width="7" stroke-linecap="round"><path d="M84 48c-8 18-14 40-16 62M124 36c-6 20-10 44-12 68M204 36c6 20 10 44 12 68M244 50c8 18 14 38 16 58"/></g>
+<path fill="${INK}" d="M142 22c14-2 28-2 42 0 5 52 6 105 2 160-16 1-32 1-48 0-4-55-2-108 4-160z"/></svg>`;
+
+export const pics = { kaki, emoji, sushi };
 export const arrows = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M17 13 6 24l11 11M31 13l11 11-11 11M7 24h34" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/></svg>`;
 
 export const icons = {

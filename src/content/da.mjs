@@ -52,20 +52,24 @@ export default {
     head: ['Lektion', '1 person', '2 personer'], each: '{x} pr. lektion', pp: '{x} pr. person',
     rows: [['Hver uge, på det tidspunkt du vælger', '4 lektioner på 60 minutter om måneden', '{oneMonth}', '{twoMonth}'],
       ['En enkelt lektion', '60 minutter', '{one}', '{two}'],
-      ['Japan på seks lektioner', '6 lektioner på 60 minutter før rejsen', '{oneTrip}', '{twoTrip}']],
+      ['Japan på seks lektioner', '6 lektioner på 60 minutter før rejsen', '{oneTrip}', '{twoTrip}'],
+      ['At bo i Japan, tolv lektioner', '12 lektioner på 60 minutter før flytningen', '{oneLive}', '{twoLive}']],
     more: [['group', 'Gruppe på 3 til 6.', '4 lektioner på 60 minutter om måneden. Pris pr. person.', '{groupMonth}', 'Til ventelisten', 'contact?wait=group'],
       ['club', 'Læseklub på japansk, fra N2.', 'En gang om måneden, 90 minutter, 4 til 8 personer. Pris pr. person.', '{readingClub}', 'Til ventelisten', 'contact?wait=club'],
       ['kids', 'Børn og unge.', '4 lektioner på 45 minutter om måneden.', '{kidsMonth}', '', ''],
       ['company', 'Virksomheder og skoler.', '60 minutter online, op til 6 personer.', 'fra {companyFrom}', 'Bed om et tilbud', 'contact?goal=6'],
-      ['workshop', 'Workshop i Valencia.', 'En halv dag for virksomheder, skoler og foreninger.', 'fra {workshopFrom}', 'Bed om et tilbud', 'contact?goal=6']],
+      ['workshop', 'Workshop i Valencia.', 'En halv dag for virksomheder, skoler og foreninger.', 'fra {workshopFrom}', 'Bed om et tilbud', 'contact?goal=6'],
+      ['gift', 'Gavekort.', 'En lektion, en måned eller et kursus. Gælder i tre år.', 'fra {one}', 'Bestil et gavekort', 'contact?goal=9']],
     next: 'Næste gruppe: {level}, {date}, {time} (spansk tid). Pladser: {places}.',
-    note: 'Du kan aflyse en lektion gratis indtil 24 timer før og stoppe planen ved udgangen af hver måned.'
+    note: 'Du kan aflyse en lektion gratis indtil 24 timer før og stoppe planen ved udgangen af hver måned.',
+    fx: 'Du betaler i euro. Beløbet i din valuta er omtrentligt.'
   },
   faqs: {
     h2: 'Ofte stillede spørgsmål',
     items: [
       ['Kan jeg begynde, hvis jeg ikke kan læse japansk?', 'Ja. Vi begynder med en enkel præsentation. De første tegn kommer med de ord, du allerede bruger.'],
       ['Hvilket sprog er timerne på?', 'Vi øver på japansk. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk. Jeg taler ikke dansk, men du kan skrive til mig på dansk.'],
+      ['Kan jeg tage lektioner fra et andet land?', 'Ja, fra et hvilket som helst land. Formularen viser mig dine tider i spansk tid. Prisen er den samme overalt.'],
       ['Hvad hvis måneden har fem uger?', 'Planen indeholder fire lektioner. I den femte uge holder du pause eller tilføjer en lektion for {perLesson}.'],
       ['Hvad skal jeg bruge til en lektion online?', 'En computer eller tablet med kamera, internet og et hæfte.'],
       ['Er der en aldersgrænse?', 'Nej. Mine elever har været mellem 12 og 93 år.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Du skriver til mig', 'Fortæl mig, hvad du vil opnå, og hvilke tider der passer dig.'],
     ['二', 'ni', 'Vi har den første lektion', 'Den er online, varer {firstLessonMinutes} minutter og er gratis.'],
     ['三', 'san', 'Du får en plan', 'Jeg foreslår, hvad vi skal arbejde med og hvornår. Du bestemmer.']],
-  talk: { h2: 'Hvad vil du gerne sige på japansk?', p: 'Fortæl mig om dit mål, gerne på dansk. Jeg svarer selv.' },
+  talk: { h2: 'Hvad vil du gerne sige på japansk?', p: 'Fortæl mig om dit mål, gerne på dansk. Jeg svarer selv.', fast: 'På Superprof svarer jeg i gennemsnit inden for en time.' },
   mini: {
     title: 'Gratis minilektion i japansk på 5 minutter | Mariko Furuya',
     desc: 'Lidt japansk på fem minutter: læs et ord, sig, hvordan din ramen var, og tag det rigtige tog. Gratis og uden tilmelding.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Book din gratis første lektion i japansk | Mariko Furuya',
     desc: 'Book din første lektion i japansk med Mariko Furuya: {firstLessonMinutes} minutter online, gratis. Fortæl mig om dit mål, dit niveau og dine tider.',
-    goal: 'Jeg vil lære japansk', goals: ['fra nul', 'til en rejse', 'til JLPT', 'for at samtale eller genopfriske det', 'for at læse litteratur', 'til mine børn', 'til min virksomhed eller skole', 'af en anden grund'],
+    goal: 'Jeg vil lære japansk', goals: ['fra nul', 'til en rejse', 'til JLPT', 'for at samtale eller genopfriske det', 'for at læse litteratur', 'til mine børn', 'til min virksomhed eller skole', 'af en anden grund', 'for at bo i Japan', 'som gave til en anden'],
     level: 'Niveau', levels: ['intet', 'jeg læser kana', 'N5', 'N4', 'N3', 'N2 eller højere', 'det ved jeg ikke'],
     people: 'Hvem lærer', peoples: ['en person', 'to personer', 'en gruppe'], choose: 'Vælg',
     place: 'By og land', tz: 'Tidszone', explain: 'Sprog til forklaringer',

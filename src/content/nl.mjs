@@ -1,6 +1,6 @@
 export default {
   code: 'nl', name: 'Nederlands', og: 'nl_NL',
-  slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-tabel' },
+  slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans' },
   ui: {
     skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', more: 'Meer pagina’s', source: 'Bron',
     place: 'Online wereldwijd, ter plaatse in Spanje',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Schuif het rode vel', sheetName: 'Rood vel', sheetOn: 'De oplossingen zijn bedekt', sheetOff: 'De oplossingen zijn zichtbaar', sheetCover: 'Bedek het rood', sheetUncover: 'Haal het vel weg',
     listen: 'Luister', voice: 'De stem is de automatische stem van je apparaat.', noVoice: 'Je apparaat heeft geen Japanse stem. In de proefles hoor je het van mij.'
   },
-  foot: { lessons: 'Lessen en prijzen', trip: 'Japans voor op reis', exam: 'JLPT-examen', companies: 'Bedrijven en scholen', kana: 'Hiragana- en katakanatabel', mini: 'Minilesje', test: 'Niveautest', about: 'Over mij', contact: 'Contact', privacy: 'Privacy' },
+  foot: { lessons: 'Lessen en prijzen', trip: 'Japans voor op reis', exam: 'JLPT-examen', companies: 'Bedrijven en scholen', kana: 'Hiragana- en katakanatabel', mini: 'Minilesje', test: 'Niveautest', about: 'Over mij', contact: 'Contact', privacy: 'Privacy', gift: 'Les cadeau geven', kids: 'Kinderen en tieners', live: 'Wonen in Japan', names: 'Jouw naam in het Japans' },
   home: {
     title: 'Japanse les online van een Japanse docent | Mariko Furuya',
     desc: 'Japanse les online van een Japanse docent. Ik gaf les aan de International School of Amsterdam en de British School in Den Haag. Gratis proefles.',
@@ -31,7 +31,7 @@ export default {
         ['torii', 610, 450, 'Om naar Japan te reizen', 'Ik ga minstens één keer per jaar naar Japan. Neem je reisroute mee. We oefenen hoe je een kaartje koopt, een tafel reserveert en het antwoord begrijpt.', 'Japan in zes lessen', 'trip'],
         ['brush', 570, 452, 'Om te slagen voor de JLPT', 'We werken met vragen zoals in het examen. Je leert zien welke aanwijzing een antwoord uitsluit.', 'Voorbereiden op het examen', 'exam']
       ],
-      also: 'Ik geef ook les aan [stellen en vrienden](lessons), [kleine groepen](lessons#group), [kinderen met Japanse wortels](lessons#kids) en [bedrijven](companies).'
+      also: 'Ik geef ook les aan [stellen en vrienden](lessons), [kleine groepen](lessons#group), [kinderen en tieners](kids), mensen die [naar Japan verhuizen](live) en [bedrijven](companies). Is het voor iemand anders? [Geef les cadeau](gift).'
     },
     me: {
       h2: 'Hallo, ik ben Mariko',
@@ -55,14 +55,17 @@ export default {
     head: ['Les', '1 persoon', '2 personen'], each: '{x} per les', pp: '{x} per persoon',
     rows: [['Elke week, op een vast tijdstip', '4 lessen van 60 minuten per maand', '{oneMonth}', '{twoMonth}'],
       ['Eén losse les', '60 minuten', '{one}', '{two}'],
-      ['Japan in zes lessen', '6 lessen van 60 minuten voor je reis', '{oneTrip}', '{twoTrip}']],
+      ['Japan in zes lessen', '6 lessen van 60 minuten voor je reis', '{oneTrip}', '{twoTrip}'],
+      ['Wonen in Japan, twaalf lessen', '12 lessen van 60 minuten voor je verhuist', '{oneLive}', '{twoLive}']],
     more: [['group', 'Groep van 3 tot 6.', '4 lessen van 60 minuten per maand. Prijs per persoon.', '{groupMonth}', 'Op de wachtlijst', 'contact?wait=group'],
       ['club', 'Leesclub in het Japans, vanaf N2.', 'Eén keer per maand, 90 minuten, 4 tot 8 personen. Prijs per persoon.', '{readingClub}', 'Op de wachtlijst', 'contact?wait=club'],
-      ['kids', 'Kinderen en jongeren.', '4 lessen van 45 minuten per maand.', '{kidsMonth}', '', ''],
+      ['kids', 'Kinderen en jongeren.', '4 lessen van 45 minuten per maand.', '{kidsMonth}', 'Les voor kinderen', 'kids'],
       ['company', 'Bedrijven en scholen.', '60 minuten online, tot 6 personen.', 'vanaf {companyFrom}', 'Vraag een offerte aan', 'companies'],
-      ['workshop', 'Workshop in Valencia.', 'Een halve dag voor bedrijven, scholen en verenigingen.', 'vanaf {workshopFrom}', 'Vraag een offerte aan', 'contact?goal=6']],
+      ['workshop', 'Workshop in Valencia.', 'Een halve dag voor bedrijven, scholen en verenigingen.', 'vanaf {workshopFrom}', 'Vraag een offerte aan', 'contact?goal=6'],
+      ['gift', 'Cadeaubon.', 'Eén les, een maand of een cursus. Drie jaar geldig.', 'vanaf {one}', 'Les cadeau geven', 'gift']],
     next: 'Volgende groep: {level}, {date}, {time} (tijd in Spanje). Plaatsen: {places}.',
-    note: 'Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.'
+    note: 'Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
+    fx: 'Je betaalt in euro’s. Het bedrag in jouw valuta is een benadering.'
   },
   faqs: {
     h2: 'Veelgestelde vragen',
@@ -81,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Je schrijft me', 'Vertel me wat je wilt bereiken en welke tijden je goed uitkomen.'],
     ['二', 'ni', 'We doen de proefles', 'Die is online, duurt {firstLessonMinutes} minuten en is gratis.'],
     ['三', 'san', 'Je krijgt een plan', 'Ik stel voor waaraan we werken en wanneer. Jij beslist.']],
-  talk: { h2: 'Wat zou je in het Japans willen zeggen?', p: 'Vertel me je doel. Ik antwoord zelf, in de taal die je het liefst gebruikt.' },
+  talk: { h2: 'Wat zou je in het Japans willen zeggen?', p: 'Vertel me je doel. Ik antwoord zelf, in de taal die je het liefst gebruikt.', fast: 'Op Superprof antwoord ik gemiddeld binnen een uur.' },
   lessons: {
     title: 'Japanse les online: prijzen en lesvormen | Mariko Furuya',
     desc: 'Prijzen van mijn Japanse lessen, vanaf {perLesson} per les. Voor één of twee personen, op reis, JLPT, kinderen en bedrijven. Gratis proefles.',
@@ -93,8 +96,9 @@ export default {
         ['Een gesprek voeren', 'Vertellen wat je in het weekend deed, hetzelfde terugvragen en het antwoord begrijpen.', '', ''],
         ['Lezen', 'Van een korte dialoog naar een Japans verhaal. Ik studeerde literatuur en gaf klassiek Japans aan de universiteit.', '', ''],
         ['Reizen', 'Bestellen, naar je trein vragen en de meest voorkomende borden lezen.', 'Japans voor je reis', 'trip'],
+        ['In Japan wonen', 'Woning, gemeente, dokter en werk.', 'Twaalf lessen voor je verhuizing', 'live'],
         ['Slagen voor de JLPT', 'Met een planning naar het examen gaan, zonder verrassingen.', 'Voorbereiden op het examen', 'exam'],
-        ['Japans in het gezin houden', 'Je kinderen spreken, lezen en schrijven de taal van thuis.', '', '']
+        ['Japans in het gezin houden', 'Je kinderen spreken, lezen en schrijven de taal van thuis.', 'Les voor kinderen', 'kids']
       ]
     },
     method: {
@@ -187,7 +191,7 @@ export default {
     },
     use: {
       h2: 'Waar teams het voor gebruiken',
-      items: [['Bezoek ontvangen', 'Begroeten, voorstellen en kaartjes uitwisselen.'], ['Schrijven en bellen', 'Vaste zinnen voor e-mail en telefoon.'], ['Naar Japan gaan', 'Voorbereiding voor wie vertrekt en voor het gezin.']]
+      items: [['Bezoek ontvangen', 'Begroeten, voorstellen en kaartjes uitwisselen.'], ['Schrijven en bellen', 'Vaste zinnen voor e-mail en telefoon.'], ['Naar Japan gaan', 'Voorbereiding voor wie vertrekt en voor het gezin.'], ['Teksten nakijken', 'E-mails, presentaties en websites in het Japans. Vanaf {textHour} per uur. Je weet de totaalprijs voordat ik begin.']]
     },
     proof: { h2: 'Ervaring', p: ['Ik gaf les bij het Europees Octrooibureau en aan de Technische Universiteit van München. Ik leg uit in het Nederlands, Engels, Duits of Frans, zoals het team het liefst heeft.'] },
     schools: { h2: 'Scholen, bibliotheken en verenigingen', p: ['Ik maak ook losse workshops over de Japanse taal en het Japanse schrift, online of in Valencia. Vertel me de leeftijd van de groep en de datum.'] },
@@ -224,7 +228,7 @@ export default {
   contact: {
     title: 'Boek je gratis proefles Japans | Mariko Furuya',
     desc: 'Boek je proefles Japans met Mariko Furuya: {firstLessonMinutes} minuten online, gratis. Vertel me je doel, je niveau en je vrije tijden.',
-    goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden'],
+    goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden', 'om in Japan te wonen', 'als cadeau voor iemand'],
     level: 'Niveau', levels: ['geen', 'ik lees kana', 'N5', 'N4', 'N3', 'N2 of hoger', 'ik weet het niet'],
     people: 'Wie leert', peoples: ['één persoon', 'twee personen', 'een groep'], choose: 'Kies',
     place: 'Stad en land', tz: 'Tijdzone', explain: 'Taal van de uitleg',
@@ -237,6 +241,7 @@ export default {
     sent: 'Bericht verzonden', sentP: 'Ik antwoord je per e-mail.', failed: 'Het bericht is niet verzonden. Kies hier een andere manier.',
     direct: 'Schrijf je liever zonder formulier?', hello: 'Hallo Mariko, ik wil graag Japans leren.',
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
+    giftText: 'Ik wil cadeau geven: {x}.\nVoor: ',
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
   },
   privacy: {
@@ -261,5 +266,145 @@ export default {
       'Hiragana gebruik je voor Japanse woorden en grammatica, katakana voor woorden uit andere talen, zoals <span lang="ja">ラーメン</span>.',
       'Twee streepjes veranderen de klank: <span lang="ja">か</span> (ka) wordt <span lang="ja">が</span> (ga). Een rondje maakt van <span lang="ja">は</span> (ha) een <span lang="ja">ぱ</span> (pa).']
   },
-  notFound: { title: 'Pagina niet gevonden', h1: 'Deze pagina bestaat niet', kana: 'ありません', romaji: 'arimasen', meaning: 'is er niet', link: 'Naar de startpagina' }
+  notFound: { title: 'Pagina niet gevonden', h1: 'Deze pagina bestaat niet', kana: 'ありません', romaji: 'arimasen', meaning: 'is er niet', link: 'Naar de startpagina' },
+  gift: {
+    title: 'Japanse les cadeau geven: cadeaubon vanaf {one} | Mariko Furuya',
+    desc: 'Geef online Japanse les cadeau: één les, een hele maand of zes lessen voor een reis naar Japan. De bon komt als pdf met de naam in het Japans.',
+    h1: 'Geef Japanse les cadeau',
+    lead: 'Voor iemand die naar Japan gaat, manga leest of altijd al Japans wilde leren. Je krijgt een bon als pdf, met de naam in het Japans.',
+    cta: 'Cadeaubon aanvragen',
+    card: {
+      top: 'Cadeaubon',
+      to: 'Voor {x}',
+      by: 'Van {x}',
+      until: 'Geldig tot en met {x}',
+      whats: ['Eén Japanse les', 'Een maand Japanse les', 'Japans voor op reis, zes lessen', 'Japans voor op reis, zes lessen voor twee'],
+      sample: ['Sanne', 'サンネ', 'Daan']
+    },
+    rowsH2: 'Wat je kunt geven',
+    rows: [
+      ['Eén les', '60 minuten online', '{one}'],
+      ['Eén maand', '4 lessen van 60 minuten', '{oneMonth}'],
+      ['Japan in zes lessen', '6 lessen voor een reis, voor één persoon', '{oneTrip}'],
+      ['Japan in zes lessen, voor twee', '6 lessen voor een stel of twee vrienden', '{twoTrip}']
+    ],
+    stepsH2: 'Zo werkt het',
+    steps: [
+      ['Je schrijft mij', 'Vertel me voor wie de bon is en wat je wilt geven.'],
+      ['Je krijgt de bon', 'Na de betaling stuur ik hem via WhatsApp of e-mail. Je kunt hem printen of doorsturen.'],
+      ['De start is vrij te kiezen', 'De ontvanger schrijft mij en kiest een tijd. De bon is drie jaar geldig.']
+    ],
+    items: [
+      ['En zonder enige kennis van het Japans?', 'We beginnen bij nul. Voorbereiden is niet nodig.'],
+      ['Komt de bon op tijd?', 'Het is een pdf, dus zonder post. Schrijf me gerust op het laatste moment.'],
+      ['En als iemand in een ander land woont?', 'De lessen zijn online en kunnen vanuit elk land.']
+    ],
+    end: 'Voor wie is het cadeau?',
+    endP: 'Vertel me de naam en voor welke dag je de bon nodig hebt. Ik antwoord je zelf.'
+  },
+  kids: {
+    title: 'Japanse les voor kinderen en tieners, online | Mariko Furuya',
+    desc: 'Online Japanse les voor kinderen en tieners van een Japanse docente: 45 minuten per week, {kidsMonth} per maand. Ook voor gezinnen met Japanse wortels.',
+    h1: 'Japans voor kinderen en tieners',
+    lead: 'Elke week 45 minuten les, thuis en altijd van dezelfde docente. Ik gaf les aan de International School of Amsterdam en de British School in Den Haag.',
+    price: 'Vier lessen per maand: {kidsMonth}. Twee kinderen uit één gezin samen: {kidsTwo}.',
+    alt: 'De eerste les duurt {firstLessonMinutes} minuten en is gratis.',
+    who: {
+      h2: 'Voor wie',
+      items: [
+        [
+          'Gezinnen met Japanse wortels',
+          'Om met opa en oma te praten, verhalen te lezen en de eerste kanji te schrijven. Zo blijft de taal van thuis groeien.'
+        ],
+        ['Fans van anime en manga', 'We beginnen met een plaatje of een zin die ze al kennen. Daar komt de grammatica uit.'],
+        ['Gezinnen die naar Japan verhuizen', 'We oefenen de eerste schooldag: jezelf voorstellen, hulp vragen en vrienden maken.']
+      ]
+    },
+    how: {
+      h2: 'Zo gaat een les',
+      p: [
+        'We praten, spelen en schrijven. De eerste tekens komen met woorden die ze al kennen, zoals <span lang="ja">すし</span> (sushi).',
+        'Ik maak mijn eigen materiaal. Een volwassene kan in de buurt blijven, vooral in het begin.'
+      ]
+    },
+    faqH2: 'Vragen van ouders',
+    items: [
+      [
+        'Vanaf welke leeftijd?',
+        'Vanaf ongeveer 7 jaar, als kinderen in hun eigen taal kunnen lezen. Is je kind jonger, dan proberen we het in de eerste les.'
+      ],
+      ['In welke taal leg je uit?', 'In het Nederlands, Engels, Duits, Frans, Spaans of Japans.'],
+      ['En als mijn kind het niet leuk vindt?', 'De eerste les is gratis. Daarna kun je aan het eind van elke maand stoppen.']
+    ],
+    study: {
+      q: 'Jullie kennen dit woord allebei. Je kunt het eten.',
+      cells: [['す', 'su'], ['し', 'shi']],
+      pic: 'sushi',
+      word: 'sushi',
+      note: 'Kijk naar de twee tekens en verschuif het rode vel.',
+      done: 'Sushi. Jullie hebben samen het eerste woord gelezen.'
+    }
+  },
+  live: {
+    title: 'Japans om in Japan te wonen en te werken: 12 lessen | Mariko Furuya',
+    desc: 'Online cursus Japans voordat je naar Japan verhuist: 12 lessen over wonen, gemeente, bank, dokter en werk. Van een Japanse docente, {oneLive}.',
+    h1: 'Japans voor wonen in Japan',
+    lead: 'Twaalf lessen voordat je verhuist om te studeren, te werken of bij je partner te zijn. We oefenen de gesprekken van de eerste weken.',
+    price: 'Twaalf lessen van 60 minuten: {oneLive} voor één persoon, {twoLive} voor twee.',
+    alt: 'Met één les per week begin je drie maanden voor je vertrek.',
+    phrases: {
+      h2: 'Vier zinnen voor de eerste week',
+      p: 'Dek het rood af met het vel en probeer ze te zeggen.',
+      rows: [
+        ['お世話になります', 'osewa ni narimasu', 'Alvast bedankt. Je zegt het als je een buur of je verhuurder ontmoet.'],
+        ['引っ越してきました', 'hikkoshite kimashita', 'Ik ben hier net komen wonen.'],
+        ['転入届を出したいです', 'tennyū todoke o dashitai desu', 'Ik wil mijn adres inschrijven. Je zegt het bij de gemeente.'],
+        ['ゆっくり話してください', 'yukkuri hanashite kudasai', 'Spreek alstublieft langzaam.']
+      ]
+    },
+    plan: {
+      h2: 'De twaalf lessen',
+      items: [
+        'Jezelf voorstellen aan buren en collega’s',
+        'De gemeente en je adres',
+        'Een woning zoeken en praten met de makelaar',
+        'Stroom, water, internet en telefoon',
+        'De bankrekening',
+        'Boodschappen, afval en recycling',
+        'Dokter, klachten en apotheek',
+        'Treinen, abonnementen en gevonden voorwerpen',
+        'De eerste dag op het werk of in de klas',
+        'E-mails en telefoontjes',
+        'Uitnodigingen, cadeaus en afspraken',
+        'Aardbevingen, noodgevallen en hulp'
+      ]
+    },
+    after: 'Ook voor wie gaat met een Working Holiday-visum, een beurs of een contract. Betaalt je bedrijf, dan maak ik een offerte.',
+    link: 'Japans voor bedrijven'
+  },
+  names: {
+    title: 'Jouw naam in het Japans, in katakana | Mariko Furuya',
+    desc: 'Typ je naam en zie hem in katakana, met de lezing van elk teken. Met een lijst van veelvoorkomende namen en een afbeelding om te bewaren. Gratis.',
+    h1: 'Jouw naam in het Japans',
+    lead: 'Typ je voornaam en je ziet hem in katakana, het schrift voor namen uit andere talen.',
+    label: 'Je voornaam',
+    go: 'Toon in het Japans',
+    me: 'Ik ben {x}.',
+    sample: 'Sanne',
+    save: 'Bewaar als afbeelding',
+    rule: '',
+    none: 'Deze naam staat nog niet op de lijst. Schrijf me en ik vertel je hoe je hem schrijft.',
+    ask: 'Vraag het via WhatsApp',
+    hello: 'Hallo Mariko, hoe schrijf je mijn naam in het Japans? Ik heet {x}.',
+    next: 'In de eerste les stel je je voor met je naam. De les duurt {firstLessonMinutes} minuten en is gratis.',
+    how: 'Zo werkt het',
+    p: [
+      'Katakana geeft klanken weer. Sanne wordt sa, n, ne.',
+      'In het Japans volgt op een medeklinker bijna altijd een klinker. Bram wordt bu, ra, mu.',
+      'Een streep maakt de klinker langer, zoals in <span lang="ja">ダーン</span> (Daan).',
+      'L en R gebruiken dezelfde tekens. Lotte (<span lang="ja">ロッテ</span>) en Rob (<span lang="ja">ロブ</span>) beginnen gelijk.'
+    ],
+    list: 'Veelvoorkomende namen in katakana',
+    note: 'Dit is de gebruikelijkste vorm. Sommige namen hebben er meer dan één.'
+  }
 };

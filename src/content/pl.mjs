@@ -52,20 +52,24 @@ export default {
     head: ['Lekcja', '1 osoba', '2 osoby'], each: '{x} za lekcję', pp: '{x} za osobę',
     rows: [['Co tydzień, o wybranej godzinie', '4 lekcje po 60 minut w miesiącu', '{oneMonth}', '{twoMonth}'],
       ['Pojedyncza lekcja', '60 minut', '{one}', '{two}'],
-      ['Japonia w sześciu lekcjach', '6 lekcji po 60 minut przed podróżą', '{oneTrip}', '{twoTrip}']],
+      ['Japonia w sześciu lekcjach', '6 lekcji po 60 minut przed podróżą', '{oneTrip}', '{twoTrip}'],
+      ['Życie w Japonii, dwanaście lekcji', '12 lekcji po 60 minut przed przeprowadzką', '{oneLive}', '{twoLive}']],
     more: [['group', 'Grupa od 3 do 6 osób.', '4 lekcje po 60 minut w miesiącu. Cena za osobę.', '{groupMonth}', 'Lista oczekujących', 'contact?wait=group'],
       ['club', 'Klub czytelniczy po japońsku, od N2.', 'Raz w miesiącu, 90 minut, od 4 do 8 osób. Cena za osobę.', '{readingClub}', 'Lista oczekujących', 'contact?wait=club'],
       ['kids', 'Dzieci i młodzież.', '4 lekcje po 45 minut w miesiącu.', '{kidsMonth}', '', ''],
       ['company', 'Firmy i szkoły.', '60 minut online, do 6 osób.', 'od {companyFrom}', 'Poproś o wycenę', 'contact?goal=6'],
-      ['workshop', 'Warsztaty w Walencji.', 'Pół dnia dla firm, szkół i stowarzyszeń.', 'od {workshopFrom}', 'Poproś o wycenę', 'contact?goal=6']],
+      ['workshop', 'Warsztaty w Walencji.', 'Pół dnia dla firm, szkół i stowarzyszeń.', 'od {workshopFrom}', 'Poproś o wycenę', 'contact?goal=6'],
+      ['gift', 'Karta podarunkowa.', 'Jedna lekcja, miesiąc albo kurs. Ważna trzy lata.', 'od {one}', 'Zamów kartę', 'contact?goal=9']],
     next: 'Następna grupa: {level}, {date}, {time} (czas hiszpański). Miejsca: {places}.',
-    note: 'Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.'
+    note: 'Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.',
+    fx: 'Płatność odbywa się w euro. Kwota w twojej walucie jest przybliżona.'
   },
   faqs: {
     h2: 'Częste pytania',
     items: [
       ['Czy mogę zacząć, jeśli nie umiem czytać po japońsku?', 'Tak. Zaczynamy od prostego przedstawienia się. Pierwsze znaki pojawiają się razem ze słowami, których już używasz.'],
       ['W jakim języku są lekcje?', 'Ćwiczymy po japońsku. Objaśniam po angielsku, hiszpańsku, francusku, niemiecku lub niderlandzku. Nie mówię po polsku, ale możesz napisać do mnie po polsku.'],
+      ['Czy mogę uczyć się z innego kraju?', 'Tak, z każdego kraju. Formularz pokazuje mi twoje godziny w czasie hiszpańskim. Cena jest wszędzie taka sama.'],
       ['A jeśli miesiąc ma pięć tygodni?', 'Plan obejmuje cztery lekcje. W piątym tygodniu robisz przerwę albo dodajesz lekcję za {perLesson}.'],
       ['Czego potrzebuję do lekcji online?', 'Komputera lub tabletu z kamerą, internetu i zeszytu.'],
       ['Czy jest granica wieku?', 'Nie. Moi uczniowie mieli od 12 do 93 lat.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Piszesz do mnie', 'Napisz, co chcesz osiągnąć i jakie godziny ci odpowiadają.'],
     ['二', 'ni', 'Mamy pierwszą lekcję', 'Jest online, trwa {firstLessonMinutes} minut i nic nie kosztuje.'],
     ['三', 'san', 'Dostajesz plan', 'Proponuję, nad czym pracować i o której. Decyzja należy do ciebie.']],
-  talk: { h2: 'Co chcesz powiedzieć po japońsku?', p: 'Napisz mi o swoim celu, także po polsku. Odpowiadam osobiście.' },
+  talk: { h2: 'Co chcesz powiedzieć po japońsku?', p: 'Napisz mi o swoim celu, także po polsku. Odpowiadam osobiście.', fast: 'Na Superprof odpowiadam średnio w ciągu godziny.' },
   mini: {
     title: 'Darmowa minilekcja japońskiego w 5 minut | Mariko Furuya',
     desc: 'Trochę japońskiego w pięć minut: przeczytaj słowo, powiedz, jaki był ramen, i wsiądź do właściwego pociągu. Za darmo i bez rejestracji.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Zarezerwuj darmową pierwszą lekcję japońskiego | Mariko Furuya',
     desc: 'Zarezerwuj pierwszą lekcję japońskiego z Mariko Furuyą: {firstLessonMinutes} minut online, za darmo. Napisz o swoim celu, poziomie i dogodnych godzinach.',
-    goal: 'Chcę uczyć się japońskiego', goals: ['od zera', 'na podróż', 'do JLPT', 'żeby rozmawiać lub wrócić do nauki', 'żeby czytać literaturę', 'dla moich dzieci', 'dla mojej firmy lub szkoły', 'z innego powodu'],
+    goal: 'Chcę uczyć się japońskiego', goals: ['od zera', 'na podróż', 'do JLPT', 'żeby rozmawiać lub wrócić do nauki', 'żeby czytać literaturę', 'dla moich dzieci', 'dla mojej firmy lub szkoły', 'z innego powodu', 'do życia w Japonii', 'na prezent dla kogoś'],
     level: 'Poziom', levels: ['żaden', 'czytam kanę', 'N5', 'N4', 'N3', 'N2 lub wyższy', 'nie wiem'],
     people: 'Kto się uczy', peoples: ['jedna osoba', 'dwie osoby', 'grupa'], choose: 'Wybierz',
     place: 'Miasto i kraj', tz: 'Strefa czasowa', explain: 'Język objaśnień',

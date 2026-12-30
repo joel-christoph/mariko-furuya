@@ -1,8 +1,10 @@
 name: Site
-# Rebuilds the site after every change, so that nobody has to run anything by hand.
+# Rebuilds the site after every change, so that nobody has to run anything by hand. Every Monday it also reads new exchange rates.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '40 15 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +28,9 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install fonttools brotli
+      - name: Exchange rates for visitors outside the euro area
+        continue-on-error: true
+        run: node rates.mjs
       - run: node build.mjs
       # The marks of the pages that are online now, to find out which pages change
       - run: curl -fsS --max-time 20 "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).siteUrl")pages.json" -o before.json || echo '{}' > before.json

@@ -1,6 +1,6 @@
 export default {
   code: 'es', name: 'Español', og: 'es_ES',
-  slugs: { home: '', lessons: 'clases', trip: 'japones-para-viajar', exam: 'examen-noken-jlpt', companies: 'empresas', mini: 'miniclase', test: 'prueba-de-nivel', about: 'sobre-mariko', contact: 'contacto', privacy: 'privacidad', local: 'clases-de-japones-valencia', kana: 'tabla-hiragana-katakana' },
+  slugs: { home: '', lessons: 'clases', trip: 'japones-para-viajar', exam: 'examen-noken-jlpt', companies: 'empresas', mini: 'miniclase', test: 'prueba-de-nivel', about: 'sobre-mariko', contact: 'contacto', privacy: 'privacidad', local: 'clases-de-japones-valencia', kana: 'tabla-hiragana-katakana', gift: 'regalar-clases-de-japones', kids: 'japones-para-ninos', live: 'japones-para-vivir-en-japon', names: 'tu-nombre-en-japones' },
   ui: {
     skip: 'Ir al contenido', menu: 'Menú', language: 'Idioma', newTab: 'se abre en otra pestaña', more: 'Más páginas', source: 'Fuente',
     place: 'Online en todo el mundo, en persona en España',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Desliza la lámina roja', sheetName: 'Lámina roja', sheetOn: 'Las soluciones están tapadas', sheetOff: 'Las soluciones se ven', sheetCover: 'Tapar el rojo', sheetUncover: 'Quitar la lámina',
     listen: 'Escuchar', voice: 'La voz es la voz automática de tu dispositivo.', noVoice: 'Tu dispositivo no tiene voz japonesa. En la primera clase lo escuchas de mí.'
   },
-  foot: { lessons: 'Clases y precios', trip: 'Japonés para viajar', exam: 'Examen Noken (JLPT)', companies: 'Empresas y centros', local: 'Clases en Valencia', kana: 'Tabla de hiragana y katakana', mini: 'Miniclase', test: 'Prueba de nivel', about: 'Sobre mí', contact: 'Contacto', privacy: 'Privacidad' },
+  foot: { lessons: 'Clases y precios', trip: 'Japonés para viajar', exam: 'Examen Noken (JLPT)', companies: 'Empresas y centros', local: 'Clases en Valencia', kana: 'Tabla de hiragana y katakana', mini: 'Miniclase', test: 'Prueba de nivel', about: 'Sobre mí', contact: 'Contacto', privacy: 'Privacidad', gift: 'Regalar clases', kids: 'Niños y adolescentes', live: 'Vivir en Japón', names: 'Tu nombre en japonés' },
   home: {
     title: 'Clases de japonés online con profesora nativa | Mariko Furuya',
     desc: 'Clases de japonés con profesora nativa, coautora de Marugoto Gramática B1-2. Para una persona o para dos, para viajar y para el Noken. Primera clase gratis.',
@@ -31,7 +31,7 @@ export default {
         ['torii', 610, 450, 'Para viajar a Japón', 'Voy a Japón al menos una vez al año. Trae tu itinerario y ensayamos cómo pedir un billete, reservar una mesa y entender la respuesta.', 'Japón en seis clases', 'trip'],
         ['brush', 570, 452, 'Para aprobar el Noken (JLPT)', 'Trabajamos con preguntas como las del examen. Aprendes a ver qué pista descarta cada respuesta.', 'Preparar el examen', 'exam']
       ],
-      also: 'También doy clase a [parejas y amigos](lessons), a [grupos pequeños](lessons#group), a [niños con raíces japonesas](lessons#kids) y a [empresas](companies).'
+      also: 'También doy clase a [parejas y amigos](lessons), a [grupos pequeños](lessons#group), a [niños y adolescentes](kids), a quien [se muda a Japón](live) y a [empresas](companies). ¿Es para otra persona? [Regala clases](gift).'
     },
     me: {
       h2: 'Hola, soy Mariko',
@@ -55,14 +55,17 @@ export default {
     head: ['Clase', '1 persona', '2 personas'], each: '{x} por clase', pp: '{x} por persona',
     rows: [['Cada semana, a tu hora', '4 clases de 60 minutos al mes', '{oneMonth}', '{twoMonth}'],
       ['Una clase suelta', '60 minutos', '{one}', '{two}'],
-      ['Japón en seis clases', '6 clases de 60 minutos antes del viaje', '{oneTrip}', '{twoTrip}']],
+      ['Japón en seis clases', '6 clases de 60 minutos antes del viaje', '{oneTrip}', '{twoTrip}'],
+      ['Vivir en Japón, doce clases', '12 clases de 60 minutos antes de mudarte', '{oneLive}', '{twoLive}']],
     more: [['group', 'Grupo de 3 a 6.', '4 clases de 60 minutos al mes. Precio por persona.', '{groupMonth}', 'Lista de espera', 'contact?wait=group'],
       ['club', 'Club de lectura en japonés, desde N2.', 'Una tarde al mes, 90 minutos, de 4 a 8 personas. Precio por persona.', '{readingClub}', 'Lista de espera', 'contact?wait=club'],
-      ['kids', 'Niños y adolescentes.', '4 clases de 45 minutos al mes.', '{kidsMonth}', '', ''],
+      ['kids', 'Niños y adolescentes.', '4 clases de 45 minutos al mes.', '{kidsMonth}', 'Clases para niños', 'kids'],
       ['company', 'Empresas y centros.', '60 minutos online, hasta 6 personas.', 'desde {companyFrom}', 'Pedir un presupuesto', 'companies'],
-      ['workshop', 'Taller en Valencia.', 'Media jornada para empresas, colegios y asociaciones.', 'desde {workshopFrom}', 'Pedir un presupuesto', 'contact?goal=6']],
+      ['workshop', 'Taller en Valencia.', 'Media jornada para empresas, colegios y asociaciones.', 'desde {workshopFrom}', 'Pedir un presupuesto', 'contact?goal=6'],
+      ['gift', 'Tarjeta regalo.', 'Una clase, un mes o un curso. Vale tres años.', 'desde {one}', 'Regalar clases', 'gift']],
     next: 'Próximo grupo: {level}, {date}, {time} (hora de España). Plazas: {places}.',
-    note: 'Puedes cancelar una clase gratis hasta 24 horas antes y dejar el plan al final de cada mes.'
+    note: 'Puedes cancelar una clase gratis hasta 24 horas antes y dejar el plan al final de cada mes.',
+    fx: 'Se paga en euros. El importe en tu moneda es aproximado.'
   },
   faqs: {
     h2: 'Preguntas frecuentes',
@@ -81,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Me escribes', 'Cuéntame qué quieres conseguir y qué horas te van bien.'],
     ['二', 'ni', 'Hacemos la primera clase', 'Es online, dura {firstLessonMinutes} minutos y es gratis.'],
     ['三', 'san', 'Recibes un plan', 'Te propongo qué trabajar y a qué hora. Tú decides.']],
-  talk: { h2: '¿Qué te gustaría decir en japonés?', p: 'Cuéntame tu objetivo. Te contesto yo misma, en el idioma que prefieras.' },
+  talk: { h2: '¿Qué te gustaría decir en japonés?', p: 'Cuéntame tu objetivo. Te contesto yo misma, en el idioma que prefieras.', fast: 'En Superprof contesto de media en una hora.' },
   lessons: {
     title: 'Clases de japonés online: precios y formatos | Mariko Furuya',
     desc: 'Precios de mis clases de japonés, desde {perLesson} por clase. Para una persona o para dos, viaje a Japón, Noken, niños y empresas. Primera clase gratis.',
@@ -93,8 +96,9 @@ export default {
         ['Conversar', 'Contar qué hiciste el fin de semana, preguntar lo mismo y entender la respuesta.', '', ''],
         ['Leer', 'Pasar de un diálogo corto a un cuento japonés. Estudié literatura y enseñé japonés clásico en la universidad.', '', ''],
         ['Viajar', 'Pedir, preguntar por tu tren y leer los carteles que más se repiten.', 'Japonés para tu viaje', 'trip'],
+        ['Vivir en Japón', 'Piso, ayuntamiento, médico y trabajo.', 'Doce clases antes de mudarte', 'live'],
         ['Aprobar el Noken (JLPT)', 'Llegar al examen con un calendario y sin sorpresas.', 'Preparar el examen', 'exam'],
-        ['Mantener el japonés en familia', 'Que tus hijos hablen, lean y escriban la lengua de casa.', '', '']
+        ['Mantener el japonés en familia', 'Que tus hijos hablen, lean y escriban la lengua de casa.', 'Clases para niños', 'kids']
       ]
     },
     method: {
@@ -187,7 +191,7 @@ export default {
     },
     use: {
       h2: 'Para qué sirve',
-      items: [['Recibir visitas', 'Saludo, presentación e intercambio de tarjetas.'], ['Escribir y llamar', 'Fórmulas fijas de correo y teléfono.'], ['Viajar o trasladarse', 'Preparación de la persona que se va a Japón y de su familia.']]
+      items: [['Recibir visitas', 'Saludo, presentación e intercambio de tarjetas.'], ['Escribir y llamar', 'Fórmulas fijas de correo y teléfono.'], ['Viajar o trasladarse', 'Preparación de la persona que se va a Japón y de su familia.'], ['Revisar textos', 'Correos, presentaciones y webs en japonés. Desde {textHour} por hora. Sabes el precio total antes de empezar.']]
     },
     proof: { h2: 'Experiencia', p: ['He enseñado en la Oficina Europea de Patentes y en la Universidad Técnica de Múnich. Explico en español, inglés, francés o alemán, según el equipo.'] },
     schools: { h2: 'Colegios, bibliotecas y asociaciones', p: ['También preparo talleres de una sesión sobre escritura y lengua japonesa, online o en Valencia. Dime la edad del grupo y la fecha.'] },
@@ -224,7 +228,7 @@ export default {
   contact: {
     title: 'Reserva la primera clase de japonés gratis | Mariko Furuya',
     desc: 'Reserva la primera clase de japonés con Mariko Furuya: {firstLessonMinutes} minutos online, gratis. Cuéntame tu objetivo, tu nivel y tus horarios.',
-    goal: 'Quiero aprender japonés', goals: ['desde cero', 'para un viaje', 'para el Noken (JLPT)', 'para conversar o retomarlo', 'para leer literatura', 'para mis hijos', 'para mi empresa o mi centro', 'por otro motivo'],
+    goal: 'Quiero aprender japonés', goals: ['desde cero', 'para un viaje', 'para el Noken (JLPT)', 'para conversar o retomarlo', 'para leer literatura', 'para mis hijos', 'para mi empresa o mi centro', 'por otro motivo', 'para vivir en Japón', 'para regalárselo a alguien'],
     level: 'Nivel', levels: ['ninguno', 'leo kana', 'N5', 'N4', 'N3', 'N2 o más', 'no lo sé'],
     people: 'Somos', peoples: ['una persona', 'dos personas', 'un grupo'], choose: 'Elige',
     place: 'Ciudad y país', tz: 'Zona horaria', explain: 'Idioma de las explicaciones',
@@ -237,6 +241,7 @@ export default {
     sent: 'Mensaje enviado', sentP: 'Te contestaré por correo.', failed: 'El mensaje no ha salido. Elige aquí otra forma de enviarlo.',
     direct: '¿Prefieres escribir sin formulario?', hello: 'Hola, Mariko. Quiero aprender japonés.',
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
+    giftText: 'Quiero regalar: {x}.\nEs para: ',
     subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa'
   },
   privacy: {
@@ -275,5 +280,139 @@ export default {
       'El hiragana sirve para las palabras japonesas y la gramática. El katakana sirve para palabras de otras lenguas, como <span lang="ja">ラーメン</span>.',
       'Dos rayitas cambian el sonido: <span lang="ja">か</span> (ka) pasa a <span lang="ja">が</span> (ga). Un círculo convierte <span lang="ja">は</span> (ha) en <span lang="ja">ぱ</span> (pa).']
   },
-  notFound: { title: 'Página no encontrada', h1: 'Esta página no existe', kana: 'ありません', romaji: 'arimasen', meaning: 'no hay', link: 'Ir al inicio' }
+  notFound: { title: 'Página no encontrada', h1: 'Esta página no existe', kana: 'ありません', romaji: 'arimasen', meaning: 'no hay', link: 'Ir al inicio' },
+  gift: {
+    title: 'Regalar clases de japonés: tarjeta regalo desde {one} | Mariko Furuya',
+    desc: 'Regala clases de japonés online: una clase, un mes entero o seis clases antes de un viaje a Japón. La tarjeta llega en PDF con el nombre en japonés.',
+    h1: 'Regala clases de japonés',
+    lead: 'Para alguien que viaja a Japón, lee manga o siempre ha querido aprender. Te mando una tarjeta en PDF con su nombre en japonés.',
+    cta: 'Pedir una tarjeta',
+    card: {
+      top: 'Tarjeta regalo',
+      to: 'Para {x}',
+      by: 'De parte de {x}',
+      until: 'Válida hasta el {x}',
+      whats: ['Una clase de japonés', 'Un mes de clases de japonés', 'Japonés para viajar, seis clases', 'Japonés para viajar, seis clases para dos'],
+      sample: ['Lucía', 'ルシア', 'Marta']
+    },
+    rowsH2: 'Qué puedes regalar',
+    rows: [
+      ['Una clase', '60 minutos online', '{one}'],
+      ['Un mes', '4 clases de 60 minutos', '{oneMonth}'],
+      ['Japón en seis clases', '6 clases antes de un viaje, para una persona', '{oneTrip}'],
+      ['Japón en seis clases, para dos', '6 clases para una pareja o dos amigos', '{twoTrip}']
+    ],
+    stepsH2: 'Cómo funciona',
+    steps: [
+      ['Me escribes', 'Dime para quién es y qué quieres regalar.'],
+      ['Recibes la tarjeta', 'Después del pago te la mando por WhatsApp o por correo. La puedes imprimir o reenviar.'],
+      ['Elige cuándo empezar', 'Quien la recibe me escribe y elige la hora. La tarjeta vale tres años.']
+    ],
+    items: [
+      ['¿Y si no sabe nada de japonés?', 'Empezamos de cero. No hace falta preparar nada.'],
+      ['¿Llega a tiempo?', 'La tarjeta es un PDF, así que no depende del correo postal. Escríbeme aunque falte poco.'],
+      ['¿Y si vive en otro país?', 'Las clases son online. Puede hacerlas desde cualquier país.']
+    ],
+    end: '¿Para quién es el regalo?',
+    endP: 'Dime su nombre y para qué día lo necesitas. Te contesto yo misma.'
+  },
+  kids: {
+    title: 'Clases de japonés para niños y adolescentes, online | Mariko Furuya',
+    desc: 'Clases de japonés online para niños y adolescentes con profesora nativa: 45 minutos a la semana, {kidsMonth} al mes. También para familias con raíces japonesas.',
+    h1: 'Japonés para niños y adolescentes',
+    lead: 'Una clase de 45 minutos cada semana, desde casa y siempre con la misma profesora. He enseñado en la International School of Amsterdam y en la British School de La Haya.',
+    price: 'Cuatro clases al mes: {kidsMonth}. Dos hermanos juntos: {kidsTwo}.',
+    alt: 'La primera clase dura {firstLessonMinutes} minutos y es gratis.',
+    who: {
+      h2: 'Para quién es',
+      items: [
+        ['Familias con raíces japonesas', 'Para hablar con los abuelos, leer cuentos y escribir los primeros kanji. La lengua de casa sigue creciendo.'],
+        ['Fans del anime y del manga', 'Empezamos por una viñeta o una frase que ya conocen. De ahí sale la gramática.'],
+        ['Familias que se mudan a Japón', 'Ensayamos el primer día de colegio: presentarse, pedir ayuda y hacer amigos.']
+      ]
+    },
+    how: {
+      h2: 'Cómo es una clase',
+      p: [
+        'Hablamos, jugamos y escribimos. Los primeros signos llegan con palabras que ya conocen, como <span lang="ja">すし</span> (sushi).',
+        'Preparo mis propios materiales. Un adulto puede quedarse cerca, sobre todo al principio.'
+      ]
+    },
+    faqH2: 'Preguntas de los padres',
+    items: [
+      ['¿Desde qué edad?', 'A partir de los 7 años, cuando ya leen en su propia lengua. Si es más pequeño, lo probamos en la primera clase.'],
+      ['¿En qué idioma explicas?', 'En español, inglés, francés, alemán, neerlandés o japonés.'],
+      ['¿Y si no le gusta?', 'La primera clase es gratis. Después podéis dejarlo al final de cada mes.']
+    ],
+    study: {
+      q: 'Ya conocéis esta palabra. Se come.',
+      cells: [['す', 'su'], ['し', 'shi']],
+      pic: 'sushi',
+      word: 'sushi',
+      note: 'Mirad los dos signos y moved la lámina roja.',
+      done: 'Sushi. Acabáis de leer juntos la primera palabra.'
+    }
+  },
+  live: {
+    title: 'Japonés para vivir y trabajar en Japón: 12 clases | Mariko Furuya',
+    desc: 'Curso online de japonés antes de mudarte a Japón: 12 clases sobre piso, ayuntamiento, banco, médico y trabajo. Con profesora nativa, {oneLive}.',
+    h1: 'Japonés para vivir en Japón',
+    lead: 'Doce clases antes de mudarte para estudiar, trabajar o acompañar a tu pareja. Ensayamos las conversaciones de las primeras semanas.',
+    price: 'Doce clases de 60 minutos: {oneLive} para una persona, {twoLive} para dos.',
+    alt: 'Con una clase por semana, empieza tres meses antes de salir.',
+    phrases: {
+      h2: 'Cuatro frases para la primera semana',
+      p: 'Tapa el rojo con la lámina e intenta decirlas.',
+      rows: [
+        ['お世話になります', 'osewa ni narimasu', 'Gracias de antemano. Se dice al conocer a un vecino o al casero.'],
+        ['引っ越してきました', 'hikkoshite kimashita', 'Acabo de mudarme aquí.'],
+        ['転入届を出したいです', 'tennyū todoke o dashitai desu', 'Quiero registrar mi dirección. Se dice en el ayuntamiento.'],
+        ['ゆっくり話してください', 'yukkuri hanashite kudasai', 'Hable despacio, por favor.']
+      ]
+    },
+    plan: {
+      h2: 'Las doce clases',
+      items: [
+        'Presentarte a los vecinos y a los compañeros',
+        'El ayuntamiento y tu dirección',
+        'Buscar piso y hablar con la inmobiliaria',
+        'Luz, agua, internet y teléfono',
+        'La cuenta en el banco',
+        'Compras, basura y reciclaje',
+        'Médico, síntomas y farmacia',
+        'Trenes, abonos y objetos perdidos',
+        'El primer día de trabajo o de clase',
+        'Correos y llamadas',
+        'Invitaciones, regalos y planes',
+        'Terremotos, emergencias y ayuda'
+      ]
+    },
+    after: 'También para quien se va con un visado Working Holiday, una beca o un contrato. Si paga tu empresa, te preparo un presupuesto.',
+    link: 'Japonés para empresas'
+  },
+  names: {
+    title: 'Tu nombre en japonés, en katakana | Mariko Furuya',
+    desc: 'Escribe tu nombre y míralo en katakana, con la lectura de cada signo. Con una lista de nombres frecuentes y una imagen para guardar. Gratis y sin registro.',
+    h1: 'Tu nombre en japonés',
+    lead: 'Escríbelo y lo verás en katakana, los signos que se usan en Japón para los nombres de otras lenguas.',
+    label: 'Tu nombre',
+    go: 'Ver en japonés',
+    me: 'Soy {x}.',
+    sample: 'Lucía',
+    save: 'Guardar como imagen',
+    rule: 'Esta forma sale del sonido del nombre en español. Escríbeme y te la confirmo.',
+    none: 'Este nombre no está en la lista. Escríbeme y te digo cómo se escribe.',
+    ask: 'Preguntar por WhatsApp',
+    hello: 'Hola, Mariko. ¿Cómo se escribe mi nombre en japonés? Me llamo {x}.',
+    next: 'En la primera clase te presentas con tu nombre. Dura {firstLessonMinutes} minutos y es gratis.',
+    how: 'Cómo funciona',
+    p: [
+      'El katakana escribe sonidos. Lucía tiene tres: ru, shi, a.',
+      'En japonés, casi siempre hay una vocal después de la consonante. Marta pasa a ser ma, ru, ta.',
+      'La jota se escribe con los signos de ha, hi, hu, he, ho. Por eso Javier es <span lang="ja">ハビエル</span> (Habieru).',
+      'La ele y la erre comparten signos. Lola (<span lang="ja">ロラ</span>) y Rocío (<span lang="ja">ロシオ</span>) empiezan igual.'
+    ],
+    list: 'Nombres frecuentes en katakana',
+    note: 'Es la forma más habitual. Algunos nombres tienen más de una.'
+  }
 };

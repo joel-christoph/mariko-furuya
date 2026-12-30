@@ -52,20 +52,24 @@ export default {
     head: ['Lezione', '1 persona', '2 persone'], each: '{x} a lezione', pp: '{x} a persona',
     rows: [['Ogni settimana, all’ora che scegli', '4 lezioni di 60 minuti al mese', '{oneMonth}', '{twoMonth}'],
       ['Una lezione singola', '60 minuti', '{one}', '{two}'],
-      ['Il Giappone in sei lezioni', '6 lezioni di 60 minuti prima del viaggio', '{oneTrip}', '{twoTrip}']],
+      ['Il Giappone in sei lezioni', '6 lezioni di 60 minuti prima del viaggio', '{oneTrip}', '{twoTrip}'],
+      ['Vivere in Giappone, dodici lezioni', '12 lezioni di 60 minuti prima di trasferirti', '{oneLive}', '{twoLive}']],
     more: [['group', 'Gruppo da 3 a 6.', '4 lezioni di 60 minuti al mese. Prezzo a persona.', '{groupMonth}', 'Lista d’attesa', 'contact?wait=group'],
       ['club', 'Club di lettura in giapponese, dal livello N2.', 'Una volta al mese, 90 minuti, da 4 a 8 persone. Prezzo a persona.', '{readingClub}', 'Lista d’attesa', 'contact?wait=club'],
       ['kids', 'Bambini e ragazzi.', '4 lezioni di 45 minuti al mese.', '{kidsMonth}', '', ''],
       ['company', 'Aziende e scuole.', '60 minuti online, fino a 6 persone.', 'da {companyFrom}', 'Chiedi un preventivo', 'contact?goal=6'],
-      ['workshop', 'Workshop a Valencia.', 'Mezza giornata per aziende, scuole e associazioni.', 'da {workshopFrom}', 'Chiedi un preventivo', 'contact?goal=6']],
+      ['workshop', 'Workshop a Valencia.', 'Mezza giornata per aziende, scuole e associazioni.', 'da {workshopFrom}', 'Chiedi un preventivo', 'contact?goal=6'],
+      ['gift', 'Buono regalo.', 'Una lezione, un mese o un corso. Vale tre anni.', 'da {one}', 'Chiedi un buono', 'contact?goal=9']],
     next: 'Prossimo gruppo: {level}, {date}, {time} (ora della Spagna). Posti: {places}.',
-    note: 'Puoi annullare una lezione gratis fino a 24 ore prima e lasciare il piano alla fine di ogni mese.'
+    note: 'Puoi annullare una lezione gratis fino a 24 ore prima e lasciare il piano alla fine di ogni mese.',
+    fx: 'Si paga in euro. L’importe nella tua valuta è approssimativo.'
   },
   faqs: {
     h2: 'Domande frequenti',
     items: [
       ['Posso iniziare senza saper leggere il giapponese?', 'Sì. Cominciamo con una presentazione semplice. I primi caratteri arrivano con le parole che già usi.'],
       ['In che lingua sono le lezioni?', 'Pratichiamo in giapponese. Spiego in inglese, spagnolo, francese, tedesco o olandese. Non parlo italiano, ma puoi scrivermi in italiano.'],
+      ['Posso prendere lezioni da un altro Paese?', 'Sì, da qualsiasi Paese. Il modulo mi mostra i tuoi orari nell’ora spagnola. Il prezzo è lo stesso ovunque.'],
       ['E se il mese ha cinque settimane?', 'Il piano comprende quattro lezioni. La quinta settimana fai una pausa o aggiungi una lezione a {perLesson}.'],
       ['Che cosa serve per una lezione online?', 'Un computer o un tablet con videocamera, una connessione a internet e un quaderno.'],
       ['C’è un limite di età?', 'No. I miei studenti avevano tra i 12 e i 93 anni.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Mi scrivi', 'Dimmi che cosa vuoi raggiungere e quali orari ti vanno bene.'],
     ['二', 'ni', 'Facciamo la prima lezione', 'È online, dura {firstLessonMinutes} minuti ed è gratuita.'],
     ['三', 'san', 'Ricevi un piano', 'Ti propongo su che cosa lavorare e a che ora. Decidi tu.']],
-  talk: { h2: 'Che cosa vorresti dire in giapponese?', p: 'Raccontami il tuo obiettivo, anche in italiano. Ti rispondo io stessa.' },
+  talk: { h2: 'Che cosa vorresti dire in giapponese?', p: 'Raccontami il tuo obiettivo, anche in italiano. Ti rispondo io stessa.', fast: 'Su Superprof rispondo in media entro un’ora.' },
   mini: {
     title: 'Mini lezione di giapponese gratuita, in 5 minuti | Mariko Furuya',
     desc: 'Un po’ di giapponese in cinque minuti: leggi una parola, di’ com’era il ramen e prendi il treno giusto. Gratis e senza registrazione.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Prenota la prima lezione di giapponese gratuita | Mariko Furuya',
     desc: 'Prenota la prima lezione di giapponese con Mariko Furuya: {firstLessonMinutes} minuti online, gratis. Dimmi il tuo obiettivo, il tuo livello e i tuoi orari.',
-    goal: 'Voglio imparare il giapponese', goals: ['da zero', 'per un viaggio', 'per il JLPT', 'per conversare o per riprenderlo', 'per leggere letteratura', 'per i miei figli', 'per la mia azienda o scuola', 'per un altro motivo'],
+    goal: 'Voglio imparare il giapponese', goals: ['da zero', 'per un viaggio', 'per il JLPT', 'per conversare o per riprenderlo', 'per leggere letteratura', 'per i miei figli', 'per la mia azienda o scuola', 'per un altro motivo', 'per vivere in Giappone', 'come regalo per qualcuno'],
     level: 'Livello', levels: ['nessuno', 'leggo i kana', 'N5', 'N4', 'N3', 'N2 o superiore', 'non lo so'],
     people: 'Chi studia', peoples: ['una persona', 'due persone', 'un gruppo'], choose: 'Scegli',
     place: 'Città e Paese', tz: 'Fuso orario', explain: 'Lingua delle spiegazioni',

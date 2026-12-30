@@ -1,6 +1,6 @@
 # Website of Mariko Furuya
 
-Japanese teacher, 古屋まり子. Twenty languages, 139 pages. No cookies, no paid service.
+Japanese teacher, 古屋まり子. Twenty languages, 166 pages. No cookies, no paid service.
 
 Address: https://joelchristoph.org/mariko-furuya/
 
@@ -17,9 +17,10 @@ This repository is public. Anyone can read what is written here.
 | Setting | Effect |
 |---|---|
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
-| `searchLanguages` | Languages that search engines may list. Add a code such as `"it"` after a speaker has read the texts. |
+| `searchLanguages` | Languages that search engines may list. All twenty are in the list. Take out a code such as `"it"` to hide that language from them. |
 | `siteUrl` | Web address of the site. Change it when there is a domain. |
 | `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
+| `googleVerification` | Code from Google Search Console that proves the ownership of the site, see "Let Google list the site". |
 | `contact.whatsapp` | Number of the WhatsApp buttons, with the country code. Empty: no WhatsApp buttons. |
 | `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
 | `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
@@ -27,11 +28,11 @@ This repository is public. Anyone can read what is written here.
 | `photo` | File name of the portrait. Upload the file first: https://github.com/joel-christoph/mariko-furuya/upload/main/photo |
 | `video` | File name of a short film. Upload the file first (25 MB at most): https://github.com/joel-christoph/mariko-furuya/upload/main/media |
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
-| `prices` | All prices on all pages, in euros. |
+| `prices` | All prices on all pages, in euros. `oneTrip` and `twoTrip` are the six travel lessons, `oneLive` and `twoLive` the twelve lessons before a move to Japan, `kidsTwo` two siblings, `textHour` the correction of texts. |
 | `groups` | Groups with a date. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "«…»", "en": "“…”"}}]` |
-| `legal` | Tax number and address, shown on the privacy page below the name. The email address is always there. |
+| `legal` | Tax number and address for the privacy page. The name and the email address are always there. |
 
 ## Receive every message in Japanese
 
@@ -51,11 +52,20 @@ For messages that people write directly to Gmail, choose Japanese as the display
 
 ## Let Google list the site
 
-1. Search engines may list the site since 30 December 2026 (`public` is `true`).
-2. Open https://search.google.com/search-console, add `https://joelchristoph.org/mariko-furuya/` as a URL prefix and submit `sitemap.xml`. Google then finds all pages within days.
-3. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and fill in `legal`. Spanish law asks a business website for the name, the email address, the tax number and an address (Law 34/2002, article 10: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758). Name and email are on the privacy page already.
+Search engines may list the site since 30 December 2026 (`public` is `true`). Bing and other search engines hear about each change by themselves. Google needs one step by hand:
 
-Search engines then list the languages in `searchLanguages`. The other languages stay open to visitors.
+1. Open https://search.google.com/search-console and sign in.
+2. Choose "URL prefix", type `https://joelchristoph.org/mariko-furuya/` and click "Continue".
+3. Google may ask for a proof of ownership. Choose "HTML tag" and copy the code between the quotation marks after `content=`. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json, paste the code between the quotation marks of `googleVerification` and click "Commit changes". Wait two minutes, then click "Verify".
+4. Open "Sitemaps" on the left, type `sitemap.xml` and click "Submit".
+
+## Make a gift card
+
+Open https://joelchristoph.org/mariko-furuya/card/ after a payment. Write the names, choose the gift and the language, and save the card as a PDF. The page is in Japanese. Nobody finds it through a search engine, and it stores nothing. Keep a list of the card numbers.
+
+## Names in katakana
+
+The page "Your name in Japanese" takes its names from one list: https://github.com/joel-christoph/mariko-furuya/edit/main/src/names.mjs. Each entry is a name and its katakana. In Spanish and Catalan, a name that is not on the list is written by its sound. In the other languages, the page then offers to ask Mariko.
 
 ## Print the hand-outs and the poster
 
@@ -86,10 +96,11 @@ The site uses the automatic voice of the visitor's device. Some devices have no 
 | `kyoto-2.mp3` | いいえ、次の電車です。 |
 | `phrase-1.mp3` to `phrase-12.mp3` | The twelve travel phrases, in the order of the page |
 | `work-1.mp3` to `work-4.mp3` | The four phrases on the page for companies |
+| `live-1.mp3` to `live-4.mp3` | The four phrases on the page about living in Japan |
 
 ## Languages and texts
 
-Spanish, Valencian/Catalan, English, German, French, Dutch and Japanese have the full site. Thirteen more languages have a shorter one: Italian, Portuguese, Polish, Romanian, Czech, Hungarian, Swedish, Danish, Norwegian, Finnish, Greek, Ukrainian, Russian. No native speaker has read these thirteen yet, so search engines are asked not to list them.
+Spanish, Valencian/Catalan, English, German, French, Dutch and Japanese have the full site. Thirteen more languages have a shorter one: Italian, Portuguese, Polish, Romanian, Czech, Hungarian, Swedish, Danish, Norwegian, Finnish, Greek, Ukrainian, Russian. Corrections by native speakers are welcome.
 
 Each language has one file: https://github.com/joel-christoph/mariko-furuya/tree/main/src/content
 
@@ -104,7 +115,7 @@ pip install fonttools brotli
 node build.mjs
 ```
 
-The result is in the folder `docs`. The folder `share` holds the pictures that appear when someone shares a link (1200 by 630 pixels).
+The result is in the folder `docs`. `node rates.mjs` reads the exchange rates of the European Central Bank into `rates.json`. GitHub does this at each change and every Monday. Visitors outside the euro area see the approximate price in their currency. The folder `share` holds the pictures that appear when someone shares a link (1200 by 630 pixels).
 
 ## Fonts and pictures
 
@@ -120,7 +131,15 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 2. 数字、または引用符の中の文字を変えます。
 3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
 
-2026年12月30日から、Google などの検索に表示される設定です（`public` が `true`）。スペインの法律で必要な税番号（NIF）と住所を `legal` に入れてください。
+2026年12月30日から、Google などの検索に表示される設定です（`public` が `true`）。税番号（NIF）と住所は、`legal` に入れるとプライバシーのページに表示されます。
+
+### ギフト券を作る
+
+お支払いを確認したあと、https://joelchristoph.org/mariko-furuya/card/ を開き、お名前と贈るものを入れて、PDFで保存します。この画面は検索に出ません。入力した内容も保存されません。番号とお名前は、ノートに控えておいてください。
+
+### 名前のカタカナを直す
+
+「あなたの名前を日本語で」のページの一覧は、https://github.com/joel-christoph/mariko-furuya/edit/main/src/names.mjs で直せます。
 
 ### お問い合わせを日本語で受け取る
 

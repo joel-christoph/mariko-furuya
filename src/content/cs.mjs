@@ -52,20 +52,24 @@ export default {
     head: ['Lekce', '1 osoba', '2 osoby'], each: '{x} za lekci', pp: '{x} na osobu',
     rows: [['Každý týden, v čase podle vás', '4 lekce po 60 minutách měsíčně', '{oneMonth}', '{twoMonth}'],
       ['Jedna samostatná lekce', '60 minut', '{one}', '{two}'],
-      ['Japonsko v šesti lekcích', '6 lekcí po 60 minutách před cestou', '{oneTrip}', '{twoTrip}']],
+      ['Japonsko v šesti lekcích', '6 lekcí po 60 minutách před cestou', '{oneTrip}', '{twoTrip}'],
+      ['Život v Japonsku, dvanáct lekcí', '12 lekcí po 60 minutách před stěhováním', '{oneLive}', '{twoLive}']],
     more: [['group', 'Skupina 3 až 6 lidí.', '4 lekce po 60 minutách měsíčně. Cena za osobu.', '{groupMonth}', 'Čekací listina', 'contact?wait=group'],
       ['club', 'Čtenářský klub v japonštině, od N2.', 'Jednou za měsíc, 90 minut, 4 až 8 lidí. Cena za osobu.', '{readingClub}', 'Čekací listina', 'contact?wait=club'],
       ['kids', 'Děti a dospívající.', '4 lekce po 45 minutách měsíčně.', '{kidsMonth}', '', ''],
       ['company', 'Firmy a školy.', '60 minut online, nejvýše 6 osob.', 'od {companyFrom}', 'Požádat o nabídku', 'contact?goal=6'],
-      ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o nabídku', 'contact?goal=6']],
+      ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o nabídku', 'contact?goal=6'],
+      ['gift', 'Dárkový poukaz.', 'Jedna lekce, měsíc nebo kurz. Platí tři roky.', 'od {one}', 'Objednat poukaz', 'contact?goal=9']],
     next: 'Další skupina: {level}, {date}, {time} (španělský čas). Volná místa: {places}.',
-    note: 'Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.'
+    note: 'Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.',
+    fx: 'Platí se v eurech. Částka ve vaší měně je orientační.'
   },
   faqs: {
     h2: 'Časté otázky',
     items: [
       ['Mohu začít, když neumím japonsky číst?', 'Ano. Začneme jednoduchým představením. První znaky přijdou se slovy, která už používáte.'],
       ['V jakém jazyce lekce probíhají?', 'Procvičujeme v japonštině. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky. Česky nemluvím, ale napsat mi česky můžete.'],
+      ['Mohu se učit z jiné země?', 'Ano, z kterékoli země. Formulář mi ukáže vaše hodiny ve španělském čase. Cena je všude stejná.'],
       ['A když má měsíc pět týdnů?', 'Plán obsahuje čtyři lekce. Pátý týden máte volno, nebo si přidáte lekci za {perLesson}.'],
       ['Co potřebuji na online lekci?', 'Počítač nebo tablet s kamerou, připojení k internetu a sešit.'],
       ['Je tu věková hranice?', 'Ne. Mým studentům bylo od 12 do 93 let.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Napíšete mi', 'Řekněte mi, čeho chcete dosáhnout a které časy vám vyhovují.'],
     ['二', 'ni', 'Máme první lekci', 'Je online, trvá {firstLessonMinutes} minut a je zdarma.'],
     ['三', 'san', 'Dostanete plán', 'Navrhnu, na čem pracovat a kdy. Rozhodnutí je na vás.']],
-  talk: { h2: 'Co byste chtěli říct japonsky?', p: 'Napište mi svůj cíl, klidně česky. Odpovídám osobně.' },
+  talk: { h2: 'Co byste chtěli říct japonsky?', p: 'Napište mi svůj cíl, klidně česky. Odpovídám osobně.', fast: 'Na Superprofu odpovídám v průměru do hodiny.' },
   mini: {
     title: 'Minilekce japonštiny zdarma za 5 minut | Mariko Furuya',
     desc: 'Trocha japonštiny za pět minut: přečtěte slovo, řekněte, jaký byl ramen, a nastupte do správného vlaku. Zdarma a bez registrace.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Objednejte si první lekci japonštiny zdarma | Mariko Furuya',
     desc: 'Objednejte si první lekci japonštiny s Mariko Furuya: {firstLessonMinutes} minut online, zdarma. Napište mi svůj cíl, úroveň a časy.',
-    goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu'],
+    goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu', 'pro život v Japonsku', 'jako dárek pro někoho'],
     level: 'Úroveň', levels: ['žádná', 'čtu kanu', 'N5', 'N4', 'N3', 'N2 nebo vyšší', 'nevím'],
     people: 'Kdo se učí', peoples: ['jedna osoba', 'dvě osoby', 'skupina'], choose: 'Vyberte',
     place: 'Město a země', tz: 'Časové pásmo', explain: 'Jazyk výkladu',

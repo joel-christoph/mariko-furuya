@@ -292,9 +292,9 @@ html:not(.js) .study-tools .btn{display:none}
   background-image:repeating-linear-gradient(90deg,var(--grid) 0 5px,transparent 5px 11px),repeating-linear-gradient(0deg,var(--grid) 0 5px,transparent 5px 11px);background-position:0 50%,50% 0;background-size:100% 1.5px,1.5px 100%;background-repeat:no-repeat}
 .sq [lang=ja]{font-size:calc(var(--s)*.68);line-height:1}
 .plan{display:grid;max-width:760px}
-.plan li{display:grid;grid-template-columns:auto 4.4rem 1fr;gap:22px;align-items:center;padding:14px 0;border-top:1px solid var(--grid);font-size:1.25rem;line-height:1.35}
+.plan li{display:grid;grid-template-columns:auto 4.4rem minmax(0,1fr);gap:22px;align-items:center;padding:14px 0;border-top:1px solid var(--grid);font-size:1.25rem;line-height:1.35}
 .plan .sq{--s:68px}.plan .ro{color:var(--red-text);font-style:italic;font-size:1.5rem}
-@container page (max-width:30rem){.plan li{grid-template-columns:auto 1fr;gap:4px 18px}.plan .sq{--s:60px;grid-row:1/3}.plan .ro{line-height:1.1}}
+@container page (max-width:30rem){.plan li{grid-template-columns:auto minmax(0,1fr);gap:4px 18px;hyphens:auto}.plan .sq{--s:60px;grid-row:1/3}.plan .ro{line-height:1.1}}
 
 .levels{width:100%;border-collapse:collapse}
 .levels th,.levels td{text-align:left;padding:18px 0;border-top:1px solid var(--grid);vertical-align:baseline}
@@ -445,6 +445,67 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 .opts button:disabled{opacity:.55;cursor:default}
 .opts button[aria-pressed=true]{opacity:1;background:var(--ink);color:var(--paper)}
 .answer [lang=ja]{font-size:1.2em}
+
+/* The amount in the visitor's own currency */
+.fx{font-weight:400;font-size:1rem;letter-spacing:0;white-space:nowrap}
+:is(.prices td,.also strong) .fx{display:block;line-height:1.4;margin-top:.1em}
+.also strong{text-align:right}
+.fx-note{margin-top:.5em}
+
+/* Twelve lessons in two columns, and signs of two characters */
+.sq.two [lang=ja]{font-size:calc(var(--s)*.47);letter-spacing:-.04em}
+.plan-2{max-width:none}
+@container page (min-width:66rem){.plan-2{grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:clamp(40px,6cqi,96px)}}
+.after-plan{margin-top:1.6em}
+.lead span[lang=ja]{white-space:nowrap}
+.next.wide{max-width:44rem;margin-top:0}
+.gifts li{padding-block:18px}
+
+/* Gift card */
+@container page (min-width:56rem){.head-card{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}}
+.head-card .lead{margin-top:1em}
+.card{container:card/inline-size;position:relative;isolation:isolate;aspect-ratio:1.42;overflow:hidden;background:#fff;color:#1B2A72;border:2px solid #1B2A72;width:100%;--red:#E5492A;font-family:var(--serif)}
+.card>img{position:absolute;z-index:-1;right:0;top:0;height:100%;width:62%;max-width:none;object-fit:cover;object-position:80% 50%;-webkit-mask:linear-gradient(90deg,transparent 8%,#000 52%);mask:linear-gradient(90deg,transparent 8%,#000 52%)}
+.card>.hana{position:absolute;right:4.5cqi;top:4.5cqi;width:15cqi;height:auto;background:#fff;border-radius:50%;padding:1.4cqi}
+.card-in{padding:6cqi 5.5cqi;line-height:1.25}
+.card p{max-width:none;margin:0}
+.card-top{font-size:4.1cqi;font-weight:700}
+.card-kana{font-size:min(12.5cqi,calc(54cqi/var(--n,3)));line-height:1.1;margin-top:2.6cqi!important;letter-spacing:-.02em;white-space:nowrap}
+.card-to{font-size:5.6cqi;margin-top:1.2cqi!important}
+.card-what{font-size:3.7cqi;margin-top:2.4cqi!important;max-width:49cqi!important;line-height:1.35}
+.card-by{font-size:3.7cqi;margin-top:.8cqi!important}
+.card-foot{position:absolute;left:5.5cqi;bottom:4.2cqi;font-size:max(2.7cqi,10px);line-height:1.35;display:grid;white-space:nowrap}
+.card-sign{position:absolute;right:0;bottom:0;background:#fff;padding:2.2cqi 4.5cqi 2.4cqi 3.4cqi;display:grid;justify-items:end;font-size:2.35cqi;line-height:1.4}
+.card-sign [lang=ja]{font-size:5cqi;letter-spacing:.12em;line-height:1.3}
+html[lang=ja] .card p{line-height:1.35}
+
+/* Your name in Japanese */
+.name-form{max-width:44rem;margin-bottom:clamp(28px,4cqi,52px)}
+.name-form label{display:block;font-weight:700;margin-bottom:.4em}
+.name-form>div{display:flex;flex-wrap:wrap;gap:12px}
+.name-form input{flex:1 1 14rem;width:auto;min-width:0;font-size:1.4rem}
+.signs{display:flex;flex-wrap:wrap;gap:18px 14px}
+.signs li{display:grid;justify-items:center;gap:6px}
+.signs .sq{--s:clamp(76px,11cqi,136px)}
+.name-tool .ro{color:var(--red-text);font-style:italic;font-size:1.5rem;line-height:1.2}
+.signs .gap-dot{align-self:center;font-size:2.4rem}
+.name-line{font-size:clamp(1.7rem,3.4cqi,2.7rem);line-height:1.4;margin-top:1.1em;max-width:none;overflow-wrap:anywhere}
+.name-line+p{margin-top:.2em}#name-me{margin-top:.3em;font-size:1.25rem}
+#name-rule{margin-top:1em}
+.name-tool .say{margin-top:0}
+.name-next{margin-top:2.2em;font-size:1.25rem;line-height:1.45}
+.name-next+.btns{margin-top:1.1em}
+.names-note{margin-top:.7em}
+.names-all summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;border-block:1px solid var(--grid);padding:18px 0}
+.names-all summary::-webkit-details-marker{display:none}
+.names-all summary::after{content:"";flex:none;width:1.3em;height:1.3em;background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 100% no-repeat}
+.names-all[open] summary::after{background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat}
+.names-all summary:hover{color:var(--red-text)}
+.names{columns:15rem;column-gap:clamp(28px,4cqi,56px);margin-top:1.6em}
+.names li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;break-inside:avoid;padding:.42em 0;border-bottom:1px solid var(--grid);line-height:1.35}
+.names [lang=ja]{font-size:1.15rem;text-align:right}
+.sheet-pic{display:block;margin-top:1.6em;max-width:17rem;border:1px solid var(--grid)}
+.sheet-pic:hover{outline:2px solid var(--ink)}
 
 /* Button that stays at the bottom of a phone */
 .dock{position:fixed;inset:auto 0 0;z-index:12;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink)}

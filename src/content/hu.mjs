@@ -52,20 +52,24 @@ export default {
     head: ['Óra', '1 fő', '2 fő'], each: '{x} óránként', pp: '{x} fejenként',
     rows: [['Minden héten, az általad választott időben', 'Havi 4 óra, egyenként 60 perc', '{oneMonth}', '{twoMonth}'],
       ['Egyetlen óra', '60 perc', '{one}', '{two}'],
-      ['Japán hat órában', '6 darab 60 perces óra az utazás előtt', '{oneTrip}', '{twoTrip}']],
+      ['Japán hat órában', '6 darab 60 perces óra az utazás előtt', '{oneTrip}', '{twoTrip}'],
+      ['Élet Japánban, tizenkét óra', '12 darab 60 perces óra a költözés előtt', '{oneLive}', '{twoLive}']],
     more: [['group', '3–6 fős csoport.', 'Havi 4 óra, egyenként 60 perc. Az ár fejenként értendő.', '{groupMonth}', 'Várólista', 'contact?wait=group'],
       ['club', 'Japán nyelvű olvasókör, N2 szinttől.', 'Havonta egyszer, 90 perc, 4–8 fő. Az ár fejenként értendő.', '{readingClub}', 'Várólista', 'contact?wait=club'],
       ['kids', 'Gyerekek és kamaszok.', 'Havi 4 óra, egyenként 45 perc.', '{kidsMonth}', '', ''],
       ['company', 'Cégek és iskolák.', '60 perc online, legfeljebb 6 fő.', '{companyFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
-      ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6']],
+      ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
+      ['gift', 'Ajándékkártya.', 'Egy óra, egy hónap vagy egy tanfolyam. Három évig érvényes.', '{one}-tól', 'Kérj kártyát', 'contact?goal=9']],
     next: 'Következő csoport: {level}, {date}, {time} (spanyolországi idő). Helyek: {places}.',
-    note: 'Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.'
+    note: 'Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.',
+    fx: 'A fizetés euróban történik. A saját pénznemedben látható összeg hozzávetőleges.'
   },
   faqs: {
     h2: 'Gyakori kérdések',
     items: [
       ['Elkezdhetem, ha nem tudok japánul olvasni?', 'Igen. Egyszerű bemutatkozással kezdünk. Az első írásjelek azokkal a szavakkal jönnek, amelyeket már használsz.'],
       ['Milyen nyelven zajlanak az órák?', 'Japánul gyakorlunk. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok. Magyarul nem beszélek, de írhatsz nekem magyarul.'],
+      ['Más országból is tanulhatok?', 'Igen, bármelyik országból. Az űrlap spanyolországi idő szerint mutatja nekem a megadott időpontokat. Az ár mindenhol ugyanannyi.'],
       ['És ha a hónap öt hétből áll?', 'A csomag négy órát tartalmaz. Az ötödik héten pihensz, vagy kérsz még egy órát {perLesson}-ért.'],
       ['Mi kell egy online órához?', 'Kamerás számítógép vagy táblagép, internet és egy füzet.'],
       ['Van korhatár?', 'Nincs. A tanulóim 12 és 93 év közöttiek voltak.'],
@@ -77,7 +81,7 @@ export default {
   steps: [['一', 'ichi', 'Írsz nekem', 'Írd meg, mit szeretnél elérni, és melyik időpontok jók neked.'],
     ['二', 'ni', 'Megtartjuk az első órát', 'Online van, {firstLessonMinutes} perces és ingyenes.'],
     ['三', 'san', 'Kapsz egy tervet', 'Javaslom, min dolgozzunk és mikor. Te döntesz.']],
-  talk: { h2: 'Mit szeretnél japánul mondani?', p: 'Írd meg a célodat, akár magyarul is. Én magam válaszolok.' },
+  talk: { h2: 'Mit szeretnél japánul mondani?', p: 'Írd meg a célodat, akár magyarul is. Én magam válaszolok.', fast: 'A Superprofon átlagosan egy órán belül válaszolok.' },
   mini: {
     title: 'Ingyenes japán minilecke 5 percben | Mariko Furuya',
     desc: 'Egy kis japán öt percben: olvass el egy szót, mondd el, milyen volt a rámen, és szállj fel a jó vonatra. Ingyenes, regisztráció nélkül.',
@@ -99,7 +103,7 @@ export default {
   contact: {
     title: 'Foglald le az ingyenes első japánórát | Mariko Furuya',
     desc: 'Foglald le az első japánórádat Mariko Furuyával: {firstLessonMinutes} perc online, ingyen. Írd meg a célodat, a szintedet és a jó időpontokat.',
-    goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból'],
+    goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek'],
     level: 'Szint', levels: ['semmilyen', 'olvasok kanát', 'N5', 'N4', 'N3', 'N2 vagy magasabb', 'nem tudom'],
     people: 'Ki tanul', peoples: ['egy fő', 'két fő', 'egy csoport'], choose: 'Válassz',
     place: 'Város és ország', tz: 'Időzóna', explain: 'A magyarázat nyelve',
