@@ -1,6 +1,6 @@
 export default {
   code: 'fi', name: 'Suomi', og: 'fi_FI', compact: true,
-  slugs: { home: '', mini: 'minitunti', kana: 'hiragana-katakana-taulukko', contact: 'yhteys', privacy: 'tietosuoja' },
+  slugs: { home: '', mini: 'minitunti', kana: 'hiragana-katakana-taulukko', contact: 'yhteys', privacy: 'tietosuoja', pay: 'maksaminen' },
   ui: {
     skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
     place: 'Verkossa kaikkialla maailmassa, paikan päällä Espanjassa', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Siirrä punaista kalvoa', sheetName: 'Punainen kalvo', sheetOn: 'Ratkaisut on peitetty', sheetOff: 'Ratkaisut näkyvät', sheetCover: 'Peitä punainen', sheetUncover: 'Poista kalvo',
     listen: 'Kuuntele', voice: 'Ääni on laitteesi automaattinen ääni.', noVoice: 'Laitteessasi ei ole japanilaista ääntä. Ensimmäisellä tunnilla kuulet minut.'
   },
-  foot: { kana: 'Hiragana- ja katakanataulukko', mini: 'Minitunti', contact: 'Yhteys', privacy: 'Tietosuoja' },
+  foot: { kana: 'Hiragana- ja katakanataulukko', mini: 'Minitunti', contact: 'Yhteys', privacy: 'Tietosuoja', pay: 'Tuntien maksaminen' },
   home: {
     title: 'Japanin tunnit verkossa japanilaisen opettajan kanssa | Mariko Furuya',
     desc: 'Japanin kielen tunteja verkossa. Olen japanilainen opettaja ja yksi Japan Foundationin espanjankielisen kieliopin kirjoittajista. Ensimmäinen tunti on ilmainen.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä', 'Japanissa asumista varten', 'lahjaksi jollekin'],
     level: 'Taso', levels: ['ei mitään', 'luen kanaa', 'N5', 'N4', 'N3', 'N2 tai korkeampi', 'en tiedä'],
     people: 'Kuka opiskelee', peoples: ['yksi henkilö', 'kaksi henkilöä', 'ryhmä'], choose: 'Valitse',
-    place: 'Kaupunki ja maa', tz: 'Aikavyöhyke', explain: 'Selitysten kieli',
-    when: 'Minulle sopii', whens: ['aamupäivä', 'iltapäivä', 'ilta', 'viikonloppu'],
+    tz: 'Aikavyöhyke', explain: 'Selitysten kieli',
+    when: 'Minulle sopii',
     name: 'Nimi', email: 'Sähköposti', message: 'Viesti', optional: 'vapaaehtoinen', hint: 'Esimerkiksi: matkustan huhtikuussa siskoni kanssa.',
     any: 'Kirjoita millä kielellä haluat. Viestissä on myös japaninkielinen tiivistelmä minulle.',
     consent: 'Käytän näitä tietoja vain vastatakseni sinulle.', privacy: 'Tietosuoja',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Tietosuoja | Mariko Furuya', desc: 'Mitä tietoja tämä sivusto käyttää ja miksi.',
     h1: 'Tietosuoja', service: 'Lomake kulkee Googlen palvelun kautta, joka kääntää sen minulle japaniksi.',
+    cal: 'Varaukset kulkevat Cal.com-palvelun kautta. Se merkitsee ajan kalenteriini ja lähettää sinulle vahvistuksen.',
+    pay: 'Jos maksat kortilla tai PayPalilla, maksu kulkee Stripen tai PayPalin kautta. En näe korttisi tietoja.',
     items: [['Vastuuhenkilö', 'Mariko Furuya, japaninopettaja, Espanja.'],
       ['Mitä tietoja', 'Vain se, mitä kirjoitat lomakkeeseen. Käytän sitä vastatakseni sinulle ja järjestääkseni tunnit. Jos valitset WhatsAppin tai Gmailin, viesti kulkee sen palvelun kautta. Luen viestin japaniksi Google Kääntäjän avulla. En anna tietojasi kenellekään muulle.'],
       ['Kuinka kauan', 'Niin kauan kuin keskustelu tai kurssi kestää. Sen jälkeen poistan ne, paitsi sen, mikä minun on lain mukaan säilytettävä.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Aloita yhdellä rivillä päivässä: a, i, u, e, o. Kirjoita jokainen merkki viisi kertaa ja sano äänne ääneen.',
       'Hiraganalla kirjoitetaan japanilaisia sanoja ja kielioppia, katakanalla muista kielistä tulleita sanoja, kuten <span lang="ja">ラーメン</span>.',
       'Kaksi pientä viivaa muuttaa äänteen: <span lang="ja">か</span> (ka) on silloin <span lang="ja">が</span> (ga). Pieni ympyrä tekee merkistä <span lang="ja">は</span> (ha) merkin <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Varaa ilmainen tunti', pick: 'Valitse aika', hint: 'Voit merkitä enintään kolme. Vahvistan niistä yhden viestillä.',
+    zone: 'Ajat: {x}', change: 'Vaihda aikavyöhyke', none: 'Eikö mikään sovi? Kirjoita viestiin, milloin sinulle sopii.', remove: 'Poista',
+    live: 'Aika varataan heti.', loading: 'Haetaan vapaita aikoja…', go: 'Varaa tunti', done: 'Tunti on varattu',
+    doneP: 'Saat sähköpostin, jossa on videopuhelun linkki. Sen kautta voit myös vaihtaa tai perua ajan.', taken: 'Aika ehdittiin juuri varata. Valitse toinen.'
+  },
+  pay: {
+    title: 'Tuntien maksaminen | Mariko Furuya',
+    desc: 'Sivu Mariko Furuyan japanin tuntien maksamiseen.',
+    h1: 'Tuntien maksaminen', lead: 'Valitse, mistä olemme sopineet.', first: ['Emmekö ole vielä jutelleet?', 'Varaa ilmainen tunti'],
+    what: 'Mistä maksat', other: 'Muu summa', amount: 'Summa euroina', month: '{x} kuukaudessa', total: 'Yhteensä',
+    card: 'Maksa kortilla', cardP: 'Stripen suojattu sivu avautuu. Maasta riippuen voit käyttää myös Apple Payta tai Google Payta. En näe korttisi tietoja.',
+    renew: 'Kuukausisopimus veloitetaan joka kuukausi, kunnes lopetat sen.', paypal: 'Maksa PayPalilla', bizum: 'Bizum (Espanja): {x}',
+    askP: 'Jos haluat maksaa tilisiirrolla, pyydä tiedot minulta. Lähetän ne viestillä.', askWa: 'Pyydä tiedot WhatsAppilla', askMail: 'Pyydä tiedot sähköpostilla',
+    hello: 'Hei, Mariko. Haluan maksaa: {x}. Lähettäisitkö tiedot?',
+    stopH2: 'Sopimuksen lopettaminen tai peruuttaminen', stopP: 'Voit lopettaa kuukausisopimuksen jokaisen kuun lopussa. Ensimmäisten 14 päivän aikana voit peruuttaa sopimuksen ja maksat vain pidetyistä tunneista.',
+    stopWhat: 'Haluan', stops: ['lopettaa sopimuksen kuun lopussa', 'peruuttaa sopimuksen'], stopHello: 'Hei, Mariko. Olen {n}. Haluan {x}.',
+    stopWa: 'Vahvista WhatsAppilla', stopMail: 'Vahvista sähköpostilla', portal: 'Katso tai lopeta kuukausimaksu'
   }
 };

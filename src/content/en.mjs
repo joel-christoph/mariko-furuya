@@ -1,6 +1,6 @@
 export default {
   code: 'en', name: 'English', og: 'en_GB',
-  slugs: { home: '', lessons: 'lessons', trip: 'japanese-for-travel', exam: 'jlpt', companies: 'companies', mini: 'mini-lesson', test: 'level-test', about: 'about', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-chart', gift: 'japanese-lesson-gift', kids: 'japanese-for-children', live: 'japanese-for-living-in-japan', names: 'your-name-in-japanese' },
+  slugs: { home: '', lessons: 'lessons', trip: 'japanese-for-travel', exam: 'jlpt', companies: 'companies', mini: 'mini-lesson', test: 'level-test', about: 'about', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-chart', gift: 'japanese-lesson-gift', kids: 'japanese-for-children', live: 'japanese-for-living-in-japan', names: 'your-name-in-japanese', pay: 'pay' },
   ui: {
     skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', more: 'More pages', source: 'Source',
     place: 'Online worldwide, in person in Spain',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Slide the red sheet', sheetName: 'Red sheet', sheetOn: 'The solutions are covered', sheetOff: 'The solutions are visible', sheetCover: 'Cover the red', sheetUncover: 'Take the sheet away',
     listen: 'Listen', voice: 'The voice is the automatic voice of your device.', noVoice: 'Your device has no Japanese voice. In the first lesson you hear it from me.'
   },
-  foot: { lessons: 'Lessons and prices', trip: 'Japanese for travel', exam: 'JLPT exam', companies: 'Companies and schools', kana: 'Hiragana and katakana chart', mini: 'Mini lesson', test: 'Level test', about: 'About me', contact: 'Contact', privacy: 'Privacy', gift: 'Give lessons as a gift', kids: 'Children and teenagers', live: 'Living in Japan', names: 'Your name in Japanese' },
+  foot: { lessons: 'Lessons and prices', trip: 'Japanese for travel', exam: 'JLPT exam', companies: 'Companies and schools', kana: 'Hiragana and katakana chart', mini: 'Mini lesson', test: 'Level test', about: 'About me', contact: 'Contact', privacy: 'Privacy', gift: 'Give lessons as a gift', kids: 'Children and teenagers', live: 'Living in Japan', names: 'Your name in Japanese', pay: 'Pay for lessons' },
   home: {
     title: 'Japanese lessons online with a native teacher | Mariko Furuya',
     desc: 'Japanese lessons with a native teacher who co-wrote a grammar for the Japan Foundation, Madrid. For one or two people, for travel and for the JLPT. Free first lesson.',
@@ -231,8 +231,8 @@ export default {
     goal: 'I want to learn Japanese', goals: ['from zero', 'for a trip', 'for the JLPT', 'for conversation, or to take it up again', 'to read literature', 'for my children', 'for my company or school', 'for another reason', 'to live in Japan', 'as a gift for someone'],
     level: 'Level', levels: ['none', 'I read kana', 'N5', 'N4', 'N3', 'N2 or higher', 'I do not know'],
     people: 'Who is learning', peoples: ['one person', 'two people', 'a group'], choose: 'Choose',
-    place: 'City and country', tz: 'Time zone', explain: 'Language for explanations',
-    when: 'Good times', whens: ['mornings', 'afternoons', 'evenings', 'weekend'],
+    tz: 'Time zone', explain: 'Language for explanations',
+    when: 'Good times',
     name: 'Name', email: 'Email', message: 'Message', optional: 'optional', hint: 'For example: I am going in April with my sister.',
     any: 'Write in any language. The message also includes a summary in Japanese for me.',
     consent: 'I will use this information only to reply to you.', privacy: 'Privacy',
@@ -247,6 +247,8 @@ export default {
   privacy: {
     title: 'Privacy | Mariko Furuya', desc: 'What data this site uses and why.',
     h1: 'Privacy', service: 'The form goes through a Google service that translates it into Japanese for me.',
+    cal: 'Bookings go through Cal.com, which puts the time in my calendar and sends you the confirmation.',
+    pay: 'If you pay by card or PayPal, the payment goes through Stripe or PayPal. I never see your card details.',
     items: [['Who is responsible', 'Mariko Furuya, Japanese teacher, Spain.'],
       ['What data is used', 'Only what you write in the form. I use it to reply to you and to organise lessons. If you choose WhatsApp or Gmail, the message goes through that service. To read it in Japanese, I may use Google Translate. I give your data to no one else.'],
       ['How long it is kept', 'For as long as the conversation or the course lasts. After that I delete it, except what the law requires me to keep.'],
@@ -400,5 +402,24 @@ export default {
     ],
     list: 'Common names in katakana',
     note: 'This is the most usual form. Some names have more than one.'
+  },
+  book: {
+    h1: 'Book your free lesson', pick: 'Choose a time', hint: 'Pick up to three. I will confirm one by message.',
+    zone: 'Times in {x}', change: 'Change the time zone', none: 'None of these suits you? Write in the message when you are free.', remove: 'Remove',
+    live: 'Your time is booked straight away.', loading: 'Looking for free times…', go: 'Book the lesson', done: 'Your lesson is booked',
+    doneP: 'You will get an email with the link for the video call. You can change or cancel the time from that email.', taken: 'Someone has just taken that time. Please choose another.'
+  },
+  pay: {
+    title: 'Pay for lessons | Mariko Furuya',
+    desc: 'Page for paying for Japanese lessons with Mariko Furuya.',
+    h1: 'Pay for lessons', lead: 'Choose what we agreed.', first: ['Have we not spoken yet?', 'Book the free lesson'],
+    what: 'What you are paying for', other: 'Another amount', amount: 'Amount in euros', month: '{x} a month', total: 'Total',
+    card: 'Pay by card', cardP: 'This opens the secure page of Stripe. Depending on your country, you can also use Apple Pay, Google Pay or Bizum. I never see your card details.',
+    renew: 'The plan is charged every month until you stop it.', paypal: 'Pay with PayPal', bizum: 'Bizum (Spain): {x}',
+    askP: 'To pay by bank transfer, ask me for the details. I will send them in a message.', askWa: 'Ask for the details by WhatsApp', askMail: 'Ask for the details by email',
+    hello: 'Hello Mariko. I would like to pay for: {x}. Could you send me the details?',
+    stopH2: 'Stop the plan or withdraw', stopP: 'You can stop the plan at the end of any month. Within the first 14 days you can withdraw from the contract and pay only for the lessons we have had.',
+    stopWhat: 'I would like to', stops: ['stop the plan at the end of the month', 'withdraw from the contract'], stopHello: 'Hello Mariko, this is {n}. I would like to {x}.',
+    stopWa: 'Confirm by WhatsApp', stopMail: 'Confirm by email', portal: 'See or cancel the monthly payment'
   }
 };

@@ -1,6 +1,6 @@
 # Website of Mariko Furuya
 
-Japanese teacher, 古屋まり子. Twenty languages, 166 pages. No cookies, no paid service.
+Japanese teacher, 古屋まり子. Twenty languages, 186 pages. No cookies, no paid service.
 
 Address: https://joelchristoph.org/mariko-furuya/
 
@@ -26,7 +26,9 @@ Only people with access can change the files. Mariko needs a free GitHub account
 | `contact.whatsapp` | Number of the WhatsApp buttons, with the country code. Empty: no WhatsApp buttons. |
 | `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
 | `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
-| `contact.bookingUrl` | Address of an online calendar. The red buttons then open it. |
+| `contact.bookingUrl` | Address of an outside calendar. The red buttons then open it in place of the calendar on the site. |
+| `booking` | The calendar on the site, see "Bookings". |
+| `payments` | Ways to pay, see "Take payments". |
 | `photo` | File name of the portrait. Upload the file first: https://github.com/joel-christoph/mariko-furuya/upload/main/photo |
 | `video` | File name of a short film. Upload the file first (25 MB at most): https://github.com/joel-christoph/mariko-furuya/upload/main/media |
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
@@ -35,6 +37,70 @@ Only people with access can change the files. Mariko needs a free GitHub account
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "«…»", "en": "“…”"}}]` |
 | `legal` | Tax number and address for the privacy page. The name and the email address are always there. |
+
+## Bookings
+
+Visitors choose up to three times on the site, in their own time zone. The message to Mariko contains the times in Spanish time and a link. The link opens a page that writes the answer in the visitor's language: Mariko chooses one time and sends the text. This works without any account.
+
+The times come from `booking` in `settings.json`:
+
+| Setting | Effect |
+|---|---|
+| `hours` | Teaching hours of each day in Spanish time. Example: `"tue": "10:00-13:00 16:00-21:00"`. Empty: no lessons on that day. |
+| `closed` | Days without lessons. Example: `["2027-04-02"]` |
+| `noticeHours` | Hours between the request and the earliest lesson |
+| `days` | How many days ahead the calendar goes |
+| `cal` | User name at Cal.com. With it, the free times come from Mariko's calendar and a lesson is booked at once. |
+
+Bookings at once, free for one person:
+
+1. Open https://cal.com/signup and sign in with Mariko's Google account.
+2. Connect Google Calendar: https://app.cal.com/apps/google-calendar. Times with an appointment are then no longer offered.
+3. Write the teaching hours: https://app.cal.com/availability
+4. Make one event type of 30 minutes with Google Meet: https://app.cal.com/event-types. Turn "Requires confirmation" off.
+5. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and write the user name between the quotation marks of `cal`. For the page cal.com/mariko it is `mariko`. Click "Commit changes".
+
+If Cal.com does not answer, the site goes back to the request by message.
+
+## Take payments
+
+Every language has a payment page, for example https://joelchristoph.org/mariko-furuya/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros.
+
+Without an account, the page asks Mariko for the bank details by WhatsApp or email. She sends them herself, so no account number is on the site. The other ways appear as soon as they are set:
+
+| Setting in `payments` | Effect |
+|---|---|
+| `bizum` | Phone number for Bizum |
+| `paypal` | Name at PayPal.Me. For paypal.me/mariko it is `mariko`. |
+| `portal` | Address of the Stripe customer portal, where students stop a monthly plan |
+| `stripe` | Own payment links, only if you do not use the steps below. Example: `{"oneMonth": "https://buy.stripe.com/…"}` |
+
+Cards, Apple Pay and Google Pay through Stripe:
+
+1. Mariko opens an account herself: https://dashboard.stripe.com/register. Stripe asks for her identity document, tax number, address and bank account. Nobody else types these.
+2. She writes her tax number and address under `legal` in `settings.json`, or sends them to Joel. Spanish law asks for both on a site that sells.
+3. She invites Joel as a developer: https://dashboard.stripe.com/settings/team
+4. Make a key at https://dashboard.stripe.com/apikeys. Allow "Write" for Products, Prices and Payment Links, and "None" for all the rest.
+5. Paste the key at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `STRIPE_KEY`. GitHub hides it from everyone. Never write it into a file.
+6. Open https://github.com/joel-christoph/mariko-furuya/actions/workflows/payments.yml and click "Run workflow". It makes one payment link for every price and puts the card button on the payment pages. Do this again after a change of prices.
+7. Turn on the customer portal: https://dashboard.stripe.com/settings/billing/portal. Copy its link into `portal`.
+
+## Mariko's own page
+
+https://joelchristoph.org/mariko-furuya/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
+
+## Correct the texts on the page
+
+Add `?fix` to the address of any page, for example https://joelchristoph.org/mariko-furuya/ja/?fix. Tap a text, write the right one and go on to the next page. "Joelに送る" shares the whole list.
+
+## Use an own domain
+
+1. Buy the domain. Then make these records at the seller: four A records for `@` with 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and one CNAME record for `www` with joel-christoph.github.io
+2. Open https://github.com/joel-christoph/mariko-furuya/settings/pages, write the domain under "Custom domain" and click "Save". Tick "Enforce HTTPS" as soon as it can be ticked.
+3. Change `siteUrl` in `settings.json` to the new address, with `https://` and a `/` at the end.
+4. Take the second "Sitemap" line out of https://github.com/joel-christoph/joel-christoph.github.io/edit/main/robots.txt and add the new address to Search Console.
+
+The old address then leads to the new one, so printed QR codes go on working.
 
 ## Receive every message in Japanese
 
@@ -139,6 +205,22 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 
 2026年12月30日から、Google などの検索に表示される設定です（`public` が `true`）。税番号（NIF）と住所は、`legal` に入れるとプライバシーのページに表示されます。
 
+### 生徒さんへの文章を作る
+
+https://joelchristoph.org/mariko-furuya/sensei/ を開くと、予約の返事、お支払いのお願い、値上げのお知らせなどを20の言葉で作れます。サイトから届くメッセージの最後のリンクからも開きます。
+
+### サイトの文章を直す
+
+https://joelchristoph.org/mariko-furuya/ja/?fix を開き、直したい文を押して、正しい文を書きます。最後に「Joelに送る」を押します。ほかの言葉のページでも、アドレスの最後に `?fix` を付けると使えます。
+
+### 予約できる時間
+
+`settings.json` の `booking` の `hours` が、曜日ごとの時間（スペイン時間）です。お休みの日は `closed` に入れます。変えたいときは Joel に伝えてください。
+
+### カード払いと自動の予約
+
+https://joelchristoph.org/mariko-furuya/sensei/ の下に手順があります。身分証、NIF、口座の番号は、ご自分で Stripe の画面に入れてください。
+
 ### ギフト券を作る
 
 お支払いを確認したあと、https://joelchristoph.org/mariko-furuya/card/ を開き、お名前と贈るものを入れて、PDFで保存します。この画面は検索に出ません。入力した内容も保存されません。番号とお名前は、ノートに控えておいてください。
@@ -149,7 +231,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 
 ### お問い合わせを日本語で受け取る
 
-どの言語で書かれたメッセージにも、日本語のまとめ（ご用件、レベル、人数、スペイン時間での希望時間帯）が付きます。その下のリンクを開くと、本文の日本語訳が表示されます。
+どの言語で書かれたメッセージにも、日本語のまとめ（ご用件、レベル、人数、スペイン時間での希望の日時）が付きます。その下のリンクを開くと、本文の日本語訳が表示されます。
 
 次の設定を一度だけ行うと、日本語訳が先に書かれたメールが Gmail に自動で届きます。無料です。
 

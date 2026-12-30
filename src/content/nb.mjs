@@ -1,6 +1,6 @@
 export default {
   code: 'nb', name: 'Norsk', og: 'nb_NO', compact: true,
-  slugs: { home: '', mini: 'minitime', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'personvern' },
+  slugs: { home: '', mini: 'minitime', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'personvern', pay: 'betal' },
   ui: {
     skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'På nett i hele verden, på stedet i Spania', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Dra i den røde folien', sheetName: 'Rød folie', sheetOn: 'Løsningene er dekket', sheetOff: 'Løsningene vises', sheetCover: 'Dekk det røde', sheetUncover: 'Ta bort folien',
     listen: 'Lytt', voice: 'Stemmen er den automatiske stemmen på enheten din.', noVoice: 'Enheten din har ingen japansk stemme. I den første timen hører du meg.'
   },
-  foot: { kana: 'Tabell med hiragana og katakana', mini: 'Minitime', contact: 'Kontakt', privacy: 'Personvern' },
+  foot: { kana: 'Tabell med hiragana og katakana', mini: 'Minitime', contact: 'Kontakt', privacy: 'Personvern', pay: 'Betal for timer' },
   home: {
     title: 'Japanskundervisning på nett med japansk lærer | Mariko Furuya',
     desc: 'Japanskundervisning på nett med en japansk lærer som er medforfatter av en grammatikk fra Japan Foundation i Madrid. For én eller to. Første time er gratis.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Jeg vil lære japansk', goals: ['fra null', 'til en reise', 'til JLPT', 'for å samtale eller ta det opp igjen', 'for å lese litteratur', 'for barna mine', 'for bedriften eller skolen min', 'av en annen grunn', 'for å bo i Japan', 'som gave til noen'],
     level: 'Nivå', levels: ['ingen', 'jeg leser kana', 'N5', 'N4', 'N3', 'N2 eller høyere', 'vet ikke'],
     people: 'Hvem lærer', peoples: ['én person', 'to personer', 'en gruppe'], choose: 'Velg',
-    place: 'By og land', tz: 'Tidssone', explain: 'Språk for forklaringer',
-    when: 'Jeg kan', whens: ['formiddag', 'ettermiddag', 'kveld', 'helg'],
+    tz: 'Tidssone', explain: 'Språk for forklaringer',
+    when: 'Jeg kan',
     name: 'Navn', email: 'E-post', message: 'Melding', optional: 'valgfritt', hint: 'For eksempel: jeg reiser i april med søsteren min.',
     any: 'Skriv på det språket du vil. Meldingen inneholder også et sammendrag på japansk til meg.',
     consent: 'Jeg bruker opplysningene bare til å svare deg.', privacy: 'Personvern',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Personvern | Mariko Furuya', desc: 'Hvilke opplysninger nettstedet bruker, og hvorfor.',
     h1: 'Personvern', service: 'Skjemaet går gjennom en tjeneste fra Google som oversetter det til japansk for meg.',
+    cal: 'Bestillinger går gjennom Cal.com, som skriver tiden inn i kalenderen min og sender deg bekreftelsen.',
+    pay: 'Hvis du betaler med kort eller PayPal, går betalingen gjennom Stripe eller PayPal. Jeg ser ikke kortopplysningene dine.',
     items: [['Ansvarlig', 'Mariko Furuya, japansklærer, Spania.'],
       ['Hvilke opplysninger', 'Bare det du skriver i skjemaet. Jeg bruker det til å svare deg og planlegge timene. Velger du WhatsApp eller Gmail, går meldingen gjennom den tjenesten. For å lese den på japansk bruker jeg Google Oversetter. Jeg gir ikke opplysningene dine til andre.'],
       ['Hvor lenge', 'Så lenge samtalen eller kurset varer. Deretter sletter jeg dem, bortsett fra det loven krever at jeg tar vare på.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Begynn med én rad om dagen: a, i, u, e, o. Skriv hvert tegn fem ganger og si lyden høyt.',
       'Hiragana brukes til japanske ord og grammatikk. Katakana brukes til ord fra andre språk, som <span lang="ja">ラーメン</span>.',
       'To små streker endrer lyden: <span lang="ja">か</span> (ka) blir <span lang="ja">が</span> (ga). En liten ring gjør <span lang="ja">は</span> (ha) til <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Bestill en gratis time', pick: 'Velg et tidspunkt', hint: 'Du kan merke av opptil tre. Jeg bekrefter ett av dem i en melding.',
+    zone: 'Tider i {x}', change: 'Endre tidssone', none: 'Passer ingen av dem? Skriv i meldingen når du kan.', remove: 'Fjern',
+    live: 'Timen blir bestilt med en gang.', loading: 'Ser etter ledige tider…', go: 'Bestill timen', done: 'Timen er bestilt',
+    doneP: 'Du får en e-post med lenken til videosamtalen. Der kan du også endre eller avlyse timen.', taken: 'Den tiden ble nettopp tatt. Velg en annen.'
+  },
+  pay: {
+    title: 'Betal for timer | Mariko Furuya',
+    desc: 'Side for å betale for japansktimer med Mariko Furuya.',
+    h1: 'Betal for timer', lead: 'Velg det vi har avtalt.', first: ['Har vi ikke snakket sammen ennå?', 'Bestill en gratis time'],
+    what: 'Hva du betaler for', other: 'Annet beløp', amount: 'Beløp i euro', month: '{x} i måneden', total: 'Totalt',
+    card: 'Betal med kort', cardP: 'Den sikre siden til Stripe åpnes. Avhengig av landet kan du også betale med Apple Pay eller Google Pay. Jeg ser ikke kortopplysningene dine.',
+    renew: 'Planen trekkes hver måned til du avslutter den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spania): {x}',
+    askP: 'Vil du betale med bankoverføring? Be meg om opplysningene, så sender jeg dem i en melding.', askWa: 'Be om opplysningene på WhatsApp', askMail: 'Be om opplysningene på e-post',
+    hello: 'Hei, Mariko. Jeg vil betale: {x}. Kan du sende meg opplysningene?',
+    stopH2: 'Avslutt planen eller angre avtalen', stopP: 'Du kan avslutte planen ved slutten av hver måned. De første 14 dagene kan du angre avtalen og betaler bare for timene vi har hatt.',
+    stopWhat: 'Jeg vil', stops: ['avslutte planen ved slutten av måneden', 'angre avtalen'], stopHello: 'Hei, Mariko. Dette er {n}. Jeg vil {x}.',
+    stopWa: 'Bekreft på WhatsApp', stopMail: 'Bekreft på e-post', portal: 'Se eller avslutt den månedlige betalingen'
   }
 };

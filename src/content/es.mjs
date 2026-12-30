@@ -1,6 +1,6 @@
 export default {
   code: 'es', name: 'Español', og: 'es_ES',
-  slugs: { home: '', lessons: 'clases', trip: 'japones-para-viajar', exam: 'examen-noken-jlpt', companies: 'empresas', mini: 'miniclase', test: 'prueba-de-nivel', about: 'sobre-mariko', contact: 'contacto', privacy: 'privacidad', local: 'clases-de-japones-valencia', kana: 'tabla-hiragana-katakana', gift: 'regalar-clases-de-japones', kids: 'japones-para-ninos', live: 'japones-para-vivir-en-japon', names: 'tu-nombre-en-japones' },
+  slugs: { home: '', lessons: 'clases', trip: 'japones-para-viajar', exam: 'examen-noken-jlpt', companies: 'empresas', mini: 'miniclase', test: 'prueba-de-nivel', about: 'sobre-mariko', contact: 'contacto', privacy: 'privacidad', local: 'clases-de-japones-valencia', kana: 'tabla-hiragana-katakana', gift: 'regalar-clases-de-japones', kids: 'japones-para-ninos', live: 'japones-para-vivir-en-japon', names: 'tu-nombre-en-japones', pay: 'pagar' },
   ui: {
     skip: 'Ir al contenido', menu: 'Menú', language: 'Idioma', newTab: 'se abre en otra pestaña', more: 'Más páginas', source: 'Fuente',
     place: 'Online en todo el mundo, en persona en España',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Desliza la lámina roja', sheetName: 'Lámina roja', sheetOn: 'Las soluciones están tapadas', sheetOff: 'Las soluciones se ven', sheetCover: 'Tapar el rojo', sheetUncover: 'Quitar la lámina',
     listen: 'Escuchar', voice: 'La voz es la voz automática de tu dispositivo.', noVoice: 'Tu dispositivo no tiene voz japonesa. En la primera clase lo escuchas de mí.'
   },
-  foot: { lessons: 'Clases y precios', trip: 'Japonés para viajar', exam: 'Examen Noken (JLPT)', companies: 'Empresas y centros', local: 'Clases en Valencia', kana: 'Tabla de hiragana y katakana', mini: 'Miniclase', test: 'Prueba de nivel', about: 'Sobre mí', contact: 'Contacto', privacy: 'Privacidad', gift: 'Regalar clases', kids: 'Niños y adolescentes', live: 'Vivir en Japón', names: 'Tu nombre en japonés' },
+  foot: { lessons: 'Clases y precios', trip: 'Japonés para viajar', exam: 'Examen Noken (JLPT)', companies: 'Empresas y centros', local: 'Clases en Valencia', kana: 'Tabla de hiragana y katakana', mini: 'Miniclase', test: 'Prueba de nivel', about: 'Sobre mí', contact: 'Contacto', privacy: 'Privacidad', gift: 'Regalar clases', kids: 'Niños y adolescentes', live: 'Vivir en Japón', names: 'Tu nombre en japonés', pay: 'Pagar' },
   home: {
     title: 'Clases de japonés online con profesora nativa | Mariko Furuya',
     desc: 'Clases de japonés con profesora nativa, coautora de Marugoto Gramática B1-2. Para una persona o para dos, para viajar y para el Noken. Primera clase gratis.',
@@ -231,8 +231,8 @@ export default {
     goal: 'Quiero aprender japonés', goals: ['desde cero', 'para un viaje', 'para el Noken (JLPT)', 'para conversar o retomarlo', 'para leer literatura', 'para mis hijos', 'para mi empresa o mi centro', 'por otro motivo', 'para vivir en Japón', 'para regalárselo a alguien'],
     level: 'Nivel', levels: ['ninguno', 'leo kana', 'N5', 'N4', 'N3', 'N2 o más', 'no lo sé'],
     people: 'Somos', peoples: ['una persona', 'dos personas', 'un grupo'], choose: 'Elige',
-    place: 'Ciudad y país', tz: 'Zona horaria', explain: 'Idioma de las explicaciones',
-    when: 'Me va bien', whens: ['mañanas', 'tardes', 'noches', 'fin de semana'],
+    tz: 'Zona horaria', explain: 'Idioma de las explicaciones',
+    when: 'Me va bien',
     name: 'Nombre', email: 'Correo electrónico', message: 'Mensaje', optional: 'opcional', hint: 'Por ejemplo: viajo en abril con mi hermana.',
     any: 'Escribe en el idioma que quieras. El mensaje lleva también un resumen en japonés para mí.',
     consent: 'Usaré estos datos solo para contestarte.', privacy: 'Privacidad',
@@ -247,6 +247,8 @@ export default {
   privacy: {
     title: 'Privacidad | Mariko Furuya', desc: 'Qué datos usa esta web y para qué.',
     h1: 'Privacidad', service: 'El formulario pasa por un servicio de Google que me lo traduce al japonés.',
+    cal: 'Las reservas pasan por Cal.com, que apunta la hora en mi calendario y te manda la confirmación.',
+    pay: 'Si pagas con tarjeta o PayPal, el pago pasa por Stripe o PayPal. Yo no veo los datos de tu tarjeta.',
     items: [['Quién es responsable', 'Mariko Furuya, profesora de japonés, España.'],
       ['Qué datos se usan', 'Solo los que escribes en el formulario. Sirven para contestarte y organizar las clases. Si eliges WhatsApp o Gmail, el mensaje pasa por ese servicio. Para leerlo en japonés puedo usar Google Translate. No doy tus datos a nadie más.'],
       ['Cuánto tiempo se guardan', 'Mientras dure la conversación o el curso. Después los borro, salvo lo que la ley obligue a guardar.'],
@@ -414,5 +416,24 @@ export default {
     ],
     list: 'Nombres frecuentes en katakana',
     note: 'Es la forma más habitual. Algunos nombres tienen más de una.'
+  },
+  book: {
+    h1: 'Reserva tu clase gratis', pick: 'Elige una hora', hint: 'Marca hasta tres horas. Te confirmo una por mensaje.',
+    zone: 'Horas en {x}', change: 'Cambiar la zona horaria', none: '¿Ninguna te va bien? Escribe en el mensaje cuándo puedes.', remove: 'Quitar',
+    live: 'La hora queda reservada al momento.', loading: 'Buscando horas libres…', go: 'Reservar la clase', done: 'Clase reservada',
+    doneP: 'Te llega un correo con el enlace de la videollamada. Desde ahí puedes cambiar o cancelar la hora.', taken: 'Esa hora se acaba de ocupar. Elige otra.'
+  },
+  pay: {
+    title: 'Pagar las clases | Mariko Furuya',
+    desc: 'Página para pagar las clases de japonés con Mariko Furuya.',
+    h1: 'Pagar', lead: 'Elige lo que hemos acordado.', first: ['¿Todavía no hemos hablado?', 'Reserva la clase gratis'],
+    what: 'Qué pagas', other: 'Otro importe', amount: 'Importe en euros', month: '{x} al mes', total: 'Total',
+    card: 'Pagar con tarjeta', cardP: 'Se abre la página segura de Stripe. Según tu país, también puedes pagar con Bizum, Apple Pay o Google Pay. Yo no veo los datos de tu tarjeta.',
+    renew: 'El plan se cobra cada mes hasta que lo dejes.', paypal: 'Pagar con PayPal', bizum: 'Bizum (España): {x}',
+    askP: 'Para pagar por transferencia, pídeme los datos. Te los mando por mensaje.', askWa: 'Pedir los datos por WhatsApp', askMail: 'Pedir los datos por correo',
+    hello: 'Hola, Mariko. Quiero pagar: {x}. ¿Me mandas los datos?',
+    stopH2: 'Dejar el plan o desistir', stopP: 'Puedes dejar el plan al final de cada mes. En los primeros 14 días puedes desistir del contrato y pagas solo las clases que hemos hecho.',
+    stopWhat: 'Quiero', stops: ['dejar el plan al final del mes', 'desistir del contrato'], stopHello: 'Hola, Mariko. Soy {n}. Quiero {x}.',
+    stopWa: 'Confirmar por WhatsApp', stopMail: 'Confirmar por correo', portal: 'Ver o cancelar el cobro mensual'
   }
 };

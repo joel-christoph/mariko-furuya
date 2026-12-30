@@ -1,6 +1,6 @@
 export default {
   code: 'nl', name: 'Nederlands', og: 'nl_NL',
-  slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans' },
+  slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans', pay: 'betalen' },
   ui: {
     skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', more: 'Meer pagina’s', source: 'Bron',
     place: 'Online wereldwijd, ter plaatse in Spanje',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Schuif het rode vel', sheetName: 'Rood vel', sheetOn: 'De oplossingen zijn bedekt', sheetOff: 'De oplossingen zijn zichtbaar', sheetCover: 'Bedek het rood', sheetUncover: 'Haal het vel weg',
     listen: 'Luister', voice: 'De stem is de automatische stem van je apparaat.', noVoice: 'Je apparaat heeft geen Japanse stem. In de proefles hoor je het van mij.'
   },
-  foot: { lessons: 'Lessen en prijzen', trip: 'Japans voor op reis', exam: 'JLPT-examen', companies: 'Bedrijven en scholen', kana: 'Hiragana- en katakanatabel', mini: 'Minilesje', test: 'Niveautest', about: 'Over mij', contact: 'Contact', privacy: 'Privacy', gift: 'Les cadeau geven', kids: 'Kinderen en tieners', live: 'Wonen in Japan', names: 'Jouw naam in het Japans' },
+  foot: { lessons: 'Lessen en prijzen', trip: 'Japans voor op reis', exam: 'JLPT-examen', companies: 'Bedrijven en scholen', kana: 'Hiragana- en katakanatabel', mini: 'Minilesje', test: 'Niveautest', about: 'Over mij', contact: 'Contact', privacy: 'Privacy', gift: 'Les cadeau geven', kids: 'Kinderen en tieners', live: 'Wonen in Japan', names: 'Jouw naam in het Japans', pay: 'Betalen' },
   home: {
     title: 'Japanse les online van een Japanse docent | Mariko Furuya',
     desc: 'Japanse les online van een Japanse docent. Ik gaf les aan de International School of Amsterdam en de British School in Den Haag. Gratis proefles.',
@@ -231,8 +231,8 @@ export default {
     goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden', 'om in Japan te wonen', 'als cadeau voor iemand'],
     level: 'Niveau', levels: ['geen', 'ik lees kana', 'N5', 'N4', 'N3', 'N2 of hoger', 'ik weet het niet'],
     people: 'Wie leert', peoples: ['één persoon', 'twee personen', 'een groep'], choose: 'Kies',
-    place: 'Stad en land', tz: 'Tijdzone', explain: 'Taal van de uitleg',
-    when: 'Ik kan', whens: ['’s ochtends', '’s middags', '’s avonds', 'in het weekend'],
+    tz: 'Tijdzone', explain: 'Taal van de uitleg',
+    when: 'Ik kan',
     name: 'Naam', email: 'E-mail', message: 'Bericht', optional: 'niet verplicht', hint: 'Bijvoorbeeld: ik ga in april met mijn zus.',
     any: 'Schrijf in elke taal die je wilt. Het bericht bevat ook een samenvatting in het Japans voor mij.',
     consent: 'Ik gebruik deze gegevens alleen om je te antwoorden.', privacy: 'Privacy',
@@ -247,6 +247,8 @@ export default {
   privacy: {
     title: 'Privacy | Mariko Furuya', desc: 'Welke gegevens deze site gebruikt en waarvoor.',
     h1: 'Privacy', service: 'Het formulier loopt via een dienst van Google die het voor mij in het Japans vertaalt.',
+    cal: 'Boekingen lopen via Cal.com. Die dienst zet de tijd in mijn agenda en stuurt je de bevestiging.',
+    pay: 'Betaal je met kaart of PayPal, dan loopt de betaling via Stripe of PayPal. Ik zie je kaartgegevens niet.',
     items: [['Verantwoordelijk', 'Mariko Furuya, docent Japans, Spanje.'],
       ['Welke gegevens', 'Alleen wat je in het formulier schrijft. Ik gebruik het om je te antwoorden en de lessen te plannen. Kies je WhatsApp of Gmail, dan loopt het bericht via die dienst. Om het in het Japans te lezen gebruik ik soms Google Translate. Verder geef ik je gegevens aan niemand door.'],
       ['Hoe lang', 'Zolang het gesprek of de cursus duurt. Daarna wis ik ze, behalve wat ik van de wet moet bewaren.'],
@@ -406,5 +408,24 @@ export default {
     ],
     list: 'Veelvoorkomende namen in katakana',
     note: 'Dit is de gebruikelijkste vorm. Sommige namen hebben er meer dan één.'
+  },
+  book: {
+    h1: 'Boek je gratis proefles', pick: 'Kies een tijd', hint: 'Kruis er maximaal drie aan. Ik bevestig er één in een bericht.',
+    zone: 'Tijden in {x}', change: 'Tijdzone wijzigen', none: 'Past er geen? Schrijf in het bericht wanneer je kunt.', remove: 'Verwijderen',
+    live: 'Je tijd is meteen geboekt.', loading: 'Vrije tijden zoeken…', go: 'Les boeken', done: 'Je les is geboekt',
+    doneP: 'Je krijgt een e-mail met de link voor het videogesprek. Daarin kun je de tijd ook wijzigen of afzeggen.', taken: 'Die tijd is net bezet. Kies een andere.'
+  },
+  pay: {
+    title: 'Lessen betalen | Mariko Furuya',
+    desc: 'Pagina om de Japanse lessen bij Mariko Furuya te betalen.',
+    h1: 'Betalen', lead: 'Kies wat we hebben afgesproken.', first: ['Hebben we elkaar nog niet gesproken?', 'Boek de gratis proefles'],
+    what: 'Wat je betaalt', other: 'Ander bedrag', amount: 'Bedrag in euro', month: '{x} per maand', total: 'Totaal',
+    card: 'Betalen met kaart', cardP: 'De beveiligde pagina van Stripe gaat open. Afhankelijk van je land kun je ook betalen met iDEAL, Apple Pay, Google Pay of Bizum. Ik zie je kaartgegevens niet.',
+    renew: 'Het maandplan wordt elke maand afgeschreven tot je het stopt.', paypal: 'Betalen met PayPal', bizum: 'Bizum (Spanje): {x}',
+    askP: 'Wil je het bedrag overmaken? Vraag me om de bankgegevens. Ik stuur ze in een bericht.', askWa: 'Bankgegevens vragen via WhatsApp', askMail: 'Bankgegevens vragen per e-mail',
+    hello: 'Hallo Mariko, ik wil betalen: {x}. Kun je me de bankgegevens sturen?',
+    stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan alleen de lessen die we hebben gehad.',
+    stopWhat: 'Ik wil', stops: ['het maandplan aan het eind van de maand stoppen', 'de overeenkomst herroepen'], stopHello: 'Hallo Mariko, met {n}. Ik wil {x}.',
+    stopWa: 'Bevestigen via WhatsApp', stopMail: 'Bevestigen per e-mail', portal: 'De maandelijkse betaling bekijken of stoppen'
   }
 };

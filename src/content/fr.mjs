@@ -1,6 +1,6 @@
 export default {
   code: 'fr', name: 'Français', og: 'fr_FR',
-  slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite', kana: 'tableau-hiragana-katakana', gift: 'offrir-des-cours-de-japonais', kids: 'japonais-pour-enfants', live: 'japonais-pour-vivre-au-japon', names: 'prenom-en-japonais' },
+  slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite', kana: 'tableau-hiragana-katakana', gift: 'offrir-des-cours-de-japonais', kids: 'japonais-pour-enfants', live: 'japonais-pour-vivre-au-japon', names: 'prenom-en-japonais', pay: 'payer' },
   ui: {
     skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', more: 'Autres pages', source: 'Source',
     place: 'En ligne partout dans le monde, sur place en Espagne',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Glissez la feuille rouge', sheetName: 'Feuille rouge', sheetOn: 'Les solutions sont cachées', sheetOff: 'Les solutions sont visibles', sheetCover: 'Cacher le rouge', sheetUncover: 'Retirer la feuille',
     listen: 'Écouter', voice: 'La voix est la voix automatique de votre appareil.', noVoice: 'Votre appareil n’a pas de voix japonaise. Au premier cours, c’est moi que vous entendrez.'
   },
-  foot: { lessons: 'Cours et tarifs', trip: 'Japonais pour voyager', exam: 'Examen JLPT', companies: 'Entreprises et écoles', kana: 'Tableau des hiragana et katakana', mini: 'Mini-leçon', test: 'Test de niveau', about: 'Qui je suis', contact: 'Contact', privacy: 'Confidentialité', gift: 'Offrir des cours', kids: 'Enfants et adolescents', live: 'Vivre au Japon', names: 'Votre prénom en japonais' },
+  foot: { lessons: 'Cours et tarifs', trip: 'Japonais pour voyager', exam: 'Examen JLPT', companies: 'Entreprises et écoles', kana: 'Tableau des hiragana et katakana', mini: 'Mini-leçon', test: 'Test de niveau', about: 'Qui je suis', contact: 'Contact', privacy: 'Confidentialité', gift: 'Offrir des cours', kids: 'Enfants et adolescents', live: 'Vivre au Japon', names: 'Votre prénom en japonais', pay: 'Payer les cours' },
   home: {
     title: 'Cours de japonais en ligne avec une professeure native | Mariko Furuya',
     desc: 'Cours de japonais en ligne avec une professeure native, coautrice d’une grammaire de la Fondation du Japon à Madrid. Seul ou à deux. Premier cours offert.',
@@ -234,8 +234,8 @@ export default {
     goal: 'Je veux apprendre le japonais', goals: ['à partir de zéro', 'pour un voyage', 'pour le JLPT', 'pour converser ou le reprendre', 'pour lire de la littérature', 'pour mes enfants', 'pour mon entreprise ou mon école', 'pour une autre raison', 'pour vivre au Japon', 'pour l’offrir à quelqu’un'],
     level: 'Niveau', levels: ['aucun', 'je lis les kana', 'N5', 'N4', 'N3', 'N2 ou plus', 'je ne sais pas'],
     people: 'Qui apprend', peoples: ['une personne', 'deux personnes', 'un groupe'], choose: 'Choisissez',
-    place: 'Ville et pays', tz: 'Fuseau horaire', explain: 'Langue des explications',
-    when: 'Je suis libre', whens: ['le matin', 'l’après-midi', 'le soir', 'le week-end'],
+    tz: 'Fuseau horaire', explain: 'Langue des explications',
+    when: 'Je suis libre',
     name: 'Nom', email: 'E-mail', message: 'Message', optional: 'facultatif', hint: 'Par exemple : je pars en avril avec ma sœur.',
     any: 'Écrivez dans la langue de votre choix. Le message contient aussi un résumé en japonais pour moi.',
     consent: 'J’utilise ces informations seulement pour vous répondre.', privacy: 'Confidentialité',
@@ -250,6 +250,8 @@ export default {
   privacy: {
     title: 'Confidentialité | Mariko Furuya', desc: 'Quelles données ce site utilise et pourquoi.',
     h1: 'Confidentialité', service: 'Le formulaire passe par un service de Google qui me le traduit en japonais.',
+    cal: 'Les réservations passent par Cal.com, qui inscrit l’heure dans mon agenda et vous envoie la confirmation.',
+    pay: 'Si vous payez par carte ou PayPal, le paiement passe par Stripe ou PayPal. Je ne vois pas les données de votre carte.',
     items: [['Responsable', 'Mariko Furuya, professeure de japonais, Espagne.'],
       ['Données utilisées', 'Seulement ce que vous écrivez dans le formulaire. Je m’en sers pour vous répondre et organiser les cours. Si vous choisissez WhatsApp ou Gmail, le message passe par ce service. Pour le lire en japonais, je peux utiliser Google Traduction. Je ne transmets vos données à personne d’autre.'],
       ['Durée', 'Le temps de l’échange ou des cours. Je les supprime ensuite, sauf ce que la loi impose de garder.'],
@@ -409,5 +411,24 @@ export default {
     ],
     list: 'Prénoms courants en katakana',
     note: 'C’est la forme la plus courante. Certains prénoms en ont plusieurs.'
+  },
+  book: {
+    h1: 'Réservez votre cours offert', pick: 'Choisissez une heure', hint: 'Cochez jusqu’à trois heures. J’en confirme une par message.',
+    zone: 'Heures à {x}', change: 'Changer de fuseau horaire', none: 'Aucune ne vous convient ? Écrivez dans le message quand vous êtes libre.', remove: 'Retirer',
+    live: 'L’heure est réservée immédiatement.', loading: 'Recherche des heures libres…', go: 'Réserver le cours', done: 'Votre cours est réservé',
+    doneP: 'Vous recevez un e-mail avec le lien de l’appel vidéo. Il permet aussi de changer ou d’annuler l’heure.', taken: 'Cette heure vient d’être prise. Choisissez-en une autre.'
+  },
+  pay: {
+    title: 'Payer les cours | Mariko Furuya',
+    desc: 'Page pour payer les cours de japonais avec Mariko Furuya.',
+    h1: 'Payer les cours', lead: 'Choisissez ce que nous avons convenu.', first: ['Nous ne nous sommes pas encore parlé ?', 'Réservez le cours offert'],
+    what: 'Ce que vous payez', other: 'Autre montant', amount: 'Montant en euros', month: '{x} par mois', total: 'Total',
+    card: 'Payer par carte', cardP: 'La page sécurisée de Stripe s’ouvre. Selon votre pays, vous pouvez aussi payer avec Apple Pay, Google Pay ou Bizum. Je ne vois pas les données de votre carte.',
+    renew: 'La formule est prélevée chaque mois jusqu’à ce que vous l’arrêtiez.', paypal: 'Payer avec PayPal', bizum: 'Bizum (Espagne) : {x}',
+    askP: 'Pour payer par virement, demandez-moi les coordonnées bancaires. Je vous les envoie par message.', askWa: 'Demander les coordonnées par WhatsApp', askMail: 'Demander les coordonnées par e-mail',
+    hello: 'Bonjour Mariko, je voudrais payer : {x}. Pouvez-vous m’envoyer les coordonnées ?',
+    stopH2: 'Arrêter la formule ou se rétracter', stopP: 'Vous pouvez arrêter la formule à la fin de chaque mois. Pendant les 14 premiers jours, vous pouvez vous rétracter et vous payez seulement les cours déjà donnés.',
+    stopWhat: 'Je voudrais', stops: ['arrêter la formule à la fin du mois', 'me rétracter du contrat'], stopHello: 'Bonjour Mariko, c’est {n}. Je voudrais {x}.',
+    stopWa: 'Confirmer par WhatsApp', stopMail: 'Confirmer par e-mail', portal: 'Voir ou arrêter le paiement mensuel'
   }
 };

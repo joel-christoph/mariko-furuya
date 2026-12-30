@@ -1,6 +1,6 @@
 export default {
   code: 'de', name: 'Deutsch', og: 'de_DE',
-  slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', kana: 'hiragana-katakana-tabelle', gift: 'japanisch-verschenken', kids: 'japanisch-fuer-kinder', live: 'japanisch-fuer-das-leben-in-japan', names: 'name-auf-japanisch' },
+  slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', kana: 'hiragana-katakana-tabelle', gift: 'japanisch-verschenken', kids: 'japanisch-fuer-kinder', live: 'japanisch-fuer-das-leben-in-japan', names: 'name-auf-japanisch', pay: 'bezahlen' },
   ui: {
     skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', more: 'Weitere Seiten', source: 'Quelle',
     place: 'Online weltweit, vor Ort in Spanien',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: 'Rote Folie verschieben', sheetName: 'Rote Folie', sheetOn: 'Die Lösungen sind verdeckt', sheetOff: 'Die Lösungen sind sichtbar', sheetCover: 'Rot abdecken', sheetUncover: 'Folie wegnehmen',
     listen: 'Anhören', voice: 'Die Stimme ist die automatische Stimme Ihres Geräts.', noVoice: 'Ihr Gerät hat keine japanische Stimme. In der Probestunde hören Sie es von mir.'
   },
-  foot: { lessons: 'Unterricht und Preise', trip: 'Japanisch für die Reise', exam: 'JLPT-Prüfung', companies: 'Unternehmen und Schulen', kana: 'Hiragana- und Katakana-Tabelle', mini: 'Minilektion', test: 'Einstufungstest', about: 'Über mich', contact: 'Kontakt', privacy: 'Datenschutz', gift: 'Unterricht verschenken', kids: 'Kinder und Jugendliche', live: 'Leben in Japan', names: 'Ihr Name auf Japanisch' },
+  foot: { lessons: 'Unterricht und Preise', trip: 'Japanisch für die Reise', exam: 'JLPT-Prüfung', companies: 'Unternehmen und Schulen', kana: 'Hiragana- und Katakana-Tabelle', mini: 'Minilektion', test: 'Einstufungstest', about: 'Über mich', contact: 'Kontakt', privacy: 'Datenschutz', gift: 'Unterricht verschenken', kids: 'Kinder und Jugendliche', live: 'Leben in Japan', names: 'Ihr Name auf Japanisch', pay: 'Bezahlen' },
   home: {
     title: 'Japanischunterricht online mit Muttersprachlerin | Mariko Furuya',
     desc: 'Japanischunterricht online. Ich habe neun Jahre an Münchner Universitäten unterrichtet und eine Grammatik der Japan Foundation mitverfasst. Kostenlose Probestunde.',
@@ -231,8 +231,8 @@ export default {
     goal: 'Ich möchte Japanisch lernen', goals: ['von Anfang an', 'für eine Reise', 'für den JLPT', 'für Gespräche oder zum Auffrischen', 'um Literatur zu lesen', 'für meine Kinder', 'für mein Unternehmen oder meine Schule', 'aus einem anderen Grund', 'um in Japan zu leben', 'als Geschenk für jemanden'],
     level: 'Niveau', levels: ['keines', 'ich lese Kana', 'N5', 'N4', 'N3', 'N2 oder höher', 'weiß ich nicht'],
     people: 'Wer lernt', peoples: ['eine Person', 'zwei Personen', 'eine Gruppe'], choose: 'Bitte wählen',
-    place: 'Stadt und Land', tz: 'Zeitzone', explain: 'Sprache der Erklärungen',
-    when: 'Ich habe Zeit', whens: ['vormittags', 'nachmittags', 'abends', 'am Wochenende'],
+    tz: 'Zeitzone', explain: 'Sprache der Erklärungen',
+    when: 'Ich habe Zeit',
     name: 'Name', email: 'E-Mail', message: 'Nachricht', optional: 'freiwillig', hint: 'Zum Beispiel: Ich reise im April mit meiner Schwester.',
     any: 'Schreiben Sie in jeder Sprache, die Sie möchten. Die Nachricht enthält auch eine Zusammenfassung auf Japanisch für mich.',
     consent: 'Ich verwende diese Angaben nur, um Ihnen zu antworten.', privacy: 'Datenschutz',
@@ -247,6 +247,8 @@ export default {
   privacy: {
     title: 'Datenschutz | Mariko Furuya', desc: 'Welche Daten diese Website verwendet und wofür.',
     h1: 'Datenschutz', service: 'Das Formular läuft über einen Dienst von Google, der es für mich ins Japanische übersetzt.',
+    cal: 'Buchungen laufen über Cal.com. Der Dienst trägt den Termin in meinen Kalender ein und schickt Ihnen die Bestätigung.',
+    pay: 'Wenn Sie mit Karte oder PayPal bezahlen, läuft die Zahlung über Stripe oder PayPal. Ihre Kartendaten sehe ich nicht.',
     items: [['Verantwortlich', 'Mariko Furuya, Japanischlehrerin, Spanien.'],
       ['Welche Daten', 'Nur das, was Sie in das Formular schreiben. Ich nutze es, um Ihnen zu antworten und den Unterricht zu planen. Wenn Sie WhatsApp oder Gmail wählen, läuft die Nachricht über diesen Dienst. Um sie auf Japanisch zu lesen, nutze ich manchmal Google Übersetzer. An andere gebe ich Ihre Daten nicht weiter.'],
       ['Wie lange', 'Solange das Gespräch oder der Kurs dauert. Danach lösche ich die Daten, außer das Gesetz verlangt eine Aufbewahrung.'],
@@ -408,5 +410,24 @@ export default {
     ],
     list: 'Häufige Namen in Katakana',
     note: 'Das ist die übliche Form. Für manche Namen gibt es mehrere.'
+  },
+  book: {
+    h1: 'Kostenlose Probestunde buchen', pick: 'Wählen Sie eine Uhrzeit', hint: 'Sie können bis zu drei Zeiten markieren. Eine davon bestätige ich per Nachricht.',
+    zone: 'Uhrzeiten in {x}', change: 'Zeitzone ändern', none: 'Passt nichts davon? Schreiben Sie in die Nachricht, wann Sie Zeit haben.', remove: 'Entfernen',
+    live: 'Der Termin ist sofort gebucht.', loading: 'Freie Zeiten werden geladen …', go: 'Termin buchen', done: 'Ihr Termin ist gebucht',
+    doneP: 'Sie bekommen eine E-Mail mit dem Link zum Videogespräch. Dort können Sie den Termin auch ändern oder absagen.', taken: 'Diese Uhrzeit wurde gerade vergeben. Bitte wählen Sie eine andere.'
+  },
+  pay: {
+    title: 'Unterricht bezahlen | Mariko Furuya',
+    desc: 'Seite zum Bezahlen des Japanischunterrichts bei Mariko Furuya.',
+    h1: 'Bezahlen', lead: 'Wählen Sie, was wir vereinbart haben.', first: ['Haben wir noch nicht miteinander gesprochen?', 'Kostenlose Probestunde buchen'],
+    what: 'Was Sie bezahlen', other: 'Anderer Betrag', amount: 'Betrag in Euro', month: '{x} im Monat', total: 'Summe',
+    card: 'Mit Karte bezahlen', cardP: 'Es öffnet sich die sichere Seite von Stripe. Je nach Land können Sie auch mit Apple Pay, Google Pay oder Bizum bezahlen. Ihre Kartendaten sehe ich nicht.',
+    renew: 'Der Plan wird jeden Monat abgebucht, bis Sie ihn beenden.', paypal: 'Mit PayPal bezahlen', bizum: 'Bizum (Spanien): {x}',
+    askP: 'Für eine Überweisung fragen Sie mich nach den Bankdaten. Ich schicke sie Ihnen per Nachricht.', askWa: 'Bankdaten per WhatsApp anfragen', askMail: 'Bankdaten per E-Mail anfragen',
+    hello: 'Hallo Mariko, ich möchte bezahlen: {x}. Können Sie mir die Bankdaten schicken?',
+    stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen und bezahlen nur die Stunden, die stattgefunden haben.',
+    stopWhat: 'Ich möchte', stops: ['den Plan zum Monatsende beenden', 'den Vertrag widerrufen'], stopHello: 'Hallo Mariko, hier ist {n}. Ich möchte {x}.',
+    stopWa: 'Per WhatsApp bestätigen', stopMail: 'Per E-Mail bestätigen', portal: 'Monatliche Zahlung ansehen oder kündigen'
   }
 };

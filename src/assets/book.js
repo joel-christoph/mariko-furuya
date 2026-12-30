@@ -1,0 +1,265 @@
+/* Booking calendar and contact form.
+   The visitor picks a time in the time zone of the device. Then there are two ways:
+   1. Without a Cal.com name in settings.json, the form writes one message with up to three times. Mariko confirms one of them.
+      The message has two parts: the visitor's own words, then the same facts in Japanese with a link that writes the answer.
+   2. With a Cal.com name, the free times come from Mariko's calendar and the lesson is booked at once.
+   If Cal.com cannot be reached, the first way takes over. */
+(() => {
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const form = $('#form');
+  if (!form) return;
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) k in n && k !== 'lang' ? n[k] = v : n.setAttribute(k, v);
+    n.append(...kids); return n;
+  };
+  const draw = box => { box.getBoundingClientRect(); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('read'))); };
+  const c = JSON.parse($('#form-text').textContent), B = c.book, q = new URLSearchParams(location.search), f = form.elements, J = c.ja;
+  /* The address may be stored in an encoded form, so that address collectors do not find it. */
+  const address = s => { if (!s || s.includes('@')) return s || ''; try { return atob(s); } catch { return ''; } };
+  const to = address(c.mail);
+
+  /* ---------- Time ---------- */
+  const SPAIN = 'Europe/Madrid', MIN = 60000, clocks = {};
+  const clock = zone => clocks[zone] ||= new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+  /* What a clock in this zone shows at a moment, and how many minutes it is ahead of UTC */
+  const wall = (ms, zone) => { const v = {}; for (const p of clock(zone).formatToParts(ms)) v[p.type] = +p.value; return v; };
+  const ahead = (ms, zone) => { const v = wall(ms, zone); return (Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute) - Math.floor(ms / MIN) * MIN) / MIN; };
+  /* The moment at which a clock in this zone shows this time. The second step corrects the days on which the clocks change. */
+  const moment = (y, m, d, minutes, zone) => { const guess = Date.UTC(y, m - 1, d, 0, minutes), t = guess - ahead(guess, zone) * MIN; return guess - ahead(t, zone) * MIN; };
+  const zones = () => { try { return Intl.supportedValuesOf('timeZone'); } catch { return []; } };
+  /* A city is enough: "Lima" finds America/Lima. */
+  const zoneOf = s => { const t = s.replace(/\s*\(.*$/, '').trim().replace(/ /g, '_').toLowerCase(), z = zones().find(x => x.toLowerCase() === t || x.toLowerCase().endsWith('/' + t)) || t; try { clock(z); return z; } catch { return ''; } };
+  const city = z => z.split('/').pop().replace(/_/g, ' ');
+  const shownZone = z => { const m = ahead(Date.now(), z), a = Math.abs(m); return `${city(z)} (UTC${m < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''})`; };
+  let zone = SPAIN;
+  try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; clock(z); zone = z || SPAIN; } catch { /* old browser: Spanish time, and the visitor can change it */ }
+  /* A visitor from Mexico or the United States reads times as usual there. */
+  const tag = (navigator.languages || []).find(l => l.toLowerCase().split('-')[0] === root.lang.split('-')[0]) || root.lang;
+  const say = (ms, options, z = zone, t = tag) => new Intl.DateTimeFormat(t, { ...options, timeZone: z }).format(ms);
+  const DAY = { weekday: 'long', day: 'numeric', month: 'long' }, HOUR = { hour: 'numeric', minute: '2-digit' };
+  const key = v => `${v.year}-${v.month}-${v.day}`;
+
+  /* ---------- Links from other pages fill in only what they know ---------- */
+  const has = (k, v) => v !== null && $$(`[name="${k}"][value="${CSS.escape(v)}"],[name="${k}"] option[value="${CSS.escape(v)}"]`, form).length;
+  const pick = (k, v) => { if (has(k, v)) f[k].value = v; };
+  for (const k of ['goal', 'level', 'people']) pick(k, q.get(k));
+  if (q.get('goal') === String(c.companyIndex)) pick('people', '2');
+  const wait = q.get('wait'); if (c.waits[wait]) { f.text.value = c.waits[wait]; pick('people', '0'); }
+  /* A link from the page about gifts brings the chosen gift. */
+  const gift = c.gifts?.[q.get('gift')]; if (gift) f.text.value = c.giftText.replace('{x}', gift);
+
+  /* ---------- Calendar ---------- */
+  const box = $('#when'), cal = $('#cal'), times = $('#times'), list = $('#picked');
+  let slots = [], chosen = [], day = '', live = null, asked = false;
+  /* Nobody wants a lesson at four in the morning: the hours from midnight to six on the visitor's clock stay out. */
+  const awake = () => { const s = slots.filter(ms => wall(ms, zone).hour > 5); return s.length ? s : slots; };
+  const most = () => live ? 1 : 3;
+  /* Orders and questions of companies need no time. */
+  const needsTime = () => !c.waits[wait] && ![String(c.companyIndex), String(c.giftIndex)].includes(f.goal.value);
+
+  /* Without a calendar: the hours of settings.json, in Spanish time */
+  const usual = () => {
+    const out = [], first = Date.now() + B.notice * 60 * MIN, s = wall(Date.now(), SPAIN);
+    for (let i = 0; i < B.days; i++) {
+      const d = new Date(Date.UTC(s.year, s.month - 1, s.day + i));
+      if (B.closed.includes(d.toISOString().slice(0, 10))) continue;
+      const hours = B.hours[['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()]] || '';
+      for (const [, a, b, x, y] of hours.matchAll(/(\d+):(\d+)\s*[-–]\s*(\d+):(\d+)/g))
+        for (let t = a * 60 + +b; t + B.minutes <= x * 60 + +y; t += 30) {
+          const ms = moment(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), t, SPAIN);
+          if (ms > first) out.push(ms);
+        }
+    }
+    return out;
+  };
+
+  const API = 'https://api.cal.com/v2/';
+  const ask = async (path, version, body) => {
+    const r = await fetch(API + path, { signal: AbortSignal.timeout?.(8000), headers: { 'cal-api-version': version, ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.status === 'error') throw Object.assign(new Error(j.error?.message || String(r.status)), { status: r.status });
+    return j.data;
+  };
+  const free = async () => {
+    const name = encodeURIComponent(B.cal);
+    if (!live?.slug) {
+      const types = (await ask(`event-types?username=${name}`, '2024-06-14')).filter(t => !t.hidden), t = types.find(x => x.lengthInMinutes === B.minutes) || types[0];
+      if (!t) throw new Error('no type'); live = { slug: t.slug };
+    }
+    const iso = n => new Date(Date.now() + n * 24 * 60 * MIN).toISOString().slice(0, 10);
+    const s = await ask(`slots?username=${name}&eventTypeSlug=${encodeURIComponent(live.slug)}&start=${iso(0)}&end=${iso(B.days)}&timeZone=UTC`, '2024-09-04');
+    return Object.values(s).flat().map(x => Date.parse(x.start || x)).filter(x => x > Date.now()).sort((a, b) => a - b);
+  };
+
+  const showPicked = () => {
+    list.replaceChildren(...chosen.map(ms => { const t = say(ms, { ...DAY, ...HOUR }); return el('li', {}, el('span', {}, t), el('button', { type: 'button', 'aria-label': `${B.remove}: ${t}`, onclick: () => { toggle(ms); (list.querySelector('button') || $('[aria-pressed=true]', cal))?.focus(); } }, '×')); }));
+    list.hidden = !chosen.length;
+    $$('button', times).forEach(b => { const on = chosen.includes(+b.dataset.at); b.setAttribute('aria-pressed', on); b.disabled = !on && !live && chosen.length >= most(); });
+    const days = chosen.map(ms => key(wall(ms, zone)));
+    $$('button', cal).forEach(b => b.classList.toggle('has', days.includes(b.dataset.day)));
+    if (chosen.length) $('#e-when').textContent = '';
+  };
+  const toggle = ms => {
+    if (chosen.includes(ms)) chosen = chosen.filter(x => x !== ms);
+    else { if (live) chosen = []; if (chosen.length >= most()) return; chosen = [...chosen, ms].sort((a, b) => a - b); }
+    showPicked();
+  };
+  const showDay = d => {
+    day = d;
+    const now = awake().filter(ms => key(wall(ms, zone)) === d);
+    $$('button', cal).forEach(b => b.setAttribute('aria-pressed', b.dataset.day === d));
+    $('#day-name').textContent = now.length ? say(now[0], DAY) : '';
+    times.classList.toggle('long', now.some(ms => say(ms, HOUR).length > 7));   // "12:30 p. m." needs a wider key
+    times.replaceChildren(...now.map(ms => el('button', { type: 'button', 'data-at': ms, onclick: () => toggle(ms) }, say(ms, HOUR))));
+    showPicked();
+  };
+  const showCal = () => {
+    const open = awake(), byDay = new Map(); for (const ms of open) { const v = wall(ms, zone), k = key(v); if (!byDay.has(k)) byDay.set(k, { v, ms }); }
+    const t = wall(Date.now(), zone), last = open.length ? wall(open[open.length - 1], zone) : t;
+    /* Whole weeks from Monday to Sunday, from this week to the last free day. A week that is over does not take a row. */
+    const firstDay = byDay.size ? [...byDay.values()][0].v : t, from = new Date(Date.UTC(firstDay.year, firstDay.month - 1, firstDay.day)), end = Date.UTC(last.year, last.month - 1, last.day);
+    from.setUTCDate(from.getUTCDate() - (from.getUTCDay() + 6) % 7);
+    const cells = [], short = new Intl.DateTimeFormat(tag, { month: 'short', timeZone: 'UTC' });
+    for (let i = 0; i < 7; i++) cells.push(el('span', { className: 'wd', 'aria-hidden': 'true' }, new Intl.DateTimeFormat(tag, { weekday: root.lang === 'ja' ? 'narrow' : 'short', timeZone: 'UTC' }).format(Date.UTC(2027, 0, 4 + i)).replace(/\.$/, '')));
+    for (const d = new Date(from); +d <= end || d.getUTCDay() !== 1; d.setUTCDate(d.getUTCDate() + 1)) {
+      const k = key({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }), n = d.getUTCDate(), m = cells.length === 7 || n === 1 ? [el('small', {}, short.format(d).replace(/\.$/, ''))] : [], here = byDay.get(k);
+      cells.push(here ? el('button', { type: 'button', 'data-day': k, 'aria-pressed': 'false', 'aria-label': say(here.ms, DAY), onclick: () => showDay(k) }, ...m, el('b', {}, String(n))) : el('span', { className: 'off', 'aria-hidden': 'true' }, ...m, String(n)));
+    }
+    cal.replaceChildren(...cells);
+    $('#zone-name').textContent = B.zone.replace('{x}', shownZone(zone));
+    showDay(byDay.has(day) ? day : [...byDay.keys()][0] || '');
+  };
+  const fill = async () => {
+    asked = true;
+    if (B.cal) {
+      box.setAttribute('aria-busy', 'true'); $('#when-hint').textContent = B.loading;
+      try { live ||= {}; const s = await free(); if (!s.length) throw new Error('nothing free'); slots = s; } catch { live = null; }
+      box.removeAttribute('aria-busy');
+    }
+    if (!live) slots = usual();
+    form.classList.toggle('live', !!live);
+    $('#when-hint').textContent = live ? B.live : B.hint;
+    chosen = chosen.filter(ms => slots.includes(ms)).slice(0, most());
+    showCal(); goal();
+  };
+
+  /* The heading of the page follows what the visitor came for. */
+  const head = $('[data-heads]'), heads = head ? JSON.parse(head.dataset.heads) : {}, plainHead = head?.innerHTML;
+  const goal = () => {
+    const on = needsTime() && slots.length > 0; box.hidden = !on;
+    $$('.only-live').forEach(n => { n.hidden = !(live && on); });
+    if (head) { const h = wait && c.waits[wait] ? heads.wait : heads[f.goal.value]; if (h) head.textContent = h; else head.innerHTML = plainHead; }
+  };
+  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; if (f.goal.value === String(c.companyIndex) && !f.people.value) f.people.value = '2'; goal(); if (B.cal && !asked && needsTime()) fill(); });
+
+  f.tz.value = shownZone(zone);
+  f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: z.replace(/_/g, ' ') }))); f.tz.select(); });
+  f.tz.addEventListener('change', () => { const z = zoneOf(f.tz.value); if (z && z !== zone) { zone = z; showCal(); } f.tz.value = shownZone(zone); });
+  $('#zone-edit').addEventListener('click', e => { const z = $('#zone-box'); z.hidden = !z.hidden; e.currentTarget.setAttribute('aria-expanded', !z.hidden); if (!z.hidden) f.tz.focus(); });
+  slots = usual(); showCal(); goal();
+  if (B.cal && needsTime()) fill();
+
+  /* ---------- Checks ---------- */
+  const check = n => {
+    const bad = !n.value.trim() ? c.required : n.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(n.value.trim()) ? c.badEmail : '';
+    $('#e-' + n.name).textContent = bad; n.setAttribute('aria-invalid', !!bad); return !bad;
+  };
+  const fields = $$('[data-need]', form);
+  fields.forEach(n => {
+    n.addEventListener('blur', () => { if (n.value) check(n); });
+    /* A corrected field loses its note at once. Later, the button would move away under the pointer. */
+    n.addEventListener('input', () => { if (n.getAttribute('aria-invalid') === 'true') check(n); });
+  });
+  f.text.addEventListener('input', () => { $('#e-when').textContent = ''; });
+
+  /* ---------- The message ---------- */
+  const typed = k => (f[k]?.value || '').trim();
+  const shown = k => !typed(k) ? '' : k === 'people' ? $('[name=people]:checked', form).parentElement.textContent.trim() : f[k].selectedOptions[0].textContent;
+  const sent = () => needsTime() ? chosen : [];
+  const visitorPart = () => [['goal', shown('goal')], ['level', shown('level')], ['people', shown('people')], ['explain', f.explain ? shown('explain') : ''], ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', typed('name')], ['email', typed('email')]]
+    .filter(([, v]) => v).map(([k, v]) => `${c[k]}: ${v}`).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
+  const google = (sl, tl, t) => `https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate${t ? `&text=${encodeURIComponent(t)}` : ''}`;
+  /* This page writes the answer to the visitor. The facts stand after the #, so no server ever sees them. */
+  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name') })}`;
+  const japanesePart = (room, brief) => {
+    if (!J) return `\n\n${c.forTeacher}：${answer()}`;
+    const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
+    const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
+    const time = sent().map(ms => say(ms, { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, SPAIN, 'ja')).join('、');
+    const facts = [at(J.goals, 'goal'), at(J.levels, 'level'), at(J.peoples, 'people'), time && `${time}（${J.spain}）`];
+    if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
+    const t = typed('text'), full = google('auto', 'ja', t);
+    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], [J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''], [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, typed('name')], [J.email, typed('email')], [J.text, t && room !== null && (encodeURIComponent(full).length < room ? full : google('auto', 'ja', ''))], [J.answer, answer()]];
+    return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
+  };
+  const compose = (room, brief) => visitorPart() + japanesePart(room, brief);
+  const finish = id => {
+    const out = $(id); form.hidden = true; out.hidden = false;
+    out.scrollIntoView(); $('h3', out).focus({ preventScroll: true }); draw(out);
+  };
+  const offer = subject => {
+    const s = encodeURIComponent(subject), long = encodeURIComponent(compose(5000)), w = $('#by-wa');
+    $('#text').textContent = compose(5000);
+    if (to) {
+      const mail = $('#by-mail'), gmail = $('#by-gmail'), link = body => `mailto:${to}?subject=${s}&body=${encodeURIComponent(body)}`;
+      /* Windows opens an email link only up to about 2,000 characters, so a long message gets a shorter Japanese part. */
+      const links = [link(compose(900)), link(compose(0)), link(compose(0, true))];
+      mail.href = links.find(h => h.length < 1950) || links[2];
+      gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${s}&body=${long}`;
+      mail.hidden = gmail.hidden = false; $('#address').textContent = to;
+    }
+    if (w) w.href = `https://wa.me/${c.wa}?text=${long}`;
+    finish('#copybox');
+  };
+
+  /* ---------- Sending ---------- */
+  const reserve = async button => {
+    button.disabled = true;
+    const send = language => ask('bookings', '2026-02-25', { start: new Date(chosen[0]).toISOString(), eventTypeSlug: live.slug, username: B.cal, attendee: { name: typed('name'), email: typed('email'), timeZone: zone, language }, bookingFieldsResponses: { notes: compose(1500).slice(0, 4000) } });
+    const code = c.code === 'nb' ? 'no' : c.code;
+    try {
+      try { await send(code); } catch (e) { if (e.status === 400 && /language/i.test(e.message)) await send('en'); else throw e; }
+      $('#sent h3').textContent = B.done; $('#sent-when').textContent = say(chosen[0], { ...DAY, ...HOUR }); $('#sent-text').textContent = B.doneP;
+      finish('#sent');
+    } catch (e) {
+      if ([400, 409].includes(e.status) && /avail|already|conflict|taken|book/i.test(e.message)) { chosen = []; await fill(); $('#e-when').textContent = B.taken; box.scrollIntoView({ block: 'center' }); }
+      else { $('#copy-lead').textContent = c.failed; offer(c.subject); }
+    }
+    button.disabled = false;
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const by = e.submitter?.value || (live ? 'go' : 'mail'), book = by === 'go' && live && needsTime();
+    /* A time or a few words: one of them is enough to begin. */
+    const timeless = needsTime() && !chosen.length && (book || !typed('text'));
+    $('#e-when').textContent = timeless ? B.need : '';
+    const need = fields.filter(n => n.name !== 'email' || book || c.endpoint), ok = need.map(check);
+    if (timeless) { box.scrollIntoView({ block: 'start' }); ($('[aria-pressed=true]', cal) || $('button', cal))?.focus({ preventScroll: true }); return; }
+    if (ok.includes(false)) { need[ok.indexOf(false)].focus(); return; }
+    if (f.website.value) return;
+    if (book) return reserve(e.submitter || $('[value=go]', form));
+    const firm = f.goal.value === String(c.companyIndex), subject = (firm ? c.subjectCompany : c.subject) + (J ? `（${firm ? J.subjectCompany : J.subject}）` : '');
+    if (c.endpoint) {
+      const b = e.submitter || $('[type=submit]', form), script = c.endpoint.includes('script.google.com'); b.disabled = true;
+      try {
+        /* The Google service accepts only plain text from another address. */
+        const r = await fetch(c.endpoint, { method: 'POST', headers: script ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subject, name: typed('name'), email: typed('email'), text: typed('text'), ...(script ? { kind: J ? (firm ? J.subjectCompany : J.subject) : subject, facts: japanesePart(null).trim(), original: visitorPart() } : { message: compose(5000) }) }) });
+        if (!r.ok || (script && !(await r.json()).ok)) throw 0; finish('#sent');
+      } catch { $('#copy-lead').textContent = c.failed; offer(subject); }
+      b.disabled = false; return;
+    }
+    $('#copy-lead').textContent = c.readyP;
+    offer(subject);
+    if (by === 'wa') window.open($('#by-wa').href, '_blank', 'noopener'); else if (to) location.href = $('#by-mail').href;
+  });
+  $('#edit').addEventListener('click', () => { $('#copybox').hidden = true; form.hidden = false; form.scrollIntoView(); f.name.focus({ preventScroll: true }); });
+  $('#copy').addEventListener('click', async e => {
+    const text = $('#text');
+    try { await navigator.clipboard.writeText(text.textContent); }
+    catch { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+    e.target.textContent = c.copied; setTimeout(() => { e.target.textContent = c.copy; }, 2200);
+  });
+})();

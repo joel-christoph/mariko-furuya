@@ -1,6 +1,6 @@
 export default {
   code: 'hu', name: 'Magyar', og: 'hu_HU', compact: true,
-  slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem' },
+  slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem', pay: 'fizetes' },
   ui: {
     skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
     place: 'Online a világ bármely pontjáról, személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Húzd el a piros lapot', sheetName: 'Piros lap', sheetOn: 'A megoldások le vannak takarva', sheetOff: 'A megoldások láthatók', sheetCover: 'Takard le a pirosat', sheetUncover: 'Vedd le a lapot',
     listen: 'Meghallgatom', voice: 'Ez a készüléked automatikus hangja.', noVoice: 'A készülékednek nincs japán hangja. Az első órán tőlem hallod.'
   },
-  foot: { kana: 'Hiragana- és katakanatáblázat', mini: 'Minilecke', contact: 'Kapcsolat', privacy: 'Adatvédelem' },
+  foot: { kana: 'Hiragana- és katakanatáblázat', mini: 'Minilecke', contact: 'Kapcsolat', privacy: 'Adatvédelem', pay: 'Órák kifizetése' },
   home: {
     title: 'Online japánórák anyanyelvi tanárral | Mariko Furuya',
     desc: 'Online japánórák anyanyelvi tanárral, aki a madridi Japán Alapítvány nyelvtankönyvének társszerzője. Egy vagy két főnek. Az első óra ingyenes.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek'],
     level: 'Szint', levels: ['semmilyen', 'olvasok kanát', 'N5', 'N4', 'N3', 'N2 vagy magasabb', 'nem tudom'],
     people: 'Ki tanul', peoples: ['egy fő', 'két fő', 'egy csoport'], choose: 'Válassz',
-    place: 'Város és ország', tz: 'Időzóna', explain: 'A magyarázat nyelve',
-    when: 'Ráérek', whens: ['délelőtt', 'délután', 'este', 'hétvégén'],
+    tz: 'Időzóna', explain: 'A magyarázat nyelve',
+    when: 'Ráérek',
     name: 'Név', email: 'E-mail', message: 'Üzenet', optional: 'nem kötelező', hint: 'Például: áprilisban utazom a nővéremmel.',
     any: 'Írj bármilyen nyelven. Az üzenetben van egy japán összefoglaló is nekem.',
     consent: 'Ezeket az adatokat csak arra használom, hogy válaszoljak neked.', privacy: 'Adatvédelem',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Adatvédelem | Mariko Furuya', desc: 'Milyen adatokat használ ez az oldal, és miért.',
     h1: 'Adatvédelem', service: 'Az űrlap egy Google-szolgáltatáson megy át, amely japánra fordítja nekem.',
+    cal: 'A foglalások a Cal.com szolgáltatáson mennek át. Ez beírja az időpontot a naptáramba, és elküldi neked a visszaigazolást.',
+    pay: 'Ha kártyával vagy PayPallal fizetsz, a fizetés a Stripe vagy a PayPal rendszerén megy át. A kártyád adatait nem látom.',
     items: [['Adatkezelő', 'Mariko Furuya, japántanár, Spanyolország.'],
       ['Milyen adatok', 'Csak az, amit az űrlapba írsz. Arra használom, hogy válaszoljak, és megszervezzem az órákat. Ha a WhatsAppot vagy a Gmailt választod, az üzenet azon a szolgáltatáson megy át. Hogy japánul olvassam, a Google Fordítót használom. Másnak nem adom át az adataidat.'],
       ['Meddig', 'Amíg a beszélgetés vagy a tanfolyam tart. Utána törlöm, kivéve azt, amit a törvény szerint meg kell őriznem.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Kezdd napi egy sorral: a, i, u, e, o. Írd le mindegyik írásjelet ötször, és mondd ki hangosan.',
       'A hiraganát japán szavakhoz és a nyelvtanhoz használják, a katakanát más nyelvekből jött szavakhoz, mint a <span lang="ja">ラーメン</span>.',
       'Két kis vonás megváltoztatja a hangot: <span lang="ja">か</span> (ka) helyett <span lang="ja">が</span> (ga) lesz. Egy kis körrel <span lang="ja">は</span> (ha) helyett <span lang="ja">ぱ</span> (pa) lesz.']
+  },
+  book: {
+    h1: 'Foglald le az ingyenes órádat', pick: 'Válassz időpontot', hint: 'Legfeljebb hármat jelölhetsz meg. Az egyiket üzenetben megerősítem.',
+    zone: 'Időpontok: {x}', change: 'Időzóna módosítása', none: 'Egyik sem jó? Írd meg az üzenetben, mikor érsz rá.', remove: 'Törlés',
+    live: 'A foglalás azonnal érvényes.', loading: 'Szabad időpontok keresése…', go: 'Óra foglalása', done: 'Lefoglaltad az órát',
+    doneP: 'E-mailt kapsz a videóhívás linkjével. Onnan módosíthatod vagy le is mondhatod az időpontot.', taken: 'Ezt az időpontot épp most foglalták le. Válassz másikat.'
+  },
+  pay: {
+    title: 'Órák kifizetése | Mariko Furuya',
+    desc: 'Oldal Mariko Furuya japánóráinak kifizetéséhez.',
+    h1: 'Órák kifizetése', lead: 'Válaszd ki, miben állapodtunk meg.', first: ['Még nem beszéltünk?', 'Foglald le az ingyenes órát'],
+    what: 'Mit fizetsz ki', other: 'Más összeg', amount: 'Összeg euróban', month: 'havi {x}', total: 'Összesen',
+    card: 'Fizetés kártyával', cardP: 'Megnyílik a Stripe biztonságos oldala. Országtól függően Apple Pay vagy Google Pay is használható. A kártyád adatait nem látom.',
+    renew: 'A csomag díját minden hónapban levonják, amíg ki nem lépsz.', paypal: 'Fizetés PayPallal', bizum: 'Bizum (Spanyolország): {x}',
+    askP: 'Ha átutalással fizetnél, kérd el az adatokat. Üzenetben elküldöm őket.', askWa: 'Adatok kérése WhatsAppon', askMail: 'Adatok kérése e-mailben',
+    hello: 'Szia, Mariko! Szeretném kifizetni: {x}. Elküldöd az adatokat?',
+    stopH2: 'Kilépés a csomagból vagy elállás', stopP: 'A csomagból minden hónap végén kiléphetsz. Az első 14 napban elállhatsz a szerződéstől, és csak a megtartott órákat fizeted ki.',
+    stopWhat: 'Szeretnék', stops: ['kilépni a csomagból a hónap végén', 'elállni a szerződéstől'], stopHello: 'Szia, Mariko! {n} vagyok. Szeretnék {x}.',
+    stopWa: 'Megerősítés WhatsAppon', stopMail: 'Megerősítés e-mailben', portal: 'A havi fizetés megtekintése vagy lemondása'
   }
 };

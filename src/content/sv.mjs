@@ -1,6 +1,6 @@
 export default {
   code: 'sv', name: 'Svenska', og: 'sv_SE', compact: true,
-  slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'integritet' },
+  slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'integritet', pay: 'betala' },
   ui: {
     skip: 'Hoppa till innehållet', menu: 'Meny', language: 'Språk', newTab: 'öppnas i en ny flik', more: 'Fler sidor', source: 'Källa',
     place: 'Online i hela världen, på plats i Spanien', size: 'Textstorlek', smaller: 'Mindre text', larger: 'Större text', dark: 'Mörkt läge', light: 'Ljust läge',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Dra i den röda plasten', sheetName: 'Röd plast', sheetOn: 'Lösningarna är täckta', sheetOff: 'Lösningarna syns', sheetCover: 'Täck det röda', sheetUncover: 'Ta bort plasten',
     listen: 'Lyssna', voice: 'Rösten är den automatiska rösten i din enhet.', noVoice: 'Din enhet har ingen japansk röst. På första lektionen hör du mig.'
   },
-  foot: { kana: 'Tabell med hiragana och katakana', mini: 'Minilektion', contact: 'Kontakt', privacy: 'Integritet' },
+  foot: { kana: 'Tabell med hiragana och katakana', mini: 'Minilektion', contact: 'Kontakt', privacy: 'Integritet', pay: 'Betala lektioner' },
   home: {
     title: 'Lektioner i japanska online med infödd lärare | Mariko Furuya',
     desc: 'Lektioner i japanska online med en infödd lärare, medförfattare till en grammatik från Japan Foundation i Madrid. För en eller två. Första lektionen är gratis.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Jag vill lära mig japanska', goals: ['från noll', 'inför en resa', 'inför JLPT', 'för att samtala eller ta upp det igen', 'för att läsa litteratur', 'för mina barn', 'för mitt företag eller min skola', 'av ett annat skäl', 'för att bo i Japan', 'som present till någon'],
     level: 'Nivå', levels: ['ingen', 'jag läser kana', 'N5', 'N4', 'N3', 'N2 eller högre', 'jag vet inte'],
     people: 'Vem lär sig', peoples: ['en person', 'två personer', 'en grupp'], choose: 'Välj',
-    place: 'Stad och land', tz: 'Tidszon', explain: 'Språk för förklaringar',
-    when: 'Jag kan', whens: ['förmiddagar', 'eftermiddagar', 'kvällar', 'helger'],
+    tz: 'Tidszon', explain: 'Språk för förklaringar',
+    when: 'Jag kan',
     name: 'Namn', email: 'E-post', message: 'Meddelande', optional: 'valfritt', hint: 'Till exempel: jag reser i april med min syster.',
     any: 'Skriv på vilket språk du vill. Meddelandet innehåller också en sammanfattning på japanska till mig.',
     consent: 'Jag använder uppgifterna bara för att svara dig.', privacy: 'Integritet',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Integritet | Mariko Furuya', desc: 'Vilka uppgifter webbplatsen använder och varför.',
     h1: 'Integritet', service: 'Formuläret går via en tjänst från Google som översätter det till japanska åt mig.',
+    cal: 'Bokningar går via Cal.com, som skriver in tiden i min kalender och skickar bekräftelsen till dig.',
+    pay: 'Om du betalar med kort eller PayPal går betalningen via Stripe eller PayPal. Jag ser inte dina kortuppgifter.',
     items: [['Ansvarig', 'Mariko Furuya, lärare i japanska, Spanien.'],
       ['Vilka uppgifter', 'Bara det du skriver i formuläret. Jag använder det för att svara dig och planera lektionerna. Väljer du WhatsApp eller Gmail går meddelandet via den tjänsten. För att läsa det på japanska använder jag Google Översätt. Jag ger inte dina uppgifter till någon annan.'],
       ['Hur länge', 'Så länge samtalet eller kursen pågår. Sedan raderar jag dem, utom det som jag enligt lag måste spara.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Börja med en rad om dagen: a, i, u, e, o. Skriv varje tecken fem gånger och säg ljudet högt.',
       'Hiragana används för japanska ord och grammatik. Katakana används för ord från andra språk, som <span lang="ja">ラーメン</span>.',
       'Två små streck ändrar ljudet: <span lang="ja">か</span> (ka) blir <span lang="ja">が</span> (ga). En liten ring gör <span lang="ja">は</span> (ha) till <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Boka din gratis lektion', pick: 'Välj en tid', hint: 'Du kan markera upp till tre. Jag bekräftar en i ett meddelande.',
+    zone: 'Tider i {x}', change: 'Ändra tidszon', none: 'Passar ingen? Skriv i meddelandet när du kan.', remove: 'Ta bort',
+    live: 'Tiden bokas direkt.', loading: 'Letar efter lediga tider…', go: 'Boka lektionen', done: 'Lektionen är bokad',
+    doneP: 'Du får ett mejl med länken till videosamtalet. Där kan du också ändra eller avboka tiden.', taken: 'Den tiden blev just upptagen. Välj en annan.'
+  },
+  pay: {
+    title: 'Betala lektioner | Mariko Furuya',
+    desc: 'Sida för att betala lektioner i japanska hos Mariko Furuya.',
+    h1: 'Betala lektioner', lead: 'Välj det vi har kommit överens om.', first: ['Har vi inte pratats vid än?', 'Boka den gratis lektionen'],
+    what: 'Vad du betalar för', other: 'Annat belopp', amount: 'Belopp i euro', month: '{x} i månaden', total: 'Summa',
+    card: 'Betala med kort', cardP: 'Stripes säkra sida öppnas. Beroende på land kan du också betala med Apple Pay eller Google Pay. Jag ser inte dina kortuppgifter.',
+    renew: 'Planen dras varje månad tills du avslutar den.', paypal: 'Betala med PayPal', bizum: 'Bizum (Spanien): {x}',
+    askP: 'Vill du betala med banköverföring? Be mig om uppgifterna, så skickar jag dem i ett meddelande.', askWa: 'Be om uppgifterna på WhatsApp', askMail: 'Be om uppgifterna via mejl',
+    hello: 'Hej Mariko! Jag vill betala: {x}. Kan du skicka uppgifterna?',
+    stopH2: 'Avsluta planen eller ångra avtalet', stopP: 'Du kan avsluta planen i slutet av varje månad. Under de första 14 dagarna kan du ångra avtalet och betalar bara för de lektioner vi har haft.',
+    stopWhat: 'Jag vill', stops: ['avsluta planen i slutet av månaden', 'ångra avtalet'], stopHello: 'Hej Mariko! Det här är {n}. Jag vill {x}.',
+    stopWa: 'Bekräfta på WhatsApp', stopMail: 'Bekräfta via mejl', portal: 'Se eller avsluta månadsbetalningen'
   }
 };

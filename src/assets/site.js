@@ -1,5 +1,5 @@
 /* The page works without this file. It adds the red sheet, the light and the size of the text,
-   the lessons, the level test and the contact form. */
+   the lessons and the level test. The calendar and the contact form are in book.js, the payment page in pay.js. */
 (() => {
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
@@ -13,6 +13,12 @@
   };
   const shuffle = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(v => v[1]);
   const draw = box => { box.getBoundingClientRect(); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('read'))); };
+
+  /* Mariko corrects the texts on the page itself: ?fix at the end of any address opens this mode, and it stays on in this tab. */
+  try {
+    if (/[?&]fix\b/.test(location.search)) sessionStorage.setItem('fix', '1');
+    if (sessionStorage.getItem('fix')) document.head.append(el('script', { src: document.currentScript.src.replace(/site\.js.*/, 'fix.js') }));
+  } catch { /* private window */ }
 
   /* Light and dark. The prints follow: day by the sea, or the same coast under the moon. */
   const theme = $('.theme'), system = matchMedia('(prefers-color-scheme: dark)');
@@ -192,118 +198,15 @@
   const address = s => { if (!s || s.includes('@')) return s || ''; try { return atob(s); } catch { return ''; } };
   for (const a of $$('[data-mail]')) { const to = address(a.dataset.mail); if (to) { a.textContent = to; a.href = 'mailto:' + to; } }
 
-  /* Contact form. It writes one message with two parts: the visitor's own words, then the same facts in Japanese for Mariko. */
-  const form = $('#form');
-  if (form) {
-    const c = JSON.parse($('#form-text').textContent), q = new URLSearchParams(location.search), f = form.elements, J = c.ja;
-    const to = address(c.mail);
-
-    /* Links from other pages fill in only what they know. */
-    const pick = (k, v) => { const o = v !== null && $(`option[value="${CSS.escape(v)}"]`, f[k]); if (o) f[k].value = v; };
-    for (const k of ['goal', 'level', 'people']) pick(k, q.get(k));
-    if (q.get('goal') === String(c.companyIndex)) pick('people', '2');
-    const wait = q.get('wait'); if (c.waits[wait]) { f.text.value = c.waits[wait]; pick('people', '0'); }
-    /* A link from the page about gifts brings the chosen gift. */
-    const gift = c.gifts?.[q.get('gift')]; if (gift) f.text.value = c.giftText.replace('{x}', gift);
-    f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; if (f.goal.value === String(c.companyIndex) && !f.people.value) f.people.value = '2'; });
-
-    /* Time zone of the visitor and its distance from Spain. A city is enough: "Lima" finds America/Lima. */
-    const zones = () => { try { return Intl.supportedValuesOf('timeZone'); } catch { return []; } };
-    const minutes = z => {
-      const now = new Date(Math.floor(Date.now() / 60000) * 60000), v = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(now).map(p => [p.type, +p.value]));
-      return Math.round((Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute) - now) / 60000);
-    };
-    const zoneOf = s => { const t = s.replace(/\s*\(.*$/, '').trim().replace(/ /g, '_').toLowerCase(); return zones().find(z => z.toLowerCase() === t || z.toLowerCase().endsWith('/' + t)) || t; };
-    const hours = s => { try { return (minutes(zoneOf(s)) - minutes('Europe/Madrid')) / 60; } catch { return null; } };
-    try {
-      const z = Intl.DateTimeFormat().resolvedOptions().timeZone, m = minutes(z), a = Math.abs(m);
-      f.tz.value = `${z.split('/').pop().replace(/_/g, ' ')} (UTC${m < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + a % 60 : ''})`;
-    } catch { /* old browser: the visitor writes it */ }
-    f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: z.replace(/_/g, ' ') }))); f.tz.select(); }, { once: true });
-
-    const check = n => {
-      const bad = !n.value.trim() ? c.required : n.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(n.value.trim()) ? c.badEmail : '';
-      $('#e-' + n.name).textContent = bad; n.setAttribute('aria-invalid', !!bad); return !bad;
-    };
-    const need = $$('[data-need]', form);
-    need.forEach(n => {
-      n.addEventListener('blur', () => { if (n.value) check(n); });
-      /* A corrected field loses its note at once. Later, the button would move away under the pointer. */
-      n.addEventListener('input', () => { if (n.getAttribute('aria-invalid') === 'true') check(n); });
+  /* On a phone, one button stays in reach after the first button has left and before the last one arrives. */
+  const dock = $('.dock');
+  if (dock) {
+    const first = $('[data-first]') || $('h1'), seen = new Map($$('#talk, .end, footer').map(n => [n, false]));
+    const io = new IntersectionObserver(list => {
+      list.forEach(i => { if (i.target !== first) seen.set(i.target, i.isIntersecting); });
+      dock.hidden = first.getBoundingClientRect().bottom > 0 || [...seen.values()].some(Boolean);
     });
-
-    const shown = k => f[k]?.value ? f[k].selectedOptions[0].textContent : '';
-    const typed = k => (f[k]?.value || '').trim();
-    const whens = () => $$('[name=when]:checked', form);
-    const visitorPart = () => [['goal', shown('goal')], ['level', shown('level')], ['people', shown('people')], ['explain', shown('explain')], ['place', typed('place')], ['tz', typed('tz')], ['when', whens().map(n => n.parentElement.textContent.trim()).join(', ')], ['name', typed('name')], ['email', typed('email')]]
-      .filter(([, v]) => v).map(([k, v]) => `${c[k]}: ${v}`).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
-    const google = (sl, tl, t) => `https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate${t ? `&text=${encodeURIComponent(t)}` : ''}`;
-    const japanesePart = (room, brief) => {
-      if (!J) return '';
-      const at = (list, k) => f[k]?.value ? list[+f[k].value] : '', h = hours(typed('tz')), n = h === null ? '' : String(Math.abs(h)), day = [[9, 12], [13, 17], [18, 21]];
-      const far = h === null ? '' : h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', n);
-      const time = whens().map(w => { const i = +w.value, r = day[i]; return J.whens[i] + (r && h ? `（${J.spain} ${r.map(x => { const v = ((x - h) % 24 + 24) % 24; return `${Math.floor(v)}:${String(Math.round(v % 1 * 60)).padStart(2, '0')}`; }).join('〜')}）` : ''); }).join('、');
-      const facts = [at(J.goals, 'goal'), at(J.levels, 'level'), at(J.peoples, 'people'), time];
-      if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}`;
-      const t = typed('text'), full = google('auto', 'ja', t);
-      const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], [J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''], [J.place, typed('place')], [J.tz, typed('tz') && typed('tz') + (far ? `（${far}）` : '')], [J.when, time], [J.name, typed('name')], [J.email, typed('email')], [J.text, t && room !== null && (encodeURIComponent(full).length < room ? full : google('auto', 'ja', ''))], [J.reply, c.own ? '' : google('ja', c.code === 'nb' ? 'no' : c.code, '')]];
-      return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
-    };
-    const compose = (room, brief) => visitorPart() + japanesePart(room, brief);
-    const finish = id => {
-      const box = $(id); form.hidden = true; box.hidden = false;
-      box.scrollIntoView(); $('h3', box).focus({ preventScroll: true }); draw(box);
-    };
-    const offer = subject => {
-      const s = encodeURIComponent(subject), long = encodeURIComponent(compose(5000)), w = $('#by-wa');
-      $('#text').textContent = compose(5000);
-      if (to) {
-        const mail = $('#by-mail'), gmail = $('#by-gmail'), link = body => `mailto:${to}?subject=${s}&body=${encodeURIComponent(body)}`;
-        /* Windows opens an email link only up to about 2,000 characters, so a long message gets a shorter Japanese part. */
-        const links = [link(compose(900)), link(compose(0)), link(compose(0, true))];
-        mail.href = links.find(h => h.length < 1950) || links[2];
-        gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${s}&body=${long}`;
-        mail.hidden = gmail.hidden = false; $('#address').textContent = to;
-      }
-      if (w) w.href = `https://wa.me/${c.wa}?text=${long}`;
-      finish('#copybox');
-    };
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      const ok = need.map(check); if (ok.includes(false)) { need[ok.indexOf(false)].focus(); return; }
-      if (f.website.value) return;
-      const by = e.submitter?.value || 'mail', firm = f.goal.value === String(c.companyIndex), subject = (firm ? c.subjectCompany : c.subject) + (J ? `（${firm ? J.subjectCompany : J.subject}）` : '');
-      if (c.endpoint) {
-        const b = e.submitter || $('[type=submit]', form), script = c.endpoint.includes('script.google.com'); b.disabled = true;
-        try {
-          /* The Google service accepts only plain text from another address. */
-          const r = await fetch(c.endpoint, { method: 'POST', headers: script ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subject, name: typed('name'), email: typed('email'), text: typed('text'), ...(script ? { kind: J ? (firm ? J.subjectCompany : J.subject) : subject, facts: japanesePart(null).trim(), original: visitorPart() } : { message: compose(5000) }) }) });
-          if (!r.ok || (script && !(await r.json()).ok)) throw 0; finish('#sent');
-        } catch { $('#copy-lead').textContent = c.failed; offer(subject); }
-        b.disabled = false; return;
-      }
-      $('#copy-lead').textContent = c.readyP;
-      offer(subject);
-      if (by === 'wa') window.open($('#by-wa').href, '_blank', 'noopener'); else if (to) location.href = $('#by-mail').href;
-    });
-    $('#edit').addEventListener('click', () => { $('#copybox').hidden = true; form.hidden = false; f.goal.focus(); });
-    $('#copy').addEventListener('click', async e => {
-      const text = $('#text');
-      try { await navigator.clipboard.writeText(text.textContent); }
-      catch { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
-      e.target.textContent = c.copied; setTimeout(() => { e.target.textContent = c.copy; }, 2200);
-    });
-    /* On a phone, one button stays in reach between the opening and the form. */
-    const dock = $('.dock'), first = $('[data-first]');
-    if (dock && first) {
-      const seen = new Map([[first, true], [$('#talk'), false]]);
-      const io = new IntersectionObserver(list => {
-        list.forEach(i => seen.set(i.target, i.isIntersecting));
-        const past = first.getBoundingClientRect().bottom < 0;
-        dock.hidden = !past || [...seen.values()].some(Boolean);
-      });
-      seen.forEach((v, n) => io.observe(n));
-    }
+    [first, ...seen.keys()].forEach(n => io.observe(n));
   }
 
   /* Mini lesson */

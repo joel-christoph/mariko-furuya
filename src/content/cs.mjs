@@ -1,6 +1,6 @@
 export default {
   code: 'cs', name: 'Čeština', og: 'cs_CZ', compact: true,
-  slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi' },
+  slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi', pay: 'platba' },
   ui: {
     skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
     place: 'Online po celém světě, osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Posuňte červenou fólii', sheetName: 'Červená fólie', sheetOn: 'Řešení jsou zakrytá', sheetOff: 'Řešení jsou vidět', sheetCover: 'Zakrýt červenou', sheetUncover: 'Odebrat fólii',
     listen: 'Poslechnout', voice: 'Je to automatický hlas vašeho zařízení.', noVoice: 'Vaše zařízení nemá japonský hlas. Na první lekci uslyšíte mě.'
   },
-  foot: { kana: 'Tabulka hiragany a katakany', mini: 'Minilekce', contact: 'Kontakt', privacy: 'Soukromí' },
+  foot: { kana: 'Tabulka hiragany a katakany', mini: 'Minilekce', contact: 'Kontakt', privacy: 'Soukromí', pay: 'Platba za lekce' },
   home: {
     title: 'Lekce japonštiny online s rodilou mluvčí | Mariko Furuya',
     desc: 'Lekce japonštiny online s rodilou mluvčí, spoluautorkou gramatiky vydané Japonskou nadací v Madridu. Pro jednoho nebo pro dva. První lekce zdarma.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu', 'pro život v Japonsku', 'jako dárek pro někoho'],
     level: 'Úroveň', levels: ['žádná', 'čtu kanu', 'N5', 'N4', 'N3', 'N2 nebo vyšší', 'nevím'],
     people: 'Kdo se učí', peoples: ['jedna osoba', 'dvě osoby', 'skupina'], choose: 'Vyberte',
-    place: 'Město a země', tz: 'Časové pásmo', explain: 'Jazyk výkladu',
-    when: 'Mám čas', whens: ['dopoledne', 'odpoledne', 'večer', 'o víkendu'],
+    tz: 'Časové pásmo', explain: 'Jazyk výkladu',
+    when: 'Mám čas',
     name: 'Jméno', email: 'E-mail', message: 'Zpráva', optional: 'nepovinné', hint: 'Například: v dubnu jedu se sestrou.',
     any: 'Pište v kterémkoli jazyce. Zpráva obsahuje také shrnutí v japonštině pro mě.',
     consent: 'Tyto údaje použiji jen k tomu, abych vám odpověděla.', privacy: 'Soukromí',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Soukromí | Mariko Furuya', desc: 'Jaké údaje tento web používá a proč.',
     h1: 'Soukromí', service: 'Formulář prochází službou Google, která mi ho překládá do japonštiny.',
+    cal: 'Rezervace jdou přes Cal.com. Služba zapíše termín do mého kalendáře a pošle vám potvrzení.',
+    pay: 'Pokud platíte kartou nebo přes PayPal, platba jde přes Stripe nebo PayPal. Údaje o vaší kartě nevidím.',
     items: [['Správkyně údajů', 'Mariko Furuya, učitelka japonštiny, Španělsko.'],
       ['Jaké údaje', 'Jen to, co napíšete do formuláře. Slouží k tomu, abych vám odpověděla a naplánovala lekce. Když zvolíte WhatsApp nebo Gmail, zpráva jde přes tuto službu. Abych si ji přečetla japonsky, používám Překladač Google. Nikomu dalšímu vaše údaje nedávám.'],
       ['Jak dlouho', 'Dokud trvá komunikace nebo kurz. Potom je smažu, kromě toho, co musím uchovat podle zákona.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Začněte jednou řadou denně: a, i, u, e, o. Každý znak napište pětkrát a řekněte ho nahlas.',
       'Hiragana slouží pro japonská slova a gramatiku. Katakana slouží pro slova z jiných jazyků, třeba <span lang="ja">ラーメン</span>.',
       'Dvě čárky mění zvuk: <span lang="ja">か</span> (ka) se změní na <span lang="ja">が</span> (ga). Kroužek změní <span lang="ja">は</span> (ha) na <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Rezervujte si lekci zdarma', pick: 'Vyberte si čas', hint: 'Můžete označit až tři. Jeden vám potvrdím zprávou.',
+    zone: 'Časy: {x}', change: 'Změnit časové pásmo', none: 'Nehodí se žádný? Napište do zprávy, kdy můžete.', remove: 'Odebrat',
+    live: 'Termín se rezervuje hned.', loading: 'Hledám volné časy…', go: 'Rezervovat lekci', done: 'Lekce je rezervovaná',
+    doneP: 'Přijde vám e-mail s odkazem na videohovor. Termín v něm můžete také změnit nebo zrušit.', taken: 'Tento čas už je obsazený. Vyberte prosím jiný.'
+  },
+  pay: {
+    title: 'Platba za lekce | Mariko Furuya',
+    desc: 'Stránka pro platbu lekcí japonštiny u Mariko Furuya.',
+    h1: 'Platba za lekce', lead: 'Vyberte, na čem jsme se domluvili.', first: ['Ještě jsme spolu nemluvili?', 'Rezervujte si lekci zdarma'],
+    what: 'Za co platíte', other: 'Jiná částka', amount: 'Částka v eurech', month: '{x} měsíčně', total: 'Celkem',
+    card: 'Zaplatit kartou', cardP: 'Otevře se zabezpečená stránka Stripe. Podle země můžete zaplatit i přes Apple Pay nebo Google Pay. Údaje o vaší kartě nevidím.',
+    renew: 'Plán se strhává každý měsíc, dokud ho neukončíte.', paypal: 'Zaplatit přes PayPal', bizum: 'Bizum (Španělsko): {x}',
+    askP: 'Chcete zaplatit převodem? Napište si o údaje. Pošlu vám je ve zprávě.', askWa: 'Požádat o údaje přes WhatsApp', askMail: 'Požádat o údaje e-mailem',
+    hello: 'Dobrý den, Mariko. Chci zaplatit: {x}. Můžete mi poslat údaje?',
+    stopH2: 'Ukončení plánu nebo odstoupení od smlouvy', stopP: 'Plán můžete ukončit na konci každého měsíce. Během prvních 14 dnů můžete od smlouvy odstoupit a zaplatíte jen lekce, které proběhly.',
+    stopWhat: 'Chci', stops: ['ukončit plán na konci měsíce', 'odstoupit od smlouvy'], stopHello: 'Dobrý den, Mariko. Tady {n}. Chci {x}.',
+    stopWa: 'Potvrdit přes WhatsApp', stopMail: 'Potvrdit e-mailem', portal: 'Zobrazit nebo zrušit měsíční platbu'
   }
 };

@@ -1,6 +1,6 @@
 export default {
   code: 'ja', name: '日本語', og: 'ja_JP',
-  slugs: { home: '', lessons: 'lessons', companies: 'companies', about: 'about', contact: 'contact', privacy: 'privacy', kids: 'heritage-japanese', languages: 'european-languages', gift: 'gift' },
+  slugs: { home: '', lessons: 'lessons', companies: 'companies', about: 'about', contact: 'contact', privacy: 'privacy', kids: 'heritage-japanese', languages: 'european-languages', gift: 'gift', pay: 'payment' },
   ui: {
     skip: '本文へ', menu: 'メニュー', language: '言語', newTab: '新しいタブで開きます', more: 'その他のページ', source: '出典',
     place: 'オンラインは世界中から、対面はスペインで',
@@ -10,7 +10,7 @@ export default {
     sheetGrip: '赤シートを動かす', sheetName: '赤シート', sheetOn: '答えは隠れています', sheetOff: '答えが見えています', sheetCover: '赤シートで隠す', sheetUncover: '赤シートを外す',
     listen: '聞く', voice: '音声は、お使いの機器の自動音声です。'
   },
-  foot: { lessons: 'レッスンと料金', companies: '法人・教育機関', about: 'プロフィール', contact: 'お問い合わせ', privacy: 'プライバシー', kids: '子どもの日本語', languages: 'ヨーロッパの言葉', gift: 'レッスンを贈る' },
+  foot: { lessons: 'レッスンと料金', companies: '法人・教育機関', about: 'プロフィール', contact: 'お問い合わせ', privacy: 'プライバシー', kids: '子どもの日本語', languages: 'ヨーロッパの言葉', gift: 'レッスンを贈る', pay: 'お支払い' },
   home: {
     title: 'オンライン日本語レッスン・継承日本語｜古屋まり子',
     desc: '世界中どこからでも受けられるオンラインの日本語レッスン。子どもの継承日本語、大人の個人レッスン、企業研修。指導歴15年、無料体験レッスンあり。',
@@ -146,8 +146,8 @@ export default {
     goal: 'ご用件', goals: ['家族やパートナーのレッスン（初歩から）', '旅行の日本語', 'JLPT対策', '会話、学び直し', '文学作品の読解', '子どもの日本語', '法人・学校の研修', 'その他', '日本で暮らすための日本語', 'ギフトとして贈りたい', 'スペイン語など、ヨーロッパの言葉'], order: [5, 0, 3, 1, 2, 4, 8, 10, 6, 9, 7],
     level: '現在のレベル', levels: ['初めて', 'かなが読める', 'N5', 'N4', 'N3', 'N2以上', 'わからない'],
     people: '人数', peoples: ['1名', '2名', 'グループ'], choose: '選んでください',
-    place: 'お住まいの都市と国', tz: 'タイムゾーン', explain: '説明の言語',
-    when: 'ご希望の時間帯', whens: ['午前', '午後', '夜', '週末'],
+    tz: 'タイムゾーン', explain: '説明の言語',
+    when: 'ご希望の時間帯',
     name: 'お名前', email: 'メールアドレス', message: 'メッセージ', optional: '任意', hint: '例　娘に日本語の読み書きを続けさせたいと考えています。',
     any: 'お好きな言語でお書きください。',
     consent: 'ご記入の内容は、お返事のためだけに使います。', privacy: 'プライバシー',
@@ -162,6 +162,8 @@ export default {
   privacy: {
     title: 'プライバシー｜古屋まり子', desc: 'このサイトで扱う情報と、その目的について。',
     h1: 'プライバシー', service: 'フォームの内容は Google のサービスを経由して届きます。',
+    cal: 'ご予約には Cal.com を使います。日時を私のカレンダーに入れ、確認のメールをお送りするサービスです。',
+    pay: 'カードまたは PayPal でのお支払いは、Stripe か PayPal を通ります。カードの情報は私には見えません。',
     items: [['管理者', '古屋まり子（日本語教師、スペイン在住）'],
       ['扱う情報', 'フォームにご記入いただいた内容だけです。お返事とレッスンの準備に使います。WhatsApp や Gmail をお選びの場合は、そのサービスを経由します。それ以外の第三者には渡しません。'],
       ['保存期間', 'やり取りやレッスンが続く間です。その後は、法律で保存が必要なものを除いて削除します。'],
@@ -248,5 +250,24 @@ export default {
       ['子どもも受けられますか', 'はい。お子さまは1回45分、月4回で{kidsMonth}です。'],
       ['教材は必要ですか', 'はじめは要りません。続ける場合に、レベルに合うものをご案内します。']
     ]
+  },
+  book: {
+    h1: '無料体験レッスンの<wbr>ご予約', pick: '日時を選ぶ', hint: '三つまで選べます。そのうち一つを、メッセージで確定します。',
+    zone: '{x}の時刻', change: 'タイムゾーンを変える', none: 'ご都合の合う時間がない場合は、メッセージにご希望の日時をお書きください。', remove: '取り消す',
+    live: 'その場で予約が確定します。', loading: '空いている時間を確認しています…', go: '予約する', done: 'ご予約が確定しました',
+    doneP: 'ビデオ通話のリンクをメールでお送りします。日時の変更とキャンセルも、そのメールからできます。', taken: 'その時間は埋まりました。別の時間をお選びください。'
+  },
+  pay: {
+    title: 'お支払い｜古屋まり子',
+    desc: '古屋まり子のレッスン料のお支払いページです。',
+    h1: 'お支払い', lead: 'ご相談して決めた内容をお選びください。', first: ['まだお話ししていない方は、', '無料体験レッスンをご予約ください'],
+    what: 'お支払いの内容', other: 'その他の金額', amount: '金額（ユーロ）', month: '月{x}', total: '合計',
+    card: 'カードで支払う', cardP: 'Stripe の安全な画面が開きます。国によっては Apple Pay、Google Pay、Bizum も使えます。カードの情報は私には見えません。',
+    renew: '毎月のプランは、おやめになるまで毎月引き落とされます。', paypal: 'PayPal で支払う', bizum: 'Bizum（スペイン）：{x}',
+    askP: '銀行振込をご希望の方には、振込先をメッセージでお知らせします。', askWa: 'WhatsAppで振込先を聞く', askMail: 'メールで振込先を聞く',
+    hello: '古屋先生、レッスン料をお支払いします。内容：{x}。振込先を教えてください。',
+    stopH2: 'プランの終了と契約の解除', stopP: '毎月のプランは、月末でおやめになれます。最初の14日間は契約を解除でき、お支払いは受けたレッスンの分だけです。',
+    stopWhat: 'ご希望', stops: ['月末でプランを終了したい', '契約を解除したい'], stopHello: '古屋先生、{n}です。{x}です。',
+    stopWa: 'WhatsAppで確定する', stopMail: 'メールで確定する', portal: '毎月のお支払いの確認と停止'
   }
 };

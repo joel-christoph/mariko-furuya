@@ -1,6 +1,6 @@
 export default {
   code: 'pt', name: 'Português', og: 'pt_PT', compact: true,
-  slugs: { home: '', mini: 'mini-aula', kana: 'tabela-hiragana-katakana', contact: 'contacto', privacy: 'privacidade' },
+  slugs: { home: '', mini: 'mini-aula', kana: 'tabela-hiragana-katakana', contact: 'contacto', privacy: 'privacidade', pay: 'pagar' },
   ui: {
     skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
     place: 'Online em todo o mundo, presencial em Espanha', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Deslize a folha vermelha', sheetName: 'Folha vermelha', sheetOn: 'As soluções estão tapadas', sheetOff: 'As soluções estão visíveis', sheetCover: 'Tapar o vermelho', sheetUncover: 'Retirar a folha',
     listen: 'Ouvir', voice: 'A voz é a voz automática do seu dispositivo.', noVoice: 'O seu dispositivo não tem voz japonesa. Na primeira aula, vai ouvir-me a mim.'
   },
-  foot: { kana: 'Tabela de hiragana e katakana', mini: 'Miniaula', contact: 'Contacto', privacy: 'Privacidade' },
+  foot: { kana: 'Tabela de hiragana e katakana', mini: 'Miniaula', contact: 'Contacto', privacy: 'Privacidade', pay: 'Pagar as aulas' },
   home: {
     title: 'Aulas de japonês online com professora nativa | Mariko Furuya',
     desc: 'Aulas de japonês online com professora nativa, coautora de uma gramática da Fundação Japão em Madrid. Para uma ou duas pessoas. Primeira aula grátis.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Quero aprender japonês', goals: ['do zero', 'para uma viagem', 'para o JLPT', 'para conversar ou retomar', 'para ler literatura', 'para os meus filhos', 'para a minha empresa ou escola', 'por outro motivo', 'para viver no Japão', 'para oferecer a alguém'],
     level: 'Nível', levels: ['nenhum', 'leio kana', 'N5', 'N4', 'N3', 'N2 ou superior', 'não sei'],
     people: 'Quem aprende', peoples: ['uma pessoa', 'duas pessoas', 'um grupo'], choose: 'Escolha',
-    place: 'Cidade e país', tz: 'Fuso horário', explain: 'Língua das explicações',
-    when: 'Tenho tempo', whens: ['de manhã', 'à tarde', 'à noite', 'ao fim de semana'],
+    tz: 'Fuso horário', explain: 'Língua das explicações',
+    when: 'Tenho tempo',
     name: 'Nome', email: 'E-mail', message: 'Mensagem', optional: 'opcional', hint: 'Por exemplo: viajo em abril com a minha irmã.',
     any: 'Escreva na língua que quiser. A mensagem leva também um resumo em japonês para mim.',
     consent: 'Uso estes dados apenas para lhe responder.', privacy: 'Privacidade',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Privacidade | Mariko Furuya', desc: 'Que dados este site usa e para quê.',
     h1: 'Privacidade', service: 'O formulário passa por um serviço da Google que o traduz para japonês.',
+    cal: 'As marcações passam pelo Cal.com, que regista a hora no meu calendário e lhe envia a confirmação.',
+    pay: 'Se pagar com cartão ou PayPal, o pagamento passa pelo Stripe ou pelo PayPal. Eu não vejo os dados do seu cartão.',
     items: [['Responsável', 'Mariko Furuya, professora de japonês, Espanha.'],
       ['Dados usados', 'Só os que escreve no formulário. Servem para lhe responder e organizar as aulas. Se escolher WhatsApp ou Gmail, a mensagem passa por esse serviço. Para a ler em japonês, uso o Google Tradutor. Não dou os seus dados a mais ninguém.'],
       ['Durante quanto tempo', 'Enquanto durar a conversa ou o curso. Depois apago-os, salvo os que a lei obrigue a guardar.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Comece com uma linha por dia: a, i, u, e, o. Escreva cada caráter cinco vezes e diga o som em voz alta.',
       'O hiragana serve para as palavras japonesas e a gramática. O katakana serve para palavras de outras línguas, como <span lang="ja">ラーメン</span>.',
       'Dois tracinhos mudam o som: <span lang="ja">か</span> (ka) passa a <span lang="ja">が</span> (ga). Um pequeno círculo transforma <span lang="ja">は</span> (ha) em <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Marque a sua aula grátis', pick: 'Escolha uma hora', hint: 'Pode marcar até três. Confirmo uma por mensagem.',
+    zone: 'Horas em {x}', change: 'Mudar o fuso horário', none: 'Nenhuma lhe convém? Escreva na mensagem quando pode.', remove: 'Retirar',
+    live: 'A hora fica logo marcada.', loading: 'A procurar horas livres…', go: 'Marcar a aula', done: 'Aula marcada',
+    doneP: 'Recebe um e-mail com a ligação para a videochamada. A partir daí também pode mudar ou cancelar a hora.', taken: 'Essa hora acabou de ser ocupada. Escolha outra.'
+  },
+  pay: {
+    title: 'Pagar as aulas | Mariko Furuya',
+    desc: 'Página para pagar as aulas de japonês com Mariko Furuya.',
+    h1: 'Pagar as aulas', lead: 'Escolha o que combinámos.', first: ['Ainda não falámos?', 'Marque a aula grátis'],
+    what: 'O que paga', other: 'Outro valor', amount: 'Valor em euros', month: '{x} por mês', total: 'Total',
+    card: 'Pagar com cartão', cardP: 'Abre-se a página segura do Stripe. Conforme o país, também pode pagar com Apple Pay ou Google Pay. Eu não vejo os dados do seu cartão.',
+    renew: 'O plano é cobrado todos os meses até o terminar.', paypal: 'Pagar com PayPal', bizum: 'Bizum (Espanha): {x}',
+    askP: 'Para pagar por transferência, peça-me os dados. Envio-os por mensagem.', askWa: 'Pedir os dados por WhatsApp', askMail: 'Pedir os dados por e-mail',
+    hello: 'Olá, Mariko. Quero pagar: {x}. Pode enviar-me os dados?',
+    stopH2: 'Terminar o plano ou desistir do contrato', stopP: 'Pode terminar o plano no fim de cada mês. Nos primeiros 14 dias pode desistir do contrato e paga só as aulas que já tivemos.',
+    stopWhat: 'Quero', stops: ['terminar o plano no fim do mês', 'desistir do contrato'], stopHello: 'Olá, Mariko. Sou {n}. Quero {x}.',
+    stopWa: 'Confirmar por WhatsApp', stopMail: 'Confirmar por e-mail', portal: 'Ver ou cancelar o pagamento mensal'
   }
 };

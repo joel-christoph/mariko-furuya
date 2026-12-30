@@ -1,7 +1,7 @@
 /* Valencian. The spelling is the one that readers in Catalonia know too. */
 export default {
   code: 'ca', name: 'Valencià / Català', og: 'ca_ES',
-  slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana', gift: 'regalar-classes-de-japones', kids: 'japones-per-a-infants', live: 'japones-per-a-viure-al-japo', names: 'el-teu-nom-en-japones' },
+  slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana', gift: 'regalar-classes-de-japones', kids: 'japones-per-a-infants', live: 'japones-per-a-viure-al-japo', names: 'el-teu-nom-en-japones', pay: 'pagar' },
   ui: {
     skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', more: 'Més pàgines', source: 'Font',
     place: 'En línia a tot el món, en persona a Espanya',
@@ -11,7 +11,7 @@ export default {
     sheetGrip: 'Mou la làmina roja', sheetName: 'Làmina roja', sheetOn: 'Les solucions estan tapades', sheetOff: 'Les solucions són visibles', sheetCover: 'Tapa el roig', sheetUncover: 'Destapa el roig',
     listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.', noVoice: 'El teu dispositiu no té veu japonesa. A la primera classe m’escoltaràs a mi.'
   },
-  foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a València', kana: 'Taula de hiragana i katakana', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat', gift: 'Regalar classes', kids: 'Infants i adolescents', live: 'Viure al Japó', names: 'El teu nom en japonès' },
+  foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a València', kana: 'Taula de hiragana i katakana', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat', gift: 'Regalar classes', kids: 'Infants i adolescents', live: 'Viure al Japó', names: 'El teu nom en japonès', pay: 'Pagar' },
   home: {
     title: 'Classes de japonès en línia amb professora nativa | Mariko Furuya',
     desc: 'Classes de japonès amb professora nativa, coautora de Marugoto Gramática B1-2. Per a una o dues persones, per a viatjar i per al Noken. Primera classe gratuïta.',
@@ -232,8 +232,8 @@ export default {
     goal: 'Vull aprendre japonès', goals: ['des de zero', 'per a un viatge', 'per al Noken (JLPT)', 'per a conversar o reprendre’l', 'per a llegir literatura', 'per als meus fills', 'per a l’empresa o el centre', 'per un altre motiu', 'per a viure al Japó', 'per a regalar-ho a algú'],
     level: 'Nivell', levels: ['cap', 'puc llegir kana', 'N5', 'N4', 'N3', 'N2 o més', 'no ho sé'],
     people: 'Som', peoples: ['una persona', 'dues persones', 'un grup'], choose: 'Tria',
-    place: 'Ciutat i país', tz: 'Zona horària', explain: 'Idioma de les explicacions',
-    when: 'Em va bé', whens: ['matins', 'tardes', 'nits', 'cap de setmana'],
+    tz: 'Zona horària', explain: 'Idioma de les explicacions',
+    when: 'Em va bé',
     name: 'Nom', email: 'Correu electrònic', message: 'Missatge', optional: 'opcional', hint: 'Per exemple: vaig al Japó a l’abril amb ma germana.',
     any: 'Escriu en l’idioma que vulgues. El missatge porta també un resum en japonès per a mi.',
     consent: 'Aquestes dades són només per a respondre’t.', privacy: 'Privacitat',
@@ -248,6 +248,8 @@ export default {
   privacy: {
     title: 'Privacitat | Mariko Furuya', desc: 'Quines dades fa servir aquesta web i per a què.',
     h1: 'Privacitat', service: 'El formulari passa per un servei de Google que me’l tradueix al japonès.',
+    cal: 'Les reserves passen per Cal.com, que apunta l’hora en el meu calendari i t’envia la confirmació.',
+    pay: 'Si pagues amb targeta o PayPal, el pagament passa per Stripe o PayPal. Jo no veig les dades de la targeta.',
     items: [['Qui n’és responsable', 'Mariko Furuya, professora de japonès, Espanya.'],
       ['Quines dades', 'Només les que escrius al formulari. Serveixen per a respondre’t i organitzar les classes. Si tries WhatsApp o Gmail, el missatge passa per aquest servei. Per a llegir-lo en japonès puc fer servir Google Translate. No es donen a ningú més.'],
       ['Quant de temps es guarden', 'Mentre dure la conversa o el curs. Després s’esborren, llevat del que la llei obligue a guardar.'],
@@ -415,5 +417,24 @@ export default {
     ],
     list: 'Noms freqüents en katakana',
     note: 'És la forma més habitual. Alguns noms en tenen més d’una.'
+  },
+  book: {
+    h1: 'Reserva la teua classe gratuïta', pick: 'Tria una hora', hint: 'Marca fins a tres hores. Te’n confirme una per missatge.',
+    zone: 'Hores a {x}', change: 'Canvia la zona horària', none: 'Cap et va bé? Escriu en el missatge quan pots.', remove: 'Lleva',
+    live: 'L’hora queda reservada a l’instant.', loading: 'Buscant hores lliures…', go: 'Reserva la classe', done: 'Classe reservada',
+    doneP: 'T’arriba un correu amb l’enllaç de la videotrucada. Des d’allí pots canviar o cancel·lar l’hora.', taken: 'Aquesta hora s’acaba d’ocupar. Tria’n una altra.'
+  },
+  pay: {
+    title: 'Pagar les classes | Mariko Furuya',
+    desc: 'Pàgina per a pagar les classes de japonès amb Mariko Furuya.',
+    h1: 'Pagar', lead: 'Tria el que hem acordat.', first: ['Encara no hem parlat?', 'Reserva la classe gratuïta'],
+    what: 'Què pagues', other: 'Un altre import', amount: 'Import en euros', month: '{x} al mes', total: 'Total',
+    card: 'Paga amb targeta', cardP: 'S’obri la pàgina segura de Stripe. Segons el país, també pots pagar amb Bizum, Apple Pay o Google Pay. Jo no veig les dades de la targeta.',
+    renew: 'El pla es cobra cada mes fins que el deixes.', paypal: 'Paga amb PayPal', bizum: 'Bizum (Espanya): {x}',
+    askP: 'Per a pagar per transferència, demana’m les dades. Te les envie per missatge.', askWa: 'Demana les dades per WhatsApp', askMail: 'Demana les dades per correu',
+    hello: 'Hola, Mariko. Vull pagar: {x}. M’envies les dades?',
+    stopH2: 'Deixar el pla o desistir', stopP: 'Pots deixar el pla al final de cada mes. En els primers 14 dies pots desistir del contracte i pagues només les classes que hem fet.',
+    stopWhat: 'Vull', stops: ['deixar el pla al final del mes', 'desistir del contracte'], stopHello: 'Hola, Mariko. Soc {n}. Vull {x}.',
+    stopWa: 'Confirma per WhatsApp', stopMail: 'Confirma per correu', portal: 'Mira o cancel·la el cobrament mensual'
   }
 };

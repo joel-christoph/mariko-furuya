@@ -1,0 +1,28 @@
+name: Payment links
+# Run this by hand after the Stripe account is open, and again after a price has changed. README.md explains it under "Take payments".
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: One link for every price
+        env:
+          STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
+        run: node stripe.mjs
+      - name: Keep the addresses and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add payments.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update the payment links after a change of prices or names"
+          git push
+          gh workflow run Site

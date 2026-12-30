@@ -18,14 +18,16 @@ const BOOK = LINKS.marugoto;
 
 /* Every message also gets these lines in Japanese, so Mariko can read it at once in any language. */
 const JA = {
-  title: '【日本語】', subject: '日本語レッスンの問い合わせ', subjectCompany: '法人からの問い合わせ', site: '相手の言語', goal: 'ご用件', level: 'レベル', people: '人数', explain: '説明の言語', place: '住まい', tz: 'タイムゾーン', when: '希望の時間帯', name: '名前', email: 'メール', text: '本文の日本語訳', reply: '返信の翻訳',
+  title: '【日本語】', subject: '日本語レッスンの問い合わせ', subjectCompany: '法人からの問い合わせ', site: '相手の言語', goal: 'ご用件', level: 'レベル', people: '人数', explain: '説明の言語', tz: 'タイムゾーン', when: '希望の日時', name: '名前', email: 'メール', text: '本文の日本語訳', answer: '返事を書く',
   goals: ['ゼロから始めたい', '旅行のため', 'JLPT（Noken）対策', '会話・学び直し', '文学を読みたい', '子どものため', '会社・学校のため', 'その他', '日本で暮らすため', 'ギフトとして贈りたい'],
-  levels: ['なし', 'かなが読める', 'N5', 'N4', 'N3', 'N2以上', 'わからない'], peoples: ['1名', '2名', 'グループ'], whens: ['午前', '午後', '夜', '週末'],
+  levels: ['なし', 'かなが読める', 'N5', 'N4', 'N3', 'N2以上', 'わからない'], peoples: ['1名', '2名', 'グループ'],
   same: 'スペインと同じ時刻', later: 'スペインより{n}時間進んでいる', earlier: 'スペインより{n}時間遅れている', spain: 'スペイン時間',
   langs: { es: 'スペイン語', ca: 'バレンシア語・カタルーニャ語', en: '英語', de: 'ドイツ語', fr: 'フランス語', nl: 'オランダ語', it: 'イタリア語', pt: 'ポルトガル語', pl: 'ポーランド語', ro: 'ルーマニア語', cs: 'チェコ語', hu: 'ハンガリー語', sv: 'スウェーデン語', da: 'デンマーク語', nb: 'ノルウェー語', fi: 'フィンランド語', el: 'ギリシャ語', uk: 'ウクライナ語', ru: 'ロシア語' }
 };
 /* Places of the goals in every list of the form. New goals go to the end, so that old links keep their number. ORDER is what the visitor sees. */
 const GOAL = { trip: 1, exam: 2, kids: 5, companies: 6, live: 8, gift: 9, languages: 10 }, ORDER = [0, 1, 8, 2, 3, 4, 5, 6, 9, 7];
+/* Pages for people who already have the link. Search engines do not list them. */
+export const UNLISTED = ['pay'];
 const TEACHES = [['es', 'Español'], ['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch'], ['nl', 'Nederlands'], ['ja', '日本語']];
 
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/\u00AD/g, '');
@@ -78,11 +80,16 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
   };
 
   const footer = (from, L, key) => {
-    const more = ['lessons', 'kids', 'trip', 'live', 'exam', 'companies', 'languages', 'gift', 'local', 'names', 'kana', 'mini', 'test', 'about', 'contact', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${L.foot[k]}</a></li>`).join('');
+    const more = ['lessons', 'kids', 'trip', 'live', 'exam', 'companies', 'languages', 'gift', 'local', 'names', 'kana', 'mini', 'test', 'about', 'contact', 'pay', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${L.foot[k]}</a></li>`).join('');
     return `<footer class="deep"><div class="wrap foot"><div class="who" data-site="${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b><p>${L.ui.place}</p>${S.contact.whatsapp ? `<p class="foot-wa"><a href="${wa(L)}" target="_blank" rel="noopener">WhatsApp<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}</div><nav aria-label="${L.ui.more}"><ul>${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul></nav></div></footer>`;
   };
   const end = (from, L, key, q = '', own) => `<section class="wrap end" aria-labelledby="end"><h2 id="end">${own ? own.end : L.talk.h2}</h2><div><p class="lead">${own ? own.endP : L.talk.p}</p><div class="btns"><a class="btn" href="${own ? url(from, L, 'contact') + q : book(from, L, q)}">${own ? own.cta : L.ui.cta}</a></div></div></section>`;
-  const dock = (from, L) => `<div class="dock" hidden><a class="btn" href="#talk">${L.ui.cta}</a>${waLink(L)}</div>`;
+  const DOCK = { home: '', lessons: '', trip: GOAL.trip, exam: GOAL.exam, kids: GOAL.kids, live: GOAL.live, languages: GOAL.languages, local: '', about: '', companies: GOAL.companies, gift: GOAL.gift };
+  const dock = (from, L, key) => {
+    if (DOCK[key] === undefined) return '';
+    const q = DOCK[key] === '' ? '' : `?goal=${DOCK[key]}`, own = ['companies', 'gift'].includes(key);
+    return `<div class="dock" hidden><a class="btn" href="${key === 'home' ? '#talk' : own ? url(from, L, 'contact') + q : book(from, L, q)}">${own ? L[key].cta : L.ui.cta}</a>${waLink(L)}</div>\n`;
+  };
 
   /* The study page with the red sheet */
   const sheet = (L, mode, inner, tall) => `<div class="page${tall ? ' page-tall' : ''}" data-sheet="${mode}">${inner}<div class="sheet"></div>${mode === 'word' ? `<span class="grip-label" aria-hidden="true">${L.ui.sheetGrip}</span>` : ''}<button type="button" class="grip" role="slider" aria-label="${L.ui.sheetName}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="${L.ui.sheetOff}" data-on="${L.ui.sheetOn}" data-off="${L.ui.sheetOff}">${arrows}</button></div>`;
@@ -115,38 +122,47 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
   const prices = (from, L, full) => {
     const p = L.prices, P = S.prices, each = n => p.each.replace('{x}', money(L, n)), pp = n => p.pp.replace('{x}', money(L, n));
     const small = [[each(P.oneMonth / 4), pp(P.twoMonth / 2)], ['', pp(P.two / 2)], [each(P.oneTrip / 6), pp(P.twoTrip / 2)], [each(P.oneLive / 12), pp(P.twoLive / 2)]];
-    const cell = (v, t) => `<td>${priced(L, v)}${t ? `<small>${t}</small>` : ''}</td>`;
+    const cell = (v, t, h) => `<td data-h="${attr(h)}">${priced(L, v)}${t ? `<small>${t}</small>` : ''}</td>`;
     const dates = S.groups.map(g => p.next.replace('{level}', g.level === 'zero' ? p.zero || L.contact.goals[0] : g.level).replace('{date}', new Intl.DateTimeFormat(L.tag || L.code, { day: 'numeric', month: 'long' }).format(new Date(g.start + 'T12:00:00'))).replace('{time}', g.time).replace('{places}', g.places)).join(' ');
-    return `<table class="prices"><thead><tr><th scope="col"><span class="vh">${p.head[0]}</span></th><th scope="col">${p.head[1]}</th><th scope="col">${p.head[2]}</th></tr></thead><tbody>${p.rows.slice(0, full ? 4 : 3).map(([t, d, a, b], i) => `<tr><th scope="row"><b>${t}</b><span>${M(L, d)}</span></th>${cell(a, small[i][0])}${cell(b, small[i][1])}</tr>`).join('')}</tbody></table>
+    return `<table class="prices"><thead><tr><th scope="col"><span class="vh">${p.head[0]}</span></th><th scope="col">${p.head[1]}</th><th scope="col">${p.head[2]}</th></tr></thead><tbody>${p.rows.slice(0, full ? 4 : 3).map(([t, d, a, b], i) => `<tr><th scope="row"><b>${t}</b><span>${M(L, d)}</span></th>${cell(a, small[i][0], p.head[1])}${cell(b, small[i][1], p.head[2])}</tr>`).join('')}</tbody></table>
 ${full ? `<ul class="also">${p.more.map(([id, t, d, c, a, to]) => `<li id="${id}"><span><b>${t}</b> ${M(L, d)}${id === 'group' && dates ? ` ${dates} <a href="${go(from, L, 'contact?people=0')}">${L.ui.cta}</a>` : a ? ` <a href="${go(from, L, to)}">${a}</a>` : ''}</span><strong>${priced(L, c)}</strong></li>`).join('')}</ul>` : ''}
 <p class="small note-p">${M(L, p.note)}</p><p class="small fx-note" hidden>${p.fx}</p>`;
   };
 
-  /* Contact form. It writes a finished message for WhatsApp or email, or sends by itself when there is a form service.
-     Lists begin empty, so nobody sends a level or a goal by accident. */
+  /* Booking calendar and contact form, see assets/book.js. Lists begin empty, so nobody sends a level or a goal by accident. */
+  const PHONE = S.contact.whatsapp.replace(/\D/g, ''), HOME = S.siteUrl.replace(/\/?$/, '/');
+  const chips = (name, items, on = -1, cls = '') => `<div class="chips${cls}">${items.map((t, i) => `<label><input type="radio" name="${name}" value="${i}"${i === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
   const form = (from, L) => {
-    const p = L.contact, c = S.contact, own = TEACHES.some(([k]) => k === L.code) || L.code === 'ca';
+    const p = L.contact, b = L.book, c = S.contact, B = S.booking, own = TEACHES.some(([k]) => k === L.code) || L.code === 'ca', mail = B.cal || c.formEndpoint;
     const sel = (n, label, opts, order = opts.map((o, i) => i)) => `<div class="field"><label for="${n}">${label}</label><select id="${n}" name="${n}"><option value="">${p.choose}</option>${order.map(i => `<option value="${i}">${opts[i]}</option>`).join('')}</select></div>`;
-    const line = (n, label, extra = '') => `<div class="field"><label for="${n}">${label}</label><input type="text" id="${n}" name="${n}" ${extra}></div>`;
-    const text = { goal: p.goal, level: p.level, people: p.people, explain: p.explain, place: p.place, tz: p.tz, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, waits: p.waits, endpoint: c.formEndpoint, mail: c.email, wa: c.whatsapp.replace(/\D/g, ''), readyP: p.readyP, companyIndex: GOAL.companies, gifts: L.gift ? L.gift.rows.map(r => r[0]) : null, giftText: p.giftText, code: L.code, own, ja: L.code === 'ja' ? null : JA };
-    const buttons = c.formEndpoint ? `<button class="btn" type="submit" name="by" value="send">${p.submit}</button>` : `${c.whatsapp ? `<button class="btn" type="submit" name="by" value="wa">${p.byWa}</button>` : ''}<button class="btn${c.whatsapp ? ' btn-line' : ''}" type="submit" name="by" value="mail">${p.byMail}</button>`;
-    return `<div class="talk-box"><form class="form" id="form" novalidate method="get" action="${c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/\D/g, '')}` : local(LINKS.superprof, L)}">
-${sel('goal', p.goal, p.goals, p.order || ORDER)}<div class="pairs">${sel('level', p.level, p.levels)}${sel('people', p.people, p.peoples)}</div>
-<div class="pairs">${line('place', p.place, 'autocomplete="off"')}<div class="field"><label for="tz">${p.tz}</label><input type="text" id="tz" name="tz" list="zones" autocomplete="off" spellcheck="false"><datalist id="zones"></datalist></div></div>
+    const text = { goal: p.goal, level: p.level, people: p.people, explain: p.explain, tz: p.tz, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, waits: p.waits, endpoint: c.formEndpoint, mail: c.email, wa: PHONE, readyP: p.readyP, companyIndex: GOAL.companies, giftIndex: GOAL.gift, gifts: L.gift ? L.gift.rows.map(r => r[0]) : null, giftText: p.giftText, code: L.code, site: HOME, ja: L.code === 'ja' ? null : JA, forTeacher: '先生用',
+      book: { need: L.code === 'ja' ? '日時をお選びください。' : `${b.pick}.`, hint: b.hint, zone: b.zone, remove: b.remove, minutes: S.prices.firstLessonMinutes, hours: B.hours, closed: B.closed, notice: B.noticeHours, days: B.days, cal: B.cal, ...(B.cal ? { live: b.live, loading: b.loading, done: b.done, doneP: b.doneP, taken: b.taken } : {}) } };
+    const buttons = `${B.cal ? `<button class="btn only-live" type="submit" name="by" value="go" hidden>${b.go}</button>` : ''}${c.formEndpoint ? `<button class="btn" type="submit" name="by" value="send">${p.submit}</button>` : `${PHONE ? `<button class="btn" type="submit" name="by" value="wa">${p.byWa}</button>` : ''}<button class="btn${PHONE ? ' btn-line' : ''}" type="submit" name="by" value="mail">${p.byMail}</button>`}`;
+    return `<div class="talk-box"><form class="form" id="form" novalidate method="get" action="${PHONE ? `https://wa.me/${PHONE}` : local(LINKS.superprof, L)}">
+<fieldset class="field when js-only" id="when" hidden><legend>${b.pick}</legend><p class="small" id="when-hint">${b.hint}</p>
+<p class="small zone"><span id="zone-name"></span> <button type="button" class="quiet" id="zone-edit" aria-expanded="false" aria-controls="zone-box">${b.change}</button></p>
+<div id="zone-box" hidden><label for="tz">${p.tz}</label><input type="text" id="tz" name="tz" list="zones" autocomplete="off" spellcheck="false"><datalist id="zones"></datalist></div>
+<div class="cal" id="cal"></div><p class="day-name" id="day-name"></p><div class="times" id="times" role="group" aria-labelledby="day-name"></div>
+<ul class="picked" id="picked" aria-live="polite" hidden></ul><p class="err" id="e-when" role="alert"></p><p class="small">${b.none}</p></fieldset>
+${sel('goal', p.goal, p.goals, p.order || ORDER)}${sel('level', p.level, p.levels)}
+<fieldset class="field"><legend>${p.people}</legend>${chips('people', p.peoples)}</fieldset>
 ${own ? '' : `<div class="field"><label for="explain">${p.explain}</label><select id="explain" name="explain">${TEACHES.map(([k, n]) => `<option value="${k}" lang="${k}"${k === 'en' ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`}
-<fieldset class="field"><legend>${p.when}</legend><div class="checks">${p.whens.map((w, i) => `<label><input type="checkbox" name="when" value="${i}">${w}</label>`).join('')}</div></fieldset>
 <div class="field"><label for="name">${p.name}</label><input type="text" id="name" name="name" autocomplete="name" required data-need aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
-${c.formEndpoint ? `<div class="field"><label for="email">${p.email}</label><input type="email" id="email" name="email" autocomplete="email" required data-need aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>` : ''}
+${mail ? `<div class="field${c.formEndpoint ? '' : ' only-live'}"${c.formEndpoint ? '' : ' hidden'}><label for="email">${p.email}</label><input type="email" id="email" name="email" autocomplete="email" required data-need aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>` : ''}
 <div class="field"><label for="message">${p.message} <small>(${p.optional})</small></label><textarea id="message" name="text" placeholder="${attr(p.hint)}" aria-describedby="any"></textarea><p class="small any" id="any">${p.any}</p></div>
 <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="btns">${buttons}</div>
 <p class="small">${p.consent} <a href="${url(from, L, 'privacy')}">${p.privacy}</a></p></form>
-<div class="out" id="copybox" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.ready}</h3><p id="copy-lead">${p.readyP}</p><div class="btns">${c.whatsapp ? '<a class="btn" id="by-wa" target="_blank" rel="noopener">WhatsApp</a>' : ''}<a class="btn btn-line" id="by-mail" hidden>${p.mail}</a><a class="btn btn-line" id="by-gmail" target="_blank" rel="noopener" hidden>Gmail</a><button type="button" class="btn btn-line" id="copy">${p.copy}</button></div><pre id="text"></pre>${c.email ? '<p class="small"><span id="address"></span></p>' : ''}<button type="button" class="quiet" id="edit">${p.edit}</button></div>
-<div class="out" id="sent" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.sent}</h3><p>${p.sentP}</p></div>
-<script type="application/json" id="form-text">${json(text)}</script></div>`;
+<div class="out" id="copybox" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.ready}</h3><p id="copy-lead">${p.readyP}</p><div class="btns">${PHONE ? '<a class="btn" id="by-wa" target="_blank" rel="noopener">WhatsApp</a>' : ''}<a class="btn btn-line" id="by-mail" hidden>${p.mail}</a><a class="btn btn-line" id="by-gmail" target="_blank" rel="noopener" hidden>Gmail</a><button type="button" class="btn btn-line" id="copy">${p.copy}</button></div><pre id="text"></pre>${c.email ? '<p class="small"><span id="address"></span></p>' : ''}<button type="button" class="quiet" id="edit">${p.edit}</button></div>
+<div class="out" id="sent" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.sent}</h3><p class="lead" id="sent-when"></p><p id="sent-text">${p.sentP}</p></div>
+<script type="application/json" id="form-text">${json(text)}</script><script src="${from.up}assets/book.js" defer></script></div>`;
   };
   const steps = (L, h) => `<ol class="next">${L.steps.map(([k, r, t, d]) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${k}</span></span><${h}>${t}</${h}><p>${M(L, d)}</p></li>`).join('')}</ol>`;
-  const talk = (from, L, h1) => `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div><${h1 ? 'h1' : 'h2'} id="talk-h">${L.talk.h2}</${h1 ? 'h1' : 'h2'}><p class="lead">${L.talk.p} ${L.talk.fast}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}${steps(L, h1 ? 'h2' : 'h3')}${S.contact.whatsapp ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div>${form(from, L)}</div></section>`;
+  /* On a phone, the calendar comes right after the heading. The three steps and the direct way follow it. */
+  const talk = (from, L, h1) => {
+    const more = id => (L.prices.more.find(r => r[0] === id) || [])[4], heads = { [GOAL.companies]: more('company'), [GOAL.gift]: L.gift ? L.gift.cta : more('gift'), wait: more('group') };
+    return `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div class="talk-a">${h1 ? `<h1 id="talk-h" data-heads="${attr(JSON.stringify(heads))}">${L.book.h1}</h1>` : `<h2 id="talk-h">${L.talk.h2}</h2>`}<p class="lead">${L.talk.p} ${L.talk.fast}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}</div>${form(from, L)}<div class="talk-b">${steps(L, h1 ? 'h2' : 'h3')}${PHONE ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div></div></section>`;
+  };
 
   const sound = key => media.find(f => f.replace(/\.\w+$/, '') === key) || '';
 
@@ -229,7 +245,7 @@ ${split(L.faqs.h2, faq(L, all ? L.faqs.items : L.faqs.items.slice(0, 5)))}
     },
     lessons(from, L) {
       const p = L.lessons;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${book(from, L)}">${L.ui.cta}</a></div>`)}
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" data-first href="${book(from, L)}">${L.ui.cta}</a></div>`)}
 <div class="wrap">${prices(from, L, true)}</div>
 ${split(p.paths.h2, `<ul class="list">${p.paths.items.map(([t, d, a, to]) => `<li><h3>${t}</h3><p>${d}</p>${a ? `<a class="more" href="${go(from, L, to)}">${a}</a>` : ''}</li>`).join('')}</ul>`)}
 ${split(p.method.h2, `<div class="lead">${ps(L, p.method.p)}</div>`)}
@@ -239,7 +255,7 @@ ${end(from, L, 'lessons')}</main>${footer(from, L, 'lessons')}`;
     },
     trip(from, L) {
       const p = L.trip, q = `?goal=${GOAL.trip}`;
-      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'torii', 610, 450)}</div>
+      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'torii', 610, 450)}</div>
 ${priceLine(L, p)}
 ${study(L, p.phrases, phraseRows(L, p.phrases.rows, 'phrase'))}
 <div class="wrap print-row"><button type="button" class="btn btn-line js-only" data-print>${p.print}</button>${pdf(from, L, 'trip')}</div>${paper(L)}
@@ -248,7 +264,7 @@ ${end(from, L, 'trip', q)}</main>${footer(from, L, 'trip')}`;
     },
     exam(from, L) {
       const p = L.exam, q = `?goal=${GOAL.exam}`;
-      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'brush', 570, 452)}</div>
+      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'brush', 570, 452)}</div>
 ${priceLine(L, p)}
 ${split(p.levels.h2, `<table class="levels"><thead><tr><th scope="col">${p.levels.head[0]}</th><th scope="col">${p.levels.head[1]}</th></tr></thead><tbody>${p.levels.rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td class="lead">${b}</td></tr>`).join('')}</tbody></table><p style="margin-top:1.6em">${p.levels.after} <a href="${url(from, L, 'test')}">${p.levels.link}</a></p>`)}
 ${split(p.work.h2, `<div class="lead">${ps(L, p.work.p)}</div>${ext(LINKS.jlpt, p.work.link, L, 'more')}`)}
@@ -272,7 +288,7 @@ ${end(from, L, 'mini')}</main>${footer(from, L, 'mini')}`;
     },
     companies(from, L) {
       const p = L.companies, q = `?goal=${GOAL.companies}`;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${url(from, L, 'contact')}${q}">${p.cta}</a></div>`)}
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" data-first href="${url(from, L, 'contact')}${q}">${p.cta}</a></div>`)}
 ${priceLine(L, p)}
 ${p.phrases ? study(L, p.phrases, phraseRows(L, p.phrases.rows, 'work')) : ''}
 ${split(p.use.h2, list(L, p.use.items))}
@@ -304,11 +320,11 @@ ${end(from, L, 'about')}</main>${footer(from, L, 'about')}`;
       const wa = S.contact.whatsapp.replace(/\D/g, '');
       const mail = S.contact.email ? `<dt>${L.contact.email}</dt><dd><a data-mail="${S.contact.email}"${wa ? ` href="https://wa.me/${wa}">WhatsApp` : '>'}</a></dd>` : '';
       const legal = (S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>` : '') + mail;
-      return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}${i === 1 && S.contact.formEndpoint ? ' ' + p.service : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
+      return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}${i === 1 ? [S.contact.formEndpoint && p.service, S.booking.cal && p.cal, (Object.keys(S.links).length || S.payments.paypal) && p.pay].filter(Boolean).map(t => ' ' + t).join('') : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
     },
     local(from, L) {
       const p = L.local;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${book(from, L)}">${L.ui.cta}</a></div>`)}
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" data-first href="${book(from, L)}">${L.ui.cta}</a></div>`)}
 ${priceLine(L, p)}
 ${split(p.h2, `<div class="lead">${ps(L, p.p)}</div><a class="more" href="${url(from, L, 'lessons')}">${L.ui.prices}</a>`)}
 ${end(from, L, 'local')}</main>${footer(from, L, 'local')}`;
@@ -324,7 +340,7 @@ ${end(from, L, 'kana')}</main>${footer(from, L, 'kana')}`;
     },
     kids(from, L) {
       const p = L.kids, q = `?goal=${GOAL.kids}`;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div>`)}
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div>`)}
 ${priceLine(L, p)}
 ${p.study ? `<section data-study aria-labelledby="q" class="section"><h2 class="wrap q" id="q">${p.study.q}</h2>${strip(from, L, p.study, '')}</section>` : ''}
 ${split(p.who.h2, list(L, p.who.items))}
@@ -334,7 +350,7 @@ ${end(from, L, 'kids', q)}</main>${footer(from, L, 'kids')}`;
     },
     languages(from, L) {
       const p = L.languages, q = `?goal=${GOAL.languages}`;
-      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div>`)}
+      return `<main id="main">${head(L, p, `<div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div>`)}
 ${priceLine(L, p)}
 ${split(p.who.h2, list(L, p.who.items))}
 ${split(p.how.h2, `<div class="lead">${ps(L, p.how.p)}</div>`)}
@@ -343,7 +359,7 @@ ${end(from, L, 'languages', q)}</main>${footer(from, L, 'languages')}`;
     },
     live(from, L) {
       const p = L.live, q = `?goal=${GOAL.live}`;
-      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div><div class="art-train" aria-hidden="true">${scene(from, 'train', 'train-night', 836, 470, '', true)}</div></div>
+      return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div></div><div class="art-train" aria-hidden="true">${scene(from, 'train', 'train-night', 836, 470, '', true)}</div></div>
 ${priceLine(L, p)}
 ${study(L, p.phrases, phraseRows(L, p.phrases.rows, 'live'))}
 <section class="wrap section"><h2 class="mid">${p.plan.h2}</h2>${plan(p.plan.items, ' plan-2')}<p class="lead after-plan">${p.after} <a href="${url(from, L, 'companies')}">${p.link}</a></p></section>
@@ -351,7 +367,7 @@ ${end(from, L, 'live', q)}</main>${footer(from, L, 'live')}`;
     },
     gift(from, L) {
       const p = L.gift, q = `?goal=${GOAL.gift}`, to = url(from, L, 'contact');
-      return `<main id="main"><div class="wrap head head-card"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${to}${q}">${p.cta}</a></div></div>${card(from, L)}</div>
+      return `<main id="main"><div class="wrap head head-card"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" data-first href="${to}${q}">${p.cta}</a></div></div>${card(from, L)}</div>
 ${split(p.rowsH2, `<ul class="also gifts">${p.rows.map(([t, d, c], i) => `<li><span><b>${t}</b> ${d}${L.code === 'ja' ? '。' : '. '}<a href="${to}${q}&amp;gift=${i}">${p.cta}<span class="vh">: ${t}</span></a></span><strong>${priced(L, c)}</strong></li>`).join('')}</ul><p class="small fx-note" hidden>${L.prices.fx}</p>`)}
 ${split(p.stepsH2, `<ol class="next wide">${p.steps.map(([t, d], i) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${KANJI[i][0]}</span></span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`)}
 ${split(L.faqs.h2, faq(L, p.items))}
@@ -372,6 +388,22 @@ ${split(p.how, `<div class="lead">${ps(L, p.p)}</div>`)}
 <section class="wrap section"><details class="names-all"><summary><h2>${p.list}</h2></summary><p class="names-note">${p.note}</p><ul class="names">${all.map(([n, k]) => `<li><span>${n}</span> <span lang="ja">${k}</span></li>`).join('')}</ul></details></section>
 <script type="application/json" id="name-text">${json(text)}</script><script src="${from.up}assets/names.js" defer></script>
 ${end(from, L, 'names')}</main>${footer(from, L, 'names')}`;
+    },
+    pay(from, L) {
+      const p = L.pay, r = L.prices.rows, W = S.payments, name = id => L.prices.more.find(x => x[0] === id)[1].replace(/[.。]$/, ''), two = L.prices.head.slice(1);
+      /* Text, price for one, price for two, paid every month, the same in Japanese for Mariko */
+      const items = [[r[0][0], 'oneMonth', 'twoMonth', 1, '毎週のプラン'], [r[1][0], 'one', 'two', 0, '1回だけのレッスン'], [r[2][0], 'oneTrip', 'twoTrip', 0, '旅行の6回コース'], [r[3][0], 'oneLive', 'twoLive', 0, '日本で暮らすための12回'], [name('kids'), 'kidsMonth', 'kidsTwo', 1, '子ども・中高生'], [name('group'), 'groupMonth', '', 1, 'グループ'], [name('club'), 'readingClub', '', 0, '読書会'], [p.other, '', '', 0, 'その他']];
+      const amount = (k, month) => { const x = money(L, S.prices[k]); return month ? p.month.replace('{x}', x) : x; };
+      const text = { code: L.code, items: items.map(([t, a, b, m, j]) => [t, a, b, m, j]), prices: S.prices, links: S.links, paypal: W.paypal, wa: PHONE, mail: S.contact.email, month: p.month, hello: p.hello, subject: p.h1, people: two.map(plain), stops: p.stops, stopHello: p.stopHello, stopSubject: p.stopH2, required: L.contact.required, ja: ['1名', '2名'], jaStops: ['月末でプランを終了したい', '契約を解除したい（最初の14日間）'], money: money(L, 7).replace('7', '{x}'), comma: !['en', 'ja'].includes(L.code) };
+      return `<main id="main"><div class="wrap head"><h1>${p.h1}</h1><div><p class="lead">${p.lead}</p><p class="first">${p.first[0]} <a href="${book(from, L)}">${p.first[1]}</a></p></div></div>
+<div class="wrap pay-in"><form class="talk-box form" id="pay" novalidate><fieldset class="field"><legend>${p.what}</legend><div class="options">${items.map(([t, a, b, m], i) => `<label><input type="radio" name="what" value="${i}"${i ? '' : ' checked'}><span>${t}</span>${a ? `<strong data-item="${i}">${amount(a, m)}</strong>` : ''}</label>`).join('')}</div></fieldset>
+<fieldset class="field" id="pay-people"><legend class="vh">${L.contact.people}</legend>${chips('people', two, 0, ' two')}</fieldset>
+<div class="field" id="pay-amount" hidden><label for="amount">${p.amount}</label><input type="text" inputmode="decimal" id="amount" name="amount" autocomplete="off" aria-describedby="e-amount"><p class="err" id="e-amount" role="alert"></p></div>
+<p class="total" aria-live="polite"><span>${p.total}</span><strong id="total">${amount('oneMonth', 1)}</strong></p>
+${Object.keys(S.links).length ? `<div id="card"><a class="btn wide" id="by-card" href="#">${p.card}</a><p class="small">${p.cardP} <span id="renew">${p.renew}</span></p></div>` : ''}${W.paypal ? `<a class="btn${Object.keys(S.links).length ? ' btn-line' : ''} wide" id="by-paypal" href="#">${p.paypal}</a>` : ''}${W.bizum ? `<p class="bizum">${p.bizum.replace('{x}', W.bizum)}</p>` : ''}
+<div class="ask-bank"><p>${p.askP}</p><div class="btns">${PHONE ? `<a class="btn btn-line" id="ask-wa" href="${wa(L)}" target="_blank" rel="noopener">${p.askWa}</a>` : ''}<a class="btn btn-line" id="ask-mail" hidden>${p.askMail}</a></div></div></form></div>
+${split(p.stopH2, `<p>${p.stopP}</p>${W.portal ? `<p><a class="more" href="${W.portal}" target="_blank" rel="noopener">${p.portal}<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}<form class="form stop js-only" id="stop" novalidate><div class="field"><label for="stop-what">${p.stopWhat}</label><select id="stop-what" name="what">${p.stops.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></div><div class="field"><label for="stop-name">${L.contact.name}</label><input type="text" id="stop-name" name="name" autocomplete="name" aria-describedby="e-stop"><p class="err" id="e-stop" role="alert"></p></div><div class="btns">${PHONE ? `<button class="btn btn-line" type="submit" value="wa">${p.stopWa}</button>` : ''}<button class="btn btn-line" type="submit" value="mail">${p.stopMail}</button></div></form>`, 'stop-plan')}
+<script type="application/json" id="pay-text">${json(text)}</script><script src="${from.up}assets/pay.js" defer></script></main>${footer(from, L, 'pay')}`;
     },
     missing(from, L) {
       const p = L.notFound;
@@ -400,8 +432,8 @@ ${end(from, L, 'names')}</main>${footer(from, L, 'names')}`;
   const crumbs = (L, key) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Mariko Furuya', 'home'], [L.foot[key] || plain(L[key].h1 || L.talk.h2), key]].map(([name, k], i) => ({ '@type': 'ListItem', position: i + 1, name: plain(name), item: abs(L, k) })) });
 
   const doc = (L, key, from, body, meta) => {
-    const alts = key === 'missing' || !S.searchLanguages.includes(L.code) ? '' : langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${key === 'home' ? site : abs(langs[0], key)}">`;
-    const data = key === 'missing' ? [] : [ld(L, key), key === 'home' ? null : crumbs(L, key)].filter(Boolean);
+    const alts = key === 'missing' || UNLISTED.includes(key) || !S.searchLanguages.includes(L.code) ? '' : langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${key === 'home' ? site : abs(langs[0], key)}">`;
+    const data = key === 'missing' || UNLISTED.includes(key) ? [] : [ld(L, key), key === 'home' ? null : crumbs(L, key)].filter(Boolean);
     return `<!doctype html>
 <html lang="${L.tag || L.code}">
 <head>
@@ -409,7 +441,7 @@ ${end(from, L, 'names')}</main>${footer(from, L, 'names')}`;
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${attr(fill(L, meta.title))}</title>
 <meta name="description" content="${attr(fill(L, meta.desc || ''))}">
-${found(L) && key !== 'missing' ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${key === 'missing' ? '' : `<link rel="canonical" href="${abs(L, key)}">${alts}
+${UNLISTED.includes(key) ? '<meta name="robots" content="noindex">\n' : found(L) && key !== 'missing' ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${key === 'missing' ? '' : `<link rel="canonical" href="${abs(L, key)}">${alts}
 <meta property="og:type" content="website"><meta property="og:locale" content="${L.og}"><meta property="og:site_name" content="Mariko Furuya"><meta property="og:title" content="${attr(fill(L, meta.title))}"><meta property="og:description" content="${attr(fill(L, meta.desc))}"><meta property="og:url" content="${abs(L, key)}"><meta property="og:image" content="${site}assets/share-${L.code}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 `}${S.googleVerification ? `<meta name="google-site-verification" content="${S.googleVerification}">` : ''}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#051B2C" media="(prefers-color-scheme:dark)">
 <script>(function(d){try{var l=localStorage,t=l.getItem('theme'),z=l.getItem('size');if(t)d.dataset.theme=t;if(z)d.style.setProperty('--z',z)}catch(e){}d.classList.add('js')})(document.documentElement)</script>
@@ -424,7 +456,7 @@ ${data.map(x => `<script type="application/ld+json">${json(x)}</script>\n`).join
 ${nav(from, L, key)}
 ${body.replace(/(Marugoto Gramática )B1-2(?=<\/cite>|』)/g, '$1<span class="nb">B1-2</span>')}
 </div>
-${key === 'home' ? dock(from, L) + '\n' : ''}</body>
+${dock(from, L, key)}</body>
 </html>
 `;
   };

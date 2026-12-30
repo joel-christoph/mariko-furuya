@@ -1,0 +1,107 @@
+/* Mariko's page: fills in the messages of src/replies.mjs. Times are Spanish times. */
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const T = JSON.parse($('#data').textContent), f = $('#write').elements, h = new URLSearchParams(location.hash.slice(1));
+  const SPAIN = 'Europe/Madrid', MIN = 60000, DAY = { weekday: 'long', day: 'numeric', month: 'long' }, HOUR = { hour: 'numeric', minute: '2-digit', hourCycle: 'h23' };
+  const keep = (k, v) => { try { return v === undefined ? localStorage.getItem(k) || '' : localStorage.setItem(k, v); } catch { return ''; } };
+
+  /* ---------- Time ---------- */
+  const wall = (ms, zone) => { const v = {}; for (const p of new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(ms)) v[p.type] = +p.value; return v; };
+  const ahead = (ms, zone) => { const v = wall(ms, zone); return (Date.UTC(v.year, v.month - 1, v.day, v.hour, v.minute) - Math.floor(ms / MIN) * MIN) / MIN; };
+  const fromField = s => { if (!s) return 0; const guess = Date.parse(s.slice(0, 16) + 'Z'), t = guess - ahead(guess, SPAIN) * MIN; return guess - ahead(t, SPAIN) * MIN; };
+  const two = n => String(n).padStart(2, '0');
+  const toField = ms => { const v = wall(ms, SPAIN); return `${v.year}-${two(v.month)}-${two(v.day)}T${two(v.hour)}:${two(v.minute)}`; };
+  const first = (s, code) => code === 'fr' ? s.replace(/\b1 (?=janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/, '1er ') : s;
+  const say = (ms, code, zone = SPAIN) => first(new Intl.DateTimeFormat(T.langs[code].tag, { ...DAY, ...HOUR, timeZone: zone }).format(ms), code);
+  const date = (s, code, minus = 0) => s ? first(new Intl.DateTimeFormat(T.langs[code].tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(s + 'T12:00Z') - minus * 86400000), code) : '';
+
+  /* ---------- Money ---------- */
+  const number = s => { const n = parseFloat(String(s).replace(',', '.')); return n > 0 ? Math.round(n * 100) / 100 : 0; };
+  const money = (n, code) => n ? T.langs[code].money.replace('{x}', Number.isInteger(n) ? n : n.toFixed(2).replace('.', T.langs[code].comma ? ',' : '.')) : '';
+
+  /* ---------- One message in one language ---------- */
+  const type = () => f.type.value;
+  const values = code => {
+    const L = T.langs[code], v = { n: f.name.value.trim(), min: f.min.value }, t = type(), ms = fromField(f.when.value);
+    if (['confirm', 'plan', 'remind'].includes(t)) v.when = ms ? say(ms, code) : '';
+    if (ms && f.zone.value !== SPAIN && ahead(ms, f.zone.value) !== ahead(ms, SPAIN)) v.x = say(ms, code, f.zone.value);
+    v.link = f.link.value.trim();
+    if (t === 'other') v.list = ['when-1', 'when-2', 'when-3'].map(k => fromField(f[k].value)).filter(Boolean).sort((a, b) => a - b).map(m => `${code === 'ja' ? '・' : '- '}${say(m, code)}`).join('\n');
+    if (t === 'plan') v.price = money(T.prices[f.plan.value], code);
+    if (t === 'pay') {
+      const i = f.what.value, it = T.items[i], sum = it ? T.prices[it[0]] : number(f.sum.value);
+      v.what = it ? (code === 'ja' ? it[1] : L.what[i]) : ''; v.price = it && it[2] ? L.month.replace('{x}', money(sum, code)) : money(sum, code);
+      v.url = `${T.site}${L.payUrl}#${it ? it[0] : sum || ''}`;
+    }
+    if (t === 'price') {
+      const a = f.from.value, b = f.from2.value, p1 = money(number(f.p1.value), code), step = p1 && a;
+      Object.assign(v, { old: money(number(f.old.value), code), d0: date(step ? a : b || a, code, 1), d1: step ? date(a, code) : '', p1: step ? p1 : '', d2: date(step ? b : b || a, code), p2: money(number(f.p2.value), code) });
+    }
+    if (t === 'review') { const r = T.reviews[f.site.value]; v.url = r ? r[code] || r.es : ''; }
+    if (t === 'gift') Object.assign(v, { one: money(T.prices.one, code), oneMonth: money(T.prices.oneMonth, code), url: T.site + L.giftUrl });
+    return v;
+  };
+  const compose = code => {
+    const L = T.langs[code], v = values(code), polite = f.form.value === '1';
+    const you = s => s.replace(/\{([^{}|]*)\|([^{}]*)\}/g, (m, a, b) => polite ? b : a);
+    const put = s => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+    /* A line with an empty place is left out. */
+    const full = s => s.split('\n').filter(l => ![...l.matchAll(/\{(\w+)\}/g)].some(([, k]) => v[k] === '' || v[k] === undefined && !['at', 'go'].includes(k))).join('\n');
+    const at = v.when ? put(you(L.at)) + (v.x ? `\n${put(you(L.local))}` : '') : '', go = v.link ? put(L.link) : you(L.nolink);
+    let body = you(L[type()]);
+    if (!v.what) body = body.replace(/\{what\}[,、]\s*/, '');
+    body = full(body.replace('{at}', at || '{when}').replace('{go}', go));
+    const hi = v.n ? put(you(L.hi)) : you(L.hi).replace(/,?\s*\{n\}/, '').replace(/^様$/, '');
+    return `${hi ? hi + '\n\n' : ''}${put(body)}\n\n${L.bye || 'Mariko'}`.replace(/\n{3,}/g, '\n\n');
+  };
+
+  /* ---------- The page ---------- */
+  const out = $('#out'), links = () => {
+    const text = encodeURIComponent(out.value), L = T.langs[f.lang.value], subject = { pay: L.paySubject, gift: L.giftSubject }[type()] || (type() === 'price' || type() === 'review' ? 'Mariko Furuya' : L.subject);
+    $('#wa').href = `https://wa.me/?text=${text}`;
+    $('#mail').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${text}`;
+  };
+  const update = () => {
+    const t = type(), code = f.lang.value, L = T.langs[code], forms = T.forms[code];
+    if (!L[t]) { f.type.value = 'confirm'; return update(); }
+    $$('#write [data-on]').forEach(n => { const on = n.dataset.on; n.hidden = !!on && !on.split(' ').includes(t === 'pay' && f.what.value === 'x' && on === 'sum' ? 'sum' : t); });
+    $$('[name=type]').forEach(r => { r.closest('label').hidden = !L[r.value]; });
+    $('#form-box').hidden = !forms;
+    if (forms) { $('#form-0').textContent = `親しい（${forms[0]}）`; $('#form-1').textContent = `ていねい（${forms[1]}）`; }
+    out.value = compose(code); out.style.height = 'auto'; out.style.height = `${out.scrollHeight + 6}px`; out.lang = code;
+    $('#mean-box').hidden = code === 'ja'; $('#mean').textContent = code === 'ja' ? '' : compose('ja');
+    const ms = fromField(f.when.value), g = $('#gcal'), min = t === 'confirm' ? +f.min.value : 60, utc = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, '');
+    g.hidden = !ms || !['confirm', 'plan'].includes(t);
+    if (ms) g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `日本語レッスン ${f.name.value.trim()}`.trim(), dates: `${utc(ms)}/${utc(ms + min * MIN)}`, ctz: SPAIN, details: [T.names[code], f.link.value.trim()].filter(Boolean).join('\n'), ...(t === 'plan' ? { recur: 'RRULE:FREQ=WEEKLY' } : {}) })}`;
+    $$('#asked-times button').forEach(b => b.setAttribute('aria-pressed', t !== 'other' && +b.dataset.at === ms));
+    links();
+  };
+
+  /* First values: a notice about prices leaves at least 45 days, and the second step comes in March or September. */
+  const soon = new Date(Date.now() + 45 * 86400000), start = new Date(Date.UTC(soon.getFullYear(), soon.getMonth() + 1, 1)), later = new Date(Date.UTC(start.getUTCFullYear() + (start.getUTCMonth() > 5 ? 1 : 0), start.getUTCMonth() > 5 ? 2 : 8, 1)), iso = d => d.toISOString().slice(0, 10), full = T.prices.oneMonth / 4;
+  f.from.value = iso(start); f.from2.value = iso(later); f.p2.value = full; f.link.value = keep('sensei-link');
+  let ownStep = false;
+  f.p1.addEventListener('input', () => { ownStep = true; });
+  f.old.addEventListener('input', () => { const o = number(f.old.value); if (!ownStep) f.p1.value = o && o < full - 3 ? Math.round((o + full) / 2) : ''; });
+
+  /* From the link in a request */
+  if (h.has('l') || h.has('n')) {
+    document.documentElement.classList.add('one'); $('#title').textContent = '返事を書く'; $('#for-others').hidden = false;
+    const code = T.langs[h.get('l')] ? h.get('l') : 'es', z = h.get('z'), at = (h.get('t') || '').split('-').map(x => parseInt(x, 36) * MIN).filter(x => x > 1.7e12 && x < 4e12);
+    f.lang.value = code; f.name.value = (h.get('n') || '').slice(0, 80); if (code === 'de' || code === 'fr') f.form.value = '1';
+    if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) f.zone.add(new Option(z.split('/').pop().replace(/_/g, ' '), z)); f.zone.value = z; } catch { /* unknown zone */ } }
+    $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}`;
+    $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja'); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
+    if (at.length) f.when.value = toField(at[0]); else document.documentElement.classList.add('more');
+    $('#more').addEventListener('click', () => { document.documentElement.classList.add('more'); f.name.focus(); });
+  }
+  $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); update(); });
+  $('#copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(out.value); } catch { out.select(); document.execCommand('copy'); }
+    b.textContent = 'コピーしました'; setTimeout(() => { b.textContent = 'コピー'; }, 2200);
+  });
+  if (navigator.share) { $('#share').hidden = false; $('#share').addEventListener('click', () => navigator.share({ text: out.value }).catch(() => {})); }
+  $('#got').addEventListener('input', e => { $('#to-ja').href = `https://translate.google.com/?sl=auto&tl=ja&op=translate&text=${encodeURIComponent(e.target.value)}`; });
+  update();
+})();

@@ -1,6 +1,6 @@
 export default {
   code: 'ro', name: 'Română', og: 'ro_RO', compact: true,
-  slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate' },
+  slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate', pay: 'plata' },
   ui: {
     skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
     place: 'Online în toată lumea, față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Glisează folia roșie', sheetName: 'Folie roșie', sheetOn: 'Soluțiile sunt acoperite', sheetOff: 'Soluțiile sunt vizibile', sheetCover: 'Acoperă roșul', sheetUncover: 'Ia folia',
     listen: 'Ascultă', voice: 'Vocea este vocea automată a dispozitivului tău.', noVoice: 'Dispozitivul tău nu are voce japoneză. La prima lecție mă auzi pe mine.'
   },
-  foot: { kana: 'Tabel hiragana și katakana', mini: 'Mini-lecție', contact: 'Contact', privacy: 'Confidențialitate' },
+  foot: { kana: 'Tabel hiragana și katakana', mini: 'Mini-lecție', contact: 'Contact', privacy: 'Confidențialitate', pay: 'Plata lecțiilor' },
   home: {
     title: 'Lecții de japoneză online cu profesoară nativă | Mariko Furuya',
     desc: 'Lecții de japoneză online cu o profesoară nativă, coautoare a unei gramatici a Fundației Japonia din Madrid. Pentru una sau două persoane. Prima lecție e gratuită.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv', 'ca să locuiesc în Japonia', 'drept cadou pentru cineva'],
     level: 'Nivel', levels: ['niciunul', 'citesc kana', 'N5', 'N4', 'N3', 'N2 sau mai sus', 'nu știu'],
     people: 'Cine învață', peoples: ['o persoană', 'două persoane', 'un grup'], choose: 'Alege',
-    place: 'Oraș și țară', tz: 'Fus orar', explain: 'Limba explicațiilor',
-    when: 'Am timp', whens: ['dimineața', 'după-amiaza', 'seara', 'în weekend'],
+    tz: 'Fus orar', explain: 'Limba explicațiilor',
+    when: 'Am timp',
     name: 'Nume', email: 'E-mail', message: 'Mesaj', optional: 'opțional', hint: 'De exemplu: plec în aprilie cu sora mea.',
     any: 'Scrie în orice limbă. Mesajul conține și un rezumat în japoneză pentru mine.',
     consent: 'Folosesc aceste date doar ca să îți răspund.', privacy: 'Confidențialitate',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Confidențialitate | Mariko Furuya', desc: 'Ce date folosește acest site și de ce.',
     h1: 'Confidențialitate', service: 'Formularul trece printr-un serviciu Google care mi-l traduce în japoneză.',
+    cal: 'Rezervările trec prin Cal.com, care notează ora în calendarul meu și îți trimite confirmarea.',
+    pay: 'Dacă plătești cu cardul sau cu PayPal, plata trece prin Stripe sau PayPal. Eu nu văd datele cardului tău.',
     items: [['Responsabil', 'Mariko Furuya, profesoară de japoneză, Spania.'],
       ['Ce date', 'Doar ce scrii în formular. Le folosesc ca să îți răspund și să organizez lecțiile. Dacă alegi WhatsApp sau Gmail, mesajul trece prin acel serviciu. Ca să îl citesc în japoneză, folosesc Google Traducere. Nu dau datele tale nimănui altcuiva.'],
       ['Cât timp', 'Cât durează conversația sau cursul. Apoi le șterg, în afară de ce îmi cere legea să păstrez.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Începe cu un rând pe zi: a, i, u, e, o. Scrie fiecare semn de cinci ori și spune sunetul cu voce tare.',
       'Hiragana servește pentru cuvinte japoneze și gramatică. Katakana servește pentru cuvinte din alte limbi, ca <span lang="ja">ラーメン</span>.',
       'Două liniuțe schimbă sunetul: <span lang="ja">か</span> (ka) devine <span lang="ja">が</span> (ga). Un cerculeț transformă <span lang="ja">は</span> (ha) în <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Rezervă lecția gratuită', pick: 'Alege o oră', hint: 'Poți bifa până la trei. Îți confirm una prin mesaj.',
+    zone: 'Ore în {x}', change: 'Schimbă fusul orar', none: 'Nu ți se potrivește niciuna? Scrie în mesaj când poți.', remove: 'Elimină',
+    live: 'Ora se rezervă pe loc.', loading: 'Caut orele libere…', go: 'Rezervă lecția', done: 'Lecția este rezervată',
+    doneP: 'Primești un e-mail cu linkul pentru apelul video. De acolo poți schimba sau anula ora.', taken: 'Ora aceasta tocmai s-a ocupat. Alege alta.'
+  },
+  pay: {
+    title: 'Plata lecțiilor | Mariko Furuya',
+    desc: 'Pagina pentru plata lecțiilor de japoneză cu Mariko Furuya.',
+    h1: 'Plata lecțiilor', lead: 'Alege ce am stabilit împreună.', first: ['Încă nu am vorbit?', 'Rezervă lecția gratuită'],
+    what: 'Ce plătești', other: 'Altă sumă', amount: 'Suma în euro', month: '{x} pe lună', total: 'Total',
+    card: 'Plătește cu cardul', cardP: 'Se deschide pagina securizată Stripe. În funcție de țară, poți plăti și cu Apple Pay sau Google Pay. Eu nu văd datele cardului tău.',
+    renew: 'Planul se încasează în fiecare lună, până când renunți la el.', paypal: 'Plătește cu PayPal', bizum: 'Bizum (Spania): {x}',
+    askP: 'Pentru plata prin transfer bancar, cere-mi datele. Ți le trimit prin mesaj.', askWa: 'Cere datele prin WhatsApp', askMail: 'Cere datele prin e-mail',
+    hello: 'Bună, Mariko. Vreau să plătesc: {x}. Îmi trimiți datele?',
+    stopH2: 'Renunțarea la plan sau retragerea din contract', stopP: 'Poți renunța la plan la sfârșitul fiecărei luni. În primele 14 zile te poți retrage din contract și plătești doar lecțiile făcute.',
+    stopWhat: 'Vreau', stops: ['să renunț la plan la sfârșitul lunii', 'să mă retrag din contract'], stopHello: 'Bună, Mariko. Sunt {n}. Vreau {x}.',
+    stopWa: 'Confirmă prin WhatsApp', stopMail: 'Confirmă prin e-mail', portal: 'Vezi sau anulează plata lunară'
   }
 };

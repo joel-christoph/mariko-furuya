@@ -1,6 +1,6 @@
 export default {
   code: 'pl', name: 'Polski', og: 'pl_PL', compact: true,
-  slugs: { home: '', mini: 'mini-lekcja', kana: 'tabela-hiragana-katakana', contact: 'kontakt', privacy: 'prywatnosc' },
+  slugs: { home: '', mini: 'mini-lekcja', kana: 'tabela-hiragana-katakana', contact: 'kontakt', privacy: 'prywatnosc', pay: 'platnosc' },
   ui: {
     skip: 'Przejdź do treści', menu: 'Menu', language: 'Język', newTab: 'otwiera się w nowej karcie', more: 'Więcej stron', source: 'Źródło',
     place: 'Online na całym świecie, na miejscu w Hiszpanii', size: 'Wielkość tekstu', smaller: 'Mniejszy tekst', larger: 'Większy tekst', dark: 'Tryb ciemny', light: 'Tryb jasny',
@@ -9,7 +9,7 @@ export default {
     sheetGrip: 'Przesuń czerwoną folię', sheetName: 'Czerwona folia', sheetOn: 'Rozwiązania są zakryte', sheetOff: 'Rozwiązania są widoczne', sheetCover: 'Zakryj czerwone', sheetUncover: 'Zdejmij folię',
     listen: 'Posłuchaj', voice: 'To automatyczny głos twojego urządzenia.', noVoice: 'Twoje urządzenie nie ma japońskiego głosu. Na pierwszej lekcji usłyszysz mnie.'
   },
-  foot: { kana: 'Tabela hiragany i katakany', mini: 'Minilekcja', contact: 'Kontakt', privacy: 'Prywatność' },
+  foot: { kana: 'Tabela hiragany i katakany', mini: 'Minilekcja', contact: 'Kontakt', privacy: 'Prywatność', pay: 'Płatność za lekcje' },
   home: {
     title: 'Lekcje japońskiego online z rodowitą Japonką | Mariko Furuya',
     desc: 'Lekcje japońskiego online z Japonką, współautorką gramatyki wydanej przez Fundację Japońską w Madrycie. Dla jednej lub dwóch osób. Pierwsza lekcja gratis.',
@@ -106,8 +106,8 @@ export default {
     goal: 'Chcę uczyć się japońskiego', goals: ['od zera', 'na podróż', 'do JLPT', 'żeby rozmawiać lub wrócić do nauki', 'żeby czytać literaturę', 'dla moich dzieci', 'dla mojej firmy lub szkoły', 'z innego powodu', 'do życia w Japonii', 'na prezent dla kogoś'],
     level: 'Poziom', levels: ['żaden', 'czytam kanę', 'N5', 'N4', 'N3', 'N2 lub wyższy', 'nie wiem'],
     people: 'Kto się uczy', peoples: ['jedna osoba', 'dwie osoby', 'grupa'], choose: 'Wybierz',
-    place: 'Miasto i kraj', tz: 'Strefa czasowa', explain: 'Język objaśnień',
-    when: 'Mam czas', whens: ['rano', 'po południu', 'wieczorem', 'w weekend'],
+    tz: 'Strefa czasowa', explain: 'Język objaśnień',
+    when: 'Mam czas',
     name: 'Imię', email: 'E-mail', message: 'Wiadomość', optional: 'opcjonalnie', hint: 'Na przykład: jadę w kwietniu z siostrą.',
     any: 'Pisz w dowolnym języku. Wiadomość zawiera też streszczenie po japońsku dla mnie.',
     consent: 'Użyję tych danych tylko po to, by ci odpowiedzieć.', privacy: 'Prywatność',
@@ -121,6 +121,8 @@ export default {
   privacy: {
     title: 'Prywatność | Mariko Furuya', desc: 'Jakich danych używa ta strona i po co.',
     h1: 'Prywatność', service: 'Formularz przechodzi przez usługę Google, która tłumaczy go dla mnie na japoński.',
+    cal: 'Rezerwacje przechodzą przez Cal.com. Ten serwis wpisuje termin do mojego kalendarza i wysyła ci potwierdzenie.',
+    pay: 'Jeśli płacisz kartą lub przez PayPal, płatność przechodzi przez Stripe lub PayPal. Nie widzę danych twojej karty.',
     items: [['Administratorka danych', 'Mariko Furuya, nauczycielka japońskiego, Hiszpania.'],
       ['Jakie dane', 'Tylko to, co wpiszesz w formularzu. Używam tego, by ci odpowiedzieć i zaplanować lekcje. Jeśli wybierzesz WhatsApp lub Gmail, wiadomość przechodzi przez tę usługę. Aby przeczytać ją po japońsku, korzystam z Tłumacza Google. Nikomu innemu nie przekazuję twoich danych.'],
       ['Jak długo', 'Dopóki trwa rozmowa lub kurs. Potem je usuwam, z wyjątkiem tych, które muszę zachować zgodnie z prawem.'],
@@ -139,5 +141,24 @@ export default {
     p: ['Zacznij od jednego rzędu dziennie: a, i, u, e, o. Napisz każdy znak pięć razy i powiedz go na głos.',
       'Hiragana służy do japońskich słów i gramatyki. Katakana służy do słów z innych języków, takich jak <span lang="ja">ラーメン</span>.',
       'Dwie kreseczki zmieniają dźwięk: <span lang="ja">か</span> (ka) staje się <span lang="ja">が</span> (ga). Kółeczko zmienia <span lang="ja">は</span> (ha) w <span lang="ja">ぱ</span> (pa).']
+  },
+  book: {
+    h1: 'Zarezerwuj darmową lekcję', pick: 'Wybierz godzinę', hint: 'Możesz zaznaczyć do trzech. Jedną potwierdzę w wiadomości.',
+    zone: 'Godziny: {x}', change: 'Zmień strefę czasową', none: 'Żadna nie pasuje? Napisz w wiadomości, kiedy możesz.', remove: 'Usuń',
+    live: 'Termin jest od razu zarezerwowany.', loading: 'Szukam wolnych godzin…', go: 'Zarezerwuj lekcję', done: 'Lekcja zarezerwowana',
+    doneP: 'Dostaniesz e-mail z linkiem do rozmowy wideo. Możesz w nim też zmienić lub odwołać termin.', taken: 'Ta godzina została właśnie zajęta. Wybierz inną.'
+  },
+  pay: {
+    title: 'Płatność za lekcje | Mariko Furuya',
+    desc: 'Strona do opłacania lekcji japońskiego u Mariko Furuyi.',
+    h1: 'Płatność za lekcje', lead: 'Wybierz to, co ustaliliśmy.', first: ['Jeszcze nie rozmawialiśmy?', 'Zarezerwuj darmową lekcję'],
+    what: 'Za co płacisz', other: 'Inna kwota', amount: 'Kwota w euro', month: '{x} miesięcznie', total: 'Razem',
+    card: 'Zapłać kartą', cardP: 'Otworzy się bezpieczna strona Stripe. Zależnie od kraju możesz też użyć Apple Pay lub Google Pay. Nie widzę danych twojej karty.',
+    renew: 'Opłata za plan jest pobierana co miesiąc, dopóki z niego nie zrezygnujesz.', paypal: 'Zapłać przez PayPal', bizum: 'Bizum (Hiszpania): {x}',
+    askP: 'Jeśli wolisz przelew, poproś mnie o dane. Wyślę je w wiadomości.', askWa: 'Poproś o dane przez WhatsApp', askMail: 'Poproś o dane e-mailem',
+    hello: 'Dzień dobry, Mariko. Chcę zapłacić: {x}. Czy możesz mi wysłać dane do przelewu?',
+    stopH2: 'Rezygnacja z planu lub odstąpienie od umowy', stopP: 'Z planu możesz zrezygnować na koniec każdego miesiąca. W ciągu pierwszych 14 dni możesz odstąpić od umowy i płacisz tylko za lekcje, które się odbyły.',
+    stopWhat: 'Chcę', stops: ['zrezygnować z planu na koniec miesiąca', 'odstąpić od umowy'], stopHello: 'Dzień dobry, Mariko. Tu {n}. Chcę {x}.',
+    stopWa: 'Potwierdź przez WhatsApp', stopMail: 'Potwierdź e-mailem', portal: 'Zobacz lub anuluj płatność miesięczną'
   }
 };

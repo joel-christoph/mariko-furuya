@@ -1,8 +1,10 @@
 // Builds the whole site into ./docs. Run: node build.mjs   (needs Node 20+, Python 3 with fonttools and brotli for the fonts)
 import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto'; import { execFileSync } from 'child_process';
-import { make } from './src/templates.mjs'; import { hanamaru } from './src/art.mjs';
+import { make, UNLISTED } from './src/templates.mjs'; import { sensei } from './src/sensei.mjs'; import { hanamaru } from './src/art.mjs';
 
 const S = JSON.parse(fs.readFileSync('settings.json', 'utf8'));
+// Payment links: payments.json is written by stripe.mjs. A link in settings.json comes first.
+S.links = { ...Object.fromEntries(Object.entries(fs.existsSync('payments.json') ? JSON.parse(fs.readFileSync('payments.json', 'utf8')) : {}).map(([k, v]) => [k, v.url])), ...Object.fromEntries(Object.entries(S.payments.stripe).filter(([, v]) => v)) };
 const OUT = 'docs';
 const only = process.env.LANGS?.split(',');
 const CODES = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja', 'it', 'pt', 'pl', 'ro', 'cs', 'hu', 'sv', 'da', 'nb', 'fi', 'el', 'uk', 'ru'].filter(c => fs.existsSync(`src/content/${c}.mjs`) && (!only || only.includes(c)));
@@ -31,12 +33,14 @@ for (const L of langs) for (const key of Object.keys(L.slugs)) {
   const html = fixFr(L, doc(L, key, from, pages[key](from, L), L[key]));
   write(`${L.code}/${slug ? slug + '/' : ''}index.html`, html);
   list.push([L, key]);
-  if (S.searchLanguages.includes(L.code)) marks[abs(L, key)] = createHash('sha1').update(html).digest('hex').slice(0, 10);
+  if (S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)) marks[abs(L, key)] = createHash('sha1').update(html).digest('hex').slice(0, 10);
   const text = html.replace(/<script(?! type="application\/json")[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, ' ');
   L.code === 'ja' ? all.ja += text : all.rest += text;
 }
 
+all.ja += '年月火水木金土日曜午前後時分';   // the calendar writes dates by itself
 if (langs.some(L => L.gift)) { const html = cardPage(); write('card/index.html', html); all.ja += html; }
+write('sensei/index.html', sensei({ langs, S, money }));
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
 
 // First page: sends each visitor to the version in the language of the browser. Without scripts it is a list.
@@ -56,7 +60,7 @@ ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.google
 const base = new URL(site).pathname, L0 = langs[0];
 write('404.html', doc(L0, 'missing', { up: base }, pages.missing({ up: base }, L0), { title: L0.notFound.title, desc: '' }));
 
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.filter(([L]) => S.searchLanguages.includes(L.code)).map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.filter(([L, key]) => S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)).map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n${S.public ? `Sitemap: ${site}sitemap.xml\n` : ''}`);
 write('.nojekyll', '');
 // For notify.mjs: the key that proves the ownership, and one mark per page that changes with its text
@@ -66,7 +70,7 @@ if (S.public && S.indexNowKey) { write(`${S.indexNowKey}.txt`, S.indexNowKey); w
 let css = fs.readFileSync('src/assets/site.css', 'utf8');
 const js = fs.readFileSync('src/assets/site.js', 'utf8').replace('/*RATES*/{}', JSON.stringify(JSON.parse(fs.readFileSync('rates.json', 'utf8')).rates));
 write('assets/site.js', js);
-fs.copyFileSync('src/assets/names.js', `${OUT}/assets/names.js`);
+for (const f of ['names.js', 'book.js', 'pay.js', 'sensei.js', 'fix.js']) fs.copyFileSync(`src/assets/${f}`, `${OUT}/assets/${f}`);
 write('assets/icon.svg', hanamaru('', 13).replaceAll('var(--red)', '#E5492A').replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
 if (S.photo) fs.copyFileSync(path.join('photo', S.photo), path.join(OUT, 'assets', S.photo));
 for (const [from, list] of [['pictures', fs.readdirSync('pictures').filter(f => /\.(avif|webp)$/.test(f))], ['media', media]]) {
@@ -81,6 +85,12 @@ for (const f of handouts) { const [, code, key] = f.match(/^(\w+)-(\w+)\./), L =
 const DARK = ':root[data-theme=dark]', AUTO = ':root:not([data-theme=light])';
 css = css.replace(/\/\*DARK\{([\s\S]*?)\}DARK\*\//g, (m, b) => `${DARK}{${b}}\n@media (prefers-color-scheme:dark){${AUTO}{${b}}}`)
   .replace(/\/\*DARK ([\s\S]*?) DARK\*\//g, (m, b) => { const on = r => b.replace(/(^|\})\s*(\.[^{]+)\{/g, (x, c, sel) => `${c}${r} ${sel}{`); return `${on(DARK)}\n@media (prefers-color-scheme:dark){${on(AUTO)}}`; });
+
+// A touch screen keeps the hover colour after a tap, so these rules apply only where a pointer can hover.
+css = css.replace(/([^{}@\n]*:hover[^{}]*)\{([^{}]*)\}/g, (m, sel, body) => {
+  const on = sel.split(',').filter(x => x.includes(':hover')), rest = sel.split(',').filter(x => !x.includes(':hover'));
+  return `${rest.length ? `${rest.join(',')}{${body}}` : ''}@media (hover:hover){${on.join(',')}{${body}}}`;
+});
 
 // Fonts: only the characters that the pages use
 const cjk = s => [...new Set([...s].filter(c => c.codePointAt(0) > 0x2E7F || /[\u3000-\u30FF]/.test(c)))].sort();
