@@ -52,7 +52,9 @@ For messages that people write directly to Gmail, choose Japanese as the display
 
 ## Let Google list the site
 
-Search engines may list the site since 30 December 2026 (`public` is `true`). Bing and other search engines hear about each change by themselves. Google needs one step by hand:
+Search engines may list the site since 30 December 2026 (`public` is `true`). Bing and other search engines hear about each change by themselves. Google finds the list of all pages through the second "Sitemap" line in https://joelchristoph.org/robots.txt. After a change of address, correct that line: https://github.com/joel-christoph/joel-christoph.github.io/edit/main/robots.txt
+
+Search Console is faster. It also shows which pages Google lists and which searches bring visitors. Set it up once:
 
 1. Open https://search.google.com/search-console and sign in.
 2. Choose "URL prefix", type `https://joelchristoph.org/mariko-furuya/` and click "Continue".
