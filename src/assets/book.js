@@ -68,20 +68,22 @@
   const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex);
   const needsTime = () => !c.waits[wait] && !isGift() && !isCompany();
 
-  /* Without a calendar: the hours of settings.json, in Spanish time */
+  /* Without a calendar: the hours of settings.json, in Spanish time. During a stay in Japan, the hours of that stay count, in Japanese time. */
+  const JAPAN = 'Asia/Tokyo', stays = date => B.japan.filter(s => s.from <= date && date <= s.to);
+  const dateIn = (ms, zone) => { const v = wall(ms, zone); return new Date(Date.UTC(v.year, v.month - 1, v.day)).toISOString().slice(0, 10); };
   const usual = () => {
-    const out = [], first = Date.now() + B.notice * 60 * MIN, s = wall(Date.now(), SPAIN);
+    const out = new Set(), first = Date.now() + B.notice * 60 * MIN, s = wall(Date.now(), SPAIN);
     for (let i = 0; i < B.days; i++) {
-      const d = new Date(Date.UTC(s.year, s.month - 1, s.day + i));
-      if (B.closed.includes(d.toISOString().slice(0, 10))) continue;
-      const hours = B.hours[['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()]] || '';
+      const d = new Date(Date.UTC(s.year, s.month - 1, s.day + i)), date = d.toISOString().slice(0, 10), there = stays(date);
+      if (B.closed.includes(date) || B.yearly.includes(date.slice(5))) continue;
+      const week = B.hours[['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()]] || '', hours = week && there.length ? there.map(x => x.hours).join(' ') : week;
       for (const [, a, b, x, y] of hours.matchAll(/(\d+):(\d+)\s*[-–]\s*(\d+):(\d+)/g))
         for (let t = a * 60 + +b; t + B.minutes <= x * 60 + +y; t += 30) {
-          const ms = moment(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), t, SPAIN);
-          if (ms > first) out.push(ms);
+          const ms = moment(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), t, there.length ? JAPAN : SPAIN);
+          if (ms > first) out.add(ms);
         }
     }
-    return out;
+    return [...out].sort((a, b) => a - b);
   };
 
   const API = 'https://api.cal.com/v2/';
@@ -218,12 +220,14 @@
     if (!J) return `\n\n${c.forTeacher}：${answer()}`;
     const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
     const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
-    const time = sent().map(ms => say(ms, { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, SPAIN, 'ja')).join('、');
+    /* Mariko reads the times of the place where she is on that day. */
+    const D = { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, away = sent().some(ms => stays(dateIn(ms, JAPAN)).length);
+    const time = sent().map(ms => !away ? say(ms, D, SPAIN, 'ja') : stays(dateIn(ms, JAPAN)).length ? `${say(ms, D, JAPAN, 'ja')}（${J.japan}、${J.spain}は${say(ms, HOUR, SPAIN, 'ja')}）` : `${say(ms, D, SPAIN, 'ja')}（${J.spain}）`).join('、') + (away || !sent().length ? '' : `（${J.spain}）`);
     const date = [J.date, until('ja', { month: 'numeric', day: 'numeric', weekday: 'short' })], explain = [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''];
     const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], date] : isCompany() ? [[J.people, /^\d+$/.test(size()) ? `${size()}名` : size()], date, explain, [J.company, typed('name')]] : [[J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], explain];
-    const facts = [at(J.goals, 'goal'), ...present.slice(0, 2).map(x => x[1]), time && `${time}（${J.spain}）`];
+    const facts = [at(J.goals, 'goal'), ...present.slice(0, 2).map(x => x[1]), time];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
   const compose = brief => visitorPart() + japanesePart(brief);

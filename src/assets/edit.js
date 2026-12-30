@@ -92,8 +92,8 @@
   const DAYS = [['mon', '月'], ['tue', '火'], ['wed', '水'], ['thu', '木'], ['fri', '金'], ['sat', '土'], ['sun', '日']], CLOCK = Array.from({ length: 35 }, (_, i) => `${two(6 + (i >> 1))}:${i % 2 ? '30' : '00'}`);
   const hours = async () => {
     const s = await settings(), B = s.booking, week = Object.fromEntries(DAYS.map(([k]) => [k, (B.hours[k] || '').split(' ').filter(Boolean).map(r => r.split('-').map(t => t.padStart(5, '0')))])), today = iso(new Date());
-    let closed = B.closed.filter(d => d >= today).sort();
-    const save = saver(() => saveSettings('hours', '教える時間と休みの日を変えた', x => { for (const [k] of DAYS) x.booking.hours[k] = week[k].map(r => r.join('-')).join(' '); x.booking.closed = closed; x.booking.noticeHours = +notice.value; x.booking.days = +ahead.value; x.booking.cal = calName(cal.value); }), () => DAYS.some(([k]) => week[k].some(([a, b]) => a >= b)) ? '終わりの時刻を、始まりより後にしてください。' : '');
+    let closed = B.closed.filter(d => d >= today).sort(), stays = (B.japan || []).filter(x => x.to >= today);
+    const save = saver(() => saveSettings('hours', '教える時間と休みの日を変えた', x => { for (const [k] of DAYS) x.booking.hours[k] = week[k].map(r => r.join('-')).join(' '); x.booking.japan = stays; x.booking.closed = closed; x.booking.yearly = yearly.checked ? YEARLY : []; x.booking.noticeHours = +notice.value; x.booking.days = +ahead.value; x.booking.cal = calName(cal.value); }), () => { if (DAYS.some(([k]) => week[k].some(([a, b]) => a >= b))) return '終わりの時刻を、始まりより後にしてください。'; if (from.value) addOff(); return jTo.value && !addStay() ? '日本にいる間の時間をご確認ください。' : ''; });
     const box = el('div'), times = v => CLOCK.includes(v) ? CLOCK : [...CLOCK, v].sort();
     const draw = () => box.replaceChildren(...DAYS.map(([k, t]) => el('div', { className: 'day' }, el('b', {}, t), el('div', {}, ...week[k].map((r, i) => {
       const a = select(times(r[0]).map(x => [x, x]), r[0]), b = select(times(r[1]).map(x => [x, x]), r[1]); a.setAttribute('aria-label', `${t}曜日の始まり`); b.setAttribute('aria-label', `${t}曜日の終わり`);
@@ -108,11 +108,27 @@
     drawOff();
     const from = el('input', { type: 'date', min: today }), to = el('input', { type: 'date', min: today });
     from.addEventListener('change', () => { to.min = from.value; if (!to.value || to.value < from.value) to.value = from.value; });
-    const add = button('休みに入れる', () => { if (!from.value) { from.focus(); return; } const end = to.value && to.value >= from.value ? to.value : from.value; for (let d = from.value, i = 0; d <= end && i < 180; d = next(d), i++) if (!closed.includes(d)) closed.push(d); closed.sort(); from.value = to.value = ''; save.changed(); drawOff(); });
+    const addOff = () => { if (!from.value) { from.focus(); return; } const end = to.value && to.value >= from.value ? to.value : from.value; for (let d = from.value, i = 0; d <= end && i < 180; d = next(d), i++) if (!closed.includes(d)) closed.push(d); closed.sort(); from.value = to.value = ''; save.changed(); drawOff(); }, add = button('休みに入れる', addOff); from.addEventListener('change', () => { if (from.value) save.changed(); });
+    const YEARLY = ['01-01', '01-06', '12-25'], yearly = el('input', { type: 'checkbox', checked: (B.yearly || []).length > 0 }); yearly.addEventListener('change', save.changed);
+    /* Stays in Japan: a period and hours in Japanese time. Two entries for the same days are two stretches of hours. */
+    const there = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Tokyo'; } catch { return false; } })(), hoursEarlier = d => { const at = Date.parse(`${d}T03:00Z`), h = +new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', hourCycle: 'h23', hour: 'numeric' }).format(at); return 12 - h; };
+    const inSpain = (t, d) => { const [h, m] = t.split(':'), x = +h - hoursEarlier(d); return `${x < 0 ? '前の日の' : ''}${(x + 24) % 24}:${m}`; };
+    const jp = el('ul', { className: 'list-e' }), jFrom = el('input', { type: 'date', min: today, value: there ? today : '' }), jTo = el('input', { type: 'date', min: today }), jA = select(CLOCK.map(x => [x, x]), '16:00'), jB = select(CLOCK.map(x => [x, x]), '22:00'), jSay = el('p', { className: 'small', role: 'status' });
+    const jHint = () => { const d = jFrom.value || today; jSay.textContent = jA.value < jB.value ? `日本の${jA.value}〜${jB.value}は、スペインの${inSpain(jA.value, d)}〜${inSpain(jB.value, d)}です。` : '終わりの時刻を、始まりより後にしてください。'; };
+    [jFrom, jA, jB].forEach(x => x.addEventListener('change', jHint)); jHint(); jFrom.addEventListener('change', () => { jTo.min = jFrom.value || today; });
+    const drawJp = () => jp.replaceChildren(...stays.map((x, i) => el('li', {}, el('span', {}, `${day(x.from)} 〜 ${day(x.to)}`, el('br'), `日本時間 ${x.hours.replace('-', '〜')}`), el('button', { type: 'button', className: 'x', 'aria-label': 'この期間を消す', onclick: () => { stays.splice(i, 1); save.changed(); drawJp(); } }, '×')))); drawJp();
+    const addStay = () => {
+      const bad = !jFrom.value ? jFrom : !jTo.value || jTo.value < jFrom.value ? jTo : jA.value >= jB.value ? jB : null;
+      if (bad) { if (bad === jB) jHint(); else jSay.textContent = bad === jFrom ? '最初の日を入れてください。' : '最後の日を入れてください。'; bad.focus(); return false; }
+      stays.push({ from: jFrom.value, to: jTo.value, hours: `${jA.value}-${jB.value}` }); stays.sort((a, b) => a.from < b.from ? -1 : 1); jFrom.value = jTo.value = ''; save.changed(); drawJp(); jSay.textContent = '足しました。「公開する」を押すと、サイトに出ます。'; return true;
+    };
+    const jAdd = button('日本にいる期間を足す', addStay); jTo.addEventListener('change', () => { if (jTo.value) save.changed(); });
+    const japan = el('div', {}, el('h3', {}, '日本にいる間の時間'), el('p', {}, 'この期間は、ふだんの時間の代わりに、下の時間が予約カレンダーに出ます。日本の時刻で入れてください。ふだんレッスンのない曜日は、日本にいる間も休みです。'), jp, el('div', { className: 'pair', style: 'margin-top:16px' }, field('日本での最初の日', jFrom), field('日本での最後の日', jTo)), el('div', { className: 'pair', style: 'margin-top:14px' }, field('始まり', jA), field('終わり', jB)), el('div', { style: 'margin-top:10px' }, jSay), el('div', { className: 'btns', style: 'margin-top:12px' }, jAdd));
     const notice = select([6, 12, 20, 24, 48, 72].concat([6, 12, 20, 24, 48, 72].includes(B.noticeHours) ? [] : B.noticeHours).map(h => [h, `${h}時間前`]), B.noticeHours), ahead = select([14, 21, 28, 42, 56].concat([14, 21, 28, 42, 56].includes(B.days) ? [] : B.days).map(d => [d, d % 7 ? `${d}日先` : `${d / 7}週間先`]), B.days);
     const calName = v => v.trim().replace(/^.*cal\.com\//, '').replace(/[/?#].*$/, ''), cal = text(B.cal, { placeholder: 'cal.com/…' }); [notice, ahead, cal].forEach(x => x.addEventListener('input', save.changed));
-    page('教える時間と休みの日', '予約カレンダーに出る時間です。スペインの時刻で入れてください。生徒さんには、その人の国の時刻で出ます。', box, el('div', { className: 'btns' }, copy),
-      el('h3', {}, '休みの日'), off, el('div', { className: 'pair', style: 'margin-top:16px' }, field('休みの最初の日', from), field('最後の日', to)), el('div', { className: 'btns', style: 'margin-top:12px' }, add),
+    const usual = el('div', {}, el('h3', {}, 'ふだんの時間'), el('p', {}, 'スペインの時刻で入れてください。'), box, el('div', { className: 'btns' }, copy));
+    page('教える時間と休みの日', '予約カレンダーに出る時間です。生徒さんには、その人の国の時刻で出ます。', ...(there ? [japan, usual] : [usual, japan]),
+      el('h3', {}, '休みの日'), off, el('label', { className: 'tick' }, yearly, el('span', {}, '1月1日、1月6日、12月25日は、毎年休みにする')), el('div', { className: 'pair', style: 'margin-top:16px' }, field('休みの最初の日', from), field('休みの最後の日', to)), el('div', { className: 'btns', style: 'margin-top:12px' }, add),
       el('h3', {}, '予約できる期間'), el('div', { className: 'pair' }, field('何時間前まで', notice), field('どのくらい先まで', ahead)),
       el('h3', {}, '自動の予約（Cal.com）'), field('自分のページのアドレス', cal, ['空欄のときは、希望の時間がメッセージで届きます。入れると、', link('https://cal.com/signup', 'Cal.com'), 'のカレンダーに直接予約が入ります。']), save.bar);
   };

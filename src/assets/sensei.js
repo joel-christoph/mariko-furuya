@@ -13,6 +13,10 @@
   const toField = ms => { const v = wall(ms, SPAIN); return `${v.year}-${two(v.month)}-${two(v.day)}T${two(v.hour)}:${two(v.minute)}`; };
   const first = (s, code) => code === 'fr' ? s.replace(/\b1 (?=janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/, '1er ') : s;
   const say = (ms, code, zone = SPAIN) => first(new Intl.DateTimeFormat(T.langs[code].tag, { ...DAY, ...HOUR, timeZone: zone }).format(ms), code);
+  /* When Mariko is not in Spain, she also sees each time on her own clock. */
+  const HERE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || SPAIN; } catch { return SPAIN; } })();
+  const dayIn = (ms, zone) => { const v = wall(ms, zone); return `${v.month}-${v.day}`; };
+  const mine = ms => ms && ahead(ms, HERE) !== ahead(ms, SPAIN) ? `${HERE === 'Asia/Tokyo' ? '日本時間' : 'ここの時刻'} ${dayIn(ms, HERE) === dayIn(ms, SPAIN) ? new Intl.DateTimeFormat('ja', { ...HOUR, timeZone: HERE }).format(ms) : say(ms, 'ja', HERE)}` : '';
   const date = (s, code, minus = 0) => s ? first(new Intl.DateTimeFormat(T.langs[code].tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(s + 'T12:00Z') - minus * 86400000), code) : '';
 
   /* ---------- Money ---------- */
@@ -74,6 +78,7 @@
     out.value = compose(code); out.style.height = 'auto'; out.style.height = `${out.scrollHeight + 6}px`; out.lang = code;
     $('#mean-box').hidden = code === 'ja'; $('#mean').textContent = code === 'ja' ? '' : compose('ja');
     const ms = fromField(f.when.value), g = $('#gcal'), min = t === 'confirm' ? +f.min.value : 60, utc = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, '');
+    $('#mine').textContent = mine(ms); $('#mine').hidden = !mine(ms);
     g.hidden = !ms || !['confirm', 'plan'].includes(t);
     if (ms) g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `日本語レッスン ${f.name.value.trim()}`.trim(), dates: `${utc(ms)}/${utc(ms + min * MIN)}`, ctz: SPAIN, details: [T.names[code], f.link.value.trim()].filter(Boolean).join('\n'), ...(t === 'plan' ? { recur: 'RRULE:FREQ=WEEKLY' } : {}) })}`;
     $$('#asked-times button').forEach(b => b.setAttribute('aria-pressed', t !== 'other' && +b.dataset.at === ms));
@@ -97,7 +102,7 @@
     f.lang.value = code; f.name.value = (h.has('c') ? (h.get('n') || '').split(/\s*[,;(/|–—、（]/)[0] : h.get('n') || '').slice(0, 80); if (code === 'de' || code === 'fr') f.form.value = '1';
     if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) f.zone.add(new Option(z.split('/').pop().replace(/_/g, ' '), z)); f.zone.value = z; } catch { /* unknown zone */ } }
     $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}`;
-    $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja'); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
+    $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja') + (mine(ms) ? `（${mine(ms)}）` : ''); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
     /* A gift: ask for the payment first, then make the card with the same names. */
     const g = +h.get('g'), present = h.has('g') && T.items.filter(x => x[3])[g], to = (h.get('to') || '').slice(0, 60), d = h.get('d'), full = (h.get('n') || '').slice(0, 80), who = `${full ? full + 'さん' : 'お客さま'}（${T.names[code]}）`;
     const by = /^\d{4}-\d\d-\d\d$/.test(d) ? `${new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' }).format(Date.parse(d + 'T12:00Z'))}までに必要です。` : '';
