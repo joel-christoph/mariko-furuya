@@ -40,7 +40,7 @@ export function sensei({ langs, S, money }) {
   const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>まり子の道具箱</title>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="道具箱"><link rel="stylesheet" href="../assets/site.css"><meta name="color-scheme" content="light dark"><style>
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="道具箱"><link rel="stylesheet" href="../assets/site.css"><meta name="color-scheme" content="light dark"><style>
 /* System fonts, because the messages can contain any character. */
 body,h1,h2,h3,.btn,input,select,textarea,.quiet{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,sans-serif!important}
 html[lang=ja] h1{font-size:clamp(1.7rem,6cqi,2.6rem);font-weight:700;letter-spacing:0;margin-top:.4em}html[lang=ja] h2{font-size:1.45rem;font-weight:700;letter-spacing:0;margin-bottom:.6em}

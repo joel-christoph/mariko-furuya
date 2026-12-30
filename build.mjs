@@ -71,7 +71,7 @@ write('index.html', `<!doctype html>
 <meta name="description" content="Clases de japonés, Japanese lessons, Japanischunterricht, cours de japonais, Japanse les.">
 ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.googleVerification ? `<meta name="google-site-verification" content="${S.googleVerification}">\n` : ''}<link rel="canonical" href="${site}">${langs.filter(L => S.searchLanguages.includes(L.code)).map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
 <meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
 <script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];try{var k=localStorage.getItem('lang');if(k)w=[k].concat(w)}catch(e){}for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
 <body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></div></body></html>
 `);
@@ -92,6 +92,7 @@ const js = fs.readFileSync('src/assets/site.js', 'utf8').replace('/*RATES*/{}', 
 write('assets/site.js', js);
 write('assets/github.js', fs.readFileSync('src/assets/github.js', 'utf8').replace('/*REPO*/', process.env.GITHUB_REPOSITORY || 'joel-christoph/mariko-furuya'));
 for (const f of ['names.js', 'book.js', 'pay.js', 'sensei.js', 'fix.js', 'edit.js']) fs.copyFileSync(`src/assets/${f}`, `${OUT}/assets/${f}`);
+fs.copyFileSync('src/assets/favicon.ico', `${OUT}/favicon.ico`);   // for Safari, and for programs that look only at this address
 write('assets/icon.svg', hanamaru('', 13).replaceAll('var(--red)', '#E5492A').replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
 for (const f of [S.photo, S.hero.file, S.hero.small]) if (f) fs.copyFileSync(path.join('photo', f), path.join(OUT, 'assets', f));
 for (const [from, list] of [['pictures', fs.readdirSync('pictures').filter(f => /\.(avif|webp)$/.test(f))], ['media', media]]) {

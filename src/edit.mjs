@@ -18,7 +18,7 @@ export function editor({ langs, S, media }) {
   const row = (id, t, d) => `<li><a href="#${id}"><b>${t}</b><span>${d}</span></a></li>`;
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>サイトの編集</title>
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="サイトの編集"><link rel="stylesheet" href="../assets/site.css"><meta name="color-scheme" content="light dark"><style>
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icon-180.png"><meta name="apple-mobile-web-app-title" content="サイトの編集"><link rel="stylesheet" href="../assets/site.css"><meta name="color-scheme" content="light dark"><style>
 /* System fonts, because the texts can contain any character. */
 body,h1,h2,h3,.btn,input,select,textarea,.quiet,.menu-e b,.chips span{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,sans-serif!important}
 html[lang=ja] h1{font-size:clamp(1.7rem,6cqi,2.4rem);font-weight:700;letter-spacing:0;margin-top:.4em}html[lang=ja] h2{font-size:1.5rem;font-weight:700;letter-spacing:0;margin:.2em 0 .5em}html[lang=ja] h3{font-size:1.15rem;font-weight:700;margin:1.8em 0 .5em}
