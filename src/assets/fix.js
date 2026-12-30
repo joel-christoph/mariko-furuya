@@ -37,7 +37,7 @@
 .fix-bar{position:fixed;inset:auto 0 0;z-index:40;background:#1B2A72;color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;font:400 16px/1.5 ${FONT}}
 .fix-bar p{margin:0;flex:1 1 9rem;max-width:34rem}.fix-bar :is(button,a),.fix-box :is(button,.b){font:700 16px/1.3 ${FONT};padding:.7em 1.1em;border:2px solid #fff;background:none;color:#fff;border-radius:0;cursor:pointer;text-decoration:none;display:inline-block}
 .fix-box{width:min(40rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:2px solid #1B2A72;padding:20px;background:#fff;color:#1B2A72;font:400 17px/1.6 ${FONT};overflow:auto;overscroll-behavior:contain}.fix-box::backdrop{background:rgba(3,18,30,.55)}
-.fix-box :is(button,.b){border-color:#1B2A72;color:#1B2A72}:is(.fix-bar,.fix-box) :is(button,.b).go{background:#C7361B;border-color:#C7361B;color:#fff}.fix-bar .go:disabled{opacity:.5;cursor:default}.fix-box label{display:block;font-weight:700;margin-top:12px}.fix-box textarea{font:400 17px/1.6 ${FONT};width:100%;min-height:3.4em;margin:4px 0 0;background:#fff;color:#1B2A72;border:2px solid #1B2A72;border-radius:0;padding:.5em .7em;resize:vertical}.fix-box p{margin:0 0 10px;overflow-wrap:anywhere;max-width:none}.fix-box .small{font-size:15px;line-height:1.5}.fix-box .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.fix-box :is(button,.b){border-color:#1B2A72;color:#1B2A72}:is(.fix-bar,.fix-box) :is(button,.b).go{background:#C7361B;border-color:#C7361B;color:#fff}.fix-bar .go:disabled{opacity:.5;cursor:default}.fix-box label{display:block;font-weight:700;margin-top:12px}.fix-box textarea{font:400 17px/1.6 ${FONT};width:100%;min-height:3.4em;margin:4px 0 0;background:#fff;color:#1B2A72;border:2px solid #1B2A72;border-radius:0;padding:.5em .7em;resize:vertical;field-sizing:content;max-height:60vh}.fix-box p{margin:0 0 10px;overflow-wrap:anywhere;max-width:none}.fix-box .small{font-size:15px;line-height:1.5}.fix-box .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .fix-box details{margin-top:16px;border-top:1px solid #B9C7E8;padding-top:12px}.fix-box summary{cursor:pointer;font-weight:700}
 :is(.fix-bar,.fix-box)[lang]{font-weight:400}.fix-bar *,.fix-box *{font-family:${FONT}!important}
 .fixed-text{outline:3px dashed #E5492A;outline-offset:3px}body{padding-bottom:9rem}.dock{display:none!important}
@@ -107,7 +107,7 @@
     }
     return null;
   };
-  const area = (text, lang) => { const a = el('textarea', { value: text, lang, rows: Math.min(9, Math.ceil(text.length / 34) + 1) }); return a; };
+  const area = (text, lang) => { const a = el('textarea', { value: text, lang, rows: Math.min(12, Math.ceil(text.length / (lang === 'ja' ? 17 : 30)) + 1) }); return a; };
   const edit = (target, parts, place) => {
     const link = target.closest('a[href]'), all2 = [], done = el('p', { role: 'status' }), mine = S.drafts()[code] || [];
     const field = (c, values, x, title) => { const a = area(plain(x.raw, values), c); all2.push({ c, values, x, a, was: a.value }); return el('label', {}, title, a); };

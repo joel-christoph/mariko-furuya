@@ -107,7 +107,7 @@ https://joelchristoph.org/mariko-furuya/sensei/ is in Japanese. It writes messag
 
 ## Correct the texts without the password
 
-Add `?fix` to the address of any page, for example https://joelchristoph.org/mariko-furuya/ja/?fix. Tap a text, write the right one and go on to the next page. In a browser that is signed in to the editing page, the button at the bottom publishes the corrections. In any other browser it shares the list with Joel.
+Add `?fix` to the address of any page, for example https://joelchristoph.org/mariko-furuya/ja/?fix. Tap a text, write the right one and go on to the next page. A browser that is signed in to the editing page shows the button このページを直す on every page, which does the same. There, the button at the bottom publishes the corrections. In any other browser it shares the list with Joel.
 
 ## Use an own domain
 

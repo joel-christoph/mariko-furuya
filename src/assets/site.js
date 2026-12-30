@@ -18,6 +18,8 @@
   try {
     if (/[?&]fix\b/.test(location.search)) sessionStorage.setItem('fix', '1');
     if (sessionStorage.getItem('fix')) document.head.append(el('script', { src: document.currentScript.src.replace(/site\.js.*/, 'fix.js') }));
+    /* In a browser that is signed in to her editing page, every page has a button that opens this mode. Nobody else sees it. */
+    else if (localStorage.getItem('site-key')) document.body.append(el('a', { href: '?fix', lang: 'ja', className: 'btn pen' }, 'このページを直す'));
   } catch { /* private window */ }
 
   /* Light and dark. The prints follow: day by the sea, or the same coast under the moon. */

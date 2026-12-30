@@ -607,6 +607,9 @@ html[lang=ja] .card p{line-height:1.35}
 .dock:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:10px}
 .dock .btn{padding-inline:.9em;display:flex;align-items:center;justify-content:center}
 @media (min-width:700px){.dock{display:none!important}}
+.btn.pen[lang]{position:fixed;right:12px;bottom:calc(8.4rem + env(safe-area-inset-bottom));z-index:13;padding:.6em .9em;background:var(--ink);border-color:var(--paper);color:var(--paper);font:700 1rem/1.4 system-ui,sans-serif!important}
+@media (min-width:700px){.btn.pen[lang]{bottom:16px}}
+@media print{.pen{display:none}}
 
 /* Japanese pages: gothic for running text, textbook face for headings */
 html[lang=ja] body{font-family:Kaku,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.95;font-feature-settings:"palt" 0}
