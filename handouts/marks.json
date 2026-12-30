@@ -11,8 +11,8 @@
  "handouts/fr-kana.pdf": "d64d44c5951c",
  "handouts/nl-trip.pdf": "fea50f211f6d",
  "handouts/nl-kana.pdf": "0f4aebeb1643",
- "handouts/es-poster.pdf": "b68930f7a756",
- "handouts/ca-poster.pdf": "fbb457382adf",
+ "handouts/es-poster.pdf": "59c2e70b017e",
+ "handouts/ca-poster.pdf": "548138cbe0b3",
  "share/share-es.jpg": "5fdbc04b9590",
  "share/share-ca.jpg": "0b26da6aeb40",
  "share/share-en.jpg": "6f0bebb03882",
@@ -32,5 +32,12 @@
  "share/share-fi.jpg": "646d2ed8b829",
  "share/share-el.jpg": "abb594c4937c",
  "share/share-uk.jpg": "14da47c8bcc2",
- "share/share-ru.jpg": "286dd925f9c9"
+ "share/share-ru.jpg": "286dd925f9c9",
+ "handouts/es-companies.pdf": "63f1c0cea81e",
+ "handouts/ca-companies.pdf": "698d0082e189",
+ "handouts/en-companies.pdf": "2303469ec66c",
+ "handouts/de-companies.pdf": "901a343e00e2",
+ "handouts/fr-companies.pdf": "8642d4271a40",
+ "handouts/nl-companies.pdf": "ec389a37cbaf",
+ "handouts/ja-companies.pdf": "4d16723ca563"
 }

@@ -1,6 +1,6 @@
 # Website of Mariko Furuya
 
-Japanese teacher, 古屋まり子. Twenty languages, 186 pages. No cookies, no paid service.
+Japanese teacher, 古屋まり子. Twenty languages, 192 pages. No cookies, no paid service.
 
 Address: https://marikofuruya.com/
 
@@ -47,7 +47,6 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 | `hide` | Offers that are switched off, for example `["club", "languages"]`. The page of the offer goes away, and with it every link, price and choice in the form. |
 | `video` | File name of a short film. Upload the file first (25 MB at most): https://github.com/joel-christoph/mariko-furuya/upload/main/media |
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
-| `pricesYear` | Year in the sentence under the prices, for example "Prices for 2027". Change it together with the prices. |
 | `prices` | All prices on all pages, in euros. `oneTrip` and `twoTrip` are the six travel lessons, `oneLive` and `twoLive` the twelve lessons before a move to Japan, `kidsTwo` two siblings, `textHour` the correction of texts. |
 | `groups` | Groups with a date. After the first day, a group leaves the site by itself. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
@@ -63,7 +62,9 @@ The times come from `booking` in `settings.json`:
 | Setting | Effect |
 |---|---|
 | `hours` | Teaching hours of each day in Spanish time. Example: `"tue": "10:00-13:00 16:00-21:00"`. Empty: no lessons on that day. |
+| `japan` | Stays in Japan, with hours in Japanese time. Example: `[{"from": "2027-03-01", "to": "2027-03-20", "hours": "16:00-22:00"}]`. On these days the calendar offers these hours in place of the usual ones. A weekday without lessons stays free. |
 | `closed` | Days without lessons. Example: `["2027-04-02"]` |
+| `yearly` | Holidays that return every year, month and day. Example: `["01-01", "01-06", "12-25"]` |
 | `noticeHours` | Hours between the request and the earliest lesson |
 | `days` | How many days ahead the calendar goes |
 | `cal` | User name at Cal.com. With it, the free times come from Mariko's calendar and a lesson is booked at once. |
@@ -133,8 +134,25 @@ The form asks for what the request needs. The end of the address chooses it, and
 | Company or school | `contact/?goal=6`, workshop `contact/?goal=6&what=workshop` | Number of people, name and company, day, purpose |
 | Gift | `contact/?goal=9&gift=1` | Gift, for whom, from whom, day |
 | Waiting list | `contact/?wait=group` or `contact/?wait=club` | Level, number of people |
+| Another language | `contact/?goal=10`, with a choice `contact/?goal=10&language=fr` | Times, language, level from A1 to B2, number of people |
 
 The three steps next to the form change with the request. Their texts are in `src/content` under `contact.next`.
+
+## Lessons in Spanish, French and German
+
+Japanese is the main offer. The page about other languages exists in Spanish (French and German), Valencian (French and German), English, German (Spanish and French), French (Spanish and German), Dutch and Japanese. The thirteen shorter versions have a row in the price list. The price is the one of the weekly plan. Mariko can switch the whole offer off on her editing page, under サービスを出す・休む.
+
+## Which language a visitor sees
+
+The address https://marikofuruya.com/ opens the language of the browser. A page that somebody opens from a search engine stays as it is, and its first line offers the site in the language of the browser. A language chosen in the menu counts from then on. The site does not look up where an IP address is, because a German in Spain has a Spanish address, and because Google advises against sending visitors to another language by force: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+
+## What stays up to date by itself
+
+- The year in "Prices for 2027". From December on, it is the next year.
+- The holidays in the calendar, the date on the sample gift card, the groups whose first day is over.
+- The exchange rates, every Monday.
+
+GitHub stops the weekly run of a public repository after 60 days without a change. The run therefore switches itself on again each time (last step in `.github/workflows/site.yml`). If it ever stops, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Enable workflow".
 
 ## Receive every message in Japanese
 
@@ -176,16 +194,17 @@ The page "Your name in Japanese" takes its names from one list: https://github.c
 
 ## Print the hand-outs and the poster
 
-Each sheet ends with the free lesson and a QR code that opens the site.
+Each sheet ends with a QR code that opens the site.
 
 | Sheet | Ready PDF |
 |---|---|
 | Twelve travel phrases, for travel agencies | https://marikofuruya.com/es/japones-para-viajar.pdf |
 | Hiragana and katakana, for schools and libraries | https://marikofuruya.com/es/tabla-hiragana-katakana.pdf |
+| Japanese for companies and schools, one page to forward to a colleague | https://marikofuruya.com/es/empresas.pdf |
 | Poster in Spanish, A4 | https://marikofuruya.com/es/poster.pdf |
 | Poster in Valencian, A4 | https://marikofuruya.com/ca/poster.pdf |
 
-The two sheets also exist in Valencian, English, German, French and Dutch. The button "PDF" on their pages opens them.
+The first two sheets also exist in Valencian, English, German, French and Dutch, the one for companies in Japanese as well. The buttons on their pages open them. The sheet for companies shows the email address as soon as that address belongs to the domain of the site, for example hola@marikofuruya.com.
 
 The files are in the folder `handouts`. When a text, the portrait or the web address has changed, the build prints them again (`render.mjs`).
 
@@ -239,6 +258,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 https://marikofuruya.com/edit/ を開きます。初めての端末では、Joelから届いたリンクを開くか、合言葉（六つの言葉）を入れます。
 
 - 文を直す：ページを開き、直したい文を押して書きかえます。最後に「公開する」を押します。
+- 日本に帰るときは、「教える時間と休みの日」に期間と日本での時間を入れます。その期間は、予約カレンダーにその時間が出ます。
 - 料金、教える時間、休みの日、グループの日程、写真、声、感想、連絡先、支払い方法も、同じ画面で変えられます。
 - 受けたくないレッスンは「サービスを出す・休む」で外せます。
 - 変えたものは、約1分でサイトに出ます。
@@ -280,10 +300,11 @@ Gmail に直接届くメールについては、表示言語を日本語にし�
 
 ### 印刷物
 
-どの紙にも、無料レッスンの案内とQRコードが入っています。
+どの紙にも、サイトのQRコードが入っています。
 
 - 旅行フレーズ（旅行会社向け）：https://marikofuruya.com/es/japones-para-viajar.pdf
 - ひらがなとカタカナの表（学校、図書館向け）：https://marikofuruya.com/es/tabla-hiragana-katakana.pdf
+- 会社・学校向けの資料（1枚）：https://marikofuruya.com/es/empresas.pdf 、日本語は https://marikofuruya.com/ja/companies.pdf
 - ポスター（スペイン語）：https://marikofuruya.com/es/poster.pdf
 - ポスター（バレンシア語）：https://marikofuruya.com/ca/poster.pdf
 

@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi', pay: 'platba' },
   ui: {
     skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
-    place: 'Online po celém světě, osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
+    place: 'Online po celém světě, osobně po domluvě', here: 'Tento web česky', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
     cta: 'První lekce zdarma', ctaLong: 'Rezervujte si {firstLessonMinutes} minut zdarma', tryMini: 'Vyzkoušejte lekci na 5 minut', speaks: 'Učím anglicky, španělsky, francouzsky, německy, nizozemsky a japonsky.',
     sheetGrip: 'Posuňte červenou fólii', sheetName: 'Červená fólie', sheetOn: 'Řešení jsou zakrytá', sheetOff: 'Řešení jsou vidět', sheetCover: 'Zakrýt červenou', sheetUncover: 'Odebrat fólii',
@@ -14,7 +14,7 @@ export default {
     title: 'Lekce japonštiny online s rodilou mluvčí | Mariko Furuya',
     desc: 'Lekce japonštiny online s rodilou mluvčí, spoluautorkou gramatiky vydané Japonskou nadací v Madridu. Pro jednoho nebo pro dva. První lekce zdarma.',
     h1: 'Mluvte japonsky od první lekce',
-    lead: 'Jsem Mariko, učitelka z Japonska s 15 lety zkušeností. Napište mi, co byste chtěli japonsky říct, a společně to procvičíme. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky.',
+    lead: 'Jsem Mariko, učitelka z Japonska s více než 15 lety zkušeností. Napište mi, co byste chtěli japonsky říct, a společně to procvičíme. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky.',
     after: 'Jedna lekce stojí {one}. Čtyři lekce měsíčně stojí {oneMonth}.', afterLink: 'Ceny pro dva a pro skupiny',
     proof: ['{rating} z 5 v {count} hodnoceních studentů', 'Spoluautorka <cite>Marugoto Gramática B1-2</cite>, Japonská nadace, Madrid'],
     study: {
@@ -57,6 +57,7 @@ export default {
     more: [['group', 'Skupina 3 až 6 lidí.', '4 lekce po 60 minutách měsíčně. Cena za osobu.', '{groupMonth}', 'Čekací listina', 'contact?wait=group'],
       ['club', 'Čtenářský klub v japonštině, od N2.', 'Jednou za měsíc, 90 minut, 4 až 8 lidí. Cena za osobu.', '{readingClub}', 'Čekací listina', 'contact?wait=club'],
       ['kids', 'Děti a dospívající.', '4 lekce po 45 minutách měsíčně.', '{kidsMonth}', '', ''],
+      ['languages', 'Španělština, francouzština a němčina.', '4 lekce po 60 minutách měsíčně.', '{oneMonth}', 'První lekce zdarma', 'contact?goal=10'],
       ['company', 'Firmy a školy.', '60 minut online, nejvýše 6 osob.', 'od {companyFrom}', 'Požádat o nabídku', 'contact?goal=6'],
       ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o nabídku', 'contact?goal=6'],
       ['gift', 'Dárkový poukaz.', 'Jedna lekce, měsíc nebo kurz. Platí tři roky.', 'od {one}', 'Objednat poukaz', 'contact?goal=9']],
@@ -103,7 +104,7 @@ export default {
   contact: {
     title: 'Objednejte si první lekci japonštiny zdarma | Mariko Furuya',
     desc: 'Objednejte si první lekci japonštiny s Mariko Furuya: {firstLessonMinutes} minut online, zdarma. Napište mi svůj cíl, úroveň a časy.',
-    goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu', 'pro život v Japonsku', 'jako dárek pro někoho'],
+    goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu', 'pro život v Japonsku', 'jako dárek pro někoho', 'jiný jazyk: španělština, francouzština nebo němčina'],
     level: 'Úroveň', levels: ['žádná', 'čtu kanu', 'N5', 'N4', 'N3', 'N2 nebo vyšší', 'nevím'],
     people: 'Kdo se učí', peoples: ['jedna osoba', 'dvě osoby', 'skupina'], choose: 'Vyberte',
     tz: 'Časové pásmo', explain: 'Jazyk výkladu',
@@ -138,7 +139,7 @@ export default {
     items: [['Správkyně údajů', 'Mariko Furuya, učitelka japonštiny, Španělsko.'],
       ['Jaké údaje', 'Jen to, co napíšete do formuláře. Slouží k tomu, abych vám odpověděla a naplánovala lekce. Když zvolíte WhatsApp nebo Gmail, zpráva jde přes tuto službu. Abych si ji přečetla japonsky, používám Překladač Google. Nikomu dalšímu vaše údaje nedávám.'],
       ['Jak dlouho', 'Dokud trvá komunikace nebo kurz. Potom je smažu, kromě toho, co musím uchovat podle zákona.'],
-      ['Cookies', 'Tento web nepoužívá cookies a neměří vaše návštěvy. Když změníte velikost písma nebo tmavý režim, váš prohlížeč si to zapamatuje. Písma a obrázky jsou přímo z tohoto webu.'],
+      ['Cookies', 'Tento web nepoužívá cookies a neměří vaše návštěvy. Když změníte jazyk, velikost písma nebo tmavý režim, váš prohlížeč si to zapamatuje. Písma a obrázky jsou přímo z tohoto webu.'],
       ['Hosting', 'Web běží na GitHub Pages. GitHub může z bezpečnostních důvodů zaznamenat IP adresu návštěvníků.'],
       ['Vaše práva', 'Můžete mě požádat o náhled, opravu nebo smazání svých údajů. Můžete se také obrátit na španělský úřad pro ochranu údajů (AEPD).']]
   },

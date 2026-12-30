@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'minitunti', kana: 'hiragana-katakana-taulukko', contact: 'yhteys', privacy: 'tietosuoja', pay: 'maksaminen' },
   ui: {
     skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
-    place: 'Verkossa kaikkialla maailmassa, paikan päällä Espanjassa', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
+    place: 'Verkossa kaikkialla maailmassa, paikan päällä sopimuksen mukaan', here: 'Sivusto suomeksi', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
     nav: { 'home#prices': 'Hinnat', mini: 'Minitunti', 'home#me': 'Minusta', kana: 'Hiragana' },
     cta: 'Ilmainen ensitunti', ctaLong: 'Varaa {firstLessonMinutes} ilmaista minuuttia', tryMini: 'Kokeile minituntia (5 min)', speaks: 'Opetan englanniksi, espanjaksi, ranskaksi, saksaksi, hollanniksi ja japaniksi.',
     sheetGrip: 'Siirrä punaista kalvoa', sheetName: 'Punainen kalvo', sheetOn: 'Ratkaisut on peitetty', sheetOff: 'Ratkaisut näkyvät', sheetCover: 'Peitä punainen', sheetUncover: 'Poista kalvo',
@@ -14,7 +14,7 @@ export default {
     title: 'Japanin tunnit verkossa japanilaisen opettajan kanssa | Mariko Furuya',
     desc: 'Japanin kielen tunteja verkossa. Olen japanilainen opettaja ja yksi Japan Foundationin espanjankielisen kieliopin kirjoittajista. Ensimmäinen tunti on ilmainen.',
     h1: 'Puhu japania ensimmäisestä tunnista alkaen',
-    lead: 'Olen Mariko, japanilainen opettaja, ja olen opettanut kieltäni 15 vuotta. Kerro, mitä haluaisit sanoa japaniksi, niin harjoittelemme sitä yhdessä. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi.',
+    lead: 'Olen Mariko, japanilainen opettaja, ja olen opettanut kieltäni yli 15 vuotta. Kerro, mitä haluaisit sanoa japaniksi, niin harjoittelemme sitä yhdessä. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi.',
     after: 'Yksittäinen tunti maksaa {one}. Neljä tuntia kuussa maksaa {oneMonth}.', afterLink: 'Hinnat kahdelle ja ryhmille',
     proof: ['{rating}/5, {count} arviota oppilailta', 'Kirjoittajana teoksessa <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -57,6 +57,7 @@ export default {
     more: [['group', '3–6 hengen ryhmä.', '4 kertaa 60 minuuttia kuussa. Hinta henkilöltä.', '{groupMonth}', 'Jonotuslistalle', 'contact?wait=group'],
       ['club', 'Japaninkielinen lukupiiri, tasosta N2.', 'Kerran kuussa, 90 minuuttia, 4–8 henkilöä. Hinta henkilöltä.', '{readingClub}', 'Jonotuslistalle', 'contact?wait=club'],
       ['kids', 'Lapset ja nuoret.', '4 kertaa 45 minuuttia kuussa.', '{kidsMonth}', '', ''],
+      ['languages', 'Espanja, ranska ja saksa.', '4 kertaa 60 minuuttia kuussa.', '{oneMonth}', 'Ilmainen ensitunti', 'contact?goal=10'],
       ['company', 'Yritykset ja koulut.', '60 minuuttia verkossa, enintään 6 henkilöä.', 'alkaen {companyFrom}', 'Pyydä tarjous', 'contact?goal=6'],
       ['workshop', 'Työpaja Valenciassa.', 'Puoli päivää yrityksille, kouluille ja yhdistyksille.', 'alkaen {workshopFrom}', 'Pyydä tarjous', 'contact?goal=6'],
       ['gift', 'Lahjakortti.', 'Yksi tunti, kuukausi tai kurssi. Voimassa kolme vuotta.', 'alkaen {one}', 'Tilaa lahjakortti', 'contact?goal=9']],
@@ -103,7 +104,7 @@ export default {
   contact: {
     title: 'Varaa ilmainen japanin ensitunti | Mariko Furuya',
     desc: 'Varaa ensimmäinen japanin tuntisi Mariko Furuyan kanssa: {firstLessonMinutes} minuuttia verkossa, ilmaiseksi. Kerro tavoitteesi, tasosi ja aikasi.',
-    goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä', 'Japanissa asumista varten', 'lahjaksi jollekin'],
+    goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä', 'Japanissa asumista varten', 'lahjaksi jollekin', 'toinen kieli: espanja, ranska tai saksa'],
     level: 'Taso', levels: ['ei mitään', 'luen kanaa', 'N5', 'N4', 'N3', 'N2 tai korkeampi', 'en tiedä'],
     people: 'Kuka opiskelee', peoples: ['yksi henkilö', 'kaksi henkilöä', 'ryhmä'], choose: 'Valitse',
     tz: 'Aikavyöhyke', explain: 'Selitysten kieli',
@@ -138,7 +139,7 @@ export default {
     items: [['Vastuuhenkilö', 'Mariko Furuya, japaninopettaja, Espanja.'],
       ['Mitä tietoja', 'Vain se, mitä kirjoitat lomakkeeseen. Käytän sitä vastatakseni sinulle ja järjestääkseni tunnit. Jos valitset WhatsAppin tai Gmailin, viesti kulkee sen palvelun kautta. Luen viestin japaniksi Google Kääntäjän avulla. En anna tietojasi kenellekään muulle.'],
       ['Kuinka kauan', 'Niin kauan kuin keskustelu tai kurssi kestää. Sen jälkeen poistan ne, paitsi sen, mikä minun on lain mukaan säilytettävä.'],
-      ['Evästeet', 'Tämä sivusto ei käytä evästeitä eikä mittaa käyntejäsi. Jos muutat tekstin kokoa tai tummaa tilaa, selaimesi muistaa sen. Kirjasimet ja kuvat tulevat sivustolta itseltään.'],
+      ['Evästeet', 'Tämä sivusto ei käytä evästeitä eikä mittaa käyntejäsi. Jos muutat kieltä, tekstin kokoa tai tummaa tilaa, selaimesi muistaa sen. Kirjasimet ja kuvat tulevat sivustolta itseltään.'],
       ['Palvelin', 'Sivusto on GitHub Pagesissa. GitHub voi tallentaa kävijöiden IP-osoitteen turvallisuussyistä.'],
       ['Oikeutesi', 'Voit pyytää minua näyttämään, korjaamaan tai poistamaan tietosi. Voit myös valittaa Espanjan tietosuojaviranomaiselle (AEPD).']]
   },

@@ -24,7 +24,7 @@ export function sensei({ langs, S, money }) {
       const r = L.prices.rows.map(x => plain(x[0])), two = plain(L.prices.head[2]), pair = t => [t, `${t}, ${two}`];
       return [L.code, { ...REPLIES[L.code], tag: L.code === 'en' ? 'en-GB' : L.tag || L.code, money: money(L, 7).replace('7', '{x}'), comma: !['en', 'ja'].includes(L.code), month: L.pay.month,
         what: [...pair(r[0].split(/[,、]/)[0]), ...pair(r[1]), ...pair(r[2]), ...pair(r[3]), ...pair(name(L, 'kids')), name(L, 'group'), name(L, 'club'), ...(L.gift ? L.gift.card.whats : L.contact.gifts)],
-        payUrl: at(L, 'pay'), giftUrl: L.slugs.gift === undefined ? '' : at(L, 'gift'), subject: plain(L.contact.subject), paySubject: plain(L.pay.h1), giftSubject: plain(L.foot.gift || '') }];
+        payUrl: at(L, 'pay'), sheetUrl: L.companies && L.slugs.companies ? `${L.code}/${L.slugs.companies}.pdf` : '', giftUrl: L.slugs.gift === undefined ? '' : at(L, 'gift'), subject: plain(L.contact.subject), paySubject: plain(L.pay.h1), giftSubject: plain(L.foot.gift || '') }];
     })),
     reviews: { superprof: LINKS.superprof, tusclases: LINKS.tusclases }
   };

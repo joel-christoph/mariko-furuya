@@ -34,7 +34,7 @@
     if (t === 'other') v.list = ['when-1', 'when-2', 'when-3'].map(k => fromField(f[k].value)).filter(Boolean).sort((a, b) => a - b).map(m => `${code === 'ja' ? '・' : '- '}${say(m, code)}`).join('\n');
     if (t === 'plan') v.price = money(T.prices[f.plan.value], code);
     if (t === 'group') v.price = money(T.prices.groupMonth, code);
-    if (t === 'quote') { const n = Math.round(number(f.count.value)), each = number(f.each.value); Object.assign(v, { count: n ? String(n) : '', each: money(each, code), price: money(n * each, code) }); }
+    if (t === 'quote') { const n = Math.round(number(f.count.value)), each = number(f.each.value); Object.assign(v, { sheet: L.sheetUrl && T.site + L.sheetUrl, count: n ? String(n) : '', each: money(each, code), price: money(n * each, code) }); }
     if (t === 'pay') {
       const i = f.what.value, it = T.items[i], sum = it ? T.prices[it[0]] : number(f.sum.value);
       v.what = it ? (code === 'ja' ? it[1] : L.what[i]) : ''; v.price = it && it[2] ? L.month.replace('{x}', money(sum, code)) : money(sum, code);
@@ -64,7 +64,7 @@
 
   /* ---------- The page ---------- */
   const out = $('#out'), links = () => {
-    const text = encodeURIComponent(out.value), L = T.langs[f.lang.value], subject = { pay: L.paySubject, gift: L.giftSubject }[type()] || (type() === 'price' || type() === 'review' ? 'Mariko Furuya' : L.subject);
+    const text = encodeURIComponent(out.value), L = T.langs[f.lang.value], subject = { pay: L.paySubject, gift: L.giftSubject }[type()] || (type() === 'price' || type() === 'review' || h.get('x') ? 'Mariko Furuya' : L.subject);
     $('#wa').href = `https://wa.me/?text=${text}`;
     $('#mail').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${text}`;
   };
@@ -80,7 +80,7 @@
     const ms = fromField(f.when.value), g = $('#gcal'), min = t === 'confirm' ? +f.min.value : 60, utc = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, '');
     $('#mine').textContent = mine(ms); $('#mine').hidden = !mine(ms);
     g.hidden = !ms || !['confirm', 'plan'].includes(t);
-    if (ms) g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `日本語レッスン ${f.name.value.trim()}`.trim(), dates: `${utc(ms)}/${utc(ms + min * MIN)}`, ctz: SPAIN, details: [T.names[code], f.link.value.trim()].filter(Boolean).join('\n'), ...(t === 'plan' ? { recur: 'RRULE:FREQ=WEEKLY' } : {}) })}`;
+    if (ms) g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `${T.names[h.get('x')] || '日本語'}レッスン ${f.name.value.trim()}`.trim(), dates: `${utc(ms)}/${utc(ms + min * MIN)}`, ctz: SPAIN, details: [T.names[code], f.link.value.trim()].filter(Boolean).join('\n'), ...(t === 'plan' ? { recur: 'RRULE:FREQ=WEEKLY' } : {}) })}`;
     $$('#asked-times button').forEach(b => b.setAttribute('aria-pressed', t !== 'other' && +b.dataset.at === ms));
     links();
   };
@@ -101,7 +101,7 @@
     /* "Ana Pérez, ACME": the greeting needs only the first part. */
     f.lang.value = code; f.name.value = (h.has('c') ? (h.get('n') || '').split(/\s*[,;(/|–—、（]/)[0] : h.get('n') || '').slice(0, 80); if (code === 'de' || code === 'fr') f.form.value = '1';
     if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) f.zone.add(new Option(z.split('/').pop().replace(/_/g, ' '), z)); f.zone.value = z; } catch { /* unknown zone */ } }
-    $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}`;
+    $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}${T.names[h.get('x')] ? `習いたい言葉は${T.names[h.get('x')]}です。` : ''}`;
     $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja') + (mine(ms) ? `（${mine(ms)}）` : ''); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
     /* A gift: ask for the payment first, then make the card with the same names. */
     const g = +h.get('g'), present = h.has('g') && T.items.filter(x => x[3])[g], to = (h.get('to') || '').slice(0, 60), d = h.get('d'), full = (h.get('n') || '').slice(0, 80), who = `${full ? full + 'さん' : 'お客さま'}（${T.names[code]}）`;

@@ -14,7 +14,7 @@ export function correct(L, list = []) {
 export const texts = L => { const out = []; walk(L, (s, p) => { if (s.trim() && !/^[a-z0-9_?=#&/.-]*$/.test(s) && !['title', 'desc'].includes(p[p.length - 1])) out.push([p.join('.'), s]); }); return out; };
 
 /* Offers that Mariko can switch off: "hide" in settings.json. The page goes away, and with it every link, price and choice in the form. */
-export const OFFERS = { kids: '子ども・中高生のレッスン', group: 'グループレッスン', club: '日本語の読書会', live: '日本で暮らすための12回', gift: 'ギフト券', companies: '会社・学校のレッスン', workshop: 'バレンシアのワークショップ', texts: '日本語の文章のチェック', local: 'バレンシアでの対面レッスン', languages: '日本語で教えるヨーロッパの言葉' };
+export const OFFERS = { kids: '子ども・中高生のレッスン', group: 'グループレッスン', club: '日本語の読書会', live: '日本で暮らすための12回', gift: 'ギフト券', companies: '会社・学校のレッスン', workshop: 'バレンシアのワークショップ', texts: '日本語の文章のチェック', local: 'バレンシアでの対面レッスン', languages: 'ほかの言葉のレッスン（スペイン語、フランス語、ドイツ語など）' };
 export function prune(L, hide, GOAL) {
   const off = new Set(hide); if (!off.size) return;
   const gone = to => { const [, k, q = '', h = ''] = to.match(/^([^?#]*)(\?[^#]*)?(?:#(.*))?$/); return off.has(k) || off.has(h) || [...off].some(x => GOAL[x] !== undefined && new RegExp(`goal=${GOAL[x]}\\b`).test(q) || q.includes(`wait=${x}`)); };

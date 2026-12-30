@@ -140,7 +140,7 @@
   }
 
   /* A change of language keeps what the address says after the question mark, for example the goal in contact/?goal=1 */
-  $$('a[hreflang]').forEach(a => a.addEventListener('click', () => { if (!a.search && !a.dataset.offer) a.search = location.search; }));
+  $$('a[hreflang]').forEach(a => a.addEventListener('click', () => { keep('lang', a.hreflang); if (!a.search && !a.dataset.offer) a.search = location.search; }));
 
   /* Close open menus with Escape or a click outside. */
   const menus = $$('details.menu, details.lang');

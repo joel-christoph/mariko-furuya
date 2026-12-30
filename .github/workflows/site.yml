@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: write
   pages: write
   id-token: write
 concurrency:
@@ -50,3 +51,9 @@ jobs:
       - name: Tell search engines which pages have changed
         continue-on-error: true
         run: sleep 20 && node notify.mjs
+      # GitHub switches the weekly run of a public repository off after 60 days without a change. This call starts the count again.
+      - name: Keep the weekly run
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/enable"

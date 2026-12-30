@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabel', contact: 'kontakt', privacy: 'privatliv', pay: 'betal' },
   ui: {
     skip: 'Gå til indholdet', menu: 'Menu', language: 'Sprog', newTab: 'åbner i en ny fane', more: 'Flere sider', source: 'Kilde',
-    place: 'Online i hele verden, ved fremmøde i Spanien', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
+    place: 'Online i hele verden, ved fremmøde efter aftale', here: 'Hjemmesiden på dansk', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
     cta: 'Gratis første lektion', ctaLong: 'Book {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en 5-minutters lektion', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
     sheetGrip: 'Træk i den røde folie', sheetName: 'Rød folie', sheetOn: 'Løsningerne er dækket', sheetOff: 'Løsningerne kan ses', sheetCover: 'Dæk det røde', sheetUncover: 'Fjern folien',
@@ -14,7 +14,7 @@ export default {
     title: 'Japanskundervisning online med japansk lærer | Mariko Furuya',
     desc: 'Japanskundervisning online med en japansk lærer, som er medforfatter til en grammatik fra Japan Foundation i Madrid. For en eller to. Første lektion er gratis.',
     h1: 'Tal japansk fra første lektion',
-    lead: 'Jeg hedder Mariko og er lærer fra Japan med 15 års erfaring. Fortæl mig, hvad du gerne vil sige på japansk, så øver vi det sammen. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
+    lead: 'Jeg hedder Mariko og er lærer fra Japan med mere end 15 års erfaring. Fortæl mig, hvad du gerne vil sige på japansk, så øver vi det sammen. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
     after: 'En enkelt lektion koster {one}. Fire lektioner om måneden koster {oneMonth}.', afterLink: 'Priser for to og for grupper',
     proof: ['{rating} ud af 5 i {count} anmeldelser fra elever', 'Medforfatter til <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -57,6 +57,7 @@ export default {
     more: [['group', 'Gruppe på 3 til 6.', '4 lektioner på 60 minutter om måneden. Pris pr. person.', '{groupMonth}', 'Til ventelisten', 'contact?wait=group'],
       ['club', 'Læseklub på japansk, fra N2.', 'En gang om måneden, 90 minutter, 4 til 8 personer. Pris pr. person.', '{readingClub}', 'Til ventelisten', 'contact?wait=club'],
       ['kids', 'Børn og unge.', '4 lektioner på 45 minutter om måneden.', '{kidsMonth}', '', ''],
+      ['languages', 'Spansk, fransk og tysk.', '4 lektioner på 60 minutter om måneden.', '{oneMonth}', 'Gratis første lektion', 'contact?goal=10'],
       ['company', 'Virksomheder og skoler.', '60 minutter online, op til 6 personer.', 'fra {companyFrom}', 'Bed om et tilbud', 'contact?goal=6'],
       ['workshop', 'Workshop i Valencia.', 'En halv dag for virksomheder, skoler og foreninger.', 'fra {workshopFrom}', 'Bed om et tilbud', 'contact?goal=6'],
       ['gift', 'Gavekort.', 'En lektion, en måned eller et kursus. Gælder i tre år.', 'fra {one}', 'Bestil et gavekort', 'contact?goal=9']],
@@ -103,7 +104,7 @@ export default {
   contact: {
     title: 'Book din gratis første lektion i japansk | Mariko Furuya',
     desc: 'Book din første lektion i japansk med Mariko Furuya: {firstLessonMinutes} minutter online, gratis. Fortæl mig om dit mål, dit niveau og dine tider.',
-    goal: 'Jeg vil lære japansk', goals: ['fra nul', 'til en rejse', 'til JLPT', 'for at samtale eller genopfriske det', 'for at læse litteratur', 'til mine børn', 'til min virksomhed eller skole', 'af en anden grund', 'for at bo i Japan', 'som gave til en anden'],
+    goal: 'Jeg vil lære japansk', goals: ['fra nul', 'til en rejse', 'til JLPT', 'for at samtale eller genopfriske det', 'for at læse litteratur', 'til mine børn', 'til min virksomhed eller skole', 'af en anden grund', 'for at bo i Japan', 'som gave til en anden', 'et andet sprog: spansk, fransk eller tysk'],
     level: 'Niveau', levels: ['intet', 'jeg læser kana', 'N5', 'N4', 'N3', 'N2 eller højere', 'det ved jeg ikke'],
     people: 'Hvem lærer', peoples: ['en person', 'to personer', 'en gruppe'], choose: 'Vælg',
     tz: 'Tidszone', explain: 'Sprog til forklaringer',
@@ -138,7 +139,7 @@ export default {
     items: [['Ansvarlig', 'Mariko Furuya, japansklærer, Spanien.'],
       ['Hvilke oplysninger', 'Kun det, du skriver i formularen. Jeg bruger det til at svare dig og planlægge timerne. Vælger du WhatsApp eller Gmail, går beskeden gennem den tjeneste. For at læse den på japansk bruger jeg Google Oversæt. Jeg giver ikke dine oplysninger til andre.'],
       ['Hvor længe', 'Så længe samtalen eller forløbet varer. Derefter sletter jeg dem, undtagen det, jeg efter loven skal gemme.'],
-      ['Cookies', 'Siden bruger ingen cookies og måler ikke dine besøg. Ændrer du tekststørrelsen eller den mørke tilstand, husker din browser det. Skrifttyper og billeder kommer fra selve siden.'],
+      ['Cookies', 'Siden bruger ingen cookies og måler ikke dine besøg. Ændrer du sproget, tekststørrelsen eller den mørke tilstand, husker din browser det. Skrifttyper og billeder kommer fra selve siden.'],
       ['Hosting', 'Siden ligger på GitHub Pages. GitHub kan af sikkerhedsgrunde gemme besøgendes IP-adresse.'],
       ['Dine rettigheder', 'Du kan bede mig om at vise, rette eller slette dine oplysninger. Du kan også klage til den spanske databeskyttelsesmyndighed (AEPD).']]
   },

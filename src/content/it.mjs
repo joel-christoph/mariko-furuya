@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lezione', kana: 'tabella-hiragana-katakana', contact: 'contatti', privacy: 'privacy', pay: 'pagare' },
   ui: {
     skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', more: 'Altre pagine', source: 'Fonte',
-    place: 'Online in tutto il mondo, di persona in Spagna', size: 'Dimensione del testo', smaller: 'Testo più piccolo', larger: 'Testo più grande', dark: 'Modalità scura', light: 'Modalità chiara',
+    place: 'Online in tutto il mondo, di persona su richiesta', here: 'Questo sito in italiano', size: 'Dimensione del testo', smaller: 'Testo più piccolo', larger: 'Testo più grande', dark: 'Modalità scura', light: 'Modalità chiara',
     nav: { 'home#prices': 'Prezzi', mini: 'Mini lezione', 'home#me': 'Chi sono', kana: 'Hiragana' },
     cta: 'Prima lezione gratuita', ctaLong: 'Prenota {firstLessonMinutes} minuti gratis', tryMini: 'Prova 5 minuti di lezione', speaks: 'Insegno in inglese, spagnolo, francese, tedesco, olandese e giapponese.',
     sheetGrip: 'Sposta il foglio rosso', sheetName: 'Foglio rosso', sheetOn: 'Le soluzioni sono coperte', sheetOff: 'Le soluzioni sono visibili', sheetCover: 'Copri il rosso', sheetUncover: 'Togli il foglio',
@@ -14,7 +14,7 @@ export default {
     title: 'Lezioni di giapponese online con insegnante madrelingua | Mariko Furuya',
     desc: 'Lezioni di giapponese online con un’insegnante madrelingua, coautrice di una grammatica della Japan Foundation di Madrid. Da soli o in due. Prima lezione gratuita.',
     h1: 'Parla giapponese dalla prima lezione',
-    lead: 'Sono Mariko, insegnante giapponese con 15 anni di esperienza. Dimmi una cosa che vorresti dire e la proviamo insieme. Spiego in inglese, spagnolo, francese, tedesco o olandese.',
+    lead: 'Sono Mariko, insegnante giapponese con oltre 15 anni di esperienza. Dimmi una cosa che vorresti dire e la proviamo insieme. Spiego in inglese, spagnolo, francese, tedesco o olandese.',
     after: 'Una lezione singola costa {one}. Quattro lezioni al mese costano {oneMonth}.', afterLink: 'Prezzi per due persone e per gruppi',
     proof: ['{rating} su 5 in {count} recensioni di studenti', 'Coautrice di <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -57,6 +57,7 @@ export default {
     more: [['group', 'Gruppo da 3 a 6.', '4 lezioni di 60 minuti al mese. Prezzo a persona.', '{groupMonth}', 'Lista d’attesa', 'contact?wait=group'],
       ['club', 'Club di lettura in giapponese, dal livello N2.', 'Una volta al mese, 90 minuti, da 4 a 8 persone. Prezzo a persona.', '{readingClub}', 'Lista d’attesa', 'contact?wait=club'],
       ['kids', 'Bambini e ragazzi.', '4 lezioni di 45 minuti al mese.', '{kidsMonth}', '', ''],
+      ['languages', 'Spagnolo, francese e tedesco.', '4 lezioni di 60 minuti al mese.', '{oneMonth}', 'Prima lezione gratuita', 'contact?goal=10'],
       ['company', 'Aziende e scuole.', '60 minuti online, fino a 6 persone.', 'da {companyFrom}', 'Chiedi un preventivo', 'contact?goal=6'],
       ['workshop', 'Workshop a Valencia.', 'Mezza giornata per aziende, scuole e associazioni.', 'da {workshopFrom}', 'Chiedi un preventivo', 'contact?goal=6'],
       ['gift', 'Buono regalo.', 'Una lezione, un mese o un corso. Vale tre anni.', 'da {one}', 'Chiedi un buono', 'contact?goal=9']],
@@ -103,7 +104,7 @@ export default {
   contact: {
     title: 'Prenota la prima lezione di giapponese gratuita | Mariko Furuya',
     desc: 'Prenota la prima lezione di giapponese con Mariko Furuya: {firstLessonMinutes} minuti online, gratis. Dimmi il tuo obiettivo, il tuo livello e i tuoi orari.',
-    goal: 'Voglio imparare il giapponese', goals: ['da zero', 'per un viaggio', 'per il JLPT', 'per conversare o per riprenderlo', 'per leggere letteratura', 'per i miei figli', 'per la mia azienda o scuola', 'per un altro motivo', 'per vivere in Giappone', 'come regalo per qualcuno'],
+    goal: 'Voglio imparare il giapponese', goals: ['da zero', 'per un viaggio', 'per il JLPT', 'per conversare o per riprenderlo', 'per leggere letteratura', 'per i miei figli', 'per la mia azienda o scuola', 'per un altro motivo', 'per vivere in Giappone', 'come regalo per qualcuno', 'un’altra lingua: spagnolo, francese o tedesco'],
     level: 'Livello', levels: ['nessuno', 'leggo i kana', 'N5', 'N4', 'N3', 'N2 o superiore', 'non lo so'],
     people: 'Chi studia', peoples: ['una persona', 'due persone', 'un gruppo'], choose: 'Scegli',
     tz: 'Fuso orario', explain: 'Lingua delle spiegazioni',
@@ -138,7 +139,7 @@ export default {
     items: [['Responsabile', 'Mariko Furuya, insegnante di giapponese, Spagna.'],
       ['Dati usati', 'Solo quelli che scrivi nel modulo. Servono per risponderti e organizzare le lezioni. Se scegli WhatsApp o Gmail, il messaggio passa da quel servizio. Per leggerlo in giapponese uso Google Traduttore. Non do i tuoi dati a nessun altro.'],
       ['Per quanto tempo', 'Finché dura la conversazione o il corso. Poi li cancello, salvo quelli che la legge impone di conservare.'],
-      ['Cookie', 'Questo sito non usa cookie e non misura le tue visite. Se cambi la dimensione del testo o la modalità scura, il tuo browser se lo ricorda. Caratteri e immagini vengono dal sito stesso.'],
+      ['Cookie', 'Questo sito non usa cookie e non misura le tue visite. Se cambi la lingua, la dimensione del testo o la modalità scura, il tuo browser se lo ricorda. Caratteri e immagini vengono dal sito stesso.'],
       ['Hosting', 'Il sito è su GitHub Pages. GitHub può registrare l’indirizzo IP dei visitatori per motivi di sicurezza.'],
       ['I tuoi diritti', 'Puoi chiedermi di vedere, correggere o cancellare i tuoi dati. Puoi anche presentare reclamo all’autorità spagnola per la protezione dei dati (AEPD).']]
   },

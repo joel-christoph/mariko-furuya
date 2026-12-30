@@ -5,6 +5,8 @@ import { correct, prune, texts } from './src/edits.mjs'; import { share } from '
 
 const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty;
 const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, ...read('settings.json') };
+// "Prices for 2027": the year follows the calendar. From December on, it is the next year.
+S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
 // A group whose first day is over leaves the site.
 S.groups = S.groups.filter(g => g.places > 0 && g.start >= new Date().toISOString().slice(0, 10));
 // On GitHub, the address comes from the settings of GitHub Pages. After a change of the domain, the next build uses the new one.
@@ -33,7 +35,7 @@ const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
 const handouts = fs.existsSync('handouts') ? fs.readdirSync('handouts').filter(f => /^[a-z]{2}-[a-z]+\.pdf$/.test(f)) : [];
 const sheets = fs.readdirSync('pictures').filter(f => f.startsWith('kana-'));
-const { pages, doc, abs, site, poster, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets });
+const { pages, doc, abs, site, poster, company, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
@@ -58,6 +60,8 @@ for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ value
 write('edit/version.json', JSON.stringify({ commit: process.env.GITHUB_SHA || '', time: Date.now() }));
 if (fs.existsSync('key.json')) { fs.mkdirSync(`${OUT}/edit`, { recursive: true }); fs.copyFileSync('key.json', `${OUT}/edit/key.json`); }
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
+const firms = langs.filter(L => L.companies && L.slugs.companies);
+for (const L of firms) { const html = company(L); write(`${L.code}/company/index.html`, html); L.code === 'ja' ? all.ja += html : all.rest += html; }
 
 // First page: sends each visitor to the version in the language of the browser. Without scripts it is a list.
 const first = { up: '' };
@@ -68,7 +72,7 @@ write('index.html', `<!doctype html>
 ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.googleVerification ? `<meta name="google-site-verification" content="${S.googleVerification}">\n` : ''}<link rel="canonical" href="${site}">${langs.filter(L => S.searchLanguages.includes(L.code)).map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
 <meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
-<script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
+<script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];try{var k=localStorage.getItem('lang');if(k)w=[k].concat(w)}catch(e){}for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
 <body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></div></body></html>
 `);
 
@@ -160,6 +164,7 @@ const proof = L => rating(L).reduce((s, [k, v]) => s.replace(`{${k}}`, v), L.hom
 fs.writeFileSync(`${OUT}/render.json`, JSON.stringify([
   ...langs.flatMap(L => ['trip', 'kana'].filter(k => L.slugs[k] && handouts.includes(`${L.code}-${k}.pdf`)).map(k => ({ type: 'page', page: `${L.code}/${L.slugs[k]}/`, keep: `handouts/${L.code}-${k}.pdf`, file: `${L.code}/${L.slugs[k]}.pdf` }))),
   ...langs.filter(L => L.poster).map(L => ({ type: 'poster', page: `${L.code}/poster/`, keep: `handouts/${L.code}-poster.pdf`, file: `${L.code}/poster.pdf` })),
+  ...firms.map(L => ({ type: 'poster', page: `${L.code}/company/`, keep: `handouts/${L.code}-companies.pdf`, file: `${L.code}/${L.slugs.companies}.pdf` })),
   ...langs.map(L => ({ type: 'share', html: share(L, S, proof(L)), keep: `share/share-${L.code}.jpg`, file: `assets/share-${L.code}.jpg` }))
 ]));
 console.log(`${list.length} pages, ${langs.length} languages, Klee ${A.length}+${B.length} characters`);

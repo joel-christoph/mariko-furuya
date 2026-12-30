@@ -1,22 +1,22 @@
 /* Valencian. The spelling is the one that readers in Catalonia know too. */
 export default {
   code: 'ca', name: 'Valencià / Català', og: 'ca_ES',
-  slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana', gift: 'regalar-classes-de-japones', kids: 'japones-per-a-infants', live: 'japones-per-a-viure-al-japo', names: 'el-teu-nom-en-japones', pay: 'pagar' },
+  slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', languages: 'classes-de-frances-i-alemany', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana', gift: 'regalar-classes-de-japones', kids: 'japones-per-a-infants', live: 'japones-per-a-viure-al-japo', names: 'el-teu-nom-en-japones', pay: 'pagar' },
   ui: {
     skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', more: 'Més pàgines', source: 'Font',
-    place: 'En línia a tot el món, en persona a Espanya',
+    place: 'En línia a tot el món, en persona a petició', here: 'Aquesta web en valencià / català',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
     cta: 'Primera classe gratuïta', ctaLong: 'Reserva {firstLessonMinutes} minuts gratis', tryMini: 'Prova 5 minuts de classe', speaks: 'Faig classe en castellà, anglès, francès, alemany, neerlandès i japonès.', prices: 'Infants, grups i empreses',
     sheetGrip: 'Mou la làmina roja', sheetName: 'Làmina roja', sheetOn: 'Les solucions estan tapades', sheetOff: 'Les solucions són visibles', sheetCover: 'Tapa el roig', sheetUncover: 'Destapa el roig',
     listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.', noVoice: 'El teu dispositiu no té veu japonesa. A la primera classe m’escoltaràs a mi.'
   },
-  foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a València', kana: 'Taula de hiragana i katakana', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat', gift: 'Regalar classes', kids: 'Infants i adolescents', live: 'Viure al Japó', names: 'El teu nom en japonès', pay: 'Pagar' },
+  foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a València', kana: 'Taula de hiragana i katakana', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat', languages: 'Francès i alemany', gift: 'Regalar classes', kids: 'Infants i adolescents', live: 'Viure al Japó', names: 'El teu nom en japonès', pay: 'Pagar' },
   home: {
     title: 'Classes de japonès en línia amb professora nativa | Mariko Furuya',
     desc: 'Classes de japonès amb professora nativa, coautora de Marugoto Gramática B1-2. Per a una o dues persones, per a viatjar i per al Noken. Primera classe gratuïta.',
     h1: 'Parla japonès des de la primera classe',
-    lead: 'Soc Mariko, professora nativa de japonès amb 15 anys d’experiència. Digues-me alguna cosa que t’agradaria dir i la practiquem a classe.',
+    lead: 'Soc Mariko, professora nativa de japonès amb més de 15 anys d’experiència. Digues-me alguna cosa que t’agradaria dir i la practiquem a classe.',
     after: 'Una classe individual costa {one}. Quatre classes al mes, {oneMonth}.', afterLink: 'Preus per a dos i per a grups',
     proof: ['{rating} de 5 en {count} opinions d’alumnes', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundació Japó, Madrid'],
     study: {
@@ -32,7 +32,7 @@ export default {
         ['torii', 610, 450, 'Per a viatjar al Japó', 'Vaig al Japó almenys una vegada a l’any. Porta l’itinerari i assagem com comprar un bitllet, reservar una taula i entendre la resposta.', 'El Japó en sis classes', 'trip'],
         ['brush', 570, 452, 'Per a aprovar el Noken (JLPT)', 'Treballem amb preguntes com les de l’examen. Aprens a veure quina pista descarta cada resposta.', 'Prepara l’examen', 'exam']
       ],
-      also: 'També faig classe a [parelles i amics](lessons), a [grups reduïts](lessons#group), a [infants i adolescents](kids), a qui [es muda al Japó](live) i a [empreses](companies). És per a una altra persona? [Regala classes](gift).'
+      also: 'També faig classe a [parelles i amics](lessons), a [grups reduïts](lessons#group), a [infants i adolescents](kids), a qui [es muda al Japó](live) i a [empreses](companies). Faig, a més, classes de [francès i alemany](languages). És per a una altra persona? [Regala classes](gift).'
     },
     me: {
       h2: 'Hola, soc Mariko',
@@ -61,6 +61,7 @@ export default {
     more: [['group', 'Grup de 3 a 6.', '4 classes de 60 minuts al mes. Preu per persona.', '{groupMonth}', 'Llista d’espera', 'contact?wait=group'],
       ['club', 'Club de lectura en japonès, des d’N2.', 'Una vegada al mes, 90 minuts, de 4 a 8 persones. Preu per persona.', '{readingClub}', 'Llista d’espera', 'contact?wait=club'],
       ['kids', 'Infants i adolescents.', '4 classes de 45 minuts al mes.', '{kidsMonth}', 'Classes per a infants', 'kids'],
+      ['languages', 'Francès i alemany.', '4 classes de 60 minuts al mes, explicades en castellà.', '{oneMonth}', 'Classes de francès i alemany', 'languages'],
       ['company', 'Empreses i centres.', '60 minuts en línia, fins a 6 persones.', 'des de {companyFrom}', 'Demana un pressupost', 'companies'],
       ['workshop', 'Taller a València.', 'Mitja jornada per a empreses, escoles i associacions.', 'des de {workshopFrom}', 'Demana un pressupost', 'contact?goal=6'],
       ['gift', 'Targeta regal.', 'Una classe, un mes o un curs. Val tres anys.', 'des de {one}', 'Regalar classes', 'gift']],
@@ -182,7 +183,7 @@ export default {
     desc: 'Classes de japonès per a empreses, universitats i escoles. Grups de fins a 6 persones en línia i tallers a València. Amb experiència a l’Oficina Europea de Patents.',
     h1: 'Japonès per a empreses',
     lead: 'Faig classe a equips que treballen amb el Japó. Les classes són en línia, per a un màxim de sis persones. A València faig tallers de mitja jornada.',
-    price: 'Des de {companyFrom} per classe en línia de 60 minuts, fins a 6 persones', alt: 'Taller de mitja jornada a València, des de {workshopFrom}.', cta: 'Demana un pressupost',
+    price: 'Des de {companyFrom} per classe en línia de 60 minuts, fins a 6 persones', alt: 'Taller de mitja jornada a València, des de {workshopFrom}.', cta: 'Demana un pressupost', sheet: 'Una pàgina per a reenviar (PDF)',
     phrases: {
       h2: 'Quatre frases que canvien una reunió', p: 'Tapa el roig. Sap el teu equip què volen dir?',
       rows: [['はじめまして', 'hajimemashite', 'Encantat. Es diu en donar la targeta, amb les dues mans.'],
@@ -198,13 +199,25 @@ export default {
     schools: { h2: 'Escoles, biblioteques i associacions', p: ['També prepare tallers d’una sessió sobre escriptura i llengua japonesa, en línia o a València. Digues-me l’edat del grup i la data.'] },
     end: 'Quants sou i què heu de fer en japonès?', endP: 'Amb aquestes dues dades i una data puc fer-te un pressupost.'
   },
+  languages: {
+    title: 'Classes de francès i alemany en línia, des de zero | Mariko Furuya',
+    desc: 'Classes particulars de francès i d’alemany per videotrucada, explicades en castellà. Des de zero fins a la conversa de cada dia. Primera classe gratuïta.',
+    h1: 'Classes de francès i alemany',
+    lead: 'Classes de francès o d’alemany explicades en castellà, des de zero fins a la conversa de cada dia. Són en línia.',
+    price: '{oneMonth} al mes, quatre classes de 60 minuts. Per a dues persones, {twoMonth}.', alt: 'La primera classe dura {firstLessonMinutes} minuts i és gratuïta.',
+    who: { h2: 'Per a qui són', items: [['Te’n vas a treballar o a estudiar fora', 'Preparem l’entrevista, el pis, el banc i el metge amb els teus propis casos.'], ['Tens parella o família que parla una altra llengua', 'Assagem les converses que tindràs amb ells a casa i per telèfon.'], ['Ho vas estudiar fa anys', 'Veiem què recordes i comencem a parlar des d’ací.']] },
+    how: { h2: 'Qui t’ensenya', p: ['Soc japonesa. Vaig aprendre francès i alemany des de zero, com tu. Sé on s’encalla qui comença.', 'A Espanya faig també classes de francès. A Munic vaig ensenyar japonès a la universitat durant nou anys.', 'Per a un examen de nivell alt o per a polir l’accent, és millor un professor natiu.'] },
+    end: 'Quin idioma vols parlar?', endP: 'Digues-me quin i per a què. Et respondré jo mateixa, en castellà.',
+    faqH2: 'Preguntes freqüents',
+    items: [['Ho puc combinar amb el japonès?', 'Sí. Pots canviar d’idioma d’una classe a l’altra dins del mateix pla.'], ['Hi ha classes per a infants?', 'Sí. Duren 45 minuts, i quatre al mes costen {kidsMonth}.'], ['Cal un llibre?', 'Al principi no. Si continues, te’n recomanaré un per al teu nivell.']]
+  },
   about: {
     title: 'Mariko Furuya, professora de japonès: trajectòria i publicacions',
-    desc: 'Mariko Furuya (古屋まり子): llicenciada per la Universitat Meiji, 15 anys d’experiència, coautora de Marugoto Gramática B1-2 de la Fundació Japó, Madrid.',
+    desc: 'Mariko Furuya (古屋まり子): llicenciada per la Universitat Meiji, més de 15 anys d’experiència, coautora de Marugoto Gramática B1-2 de la Fundació Japó, Madrid.',
     h1: 'Hola, soc Mariko Furuya',
     p: ['Soc japonesa i faig classes del meu idioma. Soc llicenciada en Literatura Japonesa per la Universitat Meiji de Tòquio. Després vaig completar una formació de 420 hores per a ensenyar japonès a estrangers.',
-      'Tinc 15 anys d’experiència als Països Baixos, Alemanya i Espanya. Vaig al Japó almenys una vegada a l’any. A Munic vaig ensenyar nou anys en tres universitats, entre elles la LMU (japonès clàssic) i la Universitat Tècnica (japonès modern).',
-      'Els meus idiomes són el japonès, el castellà, l’anglès, el francès, l’alemany i el neerlandès. Conec el camí dels alumnes, perquè jo també he après llengües molt llunyanes del japonès.',
+      'Tinc més de 15 anys d’experiència als Països Baixos, Alemanya i Espanya. Vaig al Japó almenys una vegada a l’any. A Munic vaig ensenyar nou anys en tres universitats, entre elles la LMU (japonès clàssic) i la Universitat Tècnica (japonès modern).',
+      'Els meus idiomes són el japonès, el castellà, l’anglès, el francès, l’alemany i el neerlandès, i una mica de xinès mandarí. Conec el camí dels alumnes, perquè jo també he après llengües molt llunyanes del japonès.',
       'Tinc materials propis i m’interessa com s’aprèn jugant.'],
     works: {
       h2: 'Publicacions i formació de professors',
@@ -229,7 +242,7 @@ export default {
   contact: {
     title: 'Reserva la primera classe de japonès gratuïta | Mariko Furuya',
     desc: 'Reserva la primera classe de japonès amb Mariko Furuya: {firstLessonMinutes} minuts en línia, gratis. Digues-me l’objectiu, el nivell i els horaris.',
-    goal: 'Vull aprendre japonès', goals: ['des de zero', 'per a un viatge', 'per al Noken (JLPT)', 'per a conversar o reprendre’l', 'per a llegir literatura', 'per als meus fills', 'per a l’empresa o el centre', 'per un altre motiu', 'per a viure al Japó', 'per a regalar-ho a algú'],
+    goal: 'Vull aprendre japonès', goals: ['des de zero', 'per a un viatge', 'per al Noken (JLPT)', 'per a conversar o reprendre’l', 'per a llegir literatura', 'per als meus fills', 'per a l’empresa o el centre', 'per un altre motiu', 'per a viure al Japó', 'per a regalar-ho a algú', 'un altre idioma: francès o alemany'],
     level: 'Nivell', levels: ['cap', 'puc llegir kana', 'N5', 'N4', 'N3', 'N2 o més', 'no ho sé'],
     people: 'Som', peoples: ['una persona', 'dues persones', 'un grup'], choose: 'Tria',
     tz: 'Zona horària', explain: 'Idioma de les explicacions',
@@ -262,11 +275,11 @@ export default {
     items: [['Qui n’és responsable', 'Mariko Furuya, professora de japonès, Espanya.'],
       ['Quines dades', 'Només les que escrius al formulari. Serveixen per a respondre’t i organitzar les classes. Si tries WhatsApp o Gmail, el missatge passa per aquest servei. Per a llegir-lo en japonès puc fer servir Google Translate. No es donen a ningú més.'],
       ['Quant de temps es guarden', 'Mentre dure la conversa o el curs. Després s’esborren, llevat del que la llei obligue a guardar.'],
-      ['Galetes', 'Aquesta web no fa servir galetes ni mesura les visites. Si canvies la mida de la lletra o el mode fosc, el teu navegador ho recorda. Les lletres i les imatges venen de la mateixa web.'],
+      ['Galetes', 'Aquesta web no fa servir galetes ni mesura les visites. Si canvies l’idioma, la mida de la lletra o el mode fosc, el teu navegador ho recorda. Les lletres i les imatges venen de la mateixa web.'],
       ['Allotjament', 'La web és a GitHub Pages. GitHub pot registrar l’adreça IP de qui entra, per seguretat.'],
       ['Els teus drets', 'Em pots demanar veure, corregir o esborrar les teues dades. També pots reclamar davant de l’Agència Espanyola de Protecció de Dades.']]
   },
-  poster: { h: ['Classes de japonès', 'amb Mariko Furuya'], p: ['Professora japonesa, 15 anys d’experiència', 'Classes en línia, també des de zero', 'Per a viatjar, conversar o aprovar el Noken'], c: 'Primera classe gratuïta', d: '30 minuts en línia', size: 28 },
+  poster: { h: ['Classes de japonès', 'amb Mariko Furuya'], p: ['Professora nativa des de fa més de 15 anys', 'Classes en línia, també des de zero', 'Per a viatjar, conversar o aprovar el Noken'], c: 'Primera classe gratuïta', d: '30 minuts en línia', size: 28 },
   local: {
     title: 'Classes de japonès a València, amb professora nativa | Mariko Furuya',
     desc: 'Classes i tallers de japonès a València per a empreses, escoles i grups. Classes particulars en línia amb la mateixa professora nativa. Primera classe gratuïta.',

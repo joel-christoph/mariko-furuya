@@ -1,21 +1,21 @@
 export default {
   code: 'de', name: 'Deutsch', og: 'de_DE',
-  slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', kana: 'hiragana-katakana-tabelle', gift: 'japanisch-verschenken', kids: 'japanisch-fuer-kinder', live: 'japanisch-fuer-das-leben-in-japan', names: 'name-auf-japanisch', pay: 'bezahlen' },
+  slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', languages: 'spanisch-franzoesisch-lernen', kana: 'hiragana-katakana-tabelle', gift: 'japanisch-verschenken', kids: 'japanisch-fuer-kinder', live: 'japanisch-fuer-das-leben-in-japan', names: 'name-auf-japanisch', pay: 'bezahlen' },
   ui: {
     skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', more: 'Weitere Seiten', source: 'Quelle',
-    place: 'Online weltweit, vor Ort in Spanien',
+    place: 'Online weltweit, vor Ort auf Anfrage', here: 'Diese Website auf Deutsch',
     size: 'Schriftgröße', smaller: 'Kleinere Schrift', larger: 'Größere Schrift', dark: 'Dunkler Modus', light: 'Heller Modus',
     nav: { lessons: 'Unterricht und Preise', mini: 'Minilektion', about: 'Über mich', companies: 'Unternehmen' },
     cta: 'Kostenlose Probestunde', ctaLong: '{firstLessonMinutes} Minuten gratis buchen', tryMini: '5-Minuten-Lektion testen', speaks: 'Ich unterrichte auf Deutsch, Englisch, Französisch, Spanisch, Niederländisch und Japanisch.', prices: 'Kinder, Gruppen und Unternehmen',
     sheetGrip: 'Rote Folie verschieben', sheetName: 'Rote Folie', sheetOn: 'Die Lösungen sind verdeckt', sheetOff: 'Die Lösungen sind sichtbar', sheetCover: 'Rot abdecken', sheetUncover: 'Folie wegnehmen',
     listen: 'Anhören', voice: 'Die Stimme ist die automatische Stimme Ihres Geräts.', noVoice: 'Ihr Gerät hat keine japanische Stimme. In der Probestunde hören Sie es von mir.'
   },
-  foot: { lessons: 'Unterricht und Preise', trip: 'Japanisch für die Reise', exam: 'JLPT-Prüfung', companies: 'Unternehmen und Schulen', kana: 'Hiragana- und Katakana-Tabelle', mini: 'Minilektion', test: 'Einstufungstest', about: 'Über mich', contact: 'Kontakt', privacy: 'Datenschutz', gift: 'Unterricht verschenken', kids: 'Kinder und Jugendliche', live: 'Leben in Japan', names: 'Ihr Name auf Japanisch', pay: 'Bezahlen' },
+  foot: { lessons: 'Unterricht und Preise', trip: 'Japanisch für die Reise', exam: 'JLPT-Prüfung', companies: 'Unternehmen und Schulen', kana: 'Hiragana- und Katakana-Tabelle', mini: 'Minilektion', test: 'Einstufungstest', about: 'Über mich', contact: 'Kontakt', privacy: 'Datenschutz', languages: 'Spanisch und Französisch', gift: 'Unterricht verschenken', kids: 'Kinder und Jugendliche', live: 'Leben in Japan', names: 'Ihr Name auf Japanisch', pay: 'Bezahlen' },
   home: {
     title: 'Japanischunterricht online mit Muttersprachlerin | Mariko Furuya',
     desc: 'Japanischunterricht online. Ich habe neun Jahre an Münchner Universitäten unterrichtet und eine Grammatik der Japan Foundation mitverfasst. Kostenlose Probestunde.',
     h1: 'Sprechen Sie Japanisch ab der ersten Stunde',
-    lead: 'Ich bin Mariko, Japanerin und Lehrerin mit 15 Jahren Erfahrung. Schreiben Sie mir einen Satz, den Sie sagen möchten, und wir üben ihn zusammen.',
+    lead: 'Ich bin Mariko, Japanerin und Lehrerin mit mehr als 15 Jahren Erfahrung. Schreiben Sie mir einen Satz, den Sie sagen möchten, und wir üben ihn zusammen.',
     after: 'Ein einzelner Termin kostet {one}. Vier Termine im Monat kosten {oneMonth}.', afterLink: 'Preise für zwei und für Gruppen',
     proof: ['{rating} von 5 bei {count} Bewertungen', 'Mitautorin der <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -31,7 +31,7 @@ export default {
         ['torii', 610, 450, 'Um nach Japan zu reisen', 'Ich bin mindestens einmal im Jahr in Japan. Bringen Sie Ihre Reiseroute mit. Wir proben, wie man eine Fahrkarte kauft, einen Tisch reserviert und die Antwort versteht.', 'Japan in sechs Terminen', 'trip'],
         ['brush', 570, 452, 'Um den JLPT zu bestehen', 'Wir arbeiten mit Aufgaben wie in der Prüfung. Sie lernen zu erkennen, welcher Hinweis eine Antwort ausschließt.', 'Auf die Prüfung vorbereiten', 'exam']
       ],
-      also: 'Ich unterrichte auch [Paare und Freunde](lessons), [kleine Gruppen](lessons#group), [Kinder und Jugendliche](kids), Menschen vor dem [Umzug nach Japan](live) und [Unternehmen](companies). Für jemand anderen? [Unterricht verschenken](gift).'
+      also: 'Ich unterrichte auch [Paare und Freunde](lessons), [kleine Gruppen](lessons#group), [Kinder und Jugendliche](kids), Menschen vor dem [Umzug nach Japan](live) und [Unternehmen](companies). Auch [Spanisch und Französisch](languages) können Sie bei mir lernen. Für jemand anderen? [Unterricht verschenken](gift).'
     },
     me: {
       h2: 'Hallo, ich bin Mariko',
@@ -60,6 +60,7 @@ export default {
     more: [['group', 'Gruppe mit 3 bis 6 Personen.', '4 Termine mit je 60 Minuten im Monat. Preis pro Person.', '{groupMonth}', 'Auf die Warteliste', 'contact?wait=group'],
       ['club', 'Lesekreis auf Japanisch, ab N2.', 'Einmal im Monat, 90 Minuten, 4 bis 8 Personen. Preis pro Person.', '{readingClub}', 'Auf die Warteliste', 'contact?wait=club'],
       ['kids', 'Kinder und Jugendliche.', '4 Termine mit je 45 Minuten im Monat.', '{kidsMonth}', 'Unterricht für Kinder', 'kids'],
+      ['languages', 'Spanisch und Französisch.', '4 Termine mit je 60 Minuten im Monat, auf Deutsch erklärt.', '{oneMonth}', 'Spanisch und Französisch lernen', 'languages'],
       ['company', 'Unternehmen und Schulen.', '60 Minuten online, bis zu 6 Personen.', 'ab {companyFrom}', 'Angebot anfragen', 'companies'],
       ['workshop', 'Workshop in Valencia.', 'Ein halber Tag für Unternehmen, Schulen und Vereine.', 'ab {workshopFrom}', 'Angebot anfragen', 'contact?goal=6'],
       ['gift', 'Gutschein.', 'Eine Stunde, ein Monat oder ein Kurs. Drei Jahre gültig.', 'ab {one}', 'Unterricht verschenken', 'gift']],
@@ -181,7 +182,7 @@ export default {
     desc: 'Japanischunterricht für Unternehmen, Universitäten und Schulen. Gruppen bis 6 Personen, online. Erfahrung am Europäischen Patentamt und an der TU München.',
     h1: 'Japanisch für Unternehmen',
     lead: 'Ich unterrichte Teams, die mit Japan arbeiten. Der Unterricht ist online, für bis zu sechs Personen, mit Erklärungen auf Deutsch. In Valencia gebe ich auch halbtägige Workshops.',
-    price: 'Ab {companyFrom} pro Online-Termin mit 60 Minuten, bis zu 6 Personen', alt: 'Halbtägiger Workshop in Valencia, ab {workshopFrom}.', cta: 'Angebot anfragen',
+    price: 'Ab {companyFrom} pro Online-Termin mit 60 Minuten, bis zu 6 Personen', alt: 'Halbtägiger Workshop in Valencia, ab {workshopFrom}.', cta: 'Angebot anfragen', sheet: 'Eine Seite zum Weiterleiten (PDF)',
     phrases: {
       h2: 'Vier Sätze, die ein Treffen verändern', p: 'Decken Sie das Rot ab. Weiß Ihr Team, was sie bedeuten?',
       rows: [['はじめまして', 'hajimemashite', 'Freut mich. Man sagt es, wenn man die Visitenkarte mit beiden Händen überreicht.'],
@@ -197,13 +198,25 @@ export default {
     schools: { h2: 'Schulen, Bibliotheken und Vereine', p: ['Ich bereite auch einzelne Workshops über japanische Schrift und Sprache vor, online oder in Valencia. Nennen Sie mir das Alter der Gruppe und den Termin.'] },
     end: 'Wie viele sind Sie, und was müssen Sie auf Japanisch können?', endP: 'Mit diesen zwei Angaben und einem Termin erstelle ich ein Angebot.'
   },
+  languages: {
+    title: 'Spanisch und Französisch online lernen | Mariko Furuya',
+    desc: 'Einzelunterricht in Spanisch und Französisch per Video, auf Deutsch erklärt. Von den ersten Wörtern bis zum Gespräch im Alltag. Kostenlose Probestunde.',
+    h1: 'Spanisch und Französisch lernen',
+    lead: 'Ich erkläre Spanisch oder Französisch auf Deutsch, von den ersten Wörtern bis zum Gespräch im Alltag. Der Unterricht ist online.',
+    price: '{oneMonth} im Monat für vier Termine mit je 60 Minuten. Zu zweit {twoMonth}.', alt: 'Die Probestunde dauert {firstLessonMinutes} Minuten und ist kostenlos.',
+    who: { h2: 'Für wen dieser Unterricht ist', items: [['Sie leben in Spanien oder ziehen bald dorthin', 'Wir beginnen mit dem, was Sie diese Woche brauchen: Arzt, Rathaus, ein Gespräch mit den Nachbarn.'], ['Sie arbeiten oder studieren bald im Ausland', 'Wir bereiten das Bewerbungsgespräch, die Wohnungssuche und den ersten Tag mit Ihren eigenen Beispielen vor.'], ['Sie haben die Sprache vor Jahren gelernt', 'Wir schauen, was noch da ist, und sprechen von dort aus weiter.']] },
+    how: { h2: 'Ihre Lehrerin', p: ['Ich bin Japanerin. Spanisch und Französisch habe ich selbst von Anfang an gelernt, so wie Sie. Ich weiß, wo man zu Beginn hängen bleibt.', 'Ich lebe in Spanien und unterrichte hier auch Französisch. In München habe ich neun Jahre an Universitäten Japanisch unterrichtet.', 'Für eine Prüfung auf hohem Niveau oder eine akzentfreie Aussprache empfehle ich eine muttersprachliche Lehrkraft.'] },
+    end: 'Welche Sprache möchten Sie sprechen?', endP: 'Schreiben Sie mir, welche und wofür. Ich antworte selbst, auf Deutsch.',
+    faqH2: 'Häufige Fragen',
+    items: [['Kann ich das mit Japanisch verbinden?', 'Ja. Im selben Plan können Sie die Sprache von Termin zu Termin wechseln.'], ['Gibt es Unterricht für Kinder?', 'Ja. Ein Termin dauert 45 Minuten. Vier im Monat kosten {kidsMonth}.'], ['Brauche ich ein Buch?', 'Am Anfang nicht. Wenn Sie weitermachen, empfehle ich Ihnen eines für Ihr Niveau.']]
+  },
   about: {
     title: 'Mariko Furuya, Japanischlehrerin: Werdegang und Veröffentlichungen',
-    desc: 'Mariko Furuya (古屋まり子): Absolventin der Meiji-Universität, 15 Jahre Erfahrung, Mitautorin der Marugoto Gramática B1-2 der Japan Foundation, Madrid.',
+    desc: 'Mariko Furuya (古屋まり子): Absolventin der Meiji-Universität, über 15 Jahre Erfahrung, Mitautorin der Marugoto Gramática B1-2 der Japan Foundation, Madrid.',
     h1: 'Hallo, ich bin Mariko Furuya',
     p: ['Ich bin Japanerin und unterrichte meine Muttersprache. An der Meiji-Universität in Tokio habe ich japanische Literatur studiert. Danach habe ich eine Ausbildung von 420 Stunden für Japanisch als Fremdsprache abgeschlossen.',
-      'Ich habe 15 Jahre Erfahrung in den Niederlanden, Deutschland und Spanien. Mindestens einmal im Jahr bin ich in Japan. In München habe ich neun Jahre an drei Universitäten unterrichtet, darunter klassisches Japanisch an der LMU und modernes Japanisch an der Technischen Universität.',
-      'Ich spreche Japanisch, Spanisch, Englisch, Französisch, Deutsch und Niederländisch. Den Weg meiner Schülerinnen und Schüler kenne ich, denn auch ich habe Sprachen gelernt, die weit von meiner eigenen entfernt sind.',
+      'Ich habe mehr als 15 Jahre Erfahrung in den Niederlanden, Deutschland und Spanien. Mindestens einmal im Jahr bin ich in Japan. In München habe ich neun Jahre an drei Universitäten unterrichtet, darunter klassisches Japanisch an der LMU und modernes Japanisch an der Technischen Universität.',
+      'Ich spreche Japanisch, Spanisch, Englisch, Französisch, Deutsch und Niederländisch, dazu etwas Mandarin. Den Weg meiner Schülerinnen und Schüler kenne ich, denn auch ich habe Sprachen gelernt, die weit von meiner eigenen entfernt sind.',
       'Mein Material schreibe ich selbst. Mich beschäftigt, wie man mit Spielen lernt.'],
     works: {
       h2: 'Veröffentlichungen und Fortbildung von Lehrkräften',
@@ -228,7 +241,7 @@ export default {
   contact: {
     title: 'Kostenlose Probestunde Japanisch buchen | Mariko Furuya',
     desc: 'Buchen Sie Ihre Probestunde Japanisch mit Mariko Furuya: {firstLessonMinutes} Minuten online, kostenlos. Nennen Sie mir Ziel, Niveau und Zeiten.',
-    goal: 'Ich möchte Japanisch lernen', goals: ['von Anfang an', 'für eine Reise', 'für den JLPT', 'für Gespräche oder zum Auffrischen', 'um Literatur zu lesen', 'für meine Kinder', 'für mein Unternehmen oder meine Schule', 'aus einem anderen Grund', 'um in Japan zu leben', 'als Geschenk für jemanden'],
+    goal: 'Ich möchte Japanisch lernen', goals: ['von Anfang an', 'für eine Reise', 'für den JLPT', 'für Gespräche oder zum Auffrischen', 'um Literatur zu lesen', 'für meine Kinder', 'für mein Unternehmen oder meine Schule', 'aus einem anderen Grund', 'um in Japan zu leben', 'als Geschenk für jemanden', 'eine andere Sprache: Spanisch oder Französisch'],
     level: 'Niveau', levels: ['keines', 'ich lese Kana', 'N5', 'N4', 'N3', 'N2 oder höher', 'weiß ich nicht'],
     people: 'Wer lernt', peoples: ['eine Person', 'zwei Personen', 'eine Gruppe'], choose: 'Bitte wählen',
     tz: 'Zeitzone', explain: 'Sprache der Erklärungen',
@@ -261,7 +274,7 @@ export default {
     items: [['Verantwortlich', 'Mariko Furuya, Japanischlehrerin, Spanien.'],
       ['Welche Daten', 'Nur das, was Sie in das Formular schreiben. Ich nutze es, um Ihnen zu antworten und den Unterricht zu planen. Wenn Sie WhatsApp oder Gmail wählen, läuft die Nachricht über diesen Dienst. Um sie auf Japanisch zu lesen, nutze ich manchmal Google Übersetzer. An andere gebe ich Ihre Daten nicht weiter.'],
       ['Wie lange', 'Solange das Gespräch oder der Kurs dauert. Danach lösche ich die Daten, außer das Gesetz verlangt eine Aufbewahrung.'],
-      ['Cookies', 'Diese Website verwendet keine Cookies und misst Ihre Besuche nicht. Wenn Sie die Schriftgröße oder den dunklen Modus ändern, merkt sich das Ihr Browser. Schriften und Bilder kommen von der Website selbst.'],
+      ['Cookies', 'Diese Website verwendet keine Cookies und misst Ihre Besuche nicht. Wenn Sie die Sprache, die Schriftgröße oder den dunklen Modus ändern, merkt sich das Ihr Browser. Schriften und Bilder kommen von der Website selbst.'],
       ['Hosting', 'Die Website liegt bei GitHub Pages. GitHub kann aus Sicherheitsgründen die IP-Adresse der Besucher speichern.'],
       ['Ihre Rechte', 'Sie können bei mir Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen. Sie können sich auch bei der spanischen Datenschutzbehörde (AEPD) beschweren.']]
   },

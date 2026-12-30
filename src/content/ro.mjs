@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate', pay: 'plata' },
   ui: {
     skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
-    place: 'Online în toată lumea, față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
+    place: 'Online în toată lumea, față în față la cerere', here: 'Acest site în română', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
     nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
     cta: 'Prima lecție gratuită', ctaLong: 'Rezervă {firstLessonMinutes} de minute gratuite', tryMini: 'Încearcă o lecție de 5 minute', speaks: 'Predau în engleză, spaniolă, franceză, germană, neerlandeză și japoneză.',
     sheetGrip: 'Glisează folia roșie', sheetName: 'Folie roșie', sheetOn: 'Soluțiile sunt acoperite', sheetOff: 'Soluțiile sunt vizibile', sheetCover: 'Acoperă roșul', sheetUncover: 'Ia folia',
@@ -14,7 +14,7 @@ export default {
     title: 'Lecții de japoneză online cu profesoară nativă | Mariko Furuya',
     desc: 'Lecții de japoneză online cu o profesoară nativă, coautoare a unei gramatici a Fundației Japonia din Madrid. Pentru una sau două persoane. Prima lecție e gratuită.',
     h1: 'Vorbește japoneză de la prima lecție',
-    lead: 'Sunt Mariko, profesoară din Japonia cu 15 ani de experiență. Spune-mi ce ai vrea să spui în japoneză și exersăm împreună. Explic în engleză, spaniolă, franceză, germană sau neerlandeză.',
+    lead: 'Sunt Mariko, profesoară din Japonia cu peste 15 ani de experiență. Spune-mi ce ai vrea să spui în japoneză și exersăm împreună. Explic în engleză, spaniolă, franceză, germană sau neerlandeză.',
     after: 'O singură lecție costă {one}. Patru lecții pe lună costă {oneMonth}.', afterLink: 'Prețuri pentru doi și pentru grupuri',
     proof: ['{rating} din 5 în {count} recenzii ale elevilor', 'Coautoare a <cite>Marugoto Gramática B1-2</cite>, Fundația Japonia, Madrid'],
     study: {
@@ -57,6 +57,7 @@ export default {
     more: [['group', 'Grup de 3 până la 6.', '4 lecții de 60 de minute pe lună. Preț de persoană.', '{groupMonth}', 'Listă de așteptare', 'contact?wait=group'],
       ['club', 'Club de lectură în japoneză, de la N2.', 'O dată pe lună, 90 de minute, 4 până la 8 persoane. Preț de persoană.', '{readingClub}', 'Listă de așteptare', 'contact?wait=club'],
       ['kids', 'Copii și adolescenți.', '4 lecții de 45 de minute pe lună.', '{kidsMonth}', '', ''],
+      ['languages', 'Spaniolă, franceză și germană.', '4 lecții de 60 de minute pe lună.', '{oneMonth}', 'Prima lecție gratuită', 'contact?goal=10'],
       ['company', 'Companii și școli.', '60 de minute online, până la 6 persoane.', 'de la {companyFrom}', 'Cere o ofertă', 'contact?goal=6'],
       ['workshop', 'Atelier la Valencia.', 'O jumătate de zi pentru companii, școli și asociații.', 'de la {workshopFrom}', 'Cere o ofertă', 'contact?goal=6'],
       ['gift', 'Card cadou.', 'O lecție, o lună sau un curs. Valabil trei ani.', 'de la {one}', 'Cere un card', 'contact?goal=9']],
@@ -103,7 +104,7 @@ export default {
   contact: {
     title: 'Rezervă prima lecție de japoneză gratuită | Mariko Furuya',
     desc: 'Rezervă prima lecție de japoneză cu Mariko Furuya: {firstLessonMinutes} de minute online, gratuit. Spune-mi scopul, nivelul și orele tale.',
-    goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv', 'ca să locuiesc în Japonia', 'drept cadou pentru cineva'],
+    goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv', 'ca să locuiesc în Japonia', 'drept cadou pentru cineva', 'altă limbă: spaniolă, franceză sau germană'],
     level: 'Nivel', levels: ['niciunul', 'citesc kana', 'N5', 'N4', 'N3', 'N2 sau mai sus', 'nu știu'],
     people: 'Cine învață', peoples: ['o persoană', 'două persoane', 'un grup'], choose: 'Alege',
     tz: 'Fus orar', explain: 'Limba explicațiilor',
@@ -138,7 +139,7 @@ export default {
     items: [['Responsabil', 'Mariko Furuya, profesoară de japoneză, Spania.'],
       ['Ce date', 'Doar ce scrii în formular. Le folosesc ca să îți răspund și să organizez lecțiile. Dacă alegi WhatsApp sau Gmail, mesajul trece prin acel serviciu. Ca să îl citesc în japoneză, folosesc Google Traducere. Nu dau datele tale nimănui altcuiva.'],
       ['Cât timp', 'Cât durează conversația sau cursul. Apoi le șterg, în afară de ce îmi cere legea să păstrez.'],
-      ['Cookie-uri', 'Acest site nu folosește cookie-uri și nu îți măsoară vizitele. Dacă schimbi mărimea textului sau modul întunecat, browserul tău ține minte. Fonturile și imaginile vin chiar de pe site.'],
+      ['Cookie-uri', 'Acest site nu folosește cookie-uri și nu îți măsoară vizitele. Dacă schimbi limba, mărimea textului sau modul întunecat, browserul tău ține minte. Fonturile și imaginile vin chiar de pe site.'],
       ['Găzduire', 'Site-ul este pe GitHub Pages. GitHub poate înregistra adresa IP a vizitatorilor din motive de securitate.'],
       ['Drepturile tale', 'Îmi poți cere să vezi, să corectezi sau să ștergi datele tale. Poți face și o plângere la autoritatea spaniolă pentru protecția datelor (AEPD).']]
   },

@@ -1,21 +1,21 @@
 export default {
   code: 'nl', name: 'Nederlands', og: 'nl_NL',
-  slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans', pay: 'betalen' },
+  slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', languages: 'spaans-frans-duits-leren', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans', pay: 'betalen' },
   ui: {
     skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', more: 'Meer pagina’s', source: 'Bron',
-    place: 'Online wereldwijd, ter plaatse in Spanje',
+    place: 'Online wereldwijd, op locatie in overleg', here: 'Deze site in het Nederlands',
     size: 'Lettergrootte', smaller: 'Kleinere letters', larger: 'Grotere letters', dark: 'Donkere modus', light: 'Lichte modus',
     nav: { lessons: 'Lessen en prijzen', mini: 'Minilesje', about: 'Over mij', companies: 'Bedrijven' },
     cta: 'Gratis proefles', ctaLong: 'Boek {firstLessonMinutes} minuten gratis les', tryMini: 'Probeer 5 minuten les', speaks: 'Ik geef les in het Nederlands, Engels, Duits, Frans, Spaans en Japans.', prices: 'Kinderen, groepen en bedrijven',
     sheetGrip: 'Schuif het rode vel', sheetName: 'Rood vel', sheetOn: 'De oplossingen zijn bedekt', sheetOff: 'De oplossingen zijn zichtbaar', sheetCover: 'Bedek het rood', sheetUncover: 'Haal het vel weg',
     listen: 'Luister', voice: 'De stem is de automatische stem van je apparaat.', noVoice: 'Je apparaat heeft geen Japanse stem. In de proefles hoor je het van mij.'
   },
-  foot: { lessons: 'Lessen en prijzen', trip: 'Japans voor op reis', exam: 'JLPT-examen', companies: 'Bedrijven en scholen', kana: 'Hiragana- en katakanatabel', mini: 'Minilesje', test: 'Niveautest', about: 'Over mij', contact: 'Contact', privacy: 'Privacy', gift: 'Les cadeau geven', kids: 'Kinderen en tieners', live: 'Wonen in Japan', names: 'Jouw naam in het Japans', pay: 'Betalen' },
+  foot: { lessons: 'Lessen en prijzen', trip: 'Japans voor op reis', exam: 'JLPT-examen', companies: 'Bedrijven en scholen', kana: 'Hiragana- en katakanatabel', mini: 'Minilesje', test: 'Niveautest', about: 'Over mij', contact: 'Contact', privacy: 'Privacy', languages: 'Spaans, Frans en Duits', gift: 'Les cadeau geven', kids: 'Kinderen en tieners', live: 'Wonen in Japan', names: 'Jouw naam in het Japans', pay: 'Betalen' },
   home: {
     title: 'Japanse les online van een Japanse docent | Mariko Furuya',
     desc: 'Japanse les online van een Japanse docent. Ik gaf les aan de International School of Amsterdam en de British School in Den Haag. Gratis proefles.',
     h1: 'Spreek Japans vanaf de eerste les',
-    lead: 'Ik ben Mariko, een Japanse docent met 15 jaar ervaring. Vertel me wat je in het Japans zou willen zeggen, dan oefenen we het samen.',
+    lead: 'Ik ben Mariko, een Japanse docent met meer dan 15 jaar ervaring. Vertel me wat je in het Japans zou willen zeggen, dan oefenen we het samen.',
     after: 'Een losse les kost {one}. Vier lessen per maand kosten {oneMonth}.', afterLink: 'Prijzen voor twee en voor groepen',
     proof: ['{rating} van 5 bij {count} beoordelingen', 'Medeauteur van <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -31,7 +31,7 @@ export default {
         ['torii', 610, 450, 'Om naar Japan te reizen', 'Ik ga minstens één keer per jaar naar Japan. Neem je reisroute mee. We oefenen hoe je een kaartje koopt, een tafel reserveert en het antwoord begrijpt.', 'Japan in zes lessen', 'trip'],
         ['brush', 570, 452, 'Om te slagen voor de JLPT', 'We werken met vragen zoals in het examen. Je leert zien welke aanwijzing een antwoord uitsluit.', 'Voorbereiden op het examen', 'exam']
       ],
-      also: 'Ik geef ook les aan [stellen en vrienden](lessons), [kleine groepen](lessons#group), [kinderen en tieners](kids), mensen die [naar Japan verhuizen](live) en [bedrijven](companies). Is het voor iemand anders? [Geef les cadeau](gift).'
+      also: 'Ik geef ook les aan [stellen en vrienden](lessons), [kleine groepen](lessons#group), [kinderen en tieners](kids), mensen die [naar Japan verhuizen](live) en [bedrijven](companies). Je kunt bij mij ook [Spaans, Frans en Duits](languages) leren. Is het voor iemand anders? [Geef les cadeau](gift).'
     },
     me: {
       h2: 'Hallo, ik ben Mariko',
@@ -60,6 +60,7 @@ export default {
     more: [['group', 'Groep van 3 tot 6.', '4 lessen van 60 minuten per maand. Prijs per persoon.', '{groupMonth}', 'Op de wachtlijst', 'contact?wait=group'],
       ['club', 'Leesclub in het Japans, vanaf N2.', 'Eén keer per maand, 90 minuten, 4 tot 8 personen. Prijs per persoon.', '{readingClub}', 'Op de wachtlijst', 'contact?wait=club'],
       ['kids', 'Kinderen en jongeren.', '4 lessen van 45 minuten per maand.', '{kidsMonth}', 'Les voor kinderen', 'kids'],
+      ['languages', 'Spaans, Frans en Duits.', '4 lessen van 60 minuten per maand, uitgelegd in het Nederlands.', '{oneMonth}', 'Les in deze talen', 'languages'],
       ['company', 'Bedrijven en scholen.', '60 minuten online, tot 6 personen.', 'vanaf {companyFrom}', 'Vraag een offerte aan', 'companies'],
       ['workshop', 'Workshop in Valencia.', 'Een halve dag voor bedrijven, scholen en verenigingen.', 'vanaf {workshopFrom}', 'Vraag een offerte aan', 'contact?goal=6'],
       ['gift', 'Cadeaubon.', 'Eén les, een maand of een cursus. Drie jaar geldig.', 'vanaf {one}', 'Les cadeau geven', 'gift']],
@@ -181,7 +182,7 @@ export default {
     desc: 'Japanse les voor bedrijven, universiteiten en scholen. Groepen tot 6 personen, online. Ervaring bij het Europees Octrooibureau.',
     h1: 'Japans voor bedrijven',
     lead: 'Ik geef les aan teams die met Japan werken. De lessen zijn online, voor maximaal zes personen. In Valencia geef ik ook workshops van een halve dag.',
-    price: 'Vanaf {companyFrom} per online les van 60 minuten, tot 6 personen', alt: 'Workshop van een halve dag in Valencia, vanaf {workshopFrom}.', cta: 'Vraag een offerte aan',
+    price: 'Vanaf {companyFrom} per online les van 60 minuten, tot 6 personen', alt: 'Workshop van een halve dag in Valencia, vanaf {workshopFrom}.', cta: 'Vraag een offerte aan', sheet: 'Eén pagina om door te sturen (PDF)',
     phrases: {
       h2: 'Vier zinnen die een vergadering veranderen', p: 'Bedek het rood. Weet jullie team wat ze betekenen?',
       rows: [['はじめまして', 'hajimemashite', 'Aangenaam. Je zegt het terwijl je met twee handen je kaartje geeft.'],
@@ -197,13 +198,25 @@ export default {
     schools: { h2: 'Scholen, bibliotheken en verenigingen', p: ['Ik maak ook losse workshops over de Japanse taal en het Japanse schrift, online of in Valencia. Vertel me de leeftijd van de groep en de datum.'] },
     end: 'Met hoeveel zijn jullie, en wat moeten jullie in het Japans doen?', endP: 'Met die twee gegevens en een datum maak ik een offerte.'
   },
+  languages: {
+    title: 'Spaans, Frans en Duits online leren | Mariko Furuya',
+    desc: 'Privéles Spaans, Frans en Duits via video, uitgelegd in het Nederlands. Van je eerste woorden tot een gewoon gesprek. Gratis proefles.',
+    h1: 'Spaans, Frans en Duits leren',
+    lead: 'Ik leg Spaans, Frans of Duits uit in het Nederlands, van je eerste woorden tot een gewoon gesprek. De lessen zijn online.',
+    price: '{oneMonth} per maand voor vier lessen van 60 minuten. Met z’n tweeën {twoMonth}.', alt: 'De proefles duurt {firstLessonMinutes} minuten en is gratis.',
+    who: { h2: 'Voor wie', items: [['Je woont in Spanje of gaat er wonen', 'We beginnen met wat je deze week nodig hebt: de dokter, het gemeentehuis, een praatje met de buren.'], ['Je gaat in het buitenland werken of studeren', 'We bereiden het sollicitatiegesprek, de woning en de eerste dag voor met je eigen voorbeelden.'], ['Je leerde het jaren geleden', 'We kijken wat je nog weet en praten vanaf daar verder.']] },
+    how: { h2: 'Je docent', p: ['Ik ben Japanse. Spaans, Frans en Duits leerde ik zelf vanaf nul, net als jij. Ik weet waar beginners vastlopen.', 'Ik woon in Spanje en geef hier ook Franse les. In München gaf ik negen jaar Japans aan universiteiten.', 'Voor een examen op hoog niveau of een perfecte uitspraak raad ik een moedertaalspreker aan.'] },
+    end: 'Welke taal wil je spreken?', endP: 'Vertel me welke en waarvoor. Ik antwoord zelf, in het Nederlands.',
+    faqH2: 'Veelgestelde vragen',
+    items: [['Kan ik het combineren met Japans?', 'Ja. Binnen hetzelfde plan kun je per les van taal wisselen.'], ['Zijn er lessen voor kinderen?', 'Ja. Die duren 45 minuten. Vier lessen per maand kosten {kidsMonth}.'], ['Heb ik een boek nodig?', 'In het begin niet. Als je doorgaat, raad ik er een aan voor jouw niveau.']]
+  },
   about: {
     title: 'Mariko Furuya, docent Japans: loopbaan en publicaties',
-    desc: 'Mariko Furuya (古屋まり子): afgestudeerd aan de Meiji-universiteit, 15 jaar ervaring, medeauteur van Marugoto Gramática B1-2 van de Japan Foundation, Madrid.',
+    desc: 'Mariko Furuya (古屋まり子): afgestudeerd aan de Meiji-universiteit, meer dan 15 jaar ervaring, medeauteur van Marugoto Gramática B1-2 van de Japan Foundation, Madrid.',
     h1: 'Hallo, ik ben Mariko Furuya',
     p: ['Ik ben Japanse en geef les in mijn moedertaal. Ik studeerde Japanse literatuur aan de Meiji-universiteit in Tokio. Daarna volgde ik een opleiding van 420 uur in het lesgeven van Japans aan buitenlanders.',
-      'Ik heb 15 jaar ervaring in Nederland, Duitsland en Spanje. Minstens één keer per jaar ben ik in Japan. In München gaf ik negen jaar les aan drie universiteiten, waaronder de LMU (klassiek Japans) en de Technische Universiteit (modern Japans).',
-      'Ik spreek Japans, Spaans, Engels, Frans, Duits en Nederlands. Ik ken de weg van mijn leerlingen, want ook ik leerde talen die ver van mijn eigen taal staan.',
+      'Ik heb meer dan 15 jaar ervaring in Nederland, Duitsland en Spanje. Minstens één keer per jaar ben ik in Japan. In München gaf ik negen jaar les aan drie universiteiten, waaronder de LMU (klassiek Japans) en de Technische Universiteit (modern Japans).',
+      'Ik spreek Japans, Spaans, Engels, Frans, Duits en Nederlands, en een beetje Mandarijn. Ik ken de weg van mijn leerlingen, want ook ik leerde talen die ver van mijn eigen taal staan.',
       'Ik maak mijn eigen lesmateriaal en verdiep me in leren door te spelen.'],
     works: {
       h2: 'Publicaties en scholing van docenten',
@@ -228,7 +241,7 @@ export default {
   contact: {
     title: 'Boek je gratis proefles Japans | Mariko Furuya',
     desc: 'Boek je proefles Japans met Mariko Furuya: {firstLessonMinutes} minuten online, gratis. Vertel me je doel, je niveau en je vrije tijden.',
-    goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden', 'om in Japan te wonen', 'als cadeau voor iemand'],
+    goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden', 'om in Japan te wonen', 'als cadeau voor iemand', 'een andere taal: Spaans, Frans of Duits'],
     level: 'Niveau', levels: ['geen', 'ik lees kana', 'N5', 'N4', 'N3', 'N2 of hoger', 'ik weet het niet'],
     people: 'Wie leert', peoples: ['één persoon', 'twee personen', 'een groep'], choose: 'Kies',
     tz: 'Tijdzone', explain: 'Taal van de uitleg',
@@ -261,7 +274,7 @@ export default {
     items: [['Verantwoordelijk', 'Mariko Furuya, docent Japans, Spanje.'],
       ['Welke gegevens', 'Alleen wat je in het formulier schrijft. Ik gebruik het om je te antwoorden en de lessen te plannen. Kies je WhatsApp of Gmail, dan loopt het bericht via die dienst. Om het in het Japans te lezen gebruik ik soms Google Translate. Verder geef ik je gegevens aan niemand door.'],
       ['Hoe lang', 'Zolang het gesprek of de cursus duurt. Daarna wis ik ze, behalve wat ik van de wet moet bewaren.'],
-      ['Cookies', 'Deze site gebruikt geen cookies en meet je bezoek niet. Verander je de lettergrootte of de donkere modus, dan onthoudt je browser dat. Letters en beelden komen van de site zelf.'],
+      ['Cookies', 'Deze site gebruikt geen cookies en meet je bezoek niet. Verander je de taal, de lettergrootte of de donkere modus, dan onthoudt je browser dat. Letters en beelden komen van de site zelf.'],
       ['Hosting', 'De site staat op GitHub Pages. GitHub kan het IP-adres van bezoekers bewaren voor de veiligheid.'],
       ['Je rechten', 'Je kunt me vragen je gegevens te laten zien, te verbeteren of te wissen. Je kunt ook een klacht indienen bij de Spaanse toezichthouder (AEPD).']]
   },

@@ -3,7 +3,7 @@ export default {
   slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem', pay: 'fizetes' },
   ui: {
     skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
-    place: 'Online a világ bármely pontjáról, személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
+    place: 'Online a világ bármely pontjáról, személyesen egyeztetés alapján', here: 'Ez az oldal magyarul', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
     nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
     cta: 'Ingyenes első óra', ctaLong: 'Foglalj ingyenes órát, {firstLessonMinutes} perc', tryMini: 'Próbálj ki egy 5 perces órát', speaks: 'Angolul, spanyolul, franciául, németül, hollandul és japánul tanítok.',
     sheetGrip: 'Húzd el a piros lapot', sheetName: 'Piros lap', sheetOn: 'A megoldások le vannak takarva', sheetOff: 'A megoldások láthatók', sheetCover: 'Takard le a pirosat', sheetUncover: 'Vedd le a lapot',
@@ -14,7 +14,7 @@ export default {
     title: 'Online japánórák anyanyelvi tanárral | Mariko Furuya',
     desc: 'Online japánórák anyanyelvi tanárral, aki a madridi Japán Alapítvány nyelvtankönyvének társszerzője. Egy vagy két főnek. Az első óra ingyenes.',
     h1: 'Beszélj japánul már az első órán',
-    lead: 'Mariko vagyok, japán anyanyelvű tanár 15 év tapasztalattal. Írd meg, mit szeretnél japánul mondani, és együtt gyakoroljuk. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok.',
+    lead: 'Mariko vagyok, japán anyanyelvű tanár több mint 15 év tapasztalattal. Írd meg, mit szeretnél japánul mondani, és együtt gyakoroljuk. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok.',
     after: 'Egy óra ára {one}. Havi négy óra ára {oneMonth}.', afterLink: 'Árak két főnek és csoportoknak',
     proof: ['{rating} az 5-ből {count} tanulói értékelés alapján', 'A <cite>Marugoto Gramática B1-2</cite> társszerzője, Japán Alapítvány, Madrid'],
     study: {
@@ -57,6 +57,7 @@ export default {
     more: [['group', '3–6 fős csoport.', 'Havi 4 óra, egyenként 60 perc. Az ár fejenként értendő.', '{groupMonth}', 'Várólista', 'contact?wait=group'],
       ['club', 'Japán nyelvű olvasókör, N2 szinttől.', 'Havonta egyszer, 90 perc, 4–8 fő. Az ár fejenként értendő.', '{readingClub}', 'Várólista', 'contact?wait=club'],
       ['kids', 'Gyerekek és kamaszok.', 'Havi 4 óra, egyenként 45 perc.', '{kidsMonth}', '', ''],
+      ['languages', 'Spanyol, francia és német.', 'Havi 4 óra, egyenként 60 perc.', '{oneMonth}', 'Ingyenes első óra', 'contact?goal=10'],
       ['company', 'Cégek és iskolák.', '60 perc online, legfeljebb 6 fő.', '{companyFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
       ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
       ['gift', 'Ajándékkártya.', 'Egy óra, egy hónap vagy egy tanfolyam. Három évig érvényes.', '{one}-tól', 'Kérj kártyát', 'contact?goal=9']],
@@ -103,7 +104,7 @@ export default {
   contact: {
     title: 'Foglald le az ingyenes első japánórát | Mariko Furuya',
     desc: 'Foglald le az első japánórádat Mariko Furuyával: {firstLessonMinutes} perc online, ingyen. Írd meg a célodat, a szintedet és a jó időpontokat.',
-    goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek'],
+    goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek', 'másik nyelv: spanyol, francia vagy német'],
     level: 'Szint', levels: ['semmilyen', 'olvasok kanát', 'N5', 'N4', 'N3', 'N2 vagy magasabb', 'nem tudom'],
     people: 'Ki tanul', peoples: ['egy fő', 'két fő', 'egy csoport'], choose: 'Válassz',
     tz: 'Időzóna', explain: 'A magyarázat nyelve',
@@ -138,7 +139,7 @@ export default {
     items: [['Adatkezelő', 'Mariko Furuya, japántanár, Spanyolország.'],
       ['Milyen adatok', 'Csak az, amit az űrlapba írsz. Arra használom, hogy válaszoljak, és megszervezzem az órákat. Ha a WhatsAppot vagy a Gmailt választod, az üzenet azon a szolgáltatáson megy át. Hogy japánul olvassam, a Google Fordítót használom. Másnak nem adom át az adataidat.'],
       ['Meddig', 'Amíg a beszélgetés vagy a tanfolyam tart. Utána törlöm, kivéve azt, amit a törvény szerint meg kell őriznem.'],
-      ['Sütik', 'Ez az oldal nem használ sütiket, és nem méri a látogatásaidat. Ha megváltoztatod a betűméretet vagy a sötét módot, a böngésződ megjegyzi. A betűk és a képek magáról az oldalról töltődnek be.'],
+      ['Sütik', 'Ez az oldal nem használ sütiket, és nem méri a látogatásaidat. Ha megváltoztatod a nyelvet, a betűméretet vagy a sötét módot, a böngésződ megjegyzi. A betűk és a képek magáról az oldalról töltődnek be.'],
       ['Tárhely', 'Az oldal a GitHub Pagesen van. A GitHub biztonsági okból rögzítheti a látogatók IP-címét.'],
       ['A jogaid', 'Kérheted tőlem az adataid megtekintését, javítását vagy törlését. Panaszt is tehetsz a spanyol adatvédelmi hatóságnál (AEPD).']]
   },

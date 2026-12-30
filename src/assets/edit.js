@@ -76,14 +76,14 @@
   const prices = async () => {
     const s = await settings(), f = {}, before = s.prices, hint = el('p', { className: 'small' });
     const money = (k, label) => { f[k] = text(before[k] ?? '', { inputMode: 'decimal', id: `p-${k}` }); return el('div', { className: 'field' }, el('label', { htmlFor: f[k].id }, label), el('div', { className: 'euro' }, f[k], el('span', {}, 'ユーロ'))); };
-    const minutes = select([15, 20, 30, 45, 60].map(m => [m, `${m}分`]), before.firstLessonMinutes), year = text(s.pricesYear, { inputMode: 'numeric' });
+    const minutes = select([15, 20, 30, 45, 60].map(m => [m, `${m}分`]), before.firstLessonMinutes);
     const save = saver(() => {
       const list = Object.keys(f).filter(k => number(f[k].value) !== before[k]), names = Object.fromEntries(PRICES.flatMap(([t, ...r]) => r.map(([k, l]) => [k, `${t}、${l}`])));
-      const note = [...list.map(k => `${names[k]}：${before[k]}→${number(f[k].value)}ユーロ`), +minutes.value !== before.firstLessonMinutes ? `無料レッスン：${minutes.value}分` : '', +year.value !== s.pricesYear ? `料金の年：${year.value}` : ''].filter(Boolean).join('\n');
-      return saveSettings('prices', `料金を変えた\n${note}`, x => { for (const k of list) x.prices[k] = number(f[k].value); x.prices.firstLessonMinutes = +minutes.value; x.pricesYear = +year.value || x.pricesYear; });
+      const note = [...list.map(k => `${names[k]}：${before[k]}→${number(f[k].value)}ユーロ`), +minutes.value !== before.firstLessonMinutes ? `無料レッスン：${minutes.value}分` : ''].filter(Boolean).join('\n');
+      return saveSettings('prices', `料金を変えた\n${note}`, x => { for (const k of list) x.prices[k] = number(f[k].value); x.prices.firstLessonMinutes = +minutes.value; });
     }, () => { const bad = Object.values(f).find(i => !number(i.value)); if (bad) { bad.focus(); return '金額を数字で入れてください。'; } return ''; });
     const check = () => { const m = number(f.oneMonth.value), o = number(f.one.value); hint.textContent = m && o ? `毎週のプランは、1回あたり${m / 4}ユーロです。${m / 4 >= o ? '1回だけのレッスンより高くなっています。金額をご確認ください。' : ''}` : ''; };
-    const form = el('form', { className: 'form' }, ...PRICES.map(([t, ...r]) => el('div', { className: 'box-e' }, el('h3', { style: 'margin-top:0' }, t), el('div', { className: 'pair' }, ...r.map(([k, l]) => money(k, l))), r[0][0] === 'oneMonth' ? hint : null)), el('div', { className: 'box-e' }, el('div', { className: 'pair' }, field('無料レッスンの長さ', minutes), field('料金の年', year, '「2027年の料金です」という文に出ます。'))));
+    const form = el('form', { className: 'form' }, ...PRICES.map(([t, ...r]) => el('div', { className: 'box-e' }, el('h3', { style: 'margin-top:0' }, t), el('div', { className: 'pair' }, ...r.map(([k, l]) => money(k, l))), r[0][0] === 'oneMonth' ? hint : null)), el('div', { className: 'box-e' }, field('無料レッスンの長さ', minutes)));
     form.addEventListener('input', () => { save.changed(); check(); }); form.addEventListener('submit', e => e.preventDefault()); check();
     page('料金', ['20の言葉のすべてのページで、金額が一度に変わります。今の生徒さんへの値上げのお知らせは、', el('a', { href: '../sensei/#price' }, '返事を書くページ'), 'で作れます。'], form, save.bar);
   };
