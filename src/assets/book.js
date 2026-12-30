@@ -211,7 +211,7 @@
 
   /* ---------- The message ---------- */
   const typed = k => (f[k]?.value || '').trim();
-  const shown = k => !typed(k) ? '' : k === 'people' ? $('[name=people]:checked', form).parentElement.textContent.trim() : f[k].selectedOptions[0].textContent;
+  const shown = k => !typed(k) ? '' : f[k].selectedOptions ? f[k].selectedOptions[0].textContent : $$('span,strong', $(`[name=${k}]:checked`, form).parentElement).map(n => n.textContent.trim()).join(J ? ', ' : '、');
   const sent = () => needsTime() ? chosen : [];
   /* The day of a gift or of a company, always with the year */
   const until = (t, options) => f.date.value ? new Intl.DateTimeFormat(t, { year: 'numeric', ...options, timeZone: 'UTC' }).format(Date.parse(f.date.value + 'T12:00Z')) : '', size = () => typed('size').normalize('NFKC');

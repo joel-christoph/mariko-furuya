@@ -409,7 +409,7 @@ ol.next li :is(h2,h3){align-self:end;margin:0;font-size:1.3rem;line-height:1.3;f
 .field>label,.field legend,#zone-box label{font-weight:700;display:block;padding:0;margin-bottom:.4em}
 .field small{font-weight:400;font-size:1rem}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-input:is([type=text],[type=email],[type=url],[type=date],[type=datetime-local]),select,textarea{width:100%;font:400 1.125rem/1.4 var(--serif);color:var(--ink);background-color:var(--field);border:2px solid var(--ink);border-radius:0;padding:.68em .8em;appearance:none}
+input:is([type=text],[type=email],[type=url],[type=date],[type=datetime-local]),select,textarea{width:100%;font:400 1.125rem/1.4 var(--serif);color:var(--ink);background-color:var(--field);border:2px solid var(--ink);border-radius:0;padding:.68em .8em;appearance:none}select{text-overflow:ellipsis}
 ::placeholder{color:var(--ink);opacity:.72}
 select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 1.25em top 54%,right .85em top 54%;background-size:.42em .42em;background-repeat:no-repeat;padding-right:2.6em}
 textarea{min-height:6.4em;resize:vertical}
@@ -424,7 +424,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 @container page (max-width:44rem){.chips span{font-size:1rem}}
 .chips label:hover span{background:var(--tint)}
 .chips :checked+span{background:var(--ink);color:var(--paper)}
-.chips :focus-visible+span,.options :focus-visible~span{outline:3px solid var(--red-text);outline-offset:3px}
+.chips :focus-visible+span,.options label:has(:focus-visible){outline:3px solid var(--red-text);outline-offset:3px}
 
 /* Booking calendar: whole weeks from Monday to Sunday. A day with a chosen time gets a red circle, as from a teacher's pen. */
 .when legend{font-size:1.45rem;font-weight:400;line-height:1.25;margin-bottom:.3em}
@@ -467,7 +467,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 .first{margin-top:.6em}
 .options label{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 18px;padding:13px 14px 13px 46px;border-top:1px solid var(--grid);line-height:1.35;cursor:pointer}
 .options label:last-child{border-bottom:1px solid var(--grid)}
-.options label>span{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.options label>span{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
 .options strong{white-space:nowrap;margin-left:auto}
 .options label::before{content:"";position:absolute;left:12px;top:15px;width:1.25rem;height:1.25rem;border:2px solid var(--ink);border-radius:50%;background:var(--field)}
 .options label:has(:checked){background:var(--tint)}
@@ -641,7 +641,7 @@ html[lang=ja] cite{font-style:normal}
 html[lang=ja] :is(.kana.latin,.rows .jp.latin,.ans[lang=es],.prices tbody td,.also strong){font-family:Schola,Kaku,serif;letter-spacing:-.01em}
 html[lang=ja] p{text-wrap:pretty;overflow-wrap:anywhere;line-break:strict}
 html[lang=ja] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li) span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.for,.also) b{word-break:normal;word-break:auto-phrase}
+html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li,.options label)>span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.for,.also) b{word-break:normal;word-break:auto-phrase}
 html[lang=ja] :is(.bar,.small,.prices tbody th span,.also li,.proof){line-height:1.6}
 html[lang=ja] .rows .by{font-size:1.0625rem}
 html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}
