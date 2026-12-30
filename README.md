@@ -2,7 +2,7 @@
 
 Japanese teacher, 古屋まり子. Twenty languages, 186 pages. No cookies, no paid service.
 
-Address: https://joelchristoph.org/mariko-furuya/
+Address: https://marikofuruya.com/
 
 This repository is public. Anyone can read what is written here.
 
@@ -10,11 +10,11 @@ This repository is public. Anyone can read what is written here.
 
 ## Mariko's editing page
 
-https://joelchristoph.org/mariko-furuya/edit/ is in Japanese and made for a phone. Mariko signs in with a link or with a password of six words. There she changes texts, prices, teaching hours, days off, group dates, photos, reviews, contact details and ways to pay. She records her voice, switches offers off and on, and goes back to an earlier state. A change is online after about a minute.
+https://marikofuruya.com/edit/ is in Japanese and made for a phone. Mariko signs in with a link or with a password of six words. There she changes texts, prices, teaching hours, days off, group dates, photos, reviews, contact details and ways to pay. She records her voice, switches offers off and on, and goes back to an earlier state. A change is online after about a minute.
 
 Set it up once:
 
-1. Open https://joelchristoph.org/mariko-furuya/edit/#setup. The first link there opens GitHub with a form for a new token. Name, expiry and permission are filled in. Under "Repository access", choose "Only select repositories" and then `mariko-furuya`. Click "Generate token" and copy it.
+1. Open https://marikofuruya.com/edit/#setup. The first link there opens GitHub with a form for a new token. Name, expiry and permission are filled in. Under "Repository access", choose "Only select repositories" and then `mariko-furuya`. Click "Generate token" and copy it.
 2. Go back, paste the token and click "Create the link for Mariko". Send her the message that appears.
 
 The page encrypts the token with the password and stores only the encrypted form (`key.json`). Whoever has the password can change this website and nothing else in the account. To lock everyone out, delete the token: https://github.com/settings/personal-access-tokens. To make a new password, repeat both steps. GitHub deletes a token that nobody has used for a year.
@@ -80,7 +80,7 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 ## Take payments
 
-Every language has a payment page, for example https://joelchristoph.org/mariko-furuya/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros.
+Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros.
 
 Without an account, the page asks Mariko for the bank details by WhatsApp or email. She sends them herself, so no account number is on the site. The other ways appear as soon as they are set:
 
@@ -103,25 +103,25 @@ Cards, Apple Pay and Google Pay through Stripe:
 
 ## Mariko's own page
 
-https://joelchristoph.org/mariko-furuya/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
+https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
 
 ## Correct the texts without the password
 
-Add `?fix` to the address of any page, for example https://joelchristoph.org/mariko-furuya/ja/?fix. Tap a text, write the right one and go on to the next page. A browser that is signed in to the editing page shows the button このページを直す on every page, which does the same. There, the button at the bottom publishes the corrections. In any other browser it shares the list with Joel.
+Add `?fix` to the address of any page, for example https://marikofuruya.com/ja/?fix. Tap a text, write the right one and go on to the next page. A browser that is signed in to the editing page shows the button このページを直す on every page, which does the same. There, the button at the bottom publishes the corrections. In any other browser it shares the list with Joel.
 
-## Use an own domain
+## The domain
 
-The example is marikofuruya.com.
+marikofuruya.com is registered at Spaceship since 30 December 2026, with automatic renewal and private owner data. The old address joelchristoph.org/mariko-furuya leads to it, so older links and printed QR codes go on working.
 
-1. Buy the domain. Take no hosting and no email with it.
-2. Open https://github.com/joel-christoph/mariko-furuya/settings/pages, write `marikofuruya.com` under "Custom domain" and click "Save". GitHub asks for this before the next step, so that nobody else can take the address.
-3. Open the DNS records of the domain at the seller and delete the ones for `@` and `www` that are already there. Add four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Add one CNAME record for `www` with `joel-christoph.github.io`
-4. Go back to https://github.com/joel-christoph/mariko-furuya/settings/pages and wait until the check is green. Tick "Enforce HTTPS" as soon as it can be ticked. This can take up to 24 hours.
-5. Open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". The build takes over the new address on all pages, in the QR codes and in the PDFs.
-6. At the seller, forward an address such as `hola@marikofuruya.com` to Mariko's Gmail. Then write it on the editing page under 連絡先と支払い方法, so that her private address leaves the site.
-7. Take the second "Sitemap" line out of https://github.com/joel-christoph/joel-christoph.github.io/edit/main/robots.txt and add the new address to Search Console.
+| Where | What is set |
+|---|---|
+| https://github.com/joel-christoph/mariko-furuya/settings/pages | Custom domain `marikofuruya.com`, "Enforce HTTPS" |
+| https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io` |
+| https://www.spaceship.com/application/domain-list-application/ | "Email Forwarding": every message to an address that ends in @marikofuruya.com goes to Mariko's Gmail |
 
-The old address then leads to the new one, so printed QR codes go on working. Mariko signs in once more at the new address, because a browser keeps the key for each address separately.
+The build reads the address from the settings of GitHub Pages and writes it on all pages, in the QR codes and in the PDFs. After another change of the domain, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". Change `siteUrl` in `settings.json` as well, for builds on a computer.
+
+A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
 
 ## Receive every message in Japanese
 
@@ -141,20 +141,21 @@ For messages that people write directly to Gmail, choose Japanese as the display
 
 ## Let Google list the site
 
-Search engines may list the site since 30 December 2026 (`public` is `true`). Bing and other search engines hear about each change by themselves. Google finds the list of all pages through the second "Sitemap" line in https://joelchristoph.org/robots.txt. After a change of address, correct that line: https://github.com/joel-christoph/joel-christoph.github.io/edit/main/robots.txt
+Search engines may list the site since 30 December 2026 (`public` is `true`). Bing and other search engines hear about each change by themselves. Google finds the list of all pages through https://marikofuruya.com/robots.txt.
 
 Search Console is faster. It also shows which pages Google lists and which searches bring visitors. Set it up once:
 
-1. Open https://search.google.com/search-console and sign in.
-2. Choose "URL prefix", type `https://joelchristoph.org/mariko-furuya/` and click "Continue".
-3. Google may ask for a proof of ownership. Choose "HTML tag" and copy the code between the quotation marks after `content=`. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json, paste the code between the quotation marks of `googleVerification` and click "Commit changes". Wait two minutes, then click "Verify".
-4. Open "Sitemaps" on the left, type `sitemap.xml` and click "Submit".
+1. Open https://search.google.com/search-console/welcome and sign in.
+2. Under "Domain", type `marikofuruya.com` and click "Continue". Google shows a text that begins with `google-site-verification=`. Copy it.
+3. Open https://www.spaceship.com/application/advanced-dns-application/ and choose the domain. Click "Add record", choose TXT, write `@` as the host and paste the text as the value. Save.
+4. Go back to Google and click "Verify". If Google does not find the record yet, try again after half an hour.
+5. Open "Sitemaps" on the left, type `https://marikofuruya.com/sitemap.xml` and click "Submit".
 
 ## Make a gift card
 
 A request for a gift says what is given, to whom and by which day. Its last link opens Mariko's page with the request for payment. After the payment, a second link there opens the card with the names filled in.
 
-Without a request, open https://joelchristoph.org/mariko-furuya/card/. Write the names, choose the gift and the language, and save the card as a PDF. The page is in Japanese. Nobody finds it through a search engine, and it stores nothing. Keep a list of the card numbers.
+Without a request, open https://marikofuruya.com/card/. Write the names, choose the gift and the language, and save the card as a PDF. The page is in Japanese. Nobody finds it through a search engine, and it stores nothing. Keep a list of the card numbers.
 
 ## Names in katakana
 
@@ -166,10 +167,10 @@ Each sheet ends with the free lesson and a QR code that opens the site.
 
 | Sheet | Ready PDF |
 |---|---|
-| Twelve travel phrases, for travel agencies | https://joelchristoph.org/mariko-furuya/es/japones-para-viajar.pdf |
-| Hiragana and katakana, for schools and libraries | https://joelchristoph.org/mariko-furuya/es/tabla-hiragana-katakana.pdf |
-| Poster in Spanish, A4 | https://joelchristoph.org/mariko-furuya/es/poster.pdf |
-| Poster in Valencian, A4 | https://joelchristoph.org/mariko-furuya/ca/poster.pdf |
+| Twelve travel phrases, for travel agencies | https://marikofuruya.com/es/japones-para-viajar.pdf |
+| Hiragana and katakana, for schools and libraries | https://marikofuruya.com/es/tabla-hiragana-katakana.pdf |
+| Poster in Spanish, A4 | https://marikofuruya.com/es/poster.pdf |
+| Poster in Valencian, A4 | https://marikofuruya.com/ca/poster.pdf |
 
 The two sheets also exist in Valencian, English, German, French and Dutch. The button "PDF" on their pages opens them.
 
@@ -222,7 +223,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 
 ### サイトを自分で変える
 
-https://joelchristoph.org/mariko-furuya/edit/ を開きます。初めての端末では、Joelから届いたリンクを開くか、合言葉（六つの言葉）を入れます。
+https://marikofuruya.com/edit/ を開きます。初めての端末では、Joelから届いたリンクを開くか、合言葉（六つの言葉）を入れます。
 
 - 文を直す：ページを開き、直したい文を押して書きかえます。最後に「公開する」を押します。
 - 料金、教える時間、休みの日、グループの日程、写真、声、感想、連絡先、支払い方法も、同じ画面で変えられます。
@@ -236,15 +237,15 @@ https://joelchristoph.org/mariko-furuya/edit/ を開きます。初めての端�
 
 ### 生徒さんへの文章を作る
 
-https://joelchristoph.org/mariko-furuya/sensei/ を開くと、予約の返事、お支払いのお願い、値上げのお知らせなどを20の言葉で作れます。サイトから届くメッセージの最後のリンクからも開きます。
+https://marikofuruya.com/sensei/ を開くと、予約の返事、お支払いのお願い、値上げのお知らせなどを20の言葉で作れます。サイトから届くメッセージの最後のリンクからも開きます。
 
 ### カード払いと自動の予約
 
-https://joelchristoph.org/mariko-furuya/sensei/ の下に手順があります。身分証、NIF、口座の番号は、ご自分で Stripe の画面に入れてください。
+https://marikofuruya.com/sensei/ の下に手順があります。身分証、NIF、口座の番号は、ご自分で Stripe の画面に入れてください。
 
 ### ギフト券を作る
 
-お支払いを確認したあと、https://joelchristoph.org/mariko-furuya/card/ を開き、お名前と贈るものを入れて、PDFで保存します。この画面は検索に出ません。入力した内容も保存されません。番号とお名前は、ノートに控えておいてください。
+お支払いを確認したあと、https://marikofuruya.com/card/ を開き、お名前と贈るものを入れて、PDFで保存します。この画面は検索に出ません。入力した内容も保存されません。番号とお名前は、ノートに控えておいてください。
 
 ### 名前のカタカナを直す
 
@@ -268,10 +269,10 @@ Gmail に直接届くメールについては、表示言語を日本語にし�
 
 どの紙にも、無料レッスンの案内とQRコードが入っています。
 
-- 旅行フレーズ（旅行会社向け）：https://joelchristoph.org/mariko-furuya/es/japones-para-viajar.pdf
-- ひらがなとカタカナの表（学校、図書館向け）：https://joelchristoph.org/mariko-furuya/es/tabla-hiragana-katakana.pdf
-- ポスター（スペイン語）：https://joelchristoph.org/mariko-furuya/es/poster.pdf
-- ポスター（バレンシア語）：https://joelchristoph.org/mariko-furuya/ca/poster.pdf
+- 旅行フレーズ（旅行会社向け）：https://marikofuruya.com/es/japones-para-viajar.pdf
+- ひらがなとカタカナの表（学校、図書館向け）：https://marikofuruya.com/es/tabla-hiragana-katakana.pdf
+- ポスター（スペイン語）：https://marikofuruya.com/es/poster.pdf
+- ポスター（バレンシア語）：https://marikofuruya.com/ca/poster.pdf
 
 ### 声を入れる
 
