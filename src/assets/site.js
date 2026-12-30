@@ -188,12 +188,15 @@
     $('#start').addEventListener('click', ask);
   }
 
+  /* The address may be stored in an encoded form, so that address collectors do not find it. */
+  const address = s => { if (!s || s.includes('@')) return s || ''; try { return atob(s); } catch { return ''; } };
+  for (const a of $$('[data-mail]')) { const to = address(a.dataset.mail); if (to) { a.textContent = to; a.href = 'mailto:' + to; } }
+
   /* Contact form. It writes one message with two parts: the visitor's own words, then the same facts in Japanese for Mariko. */
   const form = $('#form');
   if (form) {
     const c = JSON.parse($('#form-text').textContent), q = new URLSearchParams(location.search), f = form.elements, J = c.ja;
-    /* The address may be stored in an encoded form, so that address collectors do not find it. */
-    let to = c.mail || ''; if (to && !to.includes('@')) try { to = atob(to); } catch { to = ''; }
+    const to = address(c.mail);
 
     /* Links from other pages fill in only what they know. */
     const pick = (k, v) => { const o = v !== null && $(`option[value="${CSS.escape(v)}"]`, f[k]); if (o) f[k].value = v; };

@@ -18,7 +18,8 @@ const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => k === 'firstLessonMinut
   .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
-const { pages, doc, abs, site } = make({ langs, S, fill, money, media });
+const handouts = fs.existsSync('handouts') ? fs.readdirSync('handouts').filter(f => /^[a-z]{2}-[a-z]+\.pdf$/.test(f)) : [];
+const { pages, doc, abs, site, poster } = make({ langs, S, fill, money, media, handouts });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
@@ -32,6 +33,8 @@ for (const L of langs) for (const key of Object.keys(L.slugs)) {
   const text = html.replace(/<script(?! type="application\/json")[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, ' ');
   L.code === 'ja' ? all.ja += text : all.rest += text;
 }
+
+for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
 
 // First page: sends each visitor to the version in the language of the browser. Without scripts it is a list.
 const first = { up: '' };
@@ -64,6 +67,9 @@ for (const [from, list] of [['pictures', fs.readdirSync('pictures').filter(f => 
   fs.mkdirSync(`${OUT}/assets/${from}`, { recursive: true });
   for (const f of list) fs.copyFileSync(`${from}/${f}`, `${OUT}/assets/${from}/${f}`);
 }
+
+// Finished PDFs: "es-trip.pdf" gets the address of the travel page in Spanish, "es-poster.pdf" becomes es/poster.pdf
+for (const f of handouts) { const [, code, key] = f.match(/^(\w+)-(\w+)\./), L = langs.find(x => x.code === code); if (L) fs.copyFileSync(`handouts/${f}`, `${OUT}/${code}/${L.slugs[key] || key}.pdf`); }
 
 // The dark version is written once in the style sheet. It applies by choice, or when the device asks for it.
 const DARK = ':root[data-theme=dark]', AUTO = ':root:not([data-theme=light])';

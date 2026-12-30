@@ -30,7 +30,7 @@ This repository is public. Anyone can read what is written here.
 | `groups` | Groups with a date. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "«…»", "en": "“…”"}}]` |
-| `legal` | Tax number and address, shown on the privacy page. |
+| `legal` | Tax number and address. With a tax number, the privacy page shows both and the email address. |
 
 ## Receive every message in Japanese
 
@@ -47,6 +47,29 @@ One free step makes this automatic. A small script in Mariko's Google account th
 Google allows 100 emails a day and 5,000 translations a day in a free account: https://developers.google.com/apps-script/guides/services/quotas
 
 For messages that people write directly to Gmail, choose Japanese as the display language: https://mail.google.com/mail/u/0/#settings/general. Gmail then offers a translation above each message in another language and can always translate that language.
+
+## Let Google list the site
+
+1. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and fill in `legal`. Spanish law asks a business website for the name, the tax number and an address (Law 34/2002, article 10: https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758).
+2. Change `public` to `true` and click "Commit changes".
+3. Open https://search.google.com/search-console, add `https://joelchristoph.org/mariko-furuya/` as a URL prefix and submit `sitemap.xml`.
+
+Search engines then list the languages in `searchLanguages`. The other languages stay open to visitors.
+
+## Print the hand-outs and the poster
+
+Each sheet ends with the free lesson and a QR code that opens the site.
+
+| Sheet | Ready PDF |
+|---|---|
+| Twelve travel phrases, for travel agencies | https://joelchristoph.org/mariko-furuya/es/japones-para-viajar.pdf |
+| Hiragana and katakana, for schools and libraries | https://joelchristoph.org/mariko-furuya/es/tabla-hiragana-katakana.pdf |
+| Poster in Spanish, A4 | https://joelchristoph.org/mariko-furuya/es/poster.pdf |
+| Poster in Valencian, A4 | https://joelchristoph.org/mariko-furuya/ca/poster.pdf |
+
+The two sheets also exist in Valencian, English, German, French and Dutch. The button "PDF" on their pages opens them.
+
+The files are in the folder `handouts`. They contain the web address. After a change of address, open the page of the sheet, or https://joelchristoph.org/mariko-furuya/es/poster/ for the poster. Print it as a PDF and replace the file with the same name: https://github.com/joel-christoph/mariko-furuya/upload/main/handouts
 
 ## Add your voice
 
@@ -96,7 +119,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 2. 数字、または引用符の中の文字を変えます。
 3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
 
-`public` を `true` にすると、Google などの検索に表示されます。
+`public` を `true` にすると、Google などの検索に表示されます。その前に、`legal` に税番号（NIF）と住所を入れてください。
 
 ### お問い合わせを日本語で受け取る
 
@@ -111,6 +134,15 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 5. `settings.json` の `formEndpoint` の引用符の中にそのアドレスを貼り付け、「Commit changes」を押します。
 
 Gmail に直接届くメールについては、表示言語を日本語にしておくと、外国語のメールの上に翻訳の案内が出ます。設定は https://mail.google.com/mail/u/0/#settings/general です。
+
+### 印刷物
+
+どの紙にも、無料レッスンの案内とQRコードが入っています。
+
+- 旅行フレーズ（旅行会社向け）：https://joelchristoph.org/mariko-furuya/es/japones-para-viajar.pdf
+- ひらがなとカタカナの表（学校、図書館向け）：https://joelchristoph.org/mariko-furuya/es/tabla-hiragana-katakana.pdf
+- ポスター（スペイン語）：https://joelchristoph.org/mariko-furuya/es/poster.pdf
+- ポスター（バレンシア語）：https://joelchristoph.org/mariko-furuya/ca/poster.pdf
 
 ### 声を入れる
 

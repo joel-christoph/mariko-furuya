@@ -486,13 +486,17 @@ html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}
 
 /* The travel phrases on one sheet of paper */
 .print-row{padding-top:22px}
-html:not(.js) .print-row{display:none}
+.print-row{display:flex;flex-wrap:wrap;gap:12px}
+.paper{display:none}
 @media print{
-  :root:root:root{--z:.72;--ink:#000;--paper:#fff;--tint:#fff;--grid:#999;--red:#000;--red-text:#000;--deep:#fff;color-scheme:light}
+  /* Dark blue ink and red readings, as in a study book. A black and white printer turns both into dark grey. */
+  :root:root:root{--z:.72;--ink:#1B2A72;--paper:#fff;--tint:#fff;--grid:#B9C7E8;--red:#C2370F;--red-text:#C2370F;--deep:#fff;color-scheme:light}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .all{--pad:0px;--edge:0px;--gap:1.2rem}
   .site{position:static}
-  .bar,.sheet,.grip,.grip-label,.nav,.menu,.btn,.vig,.price-line,.alt,.end,.foot nav,.foot-wa,.dock,.head .lead,.study-tools p,.say,.print-row~*,.kana-s~*{display:none!important}
+  .bar,.sheet,.grip,.grip-label,.nav,.menu,.btn,.vig,.price-line,.alt,.end,.foot nav,.foot-wa,.dock,.head .lead,.study-tools p,.say,.print-row,.print-row~:not(.paper),.kana-s~:not(.paper),main:has(.paper)~.deep{display:none!important}
   .kana-2{grid-template-columns:1fr 1fr;gap:20px;padding:0 2px 0 0}.kana-t td{height:3.5rem;padding:2px 0 4px}.kana-t .ro{font-size:1.15rem}.head{display:block;padding-block:4px 8px}.study-tools{padding-bottom:6px}.rows .ro{white-space:nowrap}
   .who::after{content:attr(data-site)}
-  .page{border:0}.page .rows td:last-child{padding-right:0}.rows td,.rows th{padding:7px 0}.rows tr{break-inside:avoid}.deep{color:#000}.foot{padding-block:10px 0;display:block}
+  .paper{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:14px;padding-top:14px;border-top:2px solid var(--ink);break-inside:avoid}.paper p{margin:0}.paper .paper-cta{font-weight:700;font-size:1.7rem;margin-bottom:.35em}.paper p+p{font-size:1.15rem}.qr{width:25mm;height:25mm;flex:none;fill:var(--ink)}
+  .page{border:0}.page .rows td:last-child{padding-right:0}.rows td,.rows th{padding:5.5px 0}.rows tr{break-inside:avoid}.deep{color:var(--ink)}.foot{padding-block:10px 0;display:block}
 }

@@ -21,3 +21,4 @@ Checked on 29 and 30 December 2026.
 | Free cancellation up to 24 hours before, half price after that | [Superprof, Spanish page](https://www.superprof.es/profesora-nativa-titulada-con-anos-experiencia-preparacion-viaje-japon-noken-nivel-cero-hasta-literatura.html) |
 | The five JLPT levels and the three parts of the exam | [JLPT, official site](https://www.jlpt.jp/e/) |
 | Lives in Spain, goes to Japan at least once a year, speaks Japanese, Spanish, English, French, German and Dutch, teaches in Valencia on request | Joel Christoph, 29 December 2026 |
+| The Noken (JLPT) is also held in Valencia, first in July 2019 | [Japan Foundation, country report on Spain, 2025](https://www.jpf.go.jp/j/project/japanese/survey/area/country/2025/spain_2.pdf) |

@@ -1,4 +1,5 @@
 import { hanamaru, pics, arrows, icons } from './art.mjs';
+import { qr } from './qr.mjs';
 
 export const LINKS = {
   superprof: { es: 'https://www.superprof.es/profesora-nativa-titulada-con-anos-experiencia-preparacion-viaje-japon-noken-nivel-cero-hasta-literatura.html', fr: 'https://www.superprof.fr/langue-culture-japonaise-professeur-autochtone-intitulee-niveaux-universite-meiji.html' },
@@ -28,7 +29,7 @@ const plain = s => s.replace(/<[^>]+>/g, '').replace(/\u00AD/g, '');
 const attr = s => plain(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 
-export function make({ langs, S, fill, money, media }) {
+export function make({ langs, S, fill, money, media, handouts }) {
   const M = (L, s) => fill(L, s);
   // Relative addresses, so the site works at any web address or folder.
   const url = (from, L, key, hash = '') => {
@@ -141,6 +142,25 @@ ${c.formEndpoint ? `<div class="field"><label for="email">${p.email}</label><inp
   const talk = (from, L, h1) => `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div><${h1 ? 'h1' : 'h2'} id="talk-h">${L.talk.h2}</${h1 ? 'h1' : 'h2'}><p class="lead">${L.talk.p}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}${steps(L, h1 ? 'h2' : 'h3')}${S.contact.whatsapp ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div>${form(from, L)}</div></section>`;
 
   const sound = key => media.find(f => f.replace(/\.\w+$/, '') === key) || '';
+
+  /* Printed pages end with the free lesson and a QR code. A finished PDF is offered when the folder "handouts" has one. */
+  const paper = L => `<div class="wrap paper"><div><p class="paper-cta">${M(L, L.ui.ctaLong)}</p><p><b>Mariko Furuya</b></p><p>${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</p></div>${qr(abs(L, 'home'))}</div>`;
+  /* A4 poster for notice boards. Its page is not linked anywhere. Print it again after a change of the web address. */
+  const poster = L => { const t = L.poster, up = '../../assets/'; return `<!doctype html>
+<html lang="${L.code}"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><meta name="robots" content="noindex"><title>${t.h.join(' ')}</title>
+<link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${up}site.css"><style>
+@page{size:A4;margin:0}
+html{background:#DDE3F1}body{position:relative;width:210mm;height:296.8mm;margin:0 auto;overflow:hidden;background:#fff;color:#1B2A72;font-family:Schola,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}body *{margin:0;max-width:none}
+.sea{position:absolute;left:0;top:-7mm;width:210mm;height:140mm}
+h1{position:absolute;left:16mm;top:131mm;font-weight:400;font-size:60pt;line-height:1.02;letter-spacing:-.012em;white-space:nowrap}h1 span{display:block;font-size:38pt;line-height:1.2;margin-top:1.5mm}
+.who-am-i{position:absolute;left:16mm;top:182mm;display:flex;gap:9mm}.who-am-i img{display:block;width:33mm;height:33mm}.who-am-i p{font-size:18pt;line-height:1.3;white-space:nowrap}.who-am-i p+p{margin-top:4mm}.who-am-i .sign{font-family:Klee,serif;font-size:15.5pt;margin-top:2.5mm;letter-spacing:.06em}
+.call{position:absolute;left:0;right:0;bottom:0;height:62mm;padding:0 16mm;display:flex;align-items:center;justify-content:space-between;background:#C7361B;color:#fff}.call b{display:block;font-size:${t.size}pt;line-height:1.1;white-space:nowrap}.call p{font-size:21pt;line-height:1.3;margin-top:2.5mm}.call p+p{font-size:15.5pt;margin-top:4mm}
+.code{background:#fff;padding:4.2mm;line-height:0}.code .qr{width:38mm;height:38mm;fill:#111}
+</style></head><body><main><img class="sea" src="${up}pictures/coast-1536.webp" alt=""><h1>${t.h[0]}<span>${t.h[1]}</span></h1>
+<div class="who-am-i"><div>${S.photo ? `<img src="${up}${S.photo}" alt="">` : ''}<p class="sign" lang="ja">古屋まり子</p></div><div>${t.p.map(x => `<p>${x}</p>`).join('')}</div></div>
+<div class="call"><div><b>${t.c}</b><p>${t.d}</p><p>${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}</p></div><div class="code">${qr(abs(L, 'home'))}</div></div></main></body></html>
+`; };
+  const pdf = (from, L, key) => handouts.includes(`${L.code}-${key}.pdf`) ? `<a class="btn btn-line" href="${from.up}${L.code}/${L.slugs[key]}.pdf">PDF</a>` : '';
   const say = (L, key, text) => `<button type="button" class="say" data-say="${text}"${sound(key) ? ` data-audio="${sound(key)}"` : ''} hidden>${icons.play}<span>${L.ui.listen}</span></button>`;
 
   const pages = {
@@ -175,7 +195,7 @@ ${end(from, L, 'lessons')}</main>${footer(from, L, 'lessons')}`;
       return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'torii', 610, 450)}</div>
 <div class="wrap"><p class="price-line">${M(L, p.price)}</p><p class="alt">${p.alt}</p></div>
 ${study(L, p.phrases, phraseRows(L, p.phrases.rows, 'phrase'))}
-<div class="wrap print-row"><button type="button" class="btn btn-line" data-print>${p.print}</button></div>
+<div class="wrap print-row"><button type="button" class="btn btn-line js-only" data-print>${p.print}</button>${pdf(from, L, 'trip')}</div>${paper(L)}
 ${split(p.plan.h2, `<ol class="plan">${p.plan.items.map((t, i) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${KANJI[i][0]}</span></span><span class="ro" lang="ja-Latn" aria-hidden="true">${KANJI[i][1]}</span><span>${t}</span></li>`).join('')}</ol>`)}
 ${end(from, L, 'trip', q)}</main>${footer(from, L, 'trip')}`;
     },
@@ -233,7 +253,10 @@ ${end(from, L, 'about')}</main>${footer(from, L, 'about')}`;
     },
     privacy(from, L) {
       const p = L.privacy;
-      const legal = S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>` : '';
+      /* Spanish law asks for name, tax number, address and email. The script turns the encoded address into a link. */
+      const wa = S.contact.whatsapp.replace(/\D/g, '');
+      const mail = S.contact.email ? `<dt>${L.contact.email}</dt><dd><a data-mail="${S.contact.email}"${wa ? ` href="https://wa.me/${wa}">WhatsApp` : '>'}</a></dd>` : '';
+      const legal = S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>${mail}` : '';
       return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}${i === 1 && S.contact.formEndpoint ? ' ' + p.service : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
     },
     local(from, L) {
@@ -247,8 +270,8 @@ ${end(from, L, 'local')}</main>${footer(from, L, 'local')}`;
       const p = L.kana, rows = 'あa いi うu えe おo|かka きki くku けke こko|さsa しshi すsu せse そso|たta ちchi つtsu てte とto|なna にni ぬnu ねne のno|はha ひhi ふfu へhe ほho|まma みmi むmu めme もmo|やya - ゆyu - よyo|らra りri るru れre ろro|わwa - - - をo|んn - - - -'.split('|').map(r => r.split(' '));
       const kata = c => String.fromCodePoint(c.codePointAt(0) + 0x60);
       const table = (t, f) => `<div class="kana-t"><h2>${t}</h2><table><tbody>${rows.map(r => `<tr>${r.map(x => x === '-' ? '<td></td>' : `<td><span class="k" lang="ja">${f(x[0])}</span><span class="ro" lang="ja-Latn">${x.slice(1)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-      return `<main id="main">${head(L, p, `<div class="btns"><button type="button" class="btn js-only" data-print>${p.print}</button><a class="btn btn-line" href="${url(from, L, 'mini')}">${p.link}</a></div>`)}
-<section data-study class="kana-s"><div class="wrap study-tools"><p>${p.how}</p>${toggle(L)}</div>${sheet(L, 'list', `<div class="kana-2">${table(p.hira, c => c)}${table(p.kata, kata)}</div>`, true)}</section>
+      return `<main id="main">${head(L, p, `<div class="btns"><button type="button" class="btn js-only" data-print>${p.print}</button>${pdf(from, L, 'kana')}<a class="btn btn-line" href="${url(from, L, 'mini')}">${p.link}</a></div>`)}
+<section data-study class="kana-s"><div class="wrap study-tools"><p>${p.how}</p>${toggle(L)}</div>${sheet(L, 'list', `<div class="kana-2">${table(p.hira, c => c)}${table(p.kata, kata)}</div>`, true)}</section>${paper(L)}
 ${split(p.h2, `<div class="lead">${ps(L, p.p)}</div>`)}
 ${end(from, L, 'kana')}</main>${footer(from, L, 'kana')}`;
     },
@@ -301,5 +324,5 @@ ${key === 'home' ? dock(from, L) + '\n' : ''}</body>
 </html>
 `;
   };
-  return { pages, doc, abs, site };
+  return { pages, doc, abs, site, poster };
 }

@@ -249,6 +249,7 @@ export default {
       ['Allotjament', 'La web és a GitHub Pages. GitHub pot registrar l’adreça IP de qui entra, per seguretat.'],
       ['Els teus drets', 'Em pots demanar veure, corregir o esborrar les teues dades. També pots reclamar davant de l’Agència Espanyola de Protecció de Dades.']]
   },
+  poster: { h: ['Classes de japonès', 'amb Mariko Furuya'], p: ['Professora japonesa, 15 anys d’experiència', 'Classes en línia, també des de zero', 'Per a viatjar, conversar o aprovar el Noken'], c: 'Primera classe gratuïta', d: '30 minuts en línia', size: 28 },
   local: {
     title: 'Classes de japonès a València, amb professora nativa | Mariko Furuya',
     desc: 'Classes i tallers de japonès a València per a empreses, escoles i grups. Classes particulars en línia amb la mateixa professora nativa. Primera classe gratuïta.',
@@ -257,6 +258,8 @@ export default {
     h2: 'Què pots triar',
     p: ['Un taller de mitja jornada a València sobre llengua, escriptura o cortesia a la faena.',
       'Un curs en línia cada setmana, per a tu o per a dos. T’estalvies el desplaçament i tries l’hora entre més dies.',
+      'T’has quedat sense plaça a l’Escola Oficial d’Idiomes? Pots començar en línia qualsevol setmana.',
+      'L’examen Noken també es fa a València. <a href="../examen-noken-jlpt/">Així es prepara.</a>',
       'Una classe en persona, si m’ho demanes. Escriu-me i ho veiem.'],
     price: 'Taller a València, des de {workshopFrom}. Classes en línia, {oneMonth} al mes.'
   },
