@@ -256,8 +256,8 @@
       const pick = crypto.getRandomValues(new Uint8Array(6)), words = [...pick].map(i => WORDS[i]), address = words.map(roman).join('-');
       try {
         S.store('site-key', t); await S.save('key', '編集ページの合言葉を作った', async () => ({ 'key.json': S.write({ ...await lock(t, address) }) })); token.value = '';
-        const message = `サイトを自分で直せるページを作ったよ。\n${S.up}edit/#${address}\nこのリンクを開くと、すぐに使える。文、料金、時間、写真、声を変えられる。変えたものは1分くらいでサイトに出る。まちがえても元に戻せる。\nほかの端末で開くときは ${S.up}edit/ で合言葉「${words.join(' ')}」を入れてね。このリンクはほかの人に送らないで。`;
-        const area = el('textarea', { rows: 9, readOnly: true, value: message, lang: 'ja' }), done = el('p', { role: 'status' });
+        const message = `サイトを自分で直せるページを作ったよ。\n${S.up}edit/#${address}\nこのリンクを開くと、すぐに使える。文、料金、時間、写真、声を変えられる。変えたものは1分くらいでサイトに出る。まちがえても元に戻せる。\n最初に「教える時間と休みの日」「連絡先と支払い方法」「写真」「声の録音」の四つを入れてもらえると助かる。\nほかの端末で開くときは ${S.up}edit/ で合言葉「${words.join(' ')}」を入れてね。このリンクはほかの人に送らないで。`;
+        const area = el('textarea', { rows: 11, readOnly: true, value: message, lang: 'ja' }), done = el('p', { role: 'status' });
         out.replaceChildren(el('h3', {}, 'Ready'), el('p', {}, 'Send this message to Mariko on Signal. The link signs her in. It is not shown again.'), area, el('div', { className: 'btns', style: 'margin-top:12px' }, button('Copy the message', async () => { try { await navigator.clipboard.writeText(message); } catch { area.select(); document.execCommand('copy'); } done.textContent = 'Copied.'; }, 'btn'), el('a', { className: 'btn btn-line', href: '#' }, 'Open the menu')), done);
       } catch (e) { S.store('site-key', before || null); out.replaceChildren(); say.textContent = e.status === 401 ? 'GitHub does not know this token. Copy it again.' : [403, 404].includes(e.status) ? 'The token cannot write to this repository. Check "Repository access" (mariko-furuya) and "Contents: Read and write".' : `It did not work: ${e.message}`; }
       go.disabled = false;
