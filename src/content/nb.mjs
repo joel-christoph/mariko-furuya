@@ -5,7 +5,7 @@ export default {
     skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'På nett i hele verden, på stedet i Spania', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
     nav: { 'home#prices': 'Priser', mini: 'Minitime', 'home#me': 'Om meg', kana: 'Hiragana' },
-    cta: 'Gratis første time', ctaLong: 'Bestill {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en minitime på 5 minutter', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
+    cta: 'Gratis første time', ctaLong: 'Bestill {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en 5-minutters leksjon', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
     sheetGrip: 'Dra i den røde folien', sheetName: 'Rød folie', sheetOn: 'Løsningene er dekket', sheetOff: 'Løsningene vises', sheetCover: 'Dekk det røde', sheetUncover: 'Ta bort folien',
     listen: 'Lytt', voice: 'Stemmen er den automatiske stemmen på enheten din.', noVoice: 'Enheten din har ingen japansk stemme. I den første timen hører du meg.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Hei, jeg heter Mariko',
       p: ['Jeg har studert japansk litteratur ved Meiji-universitetet i Tokyo. Jeg bor i Spania og drar til Japan minst én gang i året.',
-        'I München underviste jeg i ni år ved tre universiteter. Studentene mine skrev på japansk om restauranter de kjente. Det er lettere å huske hvordan man sier «det var kjempegodt» når man ser retten for seg.',
+        'I München underviste jeg ved universiteter i ni år. Studentene mine skrev på japansk om restauranter de kjente. Det er lettere å huske hvordan man sier «det var kjempegodt» når man ser retten for seg.',
         'I timene snakker vi japansk fra første dag. Hvis noe er uklart, forklarer jeg det på engelsk eller spansk.'],
       list: [['Jeg er medforfatter av <cite>Marugoto Gramática B1-2</cite>, Japan Foundations grammatikk på spansk', 'marugoto'],
         ['Jeg har undervist ved Det europeiske patentkontoret, Det tekniske universitetet i München og International School of Amsterdam', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Meldingen din er klar', readyP: 'Hvis ingenting har åpnet seg, velger du her hvordan du sender den.', mail: 'E-post', copy: 'Kopier meldingen', copied: 'Kopiert', edit: 'Endre noe',
     sent: 'Meldingen er sendt', sentP: 'Jeg svarer på e-post.', failed: 'Meldingen ble ikke sendt. Velg en annen måte her.',
     direct: 'Vil du heller skrive uten skjema?', nojs: 'Skjemaet virker ikke i denne nettleseren. Skriv til meg her:',
-    giftFields: ['Hva du vil gi', 'Navn på den som får gaven', 'Når du trenger gavekortet'],
+    giftFields: ['Hva du vil gi', 'Til (fornavn på gavekortet)', 'Må være fremme senest', 'Fra (fornavnet ditt)'],
     gifts: ['Én time', 'Én måned, 4 timer', 'Japan på seks undervisningstimer', 'Japan på seks undervisningstimer, for to'],
     hello: 'Hei, Mariko. Jeg vil gjerne lære japansk.',
     waits: { group: 'Jeg vil gjerne stå på ventelisten til en gruppe.', club: 'Jeg vil gjerne stå på ventelisten til leseklubben.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'Planen trekkes hver måned til du avslutter den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spania): {x}',
     askP: 'Vil du betale med bankoverføring? Be meg om opplysningene, så sender jeg dem i en melding.', askWa: 'Be om opplysningene på WhatsApp', askMail: 'Be om opplysningene på e-post',
     hello: 'Hei, Mariko. Jeg vil betale: {x}. Kan du sende meg opplysningene?',
-    stopH2: 'Avslutt planen eller angre avtalen', stopP: 'Du kan avslutte planen ved slutten av hver måned. De første 14 dagene kan du angre avtalen og betaler bare for timene vi har hatt.',
+    stopH2: 'Avslutt planen eller angre avtalen', stopP: 'Du kan avslutte planen ved slutten av hver måned. De første 14 dagene kan du angre avtalen. Da betaler du en fjerdedel av månedsprisen for hver time vi har hatt. Etter én time i planen til {oneMonth} blir det {perLesson}. De andre {refund} betaler jeg tilbake.',
     stopWhat: 'Jeg vil', stops: ['avslutte planen ved slutten av måneden', 'angre avtalen'], stopHello: 'Hei, Mariko. Dette er {n}. Jeg vil {x}.',
     stopWa: 'Bekreft på WhatsApp', stopMail: 'Bekreft på e-post', portal: 'Se eller avslutt den månedlige betalingen'
   }

@@ -56,6 +56,8 @@
     show();
   };
   addEventListener('hashchange', fromAddress);
+  /* A change of language keeps the choice. */
+  $$('a[hreflang]').forEach(a => a.addEventListener('click', () => { const n = now(); a.hash = n.key || String(n.sum || ''); }));
   fromAddress();
 
   /* Stop the plan, or withdraw. The message goes from the student's own WhatsApp or email, so both sides keep a copy with the date. */

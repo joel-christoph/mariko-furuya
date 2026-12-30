@@ -5,7 +5,7 @@ export default {
     skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', more: 'Altre pagine', source: 'Fonte',
     place: 'Online in tutto il mondo, di persona in Spagna', size: 'Dimensione del testo', smaller: 'Testo più piccolo', larger: 'Testo più grande', dark: 'Modalità scura', light: 'Modalità chiara',
     nav: { 'home#prices': 'Prezzi', mini: 'Mini lezione', 'home#me': 'Chi sono', kana: 'Hiragana' },
-    cta: 'Prima lezione gratuita', ctaLong: 'Prenota {firstLessonMinutes} minuti gratis', tryMini: 'Prova una mini lezione di 5 minuti', speaks: 'Insegno in inglese, spagnolo, francese, tedesco, olandese e giapponese.',
+    cta: 'Prima lezione gratuita', ctaLong: 'Prenota {firstLessonMinutes} minuti gratis', tryMini: 'Prova 5 minuti di lezione', speaks: 'Insegno in inglese, spagnolo, francese, tedesco, olandese e giapponese.',
     sheetGrip: 'Sposta il foglio rosso', sheetName: 'Foglio rosso', sheetOn: 'Le soluzioni sono coperte', sheetOff: 'Le soluzioni sono visibili', sheetCover: 'Copri il rosso', sheetUncover: 'Togli il foglio',
     listen: 'Ascolta', voice: 'La voce è quella automatica del tuo dispositivo.', noVoice: 'Il tuo dispositivo non ha una voce giapponese. Alla prima lezione la senti da me.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Ciao, sono Mariko',
       p: ['Ho studiato letteratura giapponese all’Università Meiji di Tokyo. Vivo in Spagna e vado in Giappone almeno una volta all’anno.',
-        'A Monaco di Baviera ho insegnato per nove anni in tre università. I miei studenti scrivevano in giapponese di ristoranti che conoscevano. Si ricorda meglio come si dice «era delizioso» quando si ha ancora in mente il piatto.',
+        'A Monaco di Baviera ho insegnato per nove anni all’università. I miei studenti scrivevano in giapponese di ristoranti che conoscevano. Si ricorda meglio come si dice «era delizioso» quando si ha ancora in mente il piatto.',
         'A lezione parliamo giapponese dal primo giorno. Se qualcosa non è chiaro, te lo spiego in inglese o in spagnolo.'],
       list: [['Sono coautrice di <cite>Marugoto Gramática B1-2</cite>, la grammatica in spagnolo della Japan Foundation', 'marugoto'],
         ['Ho insegnato all’Ufficio europeo dei brevetti, all’Università tecnica di Monaco e all’International School of Amsterdam', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Il tuo messaggio è pronto', readyP: 'Se non si è aperto nulla, scegli qui come inviarlo.', mail: 'E-mail', copy: 'Copia il messaggio', copied: 'Copiato', edit: 'Cambia qualcosa',
     sent: 'Messaggio inviato', sentP: 'Ti risponderò per e-mail.', failed: 'Il messaggio non è partito. Scegli qui un altro modo per inviarlo.',
     direct: 'Preferisci scrivere senza modulo?', nojs: 'Il modulo non funziona in questo browser. Scrivimi qui:',
-    giftFields: ['Che cosa vuoi regalare', 'Nome di chi lo riceve', 'Quando ti serve il buono'],
+    giftFields: ['Che cosa vuoi regalare', 'Per (nome sul buono)', 'Deve arrivare entro il', 'Da (il tuo nome)'],
     gifts: ['Una lezione', 'Un mese, 4 lezioni', 'Il Giappone in sei lezioni', 'Il Giappone in sei lezioni, per due'],
     hello: 'Ciao Mariko, vorrei imparare il giapponese.',
     waits: { group: 'Vorrei entrare nella lista d’attesa per un gruppo.', club: 'Vorrei entrare nella lista d’attesa del club di lettura.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'Il piano viene addebitato ogni mese finché non lo interrompi.', paypal: 'Paga con PayPal', bizum: 'Bizum (Spagna): {x}',
     askP: 'Per pagare con un bonifico, chiedimi i dati. Te li mando in un messaggio.', askWa: 'Chiedi i dati con WhatsApp', askMail: 'Chiedi i dati per e-mail',
     hello: 'Ciao Mariko, vorrei pagare: {x}. Mi mandi i dati?',
-    stopH2: 'Interrompere il piano o recedere', stopP: 'Puoi interrompere il piano alla fine di ogni mese. Nei primi 14 giorni puoi recedere dal contratto e paghi solo le lezioni fatte.',
+    stopH2: 'Interrompere il piano o recedere', stopP: 'Puoi interrompere il piano alla fine di ogni mese. Nei primi 14 giorni puoi recedere dal contratto. In questo caso paghi un quarto del prezzo mensile per ogni lezione fatta. Dopo una lezione del piano da {oneMonth} sono {perLesson}. Ti restituisco gli altri {refund}.',
     stopWhat: 'Vorrei', stops: ['interrompere il piano alla fine del mese', 'recedere dal contratto'], stopHello: 'Ciao Mariko, sono {n}. Vorrei {x}.',
     stopWa: 'Conferma con WhatsApp', stopMail: 'Conferma per e-mail', portal: 'Vedi o annulla il pagamento mensile'
   }

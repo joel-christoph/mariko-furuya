@@ -6,7 +6,7 @@ export default {
     place: 'Online weltweit, vor Ort in Spanien',
     size: 'Schriftgröße', smaller: 'Kleinere Schrift', larger: 'Größere Schrift', dark: 'Dunkler Modus', light: 'Heller Modus',
     nav: { lessons: 'Unterricht und Preise', mini: 'Minilektion', about: 'Über mich', companies: 'Unternehmen' },
-    cta: 'Kostenlose Probestunde', ctaLong: '{firstLessonMinutes} Minuten gratis buchen', tryMini: '5-Minuten-Lektion ausprobieren', speaks: 'Ich unterrichte auf Deutsch, Englisch, Französisch, Spanisch, Niederländisch und Japanisch.', prices: 'Kinder, Gruppen und Unternehmen',
+    cta: 'Kostenlose Probestunde', ctaLong: '{firstLessonMinutes} Minuten gratis buchen', tryMini: '5-Minuten-Lektion testen', speaks: 'Ich unterrichte auf Deutsch, Englisch, Französisch, Spanisch, Niederländisch und Japanisch.', prices: 'Kinder, Gruppen und Unternehmen',
     sheetGrip: 'Rote Folie verschieben', sheetName: 'Rote Folie', sheetOn: 'Die Lösungen sind verdeckt', sheetOff: 'Die Lösungen sind sichtbar', sheetCover: 'Rot abdecken', sheetUncover: 'Folie wegnehmen',
     listen: 'Anhören', voice: 'Die Stimme ist die automatische Stimme Ihres Geräts.', noVoice: 'Ihr Gerät hat keine japanische Stimme. In der Probestunde hören Sie es von mir.'
   },
@@ -36,7 +36,7 @@ export default {
     me: {
       h2: 'Hallo, ich bin Mariko',
       p: ['Ich habe an der Meiji-Universität in Tokio japanische Literatur studiert. Ich lebe in Spanien und bin mindestens einmal im Jahr in Japan.',
-        'In München habe ich neun Jahre an drei Universitäten unterrichtet. Meine Studierenden schrieben auf Japanisch über Restaurants, die sie kannten. Wie man „es war lecker“ sagt, merkt man sich besser, wenn man das Gericht noch vor Augen hat.',
+        'In München habe ich neun Jahre an Universitäten unterrichtet. Meine Studierenden schrieben auf Japanisch über Restaurants, die sie kannten. Wie man „es war lecker“ sagt, merkt man sich besser, wenn man das Gericht noch vor Augen hat.',
         'Im Unterricht sprechen wir vom ersten Tag an Japanisch. Was unklar bleibt, erkläre ich auf Deutsch.'],
       list: [['Ich habe die <cite>Marugoto Gramática B1-2</cite> mitverfasst, die Grammatik der Japan Foundation auf Spanisch', 'marugoto'],
         ['Ich habe am Europäischen Patentamt, an der Technischen Universität München und an der International School of Amsterdam unterrichtet', null],
@@ -107,7 +107,7 @@ export default {
         'Ich korrigiere Ihre Übungen und Texte. Wir üben die Aussprache. Für die Tage dazwischen empfehle ich Lesestoff und Apps.',
         'Mein Material schreibe ich selbst. Wir lernen auch mit Spielen.']
     },
-    rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte des Termins.', 'Den Wochenplan zahlen Sie zu Beginn des Monats. Er enthält vier Termine. In einer fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu. Sie können den Plan zu jedem Monatsende beenden.', 'In den ersten 14 Tagen können Sie den Plan beenden und zahlen nur die Termine, die stattgefunden haben.'] }
+    rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte des Termins.', 'Den Wochenplan zahlen Sie zu Beginn des Monats. Er enthält vier Termine. In einer fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu. Sie können den Plan zu jedem Monatsende beenden.', 'In den ersten 14 Tagen können Sie den Plan beenden. Jeder Termin, der stattgefunden hat, zählt dann als ein Viertel des Monatspreises. Nach einem Termin im Plan für {oneMonth} zahlen Sie {perLesson} und bekommen {refund} zurück.'] }
   },
   trip: {
     title: 'Japanisch für die Reise: Online-Kurs mit 6 Terminen | Mariko Furuya',
@@ -202,7 +202,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子): Absolventin der Meiji-Universität, 15 Jahre Erfahrung, Mitautorin der Marugoto Gramática B1-2 der Japan Foundation, Madrid.',
     h1: 'Hallo, ich bin Mariko Furuya',
     p: ['Ich bin Japanerin und unterrichte meine Muttersprache. An der Meiji-Universität in Tokio habe ich japanische Literatur studiert. Danach habe ich eine Ausbildung von 420 Stunden für Japanisch als Fremdsprache abgeschlossen.',
-      'Ich habe 15 Jahre Erfahrung in den Niederlanden, Deutschland und Spanien. Mindestens einmal im Jahr bin ich in Japan. In München habe ich neun Jahre an drei Universitäten unterrichtet: klassisches Japanisch an der LMU, modernes Japanisch an der Technischen Universität.',
+      'Ich habe 15 Jahre Erfahrung in den Niederlanden, Deutschland und Spanien. Mindestens einmal im Jahr bin ich in Japan. In München habe ich neun Jahre an drei Universitäten unterrichtet, darunter klassisches Japanisch an der LMU und modernes Japanisch an der Technischen Universität.',
       'Ich spreche Japanisch, Spanisch, Englisch, Französisch, Deutsch und Niederländisch. Den Weg meiner Schülerinnen und Schüler kenne ich, denn auch ich habe Sprachen gelernt, die weit von meiner eigenen entfernt sind.',
       'Mein Material schreibe ich selbst. Mich beschäftigt, wie man mit Spielen lernt.'],
     works: {
@@ -240,7 +240,7 @@ export default {
     ready: 'Ihre Nachricht ist fertig', readyP: 'Falls sich nichts geöffnet hat, wählen Sie hier, wie Sie sie senden.', mail: 'E-Mail', copy: 'Nachricht kopieren', copied: 'Kopiert', edit: 'Etwas ändern',
     sent: 'Nachricht gesendet', sentP: 'Ich antworte Ihnen per E-Mail.', failed: 'Die Nachricht wurde nicht gesendet. Wählen Sie hier einen anderen Weg.',
     direct: 'Möchten Sie lieber ohne Formular schreiben?', nojs: 'Das Formular funktioniert in diesem Browser nicht. Schreiben Sie mir hier:',
-    giftFields: ['Was Sie schenken möchten', 'Name der beschenkten Person', 'Wann Sie den Gutschein brauchen'],
+    giftFields: ['Was Sie schenken möchten', 'Für (Vorname auf dem Gutschein)', 'Muss spätestens da sein am', 'Von (Ihr Vorname)'],
     hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'
@@ -427,7 +427,7 @@ export default {
     renew: 'Der Plan wird jeden Monat abgebucht, bis Sie ihn beenden.', paypal: 'Mit PayPal bezahlen', bizum: 'Bizum (Spanien): {x}',
     askP: 'Für eine Überweisung fragen Sie mich nach den Bankdaten. Ich schicke sie Ihnen per Nachricht.', askWa: 'Bankdaten per WhatsApp anfragen', askMail: 'Bankdaten per E-Mail anfragen',
     hello: 'Hallo Mariko, ich möchte bezahlen: {x}. Können Sie mir die Bankdaten schicken?',
-    stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen und bezahlen nur die Stunden, die stattgefunden haben.',
+    stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen. Dann bezahlen Sie für jede Stunde, die stattgefunden hat, ein Viertel des Monatspreises. Nach einer Stunde im Plan für {oneMonth} sind das {perLesson}. Die übrigen {refund} zahle ich Ihnen zurück.',
     stopWhat: 'Ich möchte', stops: ['den Plan zum Monatsende beenden', 'den Vertrag widerrufen'], stopHello: 'Hallo Mariko, hier ist {n}. Ich möchte {x}.',
     stopWa: 'Per WhatsApp bestätigen', stopMail: 'Per E-Mail bestätigen', portal: 'Monatliche Zahlung ansehen oder kündigen'
   }

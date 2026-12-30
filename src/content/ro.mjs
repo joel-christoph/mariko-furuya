@@ -5,7 +5,7 @@ export default {
     skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
     place: 'Online în toată lumea, față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
     nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
-    cta: 'Prima lecție gratuită', ctaLong: 'Rezervă {firstLessonMinutes} de minute gratuite', tryMini: 'Încearcă o mini-lecție de 5 minute', speaks: 'Predau în engleză, spaniolă, franceză, germană, neerlandeză și japoneză.',
+    cta: 'Prima lecție gratuită', ctaLong: 'Rezervă {firstLessonMinutes} de minute gratuite', tryMini: 'Încearcă o lecție de 5 minute', speaks: 'Predau în engleză, spaniolă, franceză, germană, neerlandeză și japoneză.',
     sheetGrip: 'Glisează folia roșie', sheetName: 'Folie roșie', sheetOn: 'Soluțiile sunt acoperite', sheetOff: 'Soluțiile sunt vizibile', sheetCover: 'Acoperă roșul', sheetUncover: 'Ia folia',
     listen: 'Ascultă', voice: 'Vocea este vocea automată a dispozitivului tău.', noVoice: 'Dispozitivul tău nu are voce japoneză. La prima lecție mă auzi pe mine.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Bună, sunt Mariko',
       p: ['Am studiat literatura japoneză la Universitatea Meiji din Tokyo. Locuiesc în Spania și merg în Japonia cel puțin o dată pe an.',
-        'La München am predat nouă ani la trei universități. Studenții mei scriau în japoneză despre restaurante pe care le cunoșteau. Ții minte mai bine cum se spune „a fost delicios” când îți amintești felul de mâncare.',
+        'La München am predat nouă ani la universitate. Studenții mei scriau în japoneză despre restaurante pe care le cunoșteau. Ții minte mai bine cum se spune „a fost delicios” când îți amintești felul de mâncare.',
         'La lecții vorbim japoneză din prima zi. Dacă ceva nu e clar, explic în engleză sau în spaniolă.'],
       list: [['Sunt coautoare a <cite>Marugoto Gramática B1-2</cite>, gramatica în spaniolă a Fundației Japonia', 'marugoto'],
         ['Am predat la Oficiul European de Brevete, la Universitatea Tehnică din München și la International School of Amsterdam', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Mesajul tău este gata', readyP: 'Dacă nu s-a deschis nimic, alege aici cum îl trimiți.', mail: 'E-mail', copy: 'Copiază mesajul', copied: 'Copiat', edit: 'Schimbă ceva',
     sent: 'Mesaj trimis', sentP: 'Îți răspund prin e-mail.', failed: 'Mesajul nu a plecat. Alege aici alt mod de a-l trimite.',
     direct: 'Preferi să scrii fără formular?', nojs: 'Formularul nu funcționează în acest browser. Scrie-mi aici:',
-    giftFields: ['Ce vrei să dăruiești', 'Numele persoanei care primește cadoul', 'Data până la care ai nevoie de card'],
+    giftFields: ['Ce vrei să dăruiești', 'Pentru (prenumele de pe card)', 'Trebuie să ajungă până la', 'De la (prenumele tău)'],
     gifts: ['O lecție', 'O lună, 4 lecții', 'Japonia în șase lecții', 'Japonia în șase lecții, pentru doi'],
     hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
     waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'Planul se încasează în fiecare lună, până când renunți la el.', paypal: 'Plătește cu PayPal', bizum: 'Bizum (Spania): {x}',
     askP: 'Pentru plata prin transfer bancar, cere-mi datele. Ți le trimit prin mesaj.', askWa: 'Cere datele prin WhatsApp', askMail: 'Cere datele prin e-mail',
     hello: 'Bună, Mariko. Vreau să plătesc: {x}. Îmi trimiți datele?',
-    stopH2: 'Renunțarea la plan sau retragerea din contract', stopP: 'Poți renunța la plan la sfârșitul fiecărei luni. În primele 14 zile te poți retrage din contract și plătești doar lecțiile făcute.',
+    stopH2: 'Renunțarea la plan sau retragerea din contract', stopP: 'Poți renunța la plan la sfârșitul fiecărei luni. În primele 14 zile te poți retrage din contract. Atunci plătești un sfert din prețul lunar pentru fiecare lecție făcută. După o lecție din planul de {oneMonth}, suma este de {perLesson}. Îți returnez restul de {refund}.',
     stopWhat: 'Vreau', stops: ['să renunț la plan la sfârșitul lunii', 'să mă retrag din contract'], stopHello: 'Bună, Mariko. Sunt {n}. Vreau {x}.',
     stopWa: 'Confirmă prin WhatsApp', stopMail: 'Confirmă prin e-mail', portal: 'Vezi sau anulează plata lunară'
   }

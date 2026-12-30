@@ -31,10 +31,17 @@ jobs:
       - name: Exchange rates for visitors outside the euro area
         continue-on-error: true
         run: node rates.mjs
+      # The address of the site as set in the settings of GitHub Pages. After a change of the domain, every page uses the new one.
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: echo "SITE_URL=${{ steps.pages.outputs.base_url }}" >> "$GITHUB_ENV"
       - run: node build.mjs
+      - name: PDFs and pictures for shared links, if something in them has changed
+        continue-on-error: true
+        timeout-minutes: 4
+        run: node render.mjs
       # The marks of the pages that are online now, to find out which pages change
-      - run: curl -fsS --max-time 20 "$(node -p "JSON.parse(require('fs').readFileSync('settings.json')).siteUrl")pages.json" -o before.json || echo '{}' > before.json
-      - uses: actions/configure-pages@v6
+      - run: curl -fsSL --max-time 20 "${SITE_URL%/}/pages.json" -o before.json || echo '{}' > before.json
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs

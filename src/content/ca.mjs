@@ -7,7 +7,7 @@ export default {
     place: 'En línia a tot el món, en persona a Espanya',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
-    cta: 'Primera classe gratuïta', ctaLong: 'Reserva {firstLessonMinutes} minuts gratis', tryMini: 'Prova una miniclasse de 5 minuts', speaks: 'Faig classe en castellà, anglès, francès, alemany, neerlandès i japonès.', prices: 'Infants, grups i empreses',
+    cta: 'Primera classe gratuïta', ctaLong: 'Reserva {firstLessonMinutes} minuts gratis', tryMini: 'Prova 5 minuts de classe', speaks: 'Faig classe en castellà, anglès, francès, alemany, neerlandès i japonès.', prices: 'Infants, grups i empreses',
     sheetGrip: 'Mou la làmina roja', sheetName: 'Làmina roja', sheetOn: 'Les solucions estan tapades', sheetOff: 'Les solucions són visibles', sheetCover: 'Tapa el roig', sheetUncover: 'Destapa el roig',
     listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.', noVoice: 'El teu dispositiu no té veu japonesa. A la primera classe m’escoltaràs a mi.'
   },
@@ -37,7 +37,7 @@ export default {
     me: {
       h2: 'Hola, soc Mariko',
       p: ['Vaig estudiar Literatura Japonesa a la Universitat Meiji de Tòquio. Visc a Espanya i vaig al Japó almenys una vegada a l’any.',
-        'A Munic vaig fer classe nou anys en tres universitats. Els meus alumnes escrivien en japonès sobre restaurants que coneixien. Es recorda millor com es diu «estava boníssim» quan penses en el plat.',
+        'A Munic vaig fer classe a la universitat durant nou anys. Els meus alumnes escrivien en japonès sobre restaurants que coneixien. Es recorda millor com es diu «estava boníssim» quan penses en el plat.',
         'A classe parlem japonès des del primer dia. Si alguna cosa no s’entén, te la puc explicar en castellà.'],
       list: [['Soc coautora de <cite>Marugoto Gramática B1-2</cite>, la gramàtica en castellà de la Fundació Japó', 'marugoto'],
         ['He ensenyat a l’Oficina Europea de Patents, a la Universitat Tècnica de Munic i a la International School of Amsterdam', null],
@@ -108,7 +108,7 @@ export default {
         'Reps corregits els exercicis i les redaccions. Practiquem la pronunciació. Per als dies sense classe, et recomanaré lectures i aplicacions.',
         'Els materials són propis. També aprenem jugant.']
     },
-    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes i inclou quatre classes. Si hi ha una cinquena setmana, descanses o afegeixes una classe per {perLesson}. Pots deixar el pla quan acabe el mes.', 'En els primers 14 dies pots deixar el pla i pagues només les classes que hem fet.'] }
+    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes i inclou quatre classes. Si hi ha una cinquena setmana, descanses o afegeixes una classe per {perLesson}. Pots deixar el pla quan acabe el mes.', 'En els primers 14 dies pots deixar el pla. Cada classe que hem fet compta aleshores com una quarta part del preu mensual. Després d’una classe del pla de {oneMonth} pagues {perLesson} i et torne {refund}.'] }
   },
   trip: {
     title: 'Japonès per a viatjar al Japó: curs de 6 classes | Mariko Furuya',
@@ -203,7 +203,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子): llicenciada per la Universitat Meiji, 15 anys d’experiència, coautora de Marugoto Gramática B1-2 de la Fundació Japó, Madrid.',
     h1: 'Hola, soc Mariko Furuya',
     p: ['Soc japonesa i faig classes del meu idioma. Soc llicenciada en Literatura Japonesa per la Universitat Meiji de Tòquio. Després vaig completar una formació de 420 hores per a ensenyar japonès a estrangers.',
-      'Tinc 15 anys d’experiència als Països Baixos, Alemanya i Espanya. Vaig al Japó almenys una vegada a l’any. A Munic vaig ensenyar nou anys en tres universitats: japonès clàssic a la LMU, japonès modern a la Universitat Tècnica.',
+      'Tinc 15 anys d’experiència als Països Baixos, Alemanya i Espanya. Vaig al Japó almenys una vegada a l’any. A Munic vaig ensenyar nou anys en tres universitats, entre elles la LMU (japonès clàssic) i la Universitat Tècnica (japonès modern).',
       'Els meus idiomes són el japonès, el castellà, l’anglès, el francès, l’alemany i el neerlandès. Conec el camí dels alumnes, perquè jo també he après llengües molt llunyanes del japonès.',
       'Tinc materials propis i m’interessa com s’aprèn jugant.'],
     works: {
@@ -241,7 +241,7 @@ export default {
     ready: 'El missatge està preparat', readyP: 'Si no s’ha obert res, tria aquí com enviar-lo.', mail: 'Correu', copy: 'Copia el missatge', copied: 'Copiat', edit: 'Canvia alguna cosa',
     sent: 'Missatge enviat', sentP: 'Et respondré per correu.', failed: 'El missatge no ha eixit. Tria aquí una altra manera d’enviar-lo.',
     direct: 'Prefereixes escriure sense formulari?', nojs: 'El formulari no funciona en este navegador. Escriu-me per ací:',
-    giftFields: ['Què vols regalar', 'Nom de qui el rep', 'Data en què necessites la targeta'],
+    giftFields: ['Què vols regalar', 'Per a (nom a la targeta)', 'Ha d’arribar com a molt tard el', 'De (el teu nom)'],
     hello: 'Hola, Mariko. Vull aprendre japonès.',
     waits: { group: 'Vull entrar en la llista d’espera per a un grup.', club: 'Vull entrar en la llista d’espera del club de lectura.' },
     subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa'
@@ -434,7 +434,7 @@ export default {
     renew: 'El pla es cobra cada mes fins que el deixes.', paypal: 'Paga amb PayPal', bizum: 'Bizum (Espanya): {x}',
     askP: 'Per a pagar per transferència, demana’m les dades. Te les envie per missatge.', askWa: 'Demana les dades per WhatsApp', askMail: 'Demana les dades per correu',
     hello: 'Hola, Mariko. Vull pagar: {x}. M’envies les dades?',
-    stopH2: 'Deixar el pla o desistir', stopP: 'Pots deixar el pla al final de cada mes. En els primers 14 dies pots desistir del contracte i pagues només les classes que hem fet.',
+    stopH2: 'Deixar el pla o desistir', stopP: 'Pots deixar el pla al final de cada mes. En els primers 14 dies pots desistir del contracte. Aleshores pagues una quarta part del preu mensual per cada classe que hem fet. Després d’una classe del pla de {oneMonth} són {perLesson}. Et torne els altres {refund}.',
     stopWhat: 'Vull', stops: ['deixar el pla al final del mes', 'desistir del contracte'], stopHello: 'Hola, Mariko. Soc {n}. Vull {x}.',
     stopWa: 'Confirma per WhatsApp', stopMail: 'Confirma per correu', portal: 'Mira o cancel·la el cobrament mensual'
   }

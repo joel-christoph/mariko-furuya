@@ -6,7 +6,7 @@ export default {
     place: 'Online wereldwijd, ter plaatse in Spanje',
     size: 'Lettergrootte', smaller: 'Kleinere letters', larger: 'Grotere letters', dark: 'Donkere modus', light: 'Lichte modus',
     nav: { lessons: 'Lessen en prijzen', mini: 'Minilesje', about: 'Over mij', companies: 'Bedrijven' },
-    cta: 'Gratis proefles', ctaLong: 'Boek {firstLessonMinutes} minuten gratis les', tryMini: 'Probeer een minilesje van 5 minuten', speaks: 'Ik geef les in het Nederlands, Engels, Duits, Frans, Spaans en Japans.', prices: 'Kinderen, groepen en bedrijven',
+    cta: 'Gratis proefles', ctaLong: 'Boek {firstLessonMinutes} minuten gratis les', tryMini: 'Probeer 5 minuten les', speaks: 'Ik geef les in het Nederlands, Engels, Duits, Frans, Spaans en Japans.', prices: 'Kinderen, groepen en bedrijven',
     sheetGrip: 'Schuif het rode vel', sheetName: 'Rood vel', sheetOn: 'De oplossingen zijn bedekt', sheetOff: 'De oplossingen zijn zichtbaar', sheetCover: 'Bedek het rood', sheetUncover: 'Haal het vel weg',
     listen: 'Luister', voice: 'De stem is de automatische stem van je apparaat.', noVoice: 'Je apparaat heeft geen Japanse stem. In de proefles hoor je het van mij.'
   },
@@ -36,7 +36,7 @@ export default {
     me: {
       h2: 'Hallo, ik ben Mariko',
       p: ['Ik studeerde Japanse literatuur aan de Meiji-universiteit in Tokio. Ik woon in Spanje en ga minstens één keer per jaar naar Japan.',
-        'In München gaf ik negen jaar les aan drie universiteiten. Mijn studenten schreven in het Japans over restaurants die ze kenden. Hoe je ‘het was heerlijk’ zegt, onthoud je beter als je het gerecht nog voor je ziet.',
+        'In München gaf ik negen jaar les aan universiteiten. Mijn studenten schreven in het Japans over restaurants die ze kenden. Hoe je ‘het was heerlijk’ zegt, onthoud je beter als je het gerecht nog voor je ziet.',
         'In de les spreken we vanaf de eerste dag Japans. Is iets niet duidelijk, dan leg ik het uit in het Nederlands.'],
       list: [['Ik schreef mee aan <cite>Marugoto Gramática B1-2</cite>, de grammatica in het Spaans van de Japan Foundation', 'marugoto'],
         ['Ik gaf les aan de International School of Amsterdam, de British School in Den Haag en het Europees Octrooibureau', null],
@@ -107,7 +107,7 @@ export default {
         'Ik verbeter je oefeningen en teksten. We oefenen de uitspraak. Voor de dagen tussen de lessen raad ik boeken en apps aan.',
         'Ik maak mijn eigen lesmateriaal. We leren ook met spelletjes.']
     },
-    rules: { h2: 'Wijzigen en afzeggen', p: ['Afzeggen is gratis tot 24 uur voor de les. Daarna betaal je de helft van de les.', 'Het maandplan betaal je aan het begin van de maand. Er zitten vier lessen in. Is er een vijfde week, dan neem je pauze of een extra les voor {perLesson}. Je kunt stoppen als de maand voorbij is.', 'In de eerste 14 dagen kun je met het plan stoppen. Je betaalt dan alleen de lessen die we hebben gehad.'] }
+    rules: { h2: 'Wijzigen en afzeggen', p: ['Afzeggen is gratis tot 24 uur voor de les. Daarna betaal je de helft van de les.', 'Het maandplan betaal je aan het begin van de maand. Er zitten vier lessen in. Is er een vijfde week, dan neem je pauze of een extra les voor {perLesson}. Je kunt stoppen als de maand voorbij is.', 'In de eerste 14 dagen kun je met het plan stoppen. Elke les die we hebben gehad, telt dan als een kwart van de maandprijs. Na één les van het plan van {oneMonth} betaal je {perLesson} en krijg je {refund} terug.'] }
   },
   trip: {
     title: 'Japans voor op reis: online cursus in 6 lessen | Mariko Furuya',
@@ -202,7 +202,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子): afgestudeerd aan de Meiji-universiteit, 15 jaar ervaring, medeauteur van Marugoto Gramática B1-2 van de Japan Foundation, Madrid.',
     h1: 'Hallo, ik ben Mariko Furuya',
     p: ['Ik ben Japanse en geef les in mijn moedertaal. Ik studeerde Japanse literatuur aan de Meiji-universiteit in Tokio. Daarna volgde ik een opleiding van 420 uur in het lesgeven van Japans aan buitenlanders.',
-      'Ik heb 15 jaar ervaring in Nederland, Duitsland en Spanje. Minstens één keer per jaar ben ik in Japan. In München gaf ik negen jaar les aan drie universiteiten: klassiek Japans aan de LMU, modern Japans aan de Technische Universiteit.',
+      'Ik heb 15 jaar ervaring in Nederland, Duitsland en Spanje. Minstens één keer per jaar ben ik in Japan. In München gaf ik negen jaar les aan drie universiteiten, waaronder de LMU (klassiek Japans) en de Technische Universiteit (modern Japans).',
       'Ik spreek Japans, Spaans, Engels, Frans, Duits en Nederlands. Ik ken de weg van mijn leerlingen, want ook ik leerde talen die ver van mijn eigen taal staan.',
       'Ik maak mijn eigen lesmateriaal en verdiep me in leren door te spelen.'],
     works: {
@@ -240,7 +240,7 @@ export default {
     ready: 'Je bericht is klaar', readyP: 'Is er niets geopend, kies dan hier hoe je het verstuurt.', mail: 'E-mail', copy: 'Kopieer het bericht', copied: 'Gekopieerd', edit: 'Iets wijzigen',
     sent: 'Bericht verzonden', sentP: 'Ik antwoord je per e-mail.', failed: 'Het bericht is niet verzonden. Kies hier een andere manier.',
     direct: 'Schrijf je liever zonder formulier?', nojs: 'Het formulier werkt niet in deze browser. Schrijf me hier:',
-    giftFields: ['Wat je cadeau wilt geven', 'Naam van de ontvanger', 'Wanneer je de bon nodig hebt'],
+    giftFields: ['Wat je cadeau wilt geven', 'Voor (voornaam op de bon)', 'Moet er uiterlijk zijn op', 'Van (je voornaam)'],
     hello: 'Hallo Mariko, ik wil graag Japans leren.',
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
@@ -425,7 +425,7 @@ export default {
     renew: 'Het maandplan wordt elke maand afgeschreven tot je het stopt.', paypal: 'Betalen met PayPal', bizum: 'Bizum (Spanje): {x}',
     askP: 'Wil je het bedrag overmaken? Vraag me om de bankgegevens. Ik stuur ze in een bericht.', askWa: 'Bankgegevens vragen via WhatsApp', askMail: 'Bankgegevens vragen per e-mail',
     hello: 'Hallo Mariko, ik wil betalen: {x}. Kun je me de bankgegevens sturen?',
-    stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan alleen de lessen die we hebben gehad.',
+    stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan voor elke les die we hebben gehad een kwart van de maandprijs. Na één les van het plan van {oneMonth} is dat {perLesson}. De andere {refund} betaal ik terug.',
     stopWhat: 'Ik wil', stops: ['het maandplan aan het eind van de maand stoppen', 'de overeenkomst herroepen'], stopHello: 'Hallo Mariko, met {n}. Ik wil {x}.',
     stopWa: 'Bevestigen via WhatsApp', stopMail: 'Bevestigen per e-mail', portal: 'De maandelijkse betaling bekijken of stoppen'
   }

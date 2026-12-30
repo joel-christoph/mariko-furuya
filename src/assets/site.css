@@ -139,7 +139,7 @@ html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
 .face{object-fit:cover}
 .proof a{text-decoration-color:var(--grid)}
 .round{width:5.25rem;height:5.25rem;border-radius:50%;flex:none}
-@container page (max-width:44rem){.hero .btns .btn{flex:1 1 100%;padding-inline:.6em}.proof{gap:16px;font-size:1rem}}
+@container page (max-width:44rem){.hero .btns .btn{flex:1 1 100%;padding-inline:.35em}.proof{gap:16px;font-size:1rem}}
 @container page (max-width:62rem){
   .hero{display:flex;flex-direction:column}
   .hero-in{order:0;min-height:0;padding-bottom:0}
@@ -149,6 +149,11 @@ html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
   .art{order:1;position:relative;width:100%;aspect-ratio:auto;height:clamp(230px,60cqi,520px);margin-top:-6px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%)}
   .art img{object-position:82% 60%}
 }
+
+/* With a photo of her own in place of the print */
+.own .art{right:var(--edge);top:50%;width:min(44cqi,38rem);aspect-ratio:4/3;transform:translateY(-50%);-webkit-mask:none;mask:none}
+.own .hero-text{max-width:min(37rem,42cqi)}.own .hero-text .btns{width:auto;max-width:100%}
+@container page (max-width:62rem){.own .art{right:auto;top:auto;transform:none;width:calc(100% - 2*var(--pad));height:auto;margin:26px var(--pad) 0}.own .hero-text{max-width:38rem}.own .art img{object-position:50% 50%}}
 
 .head{display:grid;grid-template-columns:minmax(0,1fr);gap:22px clamp(32px,6cqi,96px);padding-block:clamp(22px,3.4cqi,52px) clamp(30px,3.6cqi,52px)}
 @container page (min-width:56rem){
@@ -172,7 +177,7 @@ html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
 .grip{position:absolute;z-index:3;top:0;left:0;width:72px;height:72px;padding:12px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-top:0;border-radius:0;cursor:grab;touch-action:pan-y;transform:translateX(calc(var(--x)*(var(--w,100cqi) - 72px)));display:none}
 .js .grip{display:block}
 .grip:hover{background:var(--ink);color:var(--paper)}
-.grip-label{position:absolute;z-index:2;top:20px;left:90px;color:#fff;font-weight:700;font-size:1.2rem;line-height:1.2;pointer-events:none;transform:translateX(calc(var(--x)*(var(--w,100cqi) - 72px)));white-space:nowrap;display:none}
+.grip-label{position:absolute;z-index:2;top:20px;left:90px;color:#fff;font-weight:700;font-size:1.2rem;line-height:1.2;pointer-events:none;transform:translateX(calc(var(--x)*(var(--w,100cqi) - 72px)));display:none}
 .js .grip-label{display:block}
 .slide .grip,.slide .grip-label{transition:transform .75s cubic-bezier(.3,.7,.2,1)}.slide .sheet{transition:left .75s cubic-bezier(.3,.7,.2,1)}
 .drag,.drag *{cursor:grabbing!important;user-select:none}
@@ -195,7 +200,9 @@ html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
   .cell:nth-child(n+3){border-top:2px solid var(--grid)}
   .cell-pic:nth-child(odd){grid-column:1/-1}
   .grip{width:60px;height:60px;padding:9px;transform:translateX(calc(var(--x)*(var(--w,100cqi) - 60px)))}
-  .grip-label{left:74px;top:17px}
+  /* Next to the grip, in one line or two, and never wider than the sheet */
+  .grip-label{left:72px;top:0;width:calc(100cqi - 82px);height:60px;display:none;align-items:center;font-size:min(1.2rem,23px);line-height:1.12}
+  .js .grip-label{display:flex}
 }
 /* The flower is drawn only after the word has been read. Without scripts it is simply there. */
 .js .hana-wait path{stroke-dasharray:1;stroke-dashoffset:1}
@@ -261,6 +268,7 @@ html:not(.js) .under{display:block}
 @container page (max-width:44rem){.facts li{display:block}.facts a{display:table;margin-top:.25em}}
 .quote p{font-size:clamp(1.5rem,2.7cqi,2.3rem);line-height:1.28;letter-spacing:-.01em;text-indent:-.45em;padding-left:.45em}
 .quote figcaption{margin:14px 0 30px}
+.more-q p{font-size:clamp(1.2rem,1.7cqi,1.45rem);line-height:1.4;letter-spacing:0}
 .rev{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:1.3em}
 .rev a{font-weight:700}
 
@@ -379,8 +387,8 @@ ol.next li :is(h2,h3){align-self:end;margin:0;font-size:1.3rem;line-height:1.3;f
 /* A gift needs no calendar, level or number of learners. It needs the person and the day. */
 .gift-fields,.is-gift .learn,.is-gift #when,.no-time #when,.from-gift .goal{display:none}
 .is-gift .gift-fields{display:grid}
-.gift-lead,.is-gift .goal-lead{display:none}
-.is-gift .gift-lead{display:block}
+.gift-lead,.is-gift .goal-lead,.gift-name,.is-gift .own-name,.gift-steps,.is-gift .goal-steps{display:none}
+.is-gift .gift-lead{display:block}.is-gift .gift-name{display:inline}.is-gift .gift-steps{display:grid}
 .field>label,.field legend,#zone-box label{font-weight:700;display:block;padding:0;margin-bottom:.4em}
 .field small{font-weight:400;font-size:1rem}
 fieldset{border:0;margin:0;padding:0;min-width:0}

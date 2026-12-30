@@ -8,19 +8,32 @@ This repository is public. Anyone can read what is written here.
 
 日本語の説明は[下](#日本語の説明)にあります。
 
-## Change a price, the contact details or the photo
+## Mariko's editing page
+
+https://joelchristoph.org/mariko-furuya/edit/ is in Japanese and made for a phone. Mariko signs in with a link or with a password of six words. There she changes texts, prices, teaching hours, days off, group dates, photos, reviews, contact details and ways to pay. She records her voice, switches offers off and on, and goes back to an earlier state. A change is online after about a minute.
+
+Set it up once:
+
+1. Open https://joelchristoph.org/mariko-furuya/edit/#setup. The first link there opens GitHub with a form for a new token. Name, expiry and permission are filled in. Under "Repository access", choose "Only select repositories" and then `mariko-furuya`. Click "Generate token" and copy it.
+2. Go back, paste the token and click "Create the link for Mariko". Send her the message that appears.
+
+The page encrypts the token with the password and stores only the encrypted form (`key.json`). Whoever has the password can change this website and nothing else in the account. To lock everyone out, delete the token: https://github.com/settings/personal-access-tokens. To make a new password, repeat both steps. GitHub deletes a token that nobody has used for a year.
+
+What the page writes: `settings.json`, `edits.json` (corrected texts), `photo/` and `media/`. Each change is one commit that begins with "Mariko:". So before you change files on a computer, always run `git pull`.
+
+A corrected text is stored next to the text it replaces. If somebody later changes that text in `src/content`, the correction has no place any more, and the build says so.
+
+## Change a setting by hand
 
 1. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json
 2. Change the number, or the text between the quotation marks.
-3. Click "Commit changes". The site rebuilds itself in about two minutes.
-
-Only people with access can change the files. Mariko needs a free GitHub account and an invitation for this: https://github.com/joel-christoph/mariko-furuya/settings/access
+3. Click "Commit changes". The site rebuilds itself in about a minute.
 
 | Setting | Effect |
 |---|---|
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
 | `searchLanguages` | Languages that search engines may list. All twenty are in the list. Take out a code such as `"it"` to hide that language from them. |
-| `siteUrl` | Web address of the site. Change it when there is a domain. |
+| `siteUrl` | Web address of the site for a build on a computer. On GitHub, the build takes the address from the settings of GitHub Pages. |
 | `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
 | `googleVerification` | Code from Google Search Console that proves the ownership of the site, see "Let Google list the site". |
 | `contact.whatsapp` | Number of the WhatsApp buttons, with the country code. Empty: no WhatsApp buttons. |
@@ -30,13 +43,15 @@ Only people with access can change the files. Mariko needs a free GitHub account
 | `booking` | The calendar on the site, see "Bookings". |
 | `payments` | Ways to pay, see "Take payments". |
 | `photo` | File name of the portrait. Upload the file first: https://github.com/joel-christoph/mariko-furuya/upload/main/photo |
+| `hero` | Mariko's own photo in place of the print on the first page. The editing page writes it. |
+| `hide` | Offers that are switched off, for example `["club", "languages"]`. The page of the offer goes away, and with it every link, price and choice in the form. |
 | `video` | File name of a short film. Upload the file first (25 MB at most): https://github.com/joel-christoph/mariko-furuya/upload/main/media |
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
 | `pricesYear` | Year in the sentence under the prices, for example "Prices for 2027". Change it together with the prices. |
 | `prices` | All prices on all pages, in euros. `oneTrip` and `twoTrip` are the six travel lessons, `oneLive` and `twoLive` the twelve lessons before a move to Japan, `kidsTwo` two siblings, `textHour` the correction of texts. |
-| `groups` | Groups with a date. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
+| `groups` | Groups with a date. After the first day, a group leaves the site by itself. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
-| `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "«…»", "en": "“…”"}}]` |
+| `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "…", "en": "…"}}]`. A page in another language shows the first one. |
 | `legal` | Tax number and address for the privacy page. The name and the email address are always there. |
 
 ## Bookings
@@ -83,25 +98,30 @@ Cards, Apple Pay and Google Pay through Stripe:
 3. She invites Joel as a developer: https://dashboard.stripe.com/settings/team
 4. Make a key at https://dashboard.stripe.com/apikeys. Allow "Write" for Products, Prices and Payment Links, and "None" for all the rest.
 5. Paste the key at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `STRIPE_KEY`. GitHub hides it from everyone. Never write it into a file.
-6. Open https://github.com/joel-christoph/mariko-furuya/actions/workflows/payments.yml and click "Run workflow". It makes one payment link for every price and puts the card button on the payment pages. Do this again after a change of prices.
+6. Open https://github.com/joel-christoph/mariko-furuya/actions/workflows/payments.yml and click "Run workflow". It makes one payment link for every price and puts the card button on the payment pages. Do this again after a change of prices. Until then, the card button is missing for the changed prices, so nobody pays the old one.
 7. Turn on the customer portal: https://dashboard.stripe.com/settings/billing/portal. Copy its link into `portal`.
 
 ## Mariko's own page
 
 https://joelchristoph.org/mariko-furuya/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
 
-## Correct the texts on the page
+## Correct the texts without the password
 
-Add `?fix` to the address of any page, for example https://joelchristoph.org/mariko-furuya/ja/?fix. Tap a text, write the right one and go on to the next page. "Joelに送る" shares the whole list.
+Add `?fix` to the address of any page, for example https://joelchristoph.org/mariko-furuya/ja/?fix. Tap a text, write the right one and go on to the next page. In a browser that is signed in to the editing page, the button at the bottom publishes the corrections. In any other browser it shares the list with Joel.
 
 ## Use an own domain
 
-1. Buy the domain. Then make these records at the seller: four A records for `@` with 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and one CNAME record for `www` with joel-christoph.github.io
-2. Open https://github.com/joel-christoph/mariko-furuya/settings/pages, write the domain under "Custom domain" and click "Save". Tick "Enforce HTTPS" as soon as it can be ticked.
-3. Change `siteUrl` in `settings.json` to the new address, with `https://` and a `/` at the end.
-4. Take the second "Sitemap" line out of https://github.com/joel-christoph/joel-christoph.github.io/edit/main/robots.txt and add the new address to Search Console.
+The example is marikofuruya.com.
 
-The old address then leads to the new one, so printed QR codes go on working.
+1. Buy the domain. Take no hosting and no email with it.
+2. Open https://github.com/joel-christoph/mariko-furuya/settings/pages, write `marikofuruya.com` under "Custom domain" and click "Save". GitHub asks for this before the next step, so that nobody else can take the address.
+3. Open the DNS records of the domain at the seller and delete the ones for `@` and `www` that are already there. Add four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. Add one CNAME record for `www` with `joel-christoph.github.io`
+4. Go back to https://github.com/joel-christoph/mariko-furuya/settings/pages and wait until the check is green. Tick "Enforce HTTPS" as soon as it can be ticked. This can take up to 24 hours.
+5. Open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". The build takes over the new address on all pages, in the QR codes and in the PDFs.
+6. At the seller, forward an address such as `hola@marikofuruya.com` to Mariko's Gmail. Then write it on the editing page under 連絡先と支払い方法, so that her private address leaves the site.
+7. Take the second "Sitemap" line out of https://github.com/joel-christoph/joel-christoph.github.io/edit/main/robots.txt and add the new address to Search Console.
+
+The old address then leads to the new one, so printed QR codes go on working. Mariko signs in once more at the new address, because a browser keeps the key for each address separately.
 
 ## Receive every message in Japanese
 
@@ -153,11 +173,11 @@ Each sheet ends with the free lesson and a QR code that opens the site.
 
 The two sheets also exist in Valencian, English, German, French and Dutch. The button "PDF" on their pages opens them.
 
-The files are in the folder `handouts`. They contain the web address. After a change of address, open the page of the sheet, or https://joelchristoph.org/mariko-furuya/es/poster/ for the poster. Print it as a PDF and replace the file with the same name: https://github.com/joel-christoph/mariko-furuya/upload/main/handouts
+The files are in the folder `handouts`. When a text, the portrait or the web address has changed, the build prints them again (`render.mjs`).
 
 ## Add your voice
 
-The site uses the automatic voice of the visitor's device. Some devices have no Japanese voice. A recording works on all of them. Upload the files with these names to https://github.com/joel-christoph/mariko-furuya/upload/main/media (MP3, M4A or WAV).
+The site uses the automatic voice of the visitor's device. Some devices have no Japanese voice, and the button "Listen" is then missing. A recording works on all of them. The editing page records every sentence with the phone. By hand, upload the files with these names to https://github.com/joel-christoph/mariko-furuya/upload/main/media (MP3, M4A or WAV).
 
 | File | Sentence |
 |---|---|
@@ -184,11 +204,13 @@ Words in braces such as `{oneMonth}` take their value from `settings.json`.
 You need Node 20 or later and Python 3 with `fonttools` and `brotli`.
 
 ```
+git pull
 pip install fonttools brotli
 node build.mjs
+node render.mjs --keep
 ```
 
-The result is in the folder `docs`. `node rates.mjs` reads the exchange rates of the European Central Bank into `rates.json`. GitHub does this at each change and every Monday. Visitors outside the euro area see the approximate price in their currency. The folder `share` holds the pictures that appear when someone shares a link (1200 by 630 pixels).
+The result is in the folder `docs`. `render.mjs` needs Google Chrome. It makes the PDFs, the posters and the pictures that appear when someone shares a link (1200 by 630 pixels), but only those in which something has changed. `node rates.mjs` reads the exchange rates of the European Central Bank into `rates.json`. GitHub does this at each change and every Monday. Visitors outside the euro area see the approximate price in their currency.
 
 ## Fonts and pictures
 
@@ -198,27 +220,23 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 
 ## 日本語の説明
 
-### 料金・連絡先・写真の変え方
+### サイトを自分で変える
 
-1. https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json を開きます。
-2. 数字、または引用符の中の文字を変えます。
-3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
+https://joelchristoph.org/mariko-furuya/edit/ を開きます。初めての端末では、Joelから届いたリンクを開くか、合言葉（六つの言葉）を入れます。
 
-変更には、GitHub の無料アカウントと、このサイトへの招待が必要です。招待がないときは、変えたい内容を Joel に伝えてください。
+- 文を直す：ページを開き、直したい文を押して書きかえます。最後に「公開する」を押します。
+- 料金、教える時間、休みの日、グループの日程、写真、声、感想、連絡先、支払い方法も、同じ画面で変えられます。
+- 受けたくないレッスンは「サービスを出す・休む」で外せます。
+- 変えたものは、約1分でサイトに出ます。
+- まちがえたときは「前の状態に戻す」を押します。
 
-2026年12月30日から、Google などの検索に表示される設定です（`public` が `true`）。税番号（NIF）と住所は、`legal` に入れるとプライバシーのページに表示されます。
+リンクと合言葉は、ほかの人に送らないでください。
+
+2026年12月30日から、Google などの検索に表示される設定です。税番号（NIF）と住所は、「連絡先と支払い方法」に入れるとプライバシーのページに表示されます。
 
 ### 生徒さんへの文章を作る
 
 https://joelchristoph.org/mariko-furuya/sensei/ を開くと、予約の返事、お支払いのお願い、値上げのお知らせなどを20の言葉で作れます。サイトから届くメッセージの最後のリンクからも開きます。
-
-### サイトの文章を直す
-
-https://joelchristoph.org/mariko-furuya/ja/?fix を開き、直したい文を押して、正しい文を書きます。最後に「Joelに送る」を押します。ほかの言葉のページでも、アドレスの最後に `?fix` を付けると使えます。
-
-### 予約できる時間
-
-`settings.json` の `booking` の `hours` が、曜日ごとの時間（スペイン時間）です。お休みの日は `closed` に入れます。変えたいときは Joel に伝えてください。
 
 ### カード払いと自動の予約
 
@@ -257,4 +275,4 @@ Gmail に直接届くメールについては、表示言語を日本語にし�
 
 ### 声を入れる
 
-上の表のファイル名で録音を `media` に入れると、自動音声からご本人の声に替わります。
+編集のページの「声の録音」で、文を読んで録音します。公開すると、自動音声からご本人の声に替わります。

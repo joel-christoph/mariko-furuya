@@ -1,12 +1,12 @@
 export default {
-  code: 'en', name: 'English', og: 'en_GB',
+  code: 'en', tag: 'en-GB', name: 'English', og: 'en_GB',
   slugs: { home: '', lessons: 'lessons', trip: 'japanese-for-travel', exam: 'jlpt', companies: 'companies', mini: 'mini-lesson', test: 'level-test', about: 'about', contact: 'contact', privacy: 'privacy', kana: 'hiragana-katakana-chart', gift: 'japanese-lesson-gift', kids: 'japanese-for-children', live: 'japanese-for-living-in-japan', names: 'your-name-in-japanese', pay: 'pay' },
   ui: {
     skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', more: 'More pages', source: 'Source',
     place: 'Online worldwide, in person in Spain',
     size: 'Text size', smaller: 'Smaller text', larger: 'Larger text', dark: 'Dark mode', light: 'Light mode',
     nav: { lessons: 'Lessons and prices', mini: 'Mini lesson', about: 'About me', companies: 'Companies' },
-    cta: 'Free first lesson', ctaLong: 'Book a free {firstLessonMinutes}-minute lesson', tryMini: 'Try a 5-minute mini lesson', speaks: 'I teach in English, Spanish, French, German, Dutch and Japanese.', prices: 'Children, groups and companies',
+    cta: 'Free first lesson', ctaLong: 'Book a free {firstLessonMinutes}-minute lesson', tryMini: 'Try a 5-minute lesson', speaks: 'I teach in English, Spanish, French, German, Dutch and Japanese.', prices: 'Children, groups and companies',
     sheetGrip: 'Slide the red sheet', sheetName: 'Red sheet', sheetOn: 'The solutions are covered', sheetOff: 'The solutions are visible', sheetCover: 'Cover the red', sheetUncover: 'Take the sheet away',
     listen: 'Listen', voice: 'The voice is the automatic voice of your device.', noVoice: 'Your device has no Japanese voice. In the first lesson you hear it from me.'
   },
@@ -36,7 +36,7 @@ export default {
     me: {
       h2: 'Hello, I am Mariko',
       p: ['I studied Japanese literature at Meiji University in Tokyo. I live in Spain and go to Japan at least once a year.',
-        'In Munich I taught for nine years at three universities. My students wrote in Japanese about restaurants they knew. You remember how to say “it was delicious” when you can still picture the dish.',
+        'In Munich I taught at universities for nine years. My students wrote in Japanese about restaurants they knew. You remember how to say “it was delicious” when you can still picture the dish.',
         'In class we speak Japanese from the first day. If something is unclear, I explain it in English.'],
       list: [['I co-wrote <cite>Marugoto Gramática B1-2</cite>, the Japanese grammar in Spanish by the Japan Foundation', 'marugoto'],
         ['I have taught at the European Patent Office, the Technical University of Munich and the International School of Amsterdam', null],
@@ -107,7 +107,7 @@ export default {
         'I correct your exercises and your texts. We practise pronunciation. I recommend books and apps for the days between lessons.',
         'I write my own materials. We also learn through games.']
     },
-    rules: { h2: 'Changes and cancellations', p: ['Cancelling is free up to 24 hours before. If you tell me later, you pay half of the lesson.', 'You pay for the weekly plan at the start of the month. It includes four lessons. If there is a fifth week, you rest or add a lesson for {perLesson}. You can leave when the month ends.', 'In the first 14 days you can leave the plan and pay only for the lessons we have had.'] }
+    rules: { h2: 'Changes and cancellations', p: ['Cancelling is free up to 24 hours before. If you tell me later, you pay half of the lesson.', 'You pay for the weekly plan at the start of the month. It includes four lessons. If there is a fifth week, you rest or add a lesson for {perLesson}. You can leave when the month ends.', 'In the first 14 days you can leave the plan. Each lesson we have had then counts as a quarter of the monthly price. After one lesson of the {oneMonth} plan you pay {perLesson} and get {refund} back.'] }
   },
   trip: {
     title: 'Japanese for travel: online course in 6 lessons | Mariko Furuya',
@@ -202,7 +202,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子): graduate of Meiji University, 15 years of experience, co-author of Marugoto Gramática B1-2 for the Japan Foundation, Madrid.',
     h1: 'Hello, I am Mariko Furuya',
     p: ['I am Japanese and I teach my language. I have a degree in Japanese literature from Meiji University in Tokyo. After that I completed 420 hours of training in teaching Japanese to foreigners.',
-      'I have 15 years of experience in the Netherlands, Germany and Spain. I go to Japan at least once a year. In Munich I taught for nine years at three universities: classical Japanese at LMU, modern Japanese at the Technical University.',
+      'I have 15 years of experience in the Netherlands, Germany and Spain. I go to Japan at least once a year. In Munich I taught for nine years at three universities, among them LMU (classical Japanese) and the Technical University (modern Japanese).',
       'I speak Japanese, Spanish, English, French, German and Dutch. I know the path of my students, because I have also learned languages far from my own.',
       'I write my own materials and study how people learn through games.'],
     works: {
@@ -240,7 +240,7 @@ export default {
     ready: 'Your message is ready', readyP: 'If nothing has opened, choose here how to send it.', mail: 'Email', copy: 'Copy the message', copied: 'Copied', edit: 'Change something',
     sent: 'Message sent', sentP: 'I will reply by email.', failed: 'The message did not go out. Choose another way to send it here.',
     direct: 'Would you rather write without a form?', nojs: 'The form does not work in this browser. Write to me here:',
-    giftFields: ['What you would like to give', 'Name of the person receiving it', 'Date you need the card'],
+    giftFields: ['What you would like to give', 'To (first name on the card)', 'It has to arrive by', 'From (your first name)'],
     hello: 'Hello Mariko. I would like to learn Japanese.',
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company'
@@ -419,7 +419,7 @@ export default {
     renew: 'The plan is charged every month until you stop it.', paypal: 'Pay with PayPal', bizum: 'Bizum (Spain): {x}',
     askP: 'To pay by bank transfer, ask me for the details. I will send them in a message.', askWa: 'Ask for the details by WhatsApp', askMail: 'Ask for the details by email',
     hello: 'Hello Mariko. I would like to pay for: {x}. Could you send me the details?',
-    stopH2: 'Stop the plan or withdraw', stopP: 'You can stop the plan at the end of any month. Within the first 14 days you can withdraw from the contract and pay only for the lessons we have had.',
+    stopH2: 'Stop the plan or withdraw', stopP: 'You can stop the plan at the end of any month. Within the first 14 days you can withdraw from the contract. You then pay a quarter of the monthly price for each lesson we have had. After one lesson of the {oneMonth} plan that is {perLesson}. I send back the other {refund}.',
     stopWhat: 'I would like to', stops: ['stop the plan at the end of the month', 'withdraw from the contract'], stopHello: 'Hello Mariko, this is {n}. I would like to {x}.',
     stopWa: 'Confirm by WhatsApp', stopMail: 'Confirm by email', portal: 'See or cancel the monthly payment'
   }

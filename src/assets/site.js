@@ -137,6 +137,9 @@
     top.addEventListener('focusin', () => top.classList.remove('up'));
   }
 
+  /* A change of language keeps what the address says after the question mark, for example the goal in contact/?goal=1 */
+  $$('a[hreflang]').forEach(a => a.addEventListener('click', () => { if (!a.search) a.search = location.search; }));
+
   /* Close open menus with Escape or a click outside. */
   const menus = $$('details.menu, details.lang');
   addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(m => { if (m.open) { m.open = false; $('summary', m).focus(); } }); });
@@ -293,7 +296,7 @@
     /* In the rest of America, dollars are the most familiar second price. */
     const code = Object.keys(AREAS).find(k => AREAS[k].split(' ').includes(zone)) || (/^Australia\//.test(zone) ? 'AUD' : /^America\//.test(zone) ? 'USD' : '');
     if (RATES[code]) {
-      const show = new Intl.NumberFormat(root.lang, { style: 'currency', currency: code, maximumFractionDigits: 0 });
+      const show = new Intl.NumberFormat(root.lang.slice(0, 2), { style: 'currency', currency: code, maximumFractionDigits: 0 });
       amounts.forEach(n => { const v = n.dataset.eur * RATES[code]; n.append(el('small', { className: 'fx' }, ` ≈\u00A0${show.format(+v.toPrecision(3))}`)); });
       $$('.fx-note').forEach(n => { n.hidden = false; });
     }

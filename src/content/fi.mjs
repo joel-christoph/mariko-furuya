@@ -5,7 +5,7 @@ export default {
     skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
     place: 'Verkossa kaikkialla maailmassa, paikan päällä Espanjassa', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
     nav: { 'home#prices': 'Hinnat', mini: 'Minitunti', 'home#me': 'Minusta', kana: 'Hiragana' },
-    cta: 'Ilmainen ensitunti', ctaLong: 'Varaa {firstLessonMinutes} ilmaista minuuttia', tryMini: 'Kokeile 5 minuutin minituntia', speaks: 'Opetan englanniksi, espanjaksi, ranskaksi, saksaksi, hollanniksi ja japaniksi.',
+    cta: 'Ilmainen ensitunti', ctaLong: 'Varaa {firstLessonMinutes} ilmaista minuuttia', tryMini: 'Kokeile minituntia (5 min)', speaks: 'Opetan englanniksi, espanjaksi, ranskaksi, saksaksi, hollanniksi ja japaniksi.',
     sheetGrip: 'Siirrä punaista kalvoa', sheetName: 'Punainen kalvo', sheetOn: 'Ratkaisut on peitetty', sheetOff: 'Ratkaisut näkyvät', sheetCover: 'Peitä punainen', sheetUncover: 'Poista kalvo',
     listen: 'Kuuntele', voice: 'Ääni on laitteesi automaattinen ääni.', noVoice: 'Laitteessasi ei ole japanilaista ääntä. Ensimmäisellä tunnilla kuulet minut.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Hei, olen Mariko',
       p: ['Opiskelin japanilaista kirjallisuutta Meiji-yliopistossa Tokiossa. Asun Espanjassa ja käyn Japanissa vähintään kerran vuodessa.',
-        'Münchenissä opetin yhdeksän vuotta kolmessa yliopistossa. Opiskelijani kirjoittivat japaniksi ravintoloista, jotka he tunsivat. ”Se oli herkullista” jää paremmin mieleen, kun näkee ruoan vielä silmissään.',
+        'Münchenissä opetin yhdeksän vuotta yliopistoissa. Opiskelijani kirjoittivat japaniksi ravintoloista, jotka he tunsivat. ”Se oli herkullista” jää paremmin mieleen, kun näkee ruoan vielä silmissään.',
         'Tunneilla puhumme japania ensimmäisestä päivästä lähtien. Jos jokin jää epäselväksi, selitän sen englanniksi tai espanjaksi.'],
       list: [['Olen yksi <cite>Marugoto Gramática B1-2</cite> -kirjan kirjoittajista. Se on Japan Foundationin espanjankielinen kielioppi', 'marugoto'],
         ['Olen opettanut Euroopan patenttivirastossa, Münchenin teknillisessä yliopistossa ja International School of Amsterdam -koulussa', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Viestisi on valmis', readyP: 'Jos mitään ei avautunut, valitse tästä, miten lähetät sen.', mail: 'Sähköposti', copy: 'Kopioi viesti', copied: 'Kopioitu', edit: 'Muuta jotain',
     sent: 'Viesti lähetetty', sentP: 'Vastaan sähköpostilla.', failed: 'Viesti ei lähtenyt. Valitse tästä toinen tapa.',
     direct: 'Kirjoitatko mieluummin ilman lomaketta?', nojs: 'Lomake ei toimi tässä selaimessa. Kirjoita minulle tästä:',
-    giftFields: ['Mitä haluat antaa lahjaksi', 'Lahjan saajan nimi', 'Mihin mennessä tarvitset lahjakortin'],
+    giftFields: ['Mitä haluat antaa lahjaksi', 'Kenelle (etunimi lahjakortissa)', 'Oltava perillä viimeistään', 'Keneltä (oma etunimesi)'],
     gifts: ['Yksi tunti', 'Kuukausi, 4 tuntia', 'Japani kuudella oppitunnilla', 'Japani kuudella oppitunnilla, kahdelle'],
     hello: 'Hei, Mariko. Haluaisin oppia japania.',
     waits: { group: 'Haluaisin ryhmän jonotuslistalle.', club: 'Haluaisin lukupiirin jonotuslistalle.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'Kuukausisopimus veloitetaan joka kuukausi, kunnes lopetat sen.', paypal: 'Maksa PayPalilla', bizum: 'Bizum (Espanja): {x}',
     askP: 'Jos haluat maksaa tilisiirrolla, pyydä tiedot minulta. Lähetän ne viestillä.', askWa: 'Pyydä tiedot WhatsAppilla', askMail: 'Pyydä tiedot sähköpostilla',
     hello: 'Hei, Mariko. Haluan maksaa: {x}. Lähettäisitkö tiedot?',
-    stopH2: 'Sopimuksen lopettaminen tai peruuttaminen', stopP: 'Voit lopettaa kuukausisopimuksen jokaisen kuun lopussa. Ensimmäisten 14 päivän aikana voit peruuttaa sopimuksen ja maksat vain pidetyistä tunneista.',
+    stopH2: 'Sopimuksen lopettaminen tai peruuttaminen', stopP: 'Voit lopettaa kuukausisopimuksen jokaisen kuun lopussa. Ensimmäisten 14 päivän aikana voit peruuttaa sopimuksen. Silloin maksat jokaisesta pidetystä tunnista neljäsosan kuukausihinnasta. Kun {oneMonth}:n sopimuksesta on pidetty yksi tunti, maksat {perLesson}. Palautan sinulle loput {refund}.',
     stopWhat: 'Haluan', stops: ['lopettaa sopimuksen kuun lopussa', 'peruuttaa sopimuksen'], stopHello: 'Hei, Mariko. Olen {n}. Haluan {x}.',
     stopWa: 'Vahvista WhatsAppilla', stopMail: 'Vahvista sähköpostilla', portal: 'Katso tai lopeta kuukausimaksu'
   }

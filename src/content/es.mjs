@@ -6,7 +6,7 @@ export default {
     place: 'Online en todo el mundo, en persona en España',
     size: 'Tamaño de la letra', smaller: 'Letra más pequeña', larger: 'Letra más grande', dark: 'Modo oscuro', light: 'Modo claro',
     nav: { lessons: 'Clases y precios', mini: 'Miniclase', about: 'Sobre mí', companies: 'Empresas' },
-    cta: 'Primera clase gratis', ctaLong: 'Reserva {firstLessonMinutes} minutos gratis', tryMini: 'Prueba una miniclase de 5 minutos', speaks: 'Doy clase en español, inglés, francés, alemán, neerlandés y japonés.', prices: 'Niños, grupos y empresas',
+    cta: 'Primera clase gratis', ctaLong: 'Reserva {firstLessonMinutes} minutos gratis', tryMini: 'Haz una clase de 5 minutos', speaks: 'Doy clase en español, inglés, francés, alemán, neerlandés y japonés.', prices: 'Niños, grupos y empresas',
     sheetGrip: 'Desliza la lámina roja', sheetName: 'Lámina roja', sheetOn: 'Las soluciones están tapadas', sheetOff: 'Las soluciones se ven', sheetCover: 'Tapar el rojo', sheetUncover: 'Quitar la lámina',
     listen: 'Escuchar', voice: 'La voz es la voz automática de tu dispositivo.', noVoice: 'Tu dispositivo no tiene voz japonesa. En la primera clase lo escuchas de mí.'
   },
@@ -36,7 +36,7 @@ export default {
     me: {
       h2: 'Hola, soy Mariko',
       p: ['Estudié Literatura Japonesa en la Universidad Meiji de Tokio. Vivo en España y voy a Japón al menos una vez al año.',
-        'En Múnich di clase nueve años en tres universidades. Mis alumnos escribían en japonés sobre restaurantes que conocían. Uno recuerda mejor cómo se dice «estaba delicioso» cuando se acuerda del plato.',
+        'En Múnich di clase en la universidad durante nueve años. Mis alumnos escribían en japonés sobre restaurantes que conocían. Uno recuerda mejor cómo se dice «estaba delicioso» cuando se acuerda del plato.',
         'En clase hablamos japonés desde el primer día. Si algo no se entiende, te lo explico en español.'],
       list: [['Soy coautora de <cite>Marugoto Gramática B1-2</cite>, la gramática en español de la Fundación Japón', 'marugoto'],
         ['He enseñado en la Oficina Europea de Patentes, la Universidad Técnica de Múnich y la International School of Amsterdam', null],
@@ -107,7 +107,7 @@ export default {
         'Corrijo tus ejercicios y tus redacciones. Practicamos la pronunciación. Te recomiendo lecturas y aplicaciones para los días sin clase.',
         'Preparo mis propios materiales. También aprendemos jugando.']
     },
-    rules: { h2: 'Cambios y cancelaciones', p: ['Cancelar es gratis hasta 24 horas antes. Si avisas más tarde, pagas la mitad de la clase.', 'El plan semanal se paga al empezar el mes e incluye cuatro clases. Si hay una quinta semana, descansas o añades una clase por {perLesson}. Puedes dejar el plan cuando termine el mes.', 'En los primeros 14 días puedes dejar el plan y pagas solo las clases que hemos hecho.'] }
+    rules: { h2: 'Cambios y cancelaciones', p: ['Cancelar es gratis hasta 24 horas antes. Si avisas más tarde, pagas la mitad de la clase.', 'El plan semanal se paga al empezar el mes e incluye cuatro clases. Si hay una quinta semana, descansas o añades una clase por {perLesson}. Puedes dejar el plan cuando termine el mes.', 'En los primeros 14 días puedes dejar el plan. Cada clase que hemos hecho cuenta entonces como una cuarta parte del precio mensual. Después de una clase del plan de {oneMonth} pagas {perLesson} y te devuelvo {refund}.'] }
   },
   trip: {
     title: 'Japonés para viajar a Japón: curso de 6 clases | Mariko Furuya',
@@ -202,7 +202,7 @@ export default {
     desc: 'Mariko Furuya (古屋まり子): licenciada por la Universidad Meiji, 15 años de experiencia, coautora de Marugoto Gramática B1-2 de la Fundación Japón, Madrid.',
     h1: 'Hola, soy Mariko Furuya',
     p: ['Soy japonesa y enseño mi lengua. Me licencié en Literatura Japonesa en la Universidad Meiji de Tokio. Después completé una formación de 420 horas para enseñar japonés a extranjeros.',
-      'Tengo 15 años de experiencia en los Países Bajos, Alemania y España. Voy a Japón al menos una vez al año. En Múnich enseñé nueve años en tres universidades: japonés clásico en la LMU, japonés moderno en la Universidad Técnica.',
+      'Tengo 15 años de experiencia en los Países Bajos, Alemania y España. Voy a Japón al menos una vez al año. En Múnich enseñé nueve años en tres universidades, entre ellas la LMU (japonés clásico) y la Universidad Técnica (japonés moderno).',
       'Hablo japonés, español, inglés, francés, alemán y neerlandés. Conozco el camino de mis alumnos, porque yo también he aprendido lenguas muy lejanas a la mía.',
       'Preparo mis propios materiales y estudio cómo aprender jugando.'],
     works: {
@@ -240,7 +240,7 @@ export default {
     ready: 'Tu mensaje está listo', readyP: 'Si no se ha abierto nada, elige aquí cómo enviarlo.', mail: 'Correo', copy: 'Copiar el mensaje', copied: 'Copiado', edit: 'Cambiar algo',
     sent: 'Mensaje enviado', sentP: 'Te contestaré por correo.', failed: 'El mensaje no ha salido. Elige aquí otra forma de enviarlo.',
     direct: '¿Prefieres escribir sin formulario?', nojs: 'El formulario no funciona en este navegador. Escríbeme por aquí:',
-    giftFields: ['Qué quieres regalar', 'Nombre de quien lo recibe', 'Fecha en la que necesitas la tarjeta'],
+    giftFields: ['Qué quieres regalar', 'Para (nombre en la tarjeta)', 'Tiene que llegar como tarde el', 'De (tu nombre)'],
     hello: 'Hola, Mariko. Quiero aprender japonés.',
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
     subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa'
@@ -433,7 +433,7 @@ export default {
     renew: 'El plan se cobra cada mes hasta que lo dejes.', paypal: 'Pagar con PayPal', bizum: 'Bizum (España): {x}',
     askP: 'Para pagar por transferencia, pídeme los datos. Te los mando por mensaje.', askWa: 'Pedir los datos por WhatsApp', askMail: 'Pedir los datos por correo',
     hello: 'Hola, Mariko. Quiero pagar: {x}. ¿Me mandas los datos?',
-    stopH2: 'Dejar el plan o desistir', stopP: 'Puedes dejar el plan al final de cada mes. En los primeros 14 días puedes desistir del contrato y pagas solo las clases que hemos hecho.',
+    stopH2: 'Dejar el plan o desistir', stopP: 'Puedes dejar el plan al final de cada mes. En los primeros 14 días puedes desistir del contrato. Entonces pagas una cuarta parte del precio mensual por cada clase que hemos hecho. Después de una clase del plan de {oneMonth} son {perLesson}. Te devuelvo los otros {refund}.',
     stopWhat: 'Quiero', stops: ['dejar el plan al final del mes', 'desistir del contrato'], stopHello: 'Hola, Mariko. Soy {n}. Quiero {x}.',
     stopWa: 'Confirmar por WhatsApp', stopMail: 'Confirmar por correo', portal: 'Ver o cancelar el cobro mensual'
   }

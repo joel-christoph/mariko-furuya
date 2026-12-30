@@ -5,7 +5,7 @@ export default {
     skip: 'Gå til indholdet', menu: 'Menu', language: 'Sprog', newTab: 'åbner i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'Online i hele verden, ved fremmøde i Spanien', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
-    cta: 'Gratis første lektion', ctaLong: 'Book {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en minilektion på 5 minutter', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
+    cta: 'Gratis første lektion', ctaLong: 'Book {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en 5-minutters lektion', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
     sheetGrip: 'Træk i den røde folie', sheetName: 'Rød folie', sheetOn: 'Løsningerne er dækket', sheetOff: 'Løsningerne kan ses', sheetCover: 'Dæk det røde', sheetUncover: 'Fjern folien',
     listen: 'Lyt', voice: 'Stemmen er den automatiske stemme på din enhed.', noVoice: 'Din enhed har ingen japansk stemme. I den første lektion hører du mig.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Hej, jeg hedder Mariko',
       p: ['Jeg har studeret japansk litteratur på Meiji-universitetet i Tokyo. Jeg bor i Spanien og er i Japan mindst en gang om året.',
-        'I München underviste jeg i ni år på tre universiteter. Mine studerende skrev på japansk om restauranter, de kendte. Man husker bedre, hvordan man siger „det var lækkert“, når man stadig kan se retten for sig.',
+        'I München underviste jeg på universiteter i ni år. Mine studerende skrev på japansk om restauranter, de kendte. Man husker bedre, hvordan man siger „det var lækkert“, når man stadig kan se retten for sig.',
         'I timerne taler vi japansk fra første dag. Hvis noget er uklart, forklarer jeg det på engelsk eller spansk.'],
       list: [['Jeg er medforfatter til <cite>Marugoto Gramática B1-2</cite>, Japan Foundations grammatik på spansk', 'marugoto'],
         ['Jeg har undervist på Den Europæiske Patentmyndighed, Münchens Tekniske Universitet og International School of Amsterdam', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Din besked er klar', readyP: 'Hvis intet er åbnet, kan du her vælge, hvordan du sender den.', mail: 'E-mail', copy: 'Kopiér beskeden', copied: 'Kopieret', edit: 'Ret noget',
     sent: 'Beskeden er sendt', sentP: 'Jeg svarer med e-mail.', failed: 'Beskeden blev ikke sendt. Vælg en anden måde her.',
     direct: 'Vil du hellere skrive uden formular?', nojs: 'Formularen virker ikke i denne browser. Skriv til mig her:',
-    giftFields: ['Hvad du vil give', 'Navn på den, der får gaven', 'Hvornår du skal bruge gavekortet'],
+    giftFields: ['Hvad du vil give', 'Til (fornavn på gavekortet)', 'Skal være fremme senest', 'Fra (dit fornavn)'],
     gifts: ['En lektion', 'En måned, 4 lektioner', 'Japan på seks lektioner', 'Japan på seks lektioner, for to'],
     hello: 'Hej Mariko. Jeg vil gerne lære japansk.',
     waits: { group: 'Jeg vil gerne på ventelisten til en gruppe.', club: 'Jeg vil gerne på ventelisten til læseklubben.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'Planen trækkes hver måned, indtil du stopper den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spanien): {x}',
     askP: 'Vil du betale med bankoverførsel? Bed mig om oplysningerne, så sender jeg dem i en besked.', askWa: 'Bed om oplysningerne på WhatsApp', askMail: 'Bed om oplysningerne pr. e-mail',
     hello: 'Hej Mariko. Jeg vil gerne betale: {x}. Kan du sende mig oplysningerne?',
-    stopH2: 'Stop planen eller fortryd aftalen', stopP: 'Du kan stoppe planen ved udgangen af hver måned. I de første 14 dage kan du fortryde aftalen og betaler kun for de lektioner, vi har haft.',
+    stopH2: 'Stop planen eller fortryd aftalen', stopP: 'Du kan stoppe planen ved udgangen af hver måned. I de første 14 dage kan du fortryde aftalen. Så betaler du en fjerdedel af månedsprisen for hver lektion, vi har haft. Efter én lektion i planen til {oneMonth} er det {perLesson}. De andre {refund} betaler jeg tilbage.',
     stopWhat: 'Jeg vil gerne', stops: ['stoppe planen ved månedens udgang', 'fortryde aftalen'], stopHello: 'Hej Mariko. Det er {n}. Jeg vil gerne {x}.',
     stopWa: 'Bekræft på WhatsApp', stopMail: 'Bekræft pr. e-mail', portal: 'Se eller stop den månedlige betaling'
   }

@@ -5,7 +5,7 @@ export default {
     skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
     place: 'Online po celém světě, osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
-    cta: 'První lekce zdarma', ctaLong: 'Rezervujte si {firstLessonMinutes} minut zdarma', tryMini: 'Vyzkoušejte minilekci, 5 minut', speaks: 'Učím anglicky, španělsky, francouzsky, německy, nizozemsky a japonsky.',
+    cta: 'První lekce zdarma', ctaLong: 'Rezervujte si {firstLessonMinutes} minut zdarma', tryMini: 'Vyzkoušejte lekci na 5 minut', speaks: 'Učím anglicky, španělsky, francouzsky, německy, nizozemsky a japonsky.',
     sheetGrip: 'Posuňte červenou fólii', sheetName: 'Červená fólie', sheetOn: 'Řešení jsou zakrytá', sheetOff: 'Řešení jsou vidět', sheetCover: 'Zakrýt červenou', sheetUncover: 'Odebrat fólii',
     listen: 'Poslechnout', voice: 'Je to automatický hlas vašeho zařízení.', noVoice: 'Vaše zařízení nemá japonský hlas. Na první lekci uslyšíte mě.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Dobrý den, jsem Mariko',
       p: ['Vystudovala jsem japonskou literaturu na univerzitě Meidži v Tokiu. Žiji ve Španělsku a nejméně jednou za rok jezdím do Japonska.',
-        'V Mnichově jsem devět let učila na třech univerzitách. Moji studenti psali japonsky o restauracích, které znali. Jak se řekne „bylo to výborné“, si zapamatujete lépe, když to jídlo ještě vidíte před sebou.',
+        'V Mnichově jsem devět let učila na univerzitách. Moji studenti psali japonsky o restauracích, které znali. Jak se řekne „bylo to výborné“, si zapamatujete lépe, když to jídlo ještě vidíte před sebou.',
         'Na lekcích mluvíme japonsky od prvního dne. Když něco není jasné, vysvětlím to anglicky nebo španělsky.'],
       list: [['Jsem spoluautorkou <cite>Marugoto Gramática B1-2</cite>, gramatiky Japonské nadace ve španělštině', 'marugoto'],
         ['Učila jsem v Evropském patentovém úřadu, na Technické univerzitě v Mnichově a na International School of Amsterdam', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Vaše zpráva je připravená', readyP: 'Pokud se nic neotevřelo, vyberte tady, jak ji poslat.', mail: 'E-mail', copy: 'Kopírovat zprávu', copied: 'Zkopírováno', edit: 'Něco změnit',
     sent: 'Zpráva odeslána', sentP: 'Odpovím vám e-mailem.', failed: 'Zpráva neodešla. Vyberte tady jiný způsob.',
     direct: 'Chcete raději napsat bez formuláře?', nojs: 'Formulář v tomto prohlížeči nefunguje. Napište mi zde:',
-    giftFields: ['Co chcete darovat', 'Jméno obdarovaného', 'Kdy poukaz potřebujete'],
+    giftFields: ['Co chcete darovat', 'Pro (jméno na poukazu)', 'Má dorazit nejpozději', 'Od (vaše jméno)'],
     gifts: ['Jedna lekce', 'Měsíc, 4 lekce', 'Japonsko v šesti lekcích', 'Japonsko v šesti lekcích, pro dva'],
     hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
     waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'Plán se strhává každý měsíc, dokud ho neukončíte.', paypal: 'Zaplatit přes PayPal', bizum: 'Bizum (Španělsko): {x}',
     askP: 'Chcete zaplatit převodem? Napište si o údaje. Pošlu vám je ve zprávě.', askWa: 'Požádat o údaje přes WhatsApp', askMail: 'Požádat o údaje e-mailem',
     hello: 'Dobrý den, Mariko. Chci zaplatit: {x}. Můžete mi poslat údaje?',
-    stopH2: 'Ukončení plánu nebo odstoupení od smlouvy', stopP: 'Plán můžete ukončit na konci každého měsíce. Během prvních 14 dnů můžete od smlouvy odstoupit a zaplatíte jen lekce, které proběhly.',
+    stopH2: 'Ukončení plánu nebo odstoupení od smlouvy', stopP: 'Plán můžete ukončit na konci každého měsíce. Během prvních 14 dnů můžete od smlouvy odstoupit. Za každou lekci, která proběhla, pak zaplatíte čtvrtinu měsíční ceny. Po jedné lekci z plánu za {oneMonth} je to {perLesson}. Zbývajících {refund} vám vrátím.',
     stopWhat: 'Chci', stops: ['ukončit plán na konci měsíce', 'odstoupit od smlouvy'], stopHello: 'Dobrý den, Mariko. Tady {n}. Chci {x}.',
     stopWa: 'Potvrdit přes WhatsApp', stopMail: 'Potvrdit e-mailem', portal: 'Zobrazit nebo zrušit měsíční platbu'
   }

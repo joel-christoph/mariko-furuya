@@ -5,7 +5,7 @@ export default {
     skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
     place: 'Online em todo o mundo, presencial em Espanha', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
     nav: { 'home#prices': 'Preços', mini: 'Miniaula', 'home#me': 'Sobre mim', kana: 'Hiragana' },
-    cta: 'Primeira aula grátis', ctaLong: 'Marque {firstLessonMinutes} minutos grátis', tryMini: 'Experimente uma miniaula de 5 minutos', speaks: 'Dou aulas em inglês, espanhol, francês, alemão, neerlandês e japonês.',
+    cta: 'Primeira aula grátis', ctaLong: 'Marque {firstLessonMinutes} minutos grátis', tryMini: 'Faça uma aula de 5 minutos', speaks: 'Dou aulas em inglês, espanhol, francês, alemão, neerlandês e japonês.',
     sheetGrip: 'Deslize a folha vermelha', sheetName: 'Folha vermelha', sheetOn: 'As soluções estão tapadas', sheetOff: 'As soluções estão visíveis', sheetCover: 'Tapar o vermelho', sheetUncover: 'Retirar a folha',
     listen: 'Ouvir', voice: 'A voz é a voz automática do seu dispositivo.', noVoice: 'O seu dispositivo não tem voz japonesa. Na primeira aula, vai ouvir-me a mim.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Olá, sou a Mariko',
       p: ['Estudei Literatura Japonesa na Universidade Meiji, em Tóquio. Vivo em Espanha e vou ao Japão pelo menos uma vez por ano.',
-        'Em Munique dei aulas durante nove anos em três universidades. Os meus alunos escreviam em japonês sobre restaurantes que conheciam. Lembramo-nos melhor de como se diz «estava delicioso» quando ainda vemos o prato.',
+        'Em Munique dei aulas em universidades durante nove anos. Os meus alunos escreviam em japonês sobre restaurantes que conheciam. Lembramo-nos melhor de como se diz «estava delicioso» quando ainda vemos o prato.',
         'Nas aulas falamos japonês desde o primeiro dia. Se algo não ficar claro, explico em inglês ou em espanhol.'],
       list: [['Sou coautora de <cite>Marugoto Gramática B1-2</cite>, a gramática em espanhol da Fundação Japão', 'marugoto'],
         ['Dei aulas no Instituto Europeu de Patentes, na Universidade Técnica de Munique e na International School of Amsterdam', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'A sua mensagem está pronta', readyP: 'Se nada se abriu, escolha aqui como a enviar.', mail: 'E-mail', copy: 'Copiar a mensagem', copied: 'Copiado', edit: 'Alterar algo',
     sent: 'Mensagem enviada', sentP: 'Respondo por e-mail.', failed: 'A mensagem não seguiu. Escolha aqui outra forma de a enviar.',
     direct: 'Prefere escrever sem formulário?', nojs: 'O formulário não funciona neste navegador. Escreva-me por aqui:',
-    giftFields: ['O que quer oferecer', 'Nome de quem o recebe', 'Data em que precisa do cartão'],
+    giftFields: ['O que quer oferecer', 'Para (nome no cartão)', 'Tem de chegar até', 'De (o seu nome)'],
     gifts: ['Uma aula', 'Um mês, 4 aulas', 'O Japão em seis aulas', 'O Japão em seis aulas, para dois'],
     hello: 'Olá, Mariko. Gostaria de aprender japonês.',
     waits: { group: 'Gostaria de entrar na lista de espera para um grupo.', club: 'Gostaria de entrar na lista de espera do clube de leitura.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'O plano é cobrado todos os meses até o terminar.', paypal: 'Pagar com PayPal', bizum: 'Bizum (Espanha): {x}',
     askP: 'Para pagar por transferência, peça-me os dados. Envio-os por mensagem.', askWa: 'Pedir os dados por WhatsApp', askMail: 'Pedir os dados por e-mail',
     hello: 'Olá, Mariko. Quero pagar: {x}. Pode enviar-me os dados?',
-    stopH2: 'Terminar o plano ou desistir do contrato', stopP: 'Pode terminar o plano no fim de cada mês. Nos primeiros 14 dias pode desistir do contrato e paga só as aulas que já tivemos.',
+    stopH2: 'Terminar o plano ou desistir do contrato', stopP: 'Pode terminar o plano no fim de cada mês. Nos primeiros 14 dias pode desistir do contrato. Nesse caso, paga um quarto do preço mensal por cada aula que já tivemos. Depois de uma aula do plano de {oneMonth}, são {perLesson}. Devolvo-lhe os outros {refund}.',
     stopWhat: 'Quero', stops: ['terminar o plano no fim do mês', 'desistir do contrato'], stopHello: 'Olá, Mariko. Sou {n}. Quero {x}.',
     stopWa: 'Confirmar por WhatsApp', stopMail: 'Confirmar por e-mail', portal: 'Ver ou cancelar o pagamento mensal'
   }

@@ -5,7 +5,7 @@ export default {
     skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
     place: 'Online a világ bármely pontjáról, személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
     nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
-    cta: 'Ingyenes első óra', ctaLong: 'Foglalj ingyenes órát, {firstLessonMinutes} perc', tryMini: 'Próbáld ki az 5 perces minileckét', speaks: 'Angolul, spanyolul, franciául, németül, hollandul és japánul tanítok.',
+    cta: 'Ingyenes első óra', ctaLong: 'Foglalj ingyenes órát, {firstLessonMinutes} perc', tryMini: 'Próbálj ki egy 5 perces órát', speaks: 'Angolul, spanyolul, franciául, németül, hollandul és japánul tanítok.',
     sheetGrip: 'Húzd el a piros lapot', sheetName: 'Piros lap', sheetOn: 'A megoldások le vannak takarva', sheetOff: 'A megoldások láthatók', sheetCover: 'Takard le a pirosat', sheetUncover: 'Vedd le a lapot',
     listen: 'Meghallgatom', voice: 'Ez a készüléked automatikus hangja.', noVoice: 'A készülékednek nincs japán hangja. Az első órán tőlem hallod.'
   },
@@ -34,7 +34,7 @@ export default {
     me: {
       h2: 'Szia, Mariko vagyok',
       p: ['Japán irodalmat tanultam a tokiói Meidzsi Egyetemen. Spanyolországban élek, és évente legalább egyszer Japánba utazom.',
-        'Münchenben kilenc évig tanítottam három egyetemen. A diákjaim japánul írtak olyan éttermekről, amelyeket ismertek. Könnyebb megjegyezni, hogyan mondják azt, hogy „finom volt”, ha még magad előtt látod az ételt.',
+        'Münchenben kilenc évig tanítottam egyetemen. A diákjaim japánul írtak olyan éttermekről, amelyeket ismertek. Könnyebb megjegyezni, hogyan mondják azt, hogy „finom volt”, ha még magad előtt látod az ételt.',
         'Az órákon az első naptól japánul beszélünk. Ha valami nem világos, elmagyarázom angolul vagy spanyolul.'],
       list: [['Társszerzője vagyok a <cite>Marugoto Gramática B1-2</cite> című könyvnek, a Japán Alapítvány spanyol nyelvű nyelvtanának', 'marugoto'],
         ['Tanítottam az Európai Szabadalmi Hivatalban, a Müncheni Műszaki Egyetemen és az International School of Amsterdam iskolában', null],
@@ -115,7 +115,7 @@ export default {
     ready: 'Az üzeneted elkészült', readyP: 'Ha semmi sem nyílt meg, itt válaszd ki, hogyan küldöd el.', mail: 'E-mail', copy: 'Üzenet másolása', copied: 'Másolva', edit: 'Módosítok valamit',
     sent: 'Üzenet elküldve', sentP: 'E-mailben válaszolok.', failed: 'Az üzenet nem ment el. Válassz itt másik módot.',
     direct: 'Inkább űrlap nélkül írnál?', nojs: 'Az űrlap ebben a böngészőben nem működik. Írj nekem itt:',
-    giftFields: ['Mit szeretnél ajándékozni', 'A megajándékozott neve', 'Mikorra kell az ajándékkártya'],
+    giftFields: ['Mit szeretnél ajándékozni', 'Kinek (név a kártyán)', 'Legkésőbb ekkorra érkezzen meg', 'Kitől (a te neved)'],
     gifts: ['Egy óra', 'Egy hónap, 4 óra', 'Japán hat órában', 'Japán hat órában, két főnek'],
     hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
@@ -160,7 +160,7 @@ export default {
     renew: 'A csomag díját minden hónapban levonják, amíg ki nem lépsz.', paypal: 'Fizetés PayPallal', bizum: 'Bizum (Spanyolország): {x}',
     askP: 'Ha átutalással fizetnél, kérd el az adatokat. Üzenetben elküldöm őket.', askWa: 'Adatok kérése WhatsAppon', askMail: 'Adatok kérése e-mailben',
     hello: 'Szia, Mariko! Szeretném kifizetni: {x}. Elküldöd az adatokat?',
-    stopH2: 'Kilépés a csomagból vagy elállás', stopP: 'A csomagból minden hónap végén kiléphetsz. Az első 14 napban elállhatsz a szerződéstől, és csak a megtartott órákat fizeted ki.',
+    stopH2: 'Kilépés a csomagból vagy elállás', stopP: 'A csomagból minden hónap végén kiléphetsz. Az első 14 napban elállhatsz a szerződéstől. Ilyenkor minden megtartott óráért a havi ár negyedét fizeted. A {oneMonth}-s csomag egy órája után ez {perLesson}. A többi {refund}-t visszafizetem.',
     stopWhat: 'Szeretnék', stops: ['kilépni a csomagból a hónap végén', 'elállni a szerződéstől'], stopHello: 'Szia, Mariko! {n} vagyok. Szeretnék {x}.',
     stopWa: 'Megerősítés WhatsAppon', stopMail: 'Megerősítés e-mailben', portal: 'A havi fizetés megtekintése vagy lemondása'
   }

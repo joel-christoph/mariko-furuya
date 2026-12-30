@@ -5,7 +5,7 @@ Checked on 29 and 30 December 2026.
 | Fact | Source |
 |---|---|
 | Degree in Japanese literature, 420 hours of teacher training, 15 years of experience, students from 12 to 93 | [Superprof, Spanish page](https://www.superprof.es/profesora-nativa-titulada-con-anos-experiencia-preparacion-viaje-japon-noken-nivel-cero-hasta-literatura.html) |
-| Meiji University. Nine years at three universities in Munich, classical Japanese at LMU, modern Japanese at the Technical University | [Superprof, French page](https://www.superprof.fr/langue-culture-japonaise-professeur-autochtone-intitulee-niveaux-universite-meiji.html) |
+| Meiji University. Nine years at three universities in Munich, classical Japanese at LMU, modern Japanese at the Technical University. The source does not say which the third one is. | [Superprof, French page](https://www.superprof.fr/langue-culture-japonaise-professeur-autochtone-intitulee-niveaux-universite-meiji.html) |
 | European Patent Office, International School of Amsterdam, British School in The Hague | [Superprof, Spanish page](https://www.superprof.es/profesora-nativa-titulada-con-anos-experiencia-preparacion-viaje-japon-noken-nivel-cero-hasta-literatura.html) |
 | Japanese spelling of her name, 古屋まり子 | [Japan Foundation, Cologne](https://co.jpf.go.jp/jp/japanische-sprache/fuer-japanischlehrkraefte/fortbildungskurse-fuer-lehrer/) |
 | Münchner Volkshochschule, talk in Cologne on 24 May 2014 about restaurant reviews with Moodle | [Japan Foundation, Cologne](https://co.jpf.go.jp/jp/japanische-sprache/fuer-japanischlehrkraefte/fortbildungskurse-fuer-lehrer/) |
@@ -24,5 +24,6 @@ Checked on 29 and 30 December 2026.
 | Average answer time of one hour on Superprof | [Superprof, French page](https://www.superprof.fr/langue-culture-japonaise-professeur-autochtone-intitulee-niveaux-universite-meiji.html) |
 | Has taught English and French in Spain | Her own ads on Superprof, December 2026 |
 | A person who moves to Japan registers the address at the city hall (転入届) | [City of Yokohama, 転入届(国外からの転入)](https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/touroku/kokugai.html) |
+| A lesson counts as a quarter of the monthly price when somebody withdraws from the plan in the first 14 days. The amount follows from the total price in the contract. | [Directive 2011/83/EU, Article 14(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0083) |
 | Amounts in other currencies | [European Central Bank, euro reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) |
 | The Noken (JLPT) is also held in Valencia, first in July 2019 | [Japan Foundation, country report on Spain, 2025](https://www.jpf.go.jp/j/project/japanese/survey/area/country/2025/spain_2.pdf) |

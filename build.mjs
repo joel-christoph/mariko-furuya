@@ -1,28 +1,39 @@
 // Builds the whole site into ./docs. Run: node build.mjs   (needs Node 20+, Python 3 with fonttools and brotli for the fonts)
 import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto'; import { execFileSync } from 'child_process';
-import { make, UNLISTED } from './src/templates.mjs'; import { sensei } from './src/sensei.mjs'; import { hanamaru } from './src/art.mjs';
+import { make, UNLISTED, GOAL } from './src/templates.mjs'; import { sensei } from './src/sensei.mjs'; import { editor } from './src/edit.mjs';
+import { correct, prune, texts } from './src/edits.mjs'; import { share } from './src/share.mjs'; import { hanamaru } from './src/art.mjs';
 
-const S = JSON.parse(fs.readFileSync('settings.json', 'utf8'));
+const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty;
+const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, ...read('settings.json') };
+// A group whose first day is over leaves the site.
+S.groups = S.groups.filter(g => g.places > 0 && g.start >= new Date().toISOString().slice(0, 10));
+// On GitHub, the address comes from the settings of GitHub Pages. After a change of the domain, the next build uses the new one.
+if (process.env.SITE_URL) S.siteUrl = process.env.SITE_URL.replace(/^http:/, 'https:').replace(/\/?$/, '/');
 // Payment links: payments.json is written by stripe.mjs. A link in settings.json comes first.
-S.links = { ...Object.fromEntries(Object.entries(fs.existsSync('payments.json') ? JSON.parse(fs.readFileSync('payments.json', 'utf8')) : {}).map(([k, v]) => [k, v.url])), ...Object.fromEntries(Object.entries(S.payments.stripe).filter(([, v]) => v)) };
+// After a change of a price, the old link is left out until the workflow "Payment links" has made a new one. So nobody pays the old price.
+S.links = { ...Object.fromEntries(Object.entries(read('payments.json', {})).filter(([k, v]) => k === 'other' || v.amount === S.prices[k]).map(([k, v]) => [k, v.url])), ...Object.fromEntries(Object.entries(S.payments.stripe).filter(([, v]) => v)) };
 const OUT = 'docs';
 const only = process.env.LANGS?.split(',');
 const CODES = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja', 'it', 'pt', 'pl', 'ro', 'cs', 'hu', 'sv', 'da', 'nb', 'fi', 'el', 'uk', 'ru'].filter(c => fs.existsSync(`src/content/${c}.mjs`) && (!only || only.includes(c)));
 const langs = [];
 for (const c of CODES) langs.push((await import(`./src/content/${c}.mjs`)).default);
+// What Mariko has changed on her editing page
+const edits = read('edits.json', {});
+for (const L of langs) { correct(L, edits[L.code]); prune(L, S.hide, GOAL); }
 
 const money = (L, n) => {
   const x = Number.isInteger(n) ? n : n.toFixed(2).replace('.', ['en', 'ja'].includes(L.code) ? '.' : ',');
   return ({ nl: `€\u00A0${x}`, en: `€${x}`, ja: `${x}ユーロ` })[L.code] || `${x}\u00A0€`;
 };
-const values = { ...S.prices, perLesson: Math.round(S.prices.oneMonth / 4), year: S.pricesYear };
+/* perLesson and refund: a lesson of the weekly plan counts as a quarter of the month, also when somebody withdraws in the first 14 days (Directive 2011/83/EU, Article 14(3)). */
+const quarter = Math.round(S.prices.oneMonth * 25) / 100, values = { ...S.prices, perLesson: quarter, refund: Math.round((S.prices.oneMonth - quarter) * 100) / 100, year: S.pricesYear };
 const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 'year'].includes(k) ? values[k] : values[k] === undefined ? m : money(L, values[k]))
   .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
 const handouts = fs.existsSync('handouts') ? fs.readdirSync('handouts').filter(f => /^[a-z]{2}-[a-z]+\.pdf$/.test(f)) : [];
 const sheets = fs.readdirSync('pictures').filter(f => f.startsWith('kana-'));
-const { pages, doc, abs, site, poster, cardPage } = make({ langs, S, fill, money, media, handouts, sheets });
+const { pages, doc, abs, site, poster, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
@@ -41,6 +52,11 @@ for (const L of langs) for (const key of Object.keys(L.slugs)) {
 all.ja += '年月火水木金土日曜午前後時分';   // the calendar writes dates by itself
 if (langs.some(L => L.gift)) { const html = cardPage(); write('card/index.html', html); all.ja += html; }
 write('sensei/index.html', sensei({ langs, S, money }));
+/* Mariko's editing page. Its lists hold every sentence of the site, so that a pressed sentence can be found. */
+write('edit/index.html', editor({ langs, S, media }));
+for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ values: Object.fromEntries([...Object.keys(values).map(k => [k, ['firstLessonMinutes', 'year'].includes(k) ? String(values[k]) : money(L, values[k])]), ...rating(L)]), texts: texts(L) }));
+write('edit/version.json', JSON.stringify({ commit: process.env.GITHUB_SHA || '', time: Date.now() }));
+if (fs.existsSync('key.json')) { fs.mkdirSync(`${OUT}/edit`, { recursive: true }); fs.copyFileSync('key.json', `${OUT}/edit/key.json`); }
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
 
 // First page: sends each visitor to the version in the language of the browser. Without scripts it is a list.
@@ -70,9 +86,10 @@ if (S.public && S.indexNowKey) { write(`${S.indexNowKey}.txt`, S.indexNowKey); w
 let css = fs.readFileSync('src/assets/site.css', 'utf8');
 const js = fs.readFileSync('src/assets/site.js', 'utf8').replace('/*RATES*/{}', JSON.stringify(JSON.parse(fs.readFileSync('rates.json', 'utf8')).rates));
 write('assets/site.js', js);
-for (const f of ['names.js', 'book.js', 'pay.js', 'sensei.js', 'fix.js']) fs.copyFileSync(`src/assets/${f}`, `${OUT}/assets/${f}`);
+write('assets/github.js', fs.readFileSync('src/assets/github.js', 'utf8').replace('/*REPO*/', process.env.GITHUB_REPOSITORY || 'joel-christoph/mariko-furuya'));
+for (const f of ['names.js', 'book.js', 'pay.js', 'sensei.js', 'fix.js', 'edit.js']) fs.copyFileSync(`src/assets/${f}`, `${OUT}/assets/${f}`);
 write('assets/icon.svg', hanamaru('', 13).replaceAll('var(--red)', '#E5492A').replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));
-if (S.photo) fs.copyFileSync(path.join('photo', S.photo), path.join(OUT, 'assets', S.photo));
+for (const f of [S.photo, S.hero.file, S.hero.small]) if (f) fs.copyFileSync(path.join('photo', f), path.join(OUT, 'assets', f));
 for (const [from, list] of [['pictures', fs.readdirSync('pictures').filter(f => /\.(avif|webp)$/.test(f))], ['media', media]]) {
   fs.mkdirSync(`${OUT}/assets/${from}`, { recursive: true });
   for (const f of list) fs.copyFileSync(`${from}/${f}`, `${OUT}/assets/${from}/${f}`);
@@ -138,4 +155,11 @@ fs.copyFileSync(`${T}/OFL-KleeOne.txt`, `${OUT}/assets/fonts/OFL-KleeOne.txt`);
 fs.copyFileSync(`${T}/OFL-ZenKakuGothicNew.txt`, `${OUT}/assets/fonts/OFL-ZenKakuGothicNew.txt`);
 fs.copyFileSync(`${T}/GUST-FONT-LICENSE.txt`, `${OUT}/assets/fonts/GUST-FONT-LICENSE.txt`);
 if (fs.existsSync('share')) for (const f of fs.readdirSync('share')) fs.copyFileSync(`share/${f}`, `${OUT}/assets/${f}`);
+// The work list for render.mjs: a file in the repository, its place on the site, and the page from which it is made
+const proof = L => rating(L).reduce((s, [k, v]) => s.replace(`{${k}}`, v), L.home.proof[0]);
+fs.writeFileSync(`${OUT}/render.json`, JSON.stringify([
+  ...langs.flatMap(L => ['trip', 'kana'].filter(k => L.slugs[k] && handouts.includes(`${L.code}-${k}.pdf`)).map(k => ({ type: 'page', page: `${L.code}/${L.slugs[k]}/`, keep: `handouts/${L.code}-${k}.pdf`, file: `${L.code}/${L.slugs[k]}.pdf` }))),
+  ...langs.filter(L => L.poster).map(L => ({ type: 'poster', page: `${L.code}/poster/`, keep: `handouts/${L.code}-poster.pdf`, file: `${L.code}/poster.pdf` })),
+  ...langs.map(L => ({ type: 'share', html: share(L, S, proof(L)), keep: `share/share-${L.code}.jpg`, file: `assets/share-${L.code}.jpg` }))
+]));
 console.log(`${list.length} pages, ${langs.length} languages, Klee ${A.length}+${B.length} characters`);
