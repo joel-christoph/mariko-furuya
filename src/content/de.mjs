@@ -243,7 +243,6 @@ export default {
     giftFields: ['Was Sie schenken möchten', 'Name der beschenkten Person', 'Wann Sie den Gutschein brauchen'],
     hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
-    giftText: 'Ich möchte verschenken: {x}.\nFür: ',
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'
   },
   privacy: {

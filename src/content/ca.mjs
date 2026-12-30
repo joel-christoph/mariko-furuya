@@ -7,7 +7,7 @@ export default {
     place: 'En línia a tot el món, en persona a Espanya',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
-    cta: 'Primera classe gratuïta', ctaLong: 'Reserva {firstLessonMinutes} minuts gratis amb mi', tryMini: 'Prova una miniclasse de 5 minuts', speaks: 'Faig classe en castellà, anglès, francès, alemany, neerlandès i japonès.', prices: 'Infants, grups i empreses',
+    cta: 'Primera classe gratuïta', ctaLong: 'Reserva {firstLessonMinutes} minuts gratis', tryMini: 'Prova una miniclasse de 5 minuts', speaks: 'Faig classe en castellà, anglès, francès, alemany, neerlandès i japonès.', prices: 'Infants, grups i empreses',
     sheetGrip: 'Mou la làmina roja', sheetName: 'Làmina roja', sheetOn: 'Les solucions estan tapades', sheetOff: 'Les solucions són visibles', sheetCover: 'Tapa el roig', sheetUncover: 'Destapa el roig',
     listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.', noVoice: 'El teu dispositiu no té veu japonesa. A la primera classe m’escoltaràs a mi.'
   },
@@ -244,7 +244,6 @@ export default {
     giftFields: ['Què vols regalar', 'Nom de qui el rep', 'Data en què necessites la targeta'],
     hello: 'Hola, Mariko. Vull aprendre japonès.',
     waits: { group: 'Vull entrar en la llista d’espera per a un grup.', club: 'Vull entrar en la llista d’espera del club de lectura.' },
-    giftText: 'Vull regalar: {x}.\nÉs per a: ',
     subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa'
   },
   privacy: {

@@ -49,15 +49,18 @@
   if (q.get('goal') === String(c.companyIndex)) pick('people', '2');
   const wait = q.get('wait'); if (c.waits[wait]) { f.text.value = c.waits[wait]; pick('people', '0'); }
   /* A link from the page about gifts brings the chosen gift. */
-  const gift = c.gifts?.[q.get('gift')]; if (gift) f.text.value = c.giftText.replace('{x}', gift);
+  pick('gift', q.get('gift'));
+  const today = new Date(); f.giftDate.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
   /* ---------- Calendar ---------- */
   const box = $('#when'), cal = $('#cal'), times = $('#times'), list = $('#picked');
+  const hint = f.text.placeholder;
   let slots = [], chosen = [], day = '', live = null, asked = false;
   /* Nobody wants a lesson at four in the morning: the hours from midnight to six on the visitor's clock stay out. */
   const awake = () => { const s = slots.filter(ms => wall(ms, zone).hour > 5); return s.length ? s : slots; };
   const most = () => live ? 1 : 3;
   /* Orders and questions of companies need no time. */
+  const isGift = () => f.goal.value === String(c.giftIndex);
   const needsTime = () => !c.waits[wait] && ![String(c.companyIndex), String(c.giftIndex)].includes(f.goal.value);
 
   /* Without a calendar: the hours of settings.json, in Spanish time */
@@ -149,7 +152,7 @@
   /* The heading of the page follows what the visitor came for. */
   const head = $('[data-heads]'), heads = head ? JSON.parse(head.dataset.heads) : {}, plainHead = head?.innerHTML;
   const goal = () => {
-    const on = needsTime() && slots.length > 0; box.hidden = !on;
+    const on = needsTime() && slots.length > 0; root.classList.toggle('no-time', !on); root.classList.toggle('is-gift', isGift()); f.text.placeholder = isGift() ? '' : hint;
     $$('.only-live').forEach(n => { n.hidden = !(live && on); });
     if (head) { const h = wait && c.waits[wait] ? heads.wait : heads[f.goal.value]; if (h) head.textContent = h; else head.innerHTML = plainHead; }
   };
@@ -179,18 +182,20 @@
   const typed = k => (f[k]?.value || '').trim();
   const shown = k => !typed(k) ? '' : k === 'people' ? $('[name=people]:checked', form).parentElement.textContent.trim() : f[k].selectedOptions[0].textContent;
   const sent = () => needsTime() ? chosen : [];
-  const visitorPart = () => [['goal', shown('goal')], ['level', shown('level')], ['people', shown('people')], ['explain', f.explain ? shown('explain') : ''], ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', typed('name')], ['email', typed('email')]]
+  const giftDay = (t, options) => f.giftDate.value ? new Intl.DateTimeFormat(t, { ...options, timeZone: 'UTC' }).format(Date.parse(f.giftDate.value + 'T12:00Z')) : '';
+  const visitorPart = () => [['goal', isGift() && typed('gift') ? '' : shown('goal')], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftDate', giftDay(tag, DAY)]] : [['level', shown('level')], ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', typed('name')], ['email', typed('email')]]
     .filter(([, v]) => v).map(([k, v]) => `${c[k]}: ${v}`).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
   /* This page writes the answer to the visitor. The facts stand after the #, so no server ever sees them. */
-  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name') })}`;
+  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name'), ...(isGift() ? { g: f.gift.value, to: typed('giftTo'), ...(f.giftDate.value ? { d: f.giftDate.value } : {}) } : {}) })}`;
   const japanesePart = brief => {
     if (!J) return `\n\n${c.forTeacher}：${answer()}`;
     const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
     const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
     const time = sent().map(ms => say(ms, { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, SPAIN, 'ja')).join('、');
-    const facts = [at(J.goals, 'goal'), at(J.levels, 'level'), at(J.peoples, 'people'), time && `${time}（${J.spain}）`];
+    const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftDate, giftDay('ja', { month: 'numeric', day: 'numeric', weekday: 'short' })]] : [[J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : '']];
+    const facts = [at(J.goals, 'goal'), ...present.slice(0, 2).map(x => x[1]), time && `${time}（${J.spain}）`];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], [J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''], [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, typed('name')], [J.email, typed('email')], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
   const compose = brief => visitorPart() + japanesePart(brief);
@@ -233,17 +238,17 @@
     /* A time or a few words: one of them is enough to begin. */
     const timeless = needsTime() && !chosen.length && (book || !typed('text'));
     $('#e-when').textContent = timeless ? B.need : '';
-    const need = fields.filter(n => n.name !== 'email' || book || c.endpoint), ok = need.map(check);
+    const need = fields.filter(n => n.name === 'email' ? book || c.endpoint : n.name === 'giftTo' ? isGift() : true), ok = need.map(check);
     if (timeless) { box.scrollIntoView({ block: 'start' }); ($('[aria-pressed=true]', cal) || $('button', cal))?.focus({ preventScroll: true }); return; }
     if (ok.includes(false)) { need[ok.indexOf(false)].focus(); return; }
     if (f.website.value) return;
     if (book) return reserve(e.submitter || $('[value=go]', form));
-    const firm = f.goal.value === String(c.companyIndex), subject = (firm ? c.subjectCompany : c.subject) + (J ? `（${firm ? J.subjectCompany : J.subject}）` : '');
+    const kind = isGift() ? 'subjectGift' : f.goal.value === String(c.companyIndex) ? 'subjectCompany' : 'subject', subject = c[kind] + (J ? `（${J[kind]}）` : '');
     if (c.endpoint) {
       const b = e.submitter || $('[type=submit]', form), script = c.endpoint.includes('script.google.com'); b.disabled = true;
       try {
         /* The Google service accepts only plain text from another address. */
-        const r = await fetch(c.endpoint, { method: 'POST', headers: script ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subject, name: typed('name'), email: typed('email'), text: typed('text'), ...(script ? { kind: J ? (firm ? J.subjectCompany : J.subject) : subject, facts: japanesePart().trim(), original: visitorPart() } : { message: compose() }) }) });
+        const r = await fetch(c.endpoint, { method: 'POST', headers: script ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subject, name: typed('name'), email: typed('email'), text: typed('text'), ...(script ? { kind: J ? J[kind] : subject, facts: japanesePart().trim(), original: visitorPart() } : { message: compose() }) }) });
         if (!r.ok || (script && !(await r.json()).ok)) throw 0; finish('#sent');
       } catch { $('#copy-lead').textContent = c.failed; offer(subject); }
       b.disabled = false; return;

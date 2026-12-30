@@ -31,7 +31,7 @@
     if (t === 'pay') {
       const i = f.what.value, it = T.items[i], sum = it ? T.prices[it[0]] : number(f.sum.value);
       v.what = it ? (code === 'ja' ? it[1] : L.what[i]) : ''; v.price = it && it[2] ? L.month.replace('{x}', money(sum, code)) : money(sum, code);
-      v.url = `${T.site}${L.payUrl}#${it ? it[0] : sum || ''}`;
+      v.url = `${T.site}${L.payUrl}#${it && !it[3] ? it[0] : sum || ''}`;
     }
     if (t === 'price') {
       const a = f.from.value, b = f.from2.value, p1 = money(number(f.p1.value), code), step = p1 && a;
@@ -94,7 +94,16 @@
     if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) f.zone.add(new Option(z.split('/').pop().replace(/_/g, ' '), z)); f.zone.value = z; } catch { /* unknown zone */ } }
     $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}`;
     $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja'); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
-    if (at.length) f.when.value = toField(at[0]); else document.documentElement.classList.add('more');
+    /* A gift: ask for the payment first, then make the card with the same names. */
+    const g = +h.get('g'), present = h.has('g') && T.items.filter(x => x[3])[g], to = (h.get('to') || '').slice(0, 60), d = h.get('d');
+    if (h.has('g')) {
+      f.type.value = 'pay'; if (present && h.get('g') !== '') f.what.value = T.items.indexOf(present);
+      $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）からギフト券の申し込みです。${h.get('g') !== '' && present ? `${present[1].replace('ギフト券、', '')}、${T.prices[present[0]]}ユーロ。` : ''}${to ? `受け取る方は${to}さん。` : ''}${/^\d{4}-\d\d-\d\d$/.test(d) ? `${new Intl.DateTimeFormat('ja', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' }).format(Date.parse(d + 'T12:00Z'))}までに必要です。` : ''}`;
+      $('#asked-card').hidden = false; $('#asked-card a').href = `../card/#${new URLSearchParams({ l: code, w: h.get('g') || '0', to, by: f.name.value })}`;
+    }
+    /* She reads six languages. For the others, the page offers a translation. */
+    $('#asked-read').hidden = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja'].includes(code);
+    if (at.length) f.when.value = toField(at[0]); else if (!h.has('g')) document.documentElement.classList.add('more');
     $('#more').addEventListener('click', () => { document.documentElement.classList.add('more'); f.name.focus(); });
   }
   $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); update(); });
@@ -104,6 +113,8 @@
     b.textContent = 'コピーしました'; setTimeout(() => { b.textContent = 'コピー'; }, 2200);
   });
   if (navigator.share) { $('#share').hidden = false; $('#share').addEventListener('click', () => navigator.share({ text: out.value }).catch(() => {})); }
-  $('#got').addEventListener('input', e => { $('#to-ja').href = `https://translate.google.com/?sl=auto&tl=ja&op=translate&text=${encodeURIComponent(e.target.value)}`; });
+  const translate = () => { $('#to-ja').href = `https://translate.google.com/?sl=auto&tl=ja&op=translate&text=${encodeURIComponent($('#got').value)}`; };
+  $('#got').addEventListener('input', translate);
+  if (navigator.clipboard?.readText) { $('#paste').hidden = false; $('#paste').addEventListener('click', async () => { try { $('#got').value = await navigator.clipboard.readText(); translate(); } catch { $('#got').focus(); } }); }
   update();
 })();

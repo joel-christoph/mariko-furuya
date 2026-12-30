@@ -97,6 +97,8 @@ html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
 .lang li a{display:block;padding:.55em .9em;text-decoration:none}
 .lang li a:hover{background:var(--ink);color:var(--paper)}
 .lang li a[aria-current]{font-weight:700}
+.lang .speaks{column-span:all;border:0;border-top:2px solid var(--ink);padding:.7em .9em;line-height:1.4}
+.foot .speaks{margin-top:1em;max-width:22em}
 
 /* Header */
 .top{display:flex;align-items:center;gap:20px;padding-block:16px}
@@ -137,10 +139,13 @@ html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
 .face{object-fit:cover}
 .proof a{text-decoration-color:var(--grid)}
 .round{width:5.25rem;height:5.25rem;border-radius:50%;flex:none}
+@container page (max-width:44rem){.hero .btns .btn{flex:1 1 100%;padding-inline:.6em}.proof{gap:16px;font-size:1rem}}
 @container page (max-width:62rem){
   .hero{display:flex;flex-direction:column}
   .hero-in{order:0;min-height:0;padding-bottom:0}
   .hero-text{max-width:38rem}.hero-text .btns{width:auto;max-width:100%}
+  /* The face and the reviews follow the headline. */
+  .hero-text{display:flex;flex-direction:column}.hero-text>*{order:3}.hero-text>h1{order:1}.hero-text>.proof{order:2;margin-top:1.1em}
   .art{order:1;position:relative;width:100%;aspect-ratio:auto;height:clamp(230px,60cqi,520px);margin-top:-6px;-webkit-mask:linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 16%,#000 88%,transparent 100%)}
   .art img{object-position:82% 60%}
 }
@@ -370,7 +375,12 @@ ol.next li :is(h2,h3){align-self:end;margin:0;font-size:1.3rem;line-height:1.3;f
 .talk-box{background:var(--paper);border:2px solid var(--ink);padding:clamp(20px,3cqi,40px)}
 /* On a phone the form uses the full width, so that a day in the calendar is wide enough for a thumb. */
 @container page (max-width:44rem){.talk-in>.talk-box,.pay-in>.talk-box{margin-inline:calc(-1*var(--pad));border-inline:0;padding:26px var(--pad) 30px}.form .btns .btn,.out .btns .btn,.wide{flex:1 1 100%;width:100%}}
-.form{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.form,.learn,.gift-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+/* A gift needs no calendar, level or number of learners. It needs the person and the day. */
+.gift-fields,.is-gift .learn,.is-gift #when,.no-time #when,.from-gift .goal{display:none}
+.is-gift .gift-fields{display:grid}
+.gift-lead,.is-gift .goal-lead{display:none}
+.is-gift .gift-lead{display:block}
 .field>label,.field legend,#zone-box label{font-weight:700;display:block;padding:0;margin-bottom:.4em}
 .field small{font-weight:400;font-size:1rem}
 fieldset{border:0;margin:0;padding:0;min-width:0}

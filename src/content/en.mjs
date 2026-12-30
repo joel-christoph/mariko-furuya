@@ -243,7 +243,6 @@ export default {
     giftFields: ['What you would like to give', 'Name of the person receiving it', 'Date you need the card'],
     hello: 'Hello Mariko. I would like to learn Japanese.',
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
-    giftText: 'I would like to give: {x}.\nIt is for: ',
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company'
   },
   privacy: {

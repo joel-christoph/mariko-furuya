@@ -32,6 +32,7 @@ Only people with access can change the files. Mariko needs a free GitHub account
 | `photo` | File name of the portrait. Upload the file first: https://github.com/joel-christoph/mariko-furuya/upload/main/photo |
 | `video` | File name of a short film. Upload the file first (25 MB at most): https://github.com/joel-christoph/mariko-furuya/upload/main/media |
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
+| `pricesYear` | Year in the sentence under the prices, for example "Prices for 2027". Change it together with the prices. |
 | `prices` | All prices on all pages, in euros. `oneTrip` and `twoTrip` are the six travel lessons, `oneLive` and `twoLive` the twelve lessons before a move to Japan, `kidsTwo` two siblings, `textHour` the correction of texts. |
 | `groups` | Groups with a date. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
@@ -60,7 +61,7 @@ Bookings at once, free for one person:
 4. Make one event type of 30 minutes with Google Meet: https://app.cal.com/event-types. Turn "Requires confirmation" off.
 5. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and write the user name between the quotation marks of `cal`. For the page cal.com/mariko it is `mariko`. Click "Commit changes".
 
-If Cal.com does not answer, the site goes back to the request by message.
+If Cal.com does not answer, the site goes back to the request by message. If the form cannot run at all, a WhatsApp link and the email address take its place, so nothing a visitor types is ever sent by itself.
 
 ## Take payments
 
@@ -104,7 +105,7 @@ The old address then leads to the new one, so printed QR codes go on working.
 
 ## Receive every message in Japanese
 
-The form already adds a summary in Japanese to every message: goal, level, number of people, hours in Spanish time. A link under it opens the Japanese translation of the visitor's own words.
+The form already adds a summary in Japanese to every message: goal, level, number of people, hours in Spanish time. The last link opens Mariko's page. There she can paste the visitor's own words and read them in Japanese.
 
 One free step makes this automatic. A small script in Mariko's Google account then translates each message and sends it to her Gmail, Japanese first. Visitors no longer need an email program.
 
@@ -131,7 +132,9 @@ Search Console is faster. It also shows which pages Google lists and which searc
 
 ## Make a gift card
 
-Open https://joelchristoph.org/mariko-furuya/card/ after a payment. Write the names, choose the gift and the language, and save the card as a PDF. The page is in Japanese. Nobody finds it through a search engine, and it stores nothing. Keep a list of the card numbers.
+A request for a gift says what is given, to whom and by which day. Its last link opens Mariko's page with the request for payment. After the payment, a second link there opens the card with the names filled in.
+
+Without a request, open https://joelchristoph.org/mariko-furuya/card/. Write the names, choose the gift and the language, and save the card as a PDF. The page is in Japanese. Nobody finds it through a search engine, and it stores nothing. Keep a list of the card numbers.
 
 ## Names in katakana
 
@@ -231,7 +234,7 @@ https://joelchristoph.org/mariko-furuya/sensei/ の下に手順があります�
 
 ### お問い合わせを日本語で受け取る
 
-どの言語で書かれたメッセージにも、日本語のまとめ（ご用件、レベル、人数、スペイン時間での希望の日時）が付きます。その下のリンクを開くと、本文の日本語訳が表示されます。
+どの言語で書かれたメッセージにも、日本語のまとめ（ご用件、レベル、人数、スペイン時間での希望の日時）が付きます。最後のリンクを開いて本文を貼り付けると、日本語で読めます。
 
 次の設定を一度だけ行うと、日本語訳が先に書かれたメールが Gmail に自動で届きます。無料です。
 

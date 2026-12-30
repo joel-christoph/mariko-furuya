@@ -243,7 +243,6 @@ export default {
     giftFields: ['Wat je cadeau wilt geven', 'Naam van de ontvanger', 'Wanneer je de bon nodig hebt'],
     hello: 'Hallo Mariko, ik wil graag Japans leren.',
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
-    giftText: 'Ik wil cadeau geven: {x}.\nVoor: ',
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
   },
   privacy: {

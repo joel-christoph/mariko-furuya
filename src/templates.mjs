@@ -18,13 +18,16 @@ const BOOK = LINKS.marugoto;
 
 /* Every message also gets these lines in Japanese, so Mariko can read it at once in any language. */
 const JA = {
-  title: '【日本語】', subject: '日本語レッスンの問い合わせ', subjectCompany: '法人からの問い合わせ', site: '相手の言語', goal: 'ご用件', level: 'レベル', people: '人数', explain: '説明の言語', tz: 'タイムゾーン', when: '希望の日時', name: '名前', email: 'メール', answer: '返事を書く',
+  title: '【日本語】', subject: '日本語レッスンの問い合わせ', subjectCompany: '法人からの問い合わせ', subjectGift: 'ギフト券の申し込み', site: '相手の言語', goal: 'ご用件', level: 'レベル', people: '人数', explain: '説明の言語', tz: 'タイムゾーン', when: '希望の日時', name: '名前', email: 'メール', answer: '返事を書く',
+  gift: '贈るもの', giftTo: '受け取る方', giftDate: '必要な日', gifts: ['1回のレッスン', '1か月（4回）', '旅行の6回コース', '旅行の6回コース、2名'],
   goals: ['ゼロから始めたい', '旅行のため', 'JLPT（Noken）対策', '会話・学び直し', '文学を読みたい', '子どものため', '会社・学校のため', 'その他', '日本で暮らすため', 'ギフトとして贈りたい'],
   levels: ['なし', 'かなが読める', 'N5', 'N4', 'N3', 'N2以上', 'わからない'], peoples: ['1名', '2名', 'グループ'],
   same: 'スペインと同じ時刻', later: 'スペインより{n}時間進んでいる', earlier: 'スペインより{n}時間遅れている', spain: 'スペイン時間',
   langs: { es: 'スペイン語', ca: 'バレンシア語・カタルーニャ語', en: '英語', de: 'ドイツ語', fr: 'フランス語', nl: 'オランダ語', it: 'イタリア語', pt: 'ポルトガル語', pl: 'ポーランド語', ro: 'ルーマニア語', cs: 'チェコ語', hu: 'ハンガリー語', sv: 'スウェーデン語', da: 'デンマーク語', nb: 'ノルウェー語', fi: 'フィンランド語', el: 'ギリシャ語', uk: 'ウクライナ語', ru: 'ロシア語' }
 };
 /* Places of the goals in every list of the form. New goals go to the end, so that old links keep their number. ORDER is what the visitor sees. */
+/* What can be given: the places of the prices in settings.json */
+export const GIFTS = ['one', 'oneMonth', 'oneTrip', 'twoTrip'];
 const GOAL = { trip: 1, exam: 2, kids: 5, companies: 6, live: 8, gift: 9, languages: 10 }, ORDER = [0, 1, 8, 2, 3, 4, 5, 6, 9, 7];
 /* Pages for people who already have the link. Search engines do not list them. */
 export const UNLISTED = ['pay'];
@@ -70,7 +73,7 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
   const bar = (from, L, key) => `<div class="bar"><div class="wrap bar-in"><p>${L.ui.place}</p>
 <div class="tools"><div class="sizes" role="group" aria-label="${L.ui.size}"><button type="button" data-size="-1">A−<span class="vh"> ${L.ui.smaller}</span></button><button type="button" data-size="1">A+<span class="vh"> ${L.ui.larger}</span></button></div>
 <button type="button" class="theme" data-dark="${L.ui.dark}" data-light="${L.ui.light}">${icons.moon}${icons.sun}<span class="t">${L.ui.dark}</span></button>
-<details class="lang"><summary>${icons.globe}<span class="vh">${L.ui.language} </span>${L.name}</summary><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul></details></div></div></div>`;
+<details class="lang"><summary>${icons.globe}<span class="vh">${L.ui.language} </span>${L.name}</summary><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}<li class="speaks">${L.ui.speaks}</li></ul></details></div></div></div>`;
   const nav = (from, L, key) => {
     const items = Object.entries(L.ui.nav).map(([k, t]) => `<li><a href="${go(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
     const cta = key === 'contact' ? '' : `<a class="btn" href="${book(from, L)}">${L.ui.cta}</a>`;
@@ -81,7 +84,7 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
 
   const footer = (from, L, key) => {
     const more = ['lessons', 'kids', 'trip', 'live', 'exam', 'companies', 'languages', 'gift', 'local', 'names', 'kana', 'mini', 'test', 'about', 'contact', 'pay', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${L.foot[k]}</a></li>`).join('');
-    return `<footer class="deep"><div class="wrap foot"><div class="who" data-site="${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b><p>${L.ui.place}</p>${S.contact.whatsapp ? `<p class="foot-wa"><a href="${wa(L)}" target="_blank" rel="noopener">WhatsApp<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}</div><nav aria-label="${L.ui.more}"><ul>${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul></nav></div></footer>`;
+    return `<footer class="deep"><div class="wrap foot"><div class="who" data-site="${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b><p>${L.ui.place}</p>${S.contact.whatsapp ? `<p class="foot-wa"><a href="${wa(L)}" target="_blank" rel="noopener">WhatsApp<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}</div><nav aria-label="${L.ui.more}"><ul>${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul><p class="speaks">${L.ui.speaks}</p></nav></div></footer>`;
   };
   const end = (from, L, key, q = '', own) => `<section class="wrap end" aria-labelledby="end"><h2 id="end">${own ? own.end : L.talk.h2}</h2><div><p class="lead">${own ? own.endP : L.talk.p}</p><div class="btns"><a class="btn" href="${own ? url(from, L, 'contact') + q : book(from, L, q)}">${own ? own.cta : L.ui.cta}</a></div></div></section>`;
   const DOCK = { home: '', lessons: '', trip: GOAL.trip, exam: GOAL.exam, kids: GOAL.kids, live: GOAL.live, languages: GOAL.languages, local: '', about: '', companies: GOAL.companies, gift: GOAL.gift };
@@ -139,18 +142,22 @@ ${full ? `<ul class="also">${p.more.map(([id, t, d, c, a, to]) => `<li id="${id}
   const form = (from, L) => {
     const p = L.contact, b = L.book, c = S.contact, B = S.booking, own = TEACHES.some(([k]) => k === L.code) || L.code === 'ca', mail = B.cal || c.formEndpoint;
     const sel = (n, label, opts, order = opts.map((o, i) => i)) => `<div class="field"><label for="${n}">${label}</label><select id="${n}" name="${n}"><option value="">${p.choose}</option>${order.map(i => `<option value="${i}">${opts[i]}</option>`).join('')}</select></div>`;
-    const text = { goal: p.goal, level: p.level, people: p.people, explain: p.explain, tz: p.tz, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, waits: p.waits, endpoint: c.formEndpoint, mail: c.email, wa: PHONE, readyP: p.readyP, companyIndex: GOAL.companies, giftIndex: GOAL.gift, gifts: L.gift ? L.gift.rows.map(r => r[0]) : null, giftText: p.giftText, code: L.code, site: HOME, ja: L.code === 'ja' ? null : JA, forTeacher: '先生用',
+    const text = { goal: p.goal, level: p.level, people: p.people, explain: p.explain, tz: p.tz, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, waits: p.waits, endpoint: c.formEndpoint, mail: c.email, wa: PHONE, readyP: p.readyP, companyIndex: GOAL.companies, giftIndex: GOAL.gift, gift: p.giftFields[0], giftTo: p.giftFields[1], giftDate: p.giftFields[2], subjectGift: L.prices.more.find(r => r[0] === 'gift')[1].replace(/[.。]$/, ''), code: L.code, site: HOME, ja: L.code === 'ja' ? null : JA, forTeacher: '先生用',
       book: { need: L.code === 'ja' ? '日時をお選びください。' : `${b.pick}.`, hint: b.hint, zone: b.zone, remove: b.remove, minutes: S.prices.firstLessonMinutes, hours: B.hours, closed: B.closed, notice: B.noticeHours, days: B.days, cal: B.cal, ...(B.cal ? { live: b.live, loading: b.loading, done: b.done, doneP: b.doneP, taken: b.taken } : {}) } };
     const buttons = `${B.cal ? `<button class="btn only-live" type="submit" name="by" value="go" hidden disabled>${b.go}</button>` : ''}${c.formEndpoint ? `<button class="btn" type="submit" name="by" value="send" disabled>${p.submit}</button>` : `${PHONE ? `<button class="btn" type="submit" name="by" value="wa" disabled>${p.byWa}</button>` : ''}<button class="btn${PHONE ? ' btn-line' : ''}" type="submit" name="by" value="mail" disabled>${p.byMail}</button>`}`;
-    return `<div class="talk-box">${fallback(L, p.nojs)}<form class="form" id="form" novalidate>
+    return `<div class="talk-box">${fallback(L, p.nojs)}<script>(function(q,c){var g=(/[?&]goal=(\\d+)/.exec(q)||[])[1];if(g==='${GOAL.gift}')c.add('is-gift','from-gift');if(g==='${GOAL.companies}'||/[?&]wait=/.test(q))c.add('no-time')})(location.search,document.documentElement.classList)</script><form class="form" id="form" novalidate>
 <fieldset class="field when js-only" id="when"><legend>${b.pick}</legend><p class="small" id="when-hint">${b.hint}</p>
 <p class="small zone"><span id="zone-name">${b.zone.replace('{x}', 'Madrid (UTC+1)')}</span> <button type="button" class="quiet" id="zone-edit" aria-expanded="false" aria-controls="zone-box">${b.change}</button></p>
 <div id="zone-box" hidden><label for="tz">${p.tz}</label><input type="text" id="tz" name="tz" list="zones" autocomplete="off" spellcheck="false"><datalist id="zones"></datalist></div>
 <div class="cal" id="cal"></div><p class="day-name" id="day-name"> </p><div class="times" id="times" role="group" aria-labelledby="day-name"></div>
 <ul class="picked" id="picked" aria-live="polite" hidden></ul><p class="err" id="e-when" role="alert"></p><p class="small">${b.none}</p></fieldset>
-${sel('goal', p.goal, p.goals, p.order || ORDER)}${sel('level', p.level, p.levels)}
+<div class="goal">${sel('goal', p.goal, p.goals, p.order || ORDER)}</div>
+<div class="gift-fields">${sel('gift', p.giftFields[0], (L.gift ? L.gift.rows.map(r => r[0]) : p.gifts).map((t, i) => `${t}${L.code === 'ja' ? '、' : ', '}${money(L, S.prices[GIFTS[i]])}`))}
+<div class="field"><label for="giftTo">${p.giftFields[1]}</label><input type="text" id="giftTo" name="giftTo" autocomplete="off" data-need aria-describedby="e-giftTo"><p class="err" id="e-giftTo" role="alert"></p></div>
+<div class="field"><label for="giftDate">${p.giftFields[2]}</label><input type="date" id="giftDate" name="giftDate"></div></div>
+<div class="learn">${sel('level', p.level, p.levels)}
 <fieldset class="field"><legend>${p.people}</legend>${chips('people', p.peoples)}</fieldset>
-${own ? '' : `<div class="field"><label for="explain">${p.explain}</label><select id="explain" name="explain">${TEACHES.map(([k, n]) => `<option value="${k}" lang="${k}"${k === 'en' ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`}
+${own ? '' : `<div class="field"><label for="explain">${p.explain}</label><select id="explain" name="explain">${TEACHES.map(([k, n]) => `<option value="${k}" lang="${k}"${k === 'en' ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`}</div>
 <div class="field"><label for="name">${p.name}</label><input type="text" id="name" name="name" autocomplete="name" required data-need aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
 ${mail ? `<div class="field${c.formEndpoint ? '' : ' only-live'}"${c.formEndpoint ? '' : ' hidden'}><label for="email">${p.email}</label><input type="email" id="email" name="email" autocomplete="email" required data-need aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>` : ''}
 <div class="field"><label for="message">${p.message} <small>(${p.optional})</small></label><textarea id="message" name="text" placeholder="${attr(p.hint)}" aria-describedby="any"></textarea><p class="small any" id="any">${p.any}</p></div>
@@ -165,7 +172,7 @@ ${mail ? `<div class="field${c.formEndpoint ? '' : ' only-live'}"${c.formEndpoin
   /* On a phone, the calendar comes right after the heading. The three steps and the direct way follow it. */
   const talk = (from, L, h1) => {
     const more = id => (L.prices.more.find(r => r[0] === id) || [])[4], heads = { [GOAL.companies]: more('company'), [GOAL.gift]: L.gift ? L.gift.cta : more('gift'), wait: more('group') };
-    return `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div class="talk-a">${h1 ? `<h1 id="talk-h" data-heads="${attr(JSON.stringify(heads))}">${L.book.h1}</h1>` : `<h2 id="talk-h">${L.talk.h2}</h2>`}<p class="lead">${L.talk.p} ${L.talk.fast}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}</div>${form(from, L)}<div class="talk-b">${steps(L, h1 ? 'h2' : 'h3')}${PHONE ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div></div></section>`;
+    return `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div class="talk-a">${h1 ? `<h1 id="talk-h" data-heads="${attr(JSON.stringify(heads))}">${L.book.h1}</h1>` : `<h2 id="talk-h">${L.talk.h2}</h2>`}<p class="lead goal-lead">${L.talk.p} ${L.talk.fast}</p>${h1 && L.gift ? `<p class="lead gift-lead">${L.gift.endP}</p>` : ''}${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}</div>${form(from, L)}<div class="talk-b">${steps(L, h1 ? 'h2' : 'h3')}${PHONE ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div></div></section>`;
   };
 
   const sound = key => media.find(f => f.replace(/\.\w+$/, '') === key) || '';
@@ -205,7 +212,9 @@ ${cardBody('../', own[0].gift.card, sampleCard(own[0]), true)}</main></div>
   };
   f.code.addEventListener('change', kinds); $('#make').addEventListener('input', draw); $('#make').addEventListener('change', draw);
   $('#make').addEventListener('submit', e => { e.preventDefault(); for (const k of ['to', 'by']) if (!f[k].value.trim()) return f[k].focus(); draw(); print(); });
-  kinds(); draw();
+  /* Mariko's page passes on what the customer wrote: card/#l=es&w=1&to=Ana&by=Luis */
+  const h = new URLSearchParams(location.hash.slice(1)); if (T[h.get('l')]) f.code.value = h.get('l'); kinds();
+  if (h.has('w')) f.what.selectedIndex = Math.min(Math.max(+h.get('w') || 0, 0), f.what.options.length - 1); for (const k of ['to', 'by']) if (h.get(k)) f[k].value = h.get(k).slice(0, 60); draw();
 })()</script></body></html>
 `;
   };

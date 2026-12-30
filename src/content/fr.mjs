@@ -246,7 +246,6 @@ export default {
     giftFields: ['Ce que vous voulez offrir', 'Prénom de la personne qui le reçoit', 'Date à laquelle il vous faut la carte'],
     hello: 'Bonjour Mariko, je voudrais apprendre le japonais.',
     waits: { group: 'Je voudrais m’inscrire sur la liste d’attente pour un groupe.', club: 'Je voudrais m’inscrire sur la liste d’attente du club de lecture.' },
-    giftText: 'Je voudrais offrir : {x}.\nPour : ',
     subject: 'Premier cours de japonais', subjectCompany: 'Japonais en entreprise'
   },
   privacy: {

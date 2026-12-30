@@ -3,7 +3,7 @@
    Nobody finds it with a search engine, but the address is not secret. Keep private facts out of it. */
 import { hanamaru } from './art.mjs';
 import { REPLIES } from './replies.mjs';
-import { LINKS } from './templates.mjs';
+import { GIFTS, LINKS } from './templates.mjs';
 
 const NAMES = { es: 'スペイン語', ca: 'バレンシア語', en: '英語', de: 'ドイツ語', fr: 'フランス語', nl: 'オランダ語', ja: '日本語', it: 'イタリア語', pt: 'ポルトガル語', pl: 'ポーランド語', ro: 'ルーマニア語', cs: 'チェコ語', hu: 'ハンガリー語', sv: 'スウェーデン語', da: 'デンマーク語', nb: 'ノルウェー語', fi: 'フィンランド語', el: 'ギリシャ語', uk: 'ウクライナ語', ru: 'ロシア語' };
 /* How a language says "you" to a friend and to someone else */
@@ -15,13 +15,15 @@ const plain = s => s.replace(/<[^>]+>/g, '').replace(/\u00AD/g, '');
 export function sensei({ langs, S, money }) {
   const P = S.prices, at = (L, key) => `${L.code}/${L.slugs[key] ? L.slugs[key] + '/' : ''}`, name = (L, id) => plain(L.prices.more.find(x => x[0] === id)[1]).replace(/[.。]$/, '');
   /* The same list as on the payment page: price key, the name in Japanese, paid every month */
-  const ITEMS = [['oneMonth', '毎週のプラン、1名', 1], ['twoMonth', '毎週のプラン、2名', 1], ['one', '1回だけのレッスン、1名', 0], ['two', '1回だけのレッスン、2名', 0], ['oneTrip', '旅行の6回コース、1名', 0], ['twoTrip', '旅行の6回コース、2名', 0], ['oneLive', '日本で暮らすための12回、1名', 0], ['twoLive', '日本で暮らすための12回、2名', 0], ['kidsMonth', '子ども・中高生、1名', 1], ['kidsTwo', '子ども・中高生、2名', 1], ['groupMonth', 'グループ', 1], ['readingClub', '読書会', 0]];
+  const ITEMS = [['oneMonth', '毎週のプラン、1名', 1], ['twoMonth', '毎週のプラン、2名', 1], ['one', '1回だけのレッスン、1名', 0], ['two', '1回だけのレッスン、2名', 0], ['oneTrip', '旅行の6回コース、1名', 0], ['twoTrip', '旅行の6回コース、2名', 0], ['oneLive', '日本で暮らすための12回、1名', 0], ['twoLive', '日本で暮らすための12回、2名', 0], ['kidsMonth', '子ども・中高生、1名', 1], ['kidsTwo', '子ども・中高生、2名', 1], ['groupMonth', 'グループ', 1], ['readingClub', '読書会', 0],
+    /* A gift is paid once, also a whole month, so its link carries only the amount. */
+    ...GIFTS.map((k, i) => [k, `ギフト券、${['1回のレッスン', '1か月（4回）', '旅行の6回コース', '旅行の6回コース、2名'][i]}`, 0, 1])];
   const data = {
     site: S.siteUrl.replace(/\/?$/, '/'), prices: P, minutes: P.firstLessonMinutes, items: ITEMS, forms: FORMS, names: NAMES,
     langs: Object.fromEntries(langs.map(L => {
       const r = L.prices.rows.map(x => plain(x[0])), two = plain(L.prices.head[2]), pair = t => [t, `${t}, ${two}`];
       return [L.code, { ...REPLIES[L.code], tag: L.code === 'en' ? 'en-GB' : L.tag || L.code, money: money(L, 7).replace('7', '{x}'), comma: !['en', 'ja'].includes(L.code), month: L.pay.month,
-        what: [...pair(r[0].split(/[,、]/)[0]), ...pair(r[1]), ...pair(r[2]), ...pair(r[3]), ...pair(name(L, 'kids')), name(L, 'group'), name(L, 'club')],
+        what: [...pair(r[0].split(/[,、]/)[0]), ...pair(r[1]), ...pair(r[2]), ...pair(r[3]), ...pair(name(L, 'kids')), name(L, 'group'), name(L, 'club'), ...(L.gift ? L.gift.card.whats : L.contact.gifts)],
         payUrl: at(L, 'pay'), giftUrl: L.slugs.gift === undefined ? '' : at(L, 'gift'), subject: plain(L.contact.subject), paySubject: plain(L.pay.h1), giftSubject: plain(L.foot.gift || '') }];
     })),
     reviews: { superprof: LINKS.superprof, tusclases: LINKS.tusclases }
@@ -54,7 +56,7 @@ input[type=date],input[type=datetime-local]{min-height:3.2rem}
 .fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:10px}
 </style></head><body><div class="all"><main class="wrap">
 <header class="top-s">${hanamaru('', 11)}<h1 id="title">まり子の道具箱</h1><p class="full">生徒さんに送る文章を作るページです。検索には出ません。</p><p class="small" id="for-others" hidden>Mariko’s page for writing her reply. / Página de Mariko para escribir su respuesta.</p>
-<div class="asked"><p id="asked-who"></p><div id="asked-times"></div></div></header>
+<div class="asked"><p id="asked-who"></p><div id="asked-times"></div><p id="asked-card" hidden>お支払いを確認したら、<a href="../card/">ギフト券を作ります</a>。</p><p id="asked-read" hidden>本文を日本語で読むときは、<a href="#read-box">ここ</a>に貼り付けます。</p></div></header>
 <section class="box" id="write-box"><h2 class="full">文章を作る</h2><form class="form" id="write" onsubmit="return false">
 <fieldset class="field"><legend>何を送りますか</legend><div class="chips">${TYPES.map(([k, t], i) => `<label${i > 4 ? ' class="full"' : ''}><input type="radio" name="type" value="${k}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div></fieldset>
 ${field('name', '相手のお名前', text('name'), '', '', true)}
@@ -79,7 +81,7 @@ ${field('site', '書いてもらう場所', '<select id="site" name="site"><opti
 <div class="field" id="mean-box"><p><b>日本語の意味</b></p><p class="mean" id="mean"></p></div>
 <div class="btns keys"><a class="btn" id="wa" target="_blank" rel="noopener">WhatsAppで送る</a><button type="button" class="btn btn-line" id="copy">コピー</button><a class="btn btn-line" id="mail">メールで送る</a><button type="button" class="btn btn-line" id="share" hidden>ほかのアプリで送る</button><a class="btn btn-line" id="gcal" target="_blank" rel="noopener">Googleカレンダーに入れる</a></div>
 <p class="small">「WhatsAppで送る」を押したら、相手を選びます。文章は押すまで送られません。</p></form></section>
-<section class="box full"><h2>届いた文章を訳す</h2><div class="form"><div class="field"><label for="got">文章</label><textarea id="got"></textarea></div><div class="btns keys"><a class="btn btn-line" id="to-ja" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&amp;tl=ja&amp;op=translate">日本語に訳す</a></div></div></section>
+<section class="box" id="read-box"><h2>届いた文章を日本語で読む</h2><div class="form"><div class="field"><label for="got">文章を貼り付けてください</label><textarea id="got"></textarea></div><div class="btns keys"><button type="button" class="btn btn-line" id="paste" hidden>貼り付ける</button><a class="btn btn-line" id="to-ja" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&amp;tl=ja&amp;op=translate">日本語に訳す</a></div></div></section>
 <section class="box full"><h2>サイトを直す</h2><p>見たいページを開き、直したい文を押して、正しい文を書いてください。最後に「Joelに送る」を押します。</p><div class="btns fixes">${own.map(L => `<a class="btn btn-line" href="../${L.code}/?fix">${NAMES[L.code]}</a>`).join('')}</div></section>
 <section class="box full"><h2>ギフト券を作る</h2><p>お支払いを確認してから作り、PDFで送ります。</p><div class="btns"><a class="btn btn-line" href="../card/">ギフト券の画面を開く</a></div></section>
 <section class="box full"><h2>今のサイトの設定</h2><p><b>予約できる時間（スペイン時間）</b></p><ul class="state">${times}</ul><p style="margin-top:1.2em"><b>予約と支払い</b></p><ul class="state">${yes(S.booking.cal, '自動の予約', '準備中。今は希望の時間がメッセージで届きます')}${yes(Object.keys(S.links).length, 'カード', '準備中')}${yes(S.payments.paypal, 'PayPal', '準備中')}${yes(S.payments.bizum, 'Bizum', '番号をサイトに出していません')}<li><b>銀行振込</b> 希望する方からメッセージが届きます。振込先を返信してください</li></ul><p style="margin-top:1.2em">変えたいときは、Joelに知らせてください。</p></section>
