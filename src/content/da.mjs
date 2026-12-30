@@ -116,6 +116,15 @@ export default {
     sent: 'Beskeden er sendt', sentP: 'Jeg svarer med e-mail.', failed: 'Beskeden blev ikke sendt. Vælg en anden måde her.',
     direct: 'Vil du hellere skrive uden formular?', nojs: 'Formularen virker ikke i denne browser. Skriv til mig her:',
     giftFields: ['Hvad du vil give', 'Til (fornavn på gavekortet)', 'Skal være fremme senest', 'Fra (dit fornavn)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Antal personer', 'Hvad I skal bruge japansk til', 'For eksempel: vi får besøg fra Osaka og skriver e-mails til dem.', 'Skal bruges senest', 'Navn og virksomhed eller skole'],
+    badDate: 'Vælg i dag eller en senere dag.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Du skriver til mig', 'Fortæl mig, hvem gaven er til, og hvad du vil give.'], ['Du får gavekortet', 'Efter betalingen sender jeg det via WhatsApp eller e-mail. Du kan printe det eller sende det videre.'], ['Startdatoen er fri', 'Modtageren skriver til mig og vælger et tidspunkt. Gavekortet gælder i tre år.']],
+      company: [['Du skriver til mig', 'Fortæl mig, hvor mange I er, hvad I har brug for, og hvornår I skal bruge det.'], ['Du får et tilbud', 'Jeg foreslår et kursus eller en workshop og oplyser den samlede pris.'], ['Vi vælger datoerne', 'Lektionerne er online. I Valencia holder jeg også workshops på stedet.']],
+      wait: [['Du skriver til mig', 'Fortæl mig, hvilket niveau du har, og hvilke tider der passer dig.'], ['Holdet samles', 'Når der er nok på dit niveau, skriver jeg til dig med dag og tid.'], ['Du bestemmer', 'Så siger du ja eller nej. Ventelisten er gratis.']]
+    },
     gifts: ['En lektion', 'En måned, 4 lektioner', 'Japan på seks lektioner', 'Japan på seks lektioner, for to'],
     hello: 'Hej Mariko. Jeg vil gerne lære japansk.',
     waits: { group: 'Jeg vil gerne på ventelisten til en gruppe.', club: 'Jeg vil gerne på ventelisten til læseklubben.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Betal for lektioner | Mariko Furuya',
     desc: 'Side til betaling af lektioner i japansk hos Mariko Furuya.',
     h1: 'Betal for lektioner', lead: 'Vælg det, vi har aftalt.', first: ['Har vi ikke talt sammen endnu?', 'Book den gratis lektion'],
-    what: 'Hvad du betaler for', other: 'Andet beløb', amount: 'Beløb i euro', month: '{x} om måneden', total: 'I alt',
+    what: 'Hvad du betaler for', other: 'Andet beløb', amount: 'Beløb i euro', badAmount: 'Skriv beløbet sådan: 85 eller 85,50.', month: '{x} om måneden', total: 'I alt',
     card: 'Betal med kort', cardP: 'Stripes sikre side åbner. Afhængigt af landet kan du også betale med Apple Pay eller Google Pay. Jeg ser ikke dine kortoplysninger.',
     renew: 'Planen trækkes hver måned, indtil du stopper den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spanien): {x}',
     askP: 'Vil du betale med bankoverførsel? Bed mig om oplysningerne, så sender jeg dem i en besked.', askWa: 'Bed om oplysningerne på WhatsApp', askMail: 'Bed om oplysningerne pr. e-mail',

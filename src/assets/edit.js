@@ -9,7 +9,8 @@
   const field = (label, input, help) => { input.id ||= `f${++n}`; return el('div', { className: 'field' }, el('label', { htmlFor: input.id }, label), input, help ? el('p', { className: 'small', style: 'margin-top:.4em' }, ...[].concat(help)) : null); };
   const text = (value = '', more = {}) => el('input', { type: 'text', value, autocomplete: 'off', ...more });
   const select = (options, value) => { const s = el('select', {}, ...options.map(([v, t]) => el('option', { value: v }, t))); s.value = value; return s; };
-  const number = s => { const x = parseFloat(String(s).normalize('NFKC').replace(/[\s€]/g, '').replace(',', '.')); return x > 0 && x < 10000 ? Math.round(x * 100) / 100 : 0; };
+  /* 85, 85,50 or 85.50, also 1.200 and 1,200.00. The same rule as on the payment page. */
+  const number = s => { const m = String(s).normalize('NFKC').replace(/€|ユーロ/g, '').trim().match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/), x = !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; return x < 10000 ? x : 0; };
   const two = x => String(x).padStart(2, '0'), iso = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, noon = s => new Date(`${s}T12:00:00`);
   const day = s => new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }).format(noon(s));
 

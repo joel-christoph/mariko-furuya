@@ -116,6 +116,15 @@ export default {
     sent: 'Üzenet elküldve', sentP: 'E-mailben válaszolok.', failed: 'Az üzenet nem ment el. Válassz itt másik módot.',
     direct: 'Inkább űrlap nélkül írnál?', nojs: 'Az űrlap ebben a böngészőben nem működik. Írj nekem itt:',
     giftFields: ['Mit szeretnél ajándékozni', 'Kinek (név a kártyán)', 'Legkésőbb ekkorra érkezzen meg', 'Kitől (a te neved)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Létszám', 'Mire kell nektek a japán nyelv', 'Például: oszakai vendégeket fogadunk, és e-mailben írunk nekik.', 'Mikorra', 'Név és cég vagy iskola'],
+    badDate: 'Válaszd a mai vagy egy későbbi napot.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Írsz nekem', 'Írd meg, kinek szól, és mit szeretnél ajándékozni.'], ['Megkapod a kártyát', 'Fizetés után WhatsAppon vagy e-mailben küldöm. Kinyomtathatod vagy továbbküldheted.'], ['Bármikor el lehet kezdeni', 'A megajándékozott ír nekem, és kiválasztja az időpontot. A kártya három évig érvényes.']],
+      company: [['Írsz nekem', 'Írd meg, hányan vagytok, mire van szükségetek és mikorra.'], ['Kapsz egy ajánlatot', 'Javaslok egy tanfolyamot vagy workshopot, és megírom a teljes árat.'], ['Kiválasztjuk az időpontokat', 'Az órák online vannak. Valenciában személyes workshopot is tartok.']],
+      wait: [['Írsz nekem', 'Írd meg, milyen szinten vagy, és melyik időpontok jók neked.'], ['Összeáll a csoport', 'Amikor elég ember van a te szinteden, megírom neked a napot és az órát.'], ['Te döntesz', 'Akkor mondasz igent vagy nemet. A várólista ingyenes.']]
+    },
     gifts: ['Egy óra', 'Egy hónap, 4 óra', 'Japán hat órában', 'Japán hat órában, két főnek'],
     hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Órák kifizetése | Mariko Furuya',
     desc: 'Oldal Mariko Furuya japánóráinak kifizetéséhez.',
     h1: 'Órák kifizetése', lead: 'Válaszd ki, miben állapodtunk meg.', first: ['Még nem beszéltünk?', 'Foglald le az ingyenes órát'],
-    what: 'Mit fizetsz ki', other: 'Más összeg', amount: 'Összeg euróban', month: 'havi {x}', total: 'Összesen',
+    what: 'Mit fizetsz ki', other: 'Más összeg', amount: 'Összeg euróban', badAmount: 'Így írd be az összeget: 85 vagy 85,50.', month: 'havi {x}', total: 'Összesen',
     card: 'Fizetés kártyával', cardP: 'Megnyílik a Stripe biztonságos oldala. Országtól függően Apple Pay vagy Google Pay is használható. A kártyád adatait nem látom.',
     renew: 'A csomag díját minden hónapban levonják, amíg ki nem lépsz.', paypal: 'Fizetés PayPallal', bizum: 'Bizum (Spanyolország): {x}',
     askP: 'Ha átutalással fizetnél, kérd el az adatokat. Üzenetben elküldöm őket.', askWa: 'Adatok kérése WhatsAppon', askMail: 'Adatok kérése e-mailben',

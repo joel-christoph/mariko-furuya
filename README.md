@@ -103,7 +103,7 @@ Cards, Apple Pay and Google Pay through Stripe:
 
 ## Mariko's own page
 
-https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
+https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card, invite to a group. In the languages that Mariko speaks, it also writes an offer for a company. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
 
 ## Correct the texts without the password
 
@@ -122,6 +122,19 @@ marikofuruya.com is registered at Spaceship since 30 December 2026, with automat
 The build reads the address from the settings of GitHub Pages and writes it on all pages, in the QR codes and in the PDFs. After another change of the domain, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". Change `siteUrl` in `settings.json` as well, for builds on a computer.
 
 A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
+
+## What the form asks
+
+The form asks for what the request needs. The end of the address chooses it, and the links to the other languages keep that choice. Names and texts never go into an address.
+
+| Request | Address | Questions |
+|---|---|---|
+| Lesson | `contact/?goal=1` | Times, level, number of people |
+| Company or school | `contact/?goal=6`, workshop `contact/?goal=6&what=workshop` | Number of people, name and company, day, purpose |
+| Gift | `contact/?goal=9&gift=1` | Gift, for whom, from whom, day |
+| Waiting list | `contact/?wait=group` or `contact/?wait=club` | Level, number of people |
+
+The three steps next to the form change with the request. Their texts are in `src/content` under `contact.next`.
 
 ## Receive every message in Japanese
 

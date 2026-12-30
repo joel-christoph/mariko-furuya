@@ -241,6 +241,14 @@ export default {
     sent: 'Mensaje enviado', sentP: 'Te contestaré por correo.', failed: 'El mensaje no ha salido. Elige aquí otra forma de enviarlo.',
     direct: '¿Prefieres escribir sin formulario?', nojs: 'El formulario no funciona en este navegador. Escríbeme por aquí:',
     giftFields: ['Qué quieres regalar', 'Para (nombre en la tarjeta)', 'Tiene que llegar como tarde el', 'De (tu nombre)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Número de personas', 'Para qué necesitáis el japonés', 'Por ejemplo: recibimos visitas de Osaka y les escribimos correos.', 'Para cuándo', 'Nombre y empresa o centro'],
+    badDate: 'Elige hoy o un día posterior.',
+    /* What happens after the message, when it is for a company or for a waiting list */
+    next: {
+      company: [['Me escribes', 'Dime cuántos sois, qué necesitáis y para cuándo.'], ['Recibes un presupuesto', 'Te propongo un curso o un taller y te digo el precio total.'], ['Elegimos las fechas', 'Las clases son online. En Valencia también doy talleres presenciales.']],
+      wait: [['Me escribes', 'Dime qué nivel tienes y qué horas te van bien.'], ['Se forma el grupo', 'Cuando haya bastantes personas de tu nivel, te escribo con el día y la hora.'], ['Tú decides', 'Entonces me dices sí o no. Estar en la lista no cuesta nada.']]
+    },
     hello: 'Hola, Mariko. Quiero aprender japonés.',
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
     subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa'
@@ -428,7 +436,7 @@ export default {
     title: 'Pagar las clases | Mariko Furuya',
     desc: 'Página para pagar las clases de japonés con Mariko Furuya.',
     h1: 'Pagar', lead: 'Elige lo que hemos acordado.', first: ['¿Todavía no hemos hablado?', 'Reserva la clase gratis'],
-    what: 'Qué pagas', other: 'Otro importe', amount: 'Importe en euros', month: '{x} al mes', total: 'Total',
+    what: 'Qué pagas', other: 'Otro importe', amount: 'Importe en euros', badAmount: 'Escribe el importe así: 85 o 85,50.', month: '{x} al mes', total: 'Total',
     card: 'Pagar con tarjeta', cardP: 'Se abre la página segura de Stripe. Según tu país, también puedes pagar con Bizum, Apple Pay o Google Pay. Yo no veo los datos de tu tarjeta.',
     renew: 'El plan se cobra cada mes hasta que lo dejes.', paypal: 'Pagar con PayPal', bizum: 'Bizum (España): {x}',
     askP: 'Para pagar por transferencia, pídeme los datos. Te los mando por mensaje.', askWa: 'Pedir los datos por WhatsApp', askMail: 'Pedir los datos por correo',

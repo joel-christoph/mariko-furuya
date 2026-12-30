@@ -116,6 +116,15 @@ export default {
     sent: 'Messaggio inviato', sentP: 'Ti risponderò per e-mail.', failed: 'Il messaggio non è partito. Scegli qui un altro modo per inviarlo.',
     direct: 'Preferisci scrivere senza modulo?', nojs: 'Il modulo non funziona in questo browser. Scrivimi qui:',
     giftFields: ['Che cosa vuoi regalare', 'Per (nome sul buono)', 'Deve arrivare entro il', 'Da (il tuo nome)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Numero di persone', 'A che cosa vi serve il giapponese', 'Per esempio: riceviamo visite da Osaka e scriviamo e-mail ai colleghi.', 'Entro quando', 'Nome e azienda o scuola'],
+    badDate: 'Scegli oggi o un giorno successivo.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Mi scrivi', 'Dimmi per chi è e che cosa vuoi regalare.'], ['Ricevi il buono', 'Dopo il pagamento te lo mando su WhatsApp o via e-mail. Puoi stamparlo o inoltrarlo.'], ['La data d’inizio è libera', 'Chi lo riceve mi scrive e sceglie l’orario. Il buono vale tre anni.']],
+      company: [['Mi scrivi', 'Dimmi quanti siete, di che cosa avete bisogno ed entro quando.'], ['Ricevi un preventivo', 'Ti propongo un corso o un workshop e ti dico il prezzo totale.'], ['Scegliamo le date', 'Le lezioni sono online. A Valencia tengo anche workshop in presenza.']],
+      wait: [['Mi scrivi', 'Dimmi qual è il tuo livello e quali orari ti vanno bene.'], ['Il gruppo si forma', 'Quando ci sono abbastanza persone del tuo livello, ti scrivo il giorno e l’ora.'], ['Decidi tu', 'Allora mi dici sì o no. La lista d’attesa è gratuita.']]
+    },
     gifts: ['Una lezione', 'Un mese, 4 lezioni', 'Il Giappone in sei lezioni', 'Il Giappone in sei lezioni, per due'],
     hello: 'Ciao Mariko, vorrei imparare il giapponese.',
     waits: { group: 'Vorrei entrare nella lista d’attesa per un gruppo.', club: 'Vorrei entrare nella lista d’attesa del club di lettura.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Pagare le lezioni | Mariko Furuya',
     desc: 'Pagina per pagare le lezioni di giapponese con Mariko Furuya.',
     h1: 'Pagare le lezioni', lead: 'Scegli quello che abbiamo concordato.', first: ['Non ci siamo ancora parlati?', 'Prenota la lezione gratuita'],
-    what: 'Che cosa paghi', other: 'Altro importo', amount: 'Importo in euro', month: '{x} al mese', total: 'Totale',
+    what: 'Che cosa paghi', other: 'Altro importo', amount: 'Importo in euro', badAmount: 'Scrivi l’importo così: 85 o 85,50.', month: '{x} al mese', total: 'Totale',
     card: 'Paga con carta', cardP: 'Si apre la pagina sicura di Stripe. A seconda del Paese puoi pagare anche con Apple Pay o Google Pay. Io non vedo i dati della tua carta.',
     renew: 'Il piano viene addebitato ogni mese finché non lo interrompi.', paypal: 'Paga con PayPal', bizum: 'Bizum (Spagna): {x}',
     askP: 'Per pagare con un bonifico, chiedimi i dati. Te li mando in un messaggio.', askWa: 'Chiedi i dati con WhatsApp', askMail: 'Chiedi i dati per e-mail',

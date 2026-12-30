@@ -116,6 +116,15 @@ export default {
     sent: 'Mensagem enviada', sentP: 'Respondo por e-mail.', failed: 'A mensagem não seguiu. Escolha aqui outra forma de a enviar.',
     direct: 'Prefere escrever sem formulário?', nojs: 'O formulário não funciona neste navegador. Escreva-me por aqui:',
     giftFields: ['O que quer oferecer', 'Para (nome no cartão)', 'Tem de chegar até', 'De (o seu nome)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Número de pessoas', 'Para que precisam do japonês', 'Por exemplo: recebemos visitas de Osaka e escrevemos e-mails aos colegas.', 'Para quando', 'Nome e empresa ou escola'],
+    badDate: 'Escolha hoje ou um dia posterior.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Escreve-me', 'Diga-me para quem é e o que quer oferecer.'], ['Recebe o cartão', 'Depois do pagamento, envio-o por WhatsApp ou por e-mail. Pode imprimi-lo ou reencaminhá-lo.'], ['A data de início é livre', 'Quem o recebe escreve-me e escolhe a hora. O cartão é válido por três anos.']],
+      company: [['Escreve-me', 'Diga-me quantos são, do que precisam e para quando.'], ['Recebe um orçamento', 'Proponho um curso ou um workshop e digo-lhe o preço total.'], ['Escolhemos as datas', 'As aulas são online. Em Valência também dou workshops presenciais.']],
+      wait: [['Escreve-me', 'Diga-me que nível tem e que horas lhe convêm.'], ['O grupo forma-se', 'Quando houver pessoas suficientes do seu nível, escrevo-lhe com o dia e a hora.'], ['A decisão é sua', 'Nessa altura diz-me sim ou não. A lista de espera é gratuita.']]
+    },
     gifts: ['Uma aula', 'Um mês, 4 aulas', 'O Japão em seis aulas', 'O Japão em seis aulas, para dois'],
     hello: 'Olá, Mariko. Gostaria de aprender japonês.',
     waits: { group: 'Gostaria de entrar na lista de espera para um grupo.', club: 'Gostaria de entrar na lista de espera do clube de leitura.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Pagar as aulas | Mariko Furuya',
     desc: 'Página para pagar as aulas de japonês com Mariko Furuya.',
     h1: 'Pagar as aulas', lead: 'Escolha o que combinámos.', first: ['Ainda não falámos?', 'Marque a aula grátis'],
-    what: 'O que paga', other: 'Outro valor', amount: 'Valor em euros', month: '{x} por mês', total: 'Total',
+    what: 'O que paga', other: 'Outro valor', amount: 'Valor em euros', badAmount: 'Escreva o valor assim: 85 ou 85,50.', month: '{x} por mês', total: 'Total',
     card: 'Pagar com cartão', cardP: 'Abre-se a página segura do Stripe. Conforme o país, também pode pagar com Apple Pay ou Google Pay. Eu não vejo os dados do seu cartão.',
     renew: 'O plano é cobrado todos os meses até o terminar.', paypal: 'Pagar com PayPal', bizum: 'Bizum (Espanha): {x}',
     askP: 'Para pagar por transferência, peça-me os dados. Envio-os por mensagem.', askWa: 'Pedir os dados por WhatsApp', askMail: 'Pedir os dados por e-mail',

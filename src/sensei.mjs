@@ -8,7 +8,7 @@ import { GIFTS, LINKS } from './templates.mjs';
 const NAMES = { es: 'スペイン語', ca: 'バレンシア語', en: '英語', de: 'ドイツ語', fr: 'フランス語', nl: 'オランダ語', ja: '日本語', it: 'イタリア語', pt: 'ポルトガル語', pl: 'ポーランド語', ro: 'ルーマニア語', cs: 'チェコ語', hu: 'ハンガリー語', sv: 'スウェーデン語', da: 'デンマーク語', nb: 'ノルウェー語', fi: 'フィンランド語', el: 'ギリシャ語', uk: 'ウクライナ語', ru: 'ロシア語' };
 /* How a language says "you" to a friend and to someone else */
 const FORMS = { es: ['tú', 'usted'], ca: ['tu', 'vosté'], de: ['du', 'Sie'], fr: ['tu', 'vous'], nl: ['je', 'u'] };
-const TYPES = [['confirm', '予約を受ける'], ['other', '別の時間を提案する'], ['plan', '無料レッスンのあと'], ['pay', '支払いをお願いする'], ['remind', '前の日に知らせる'], ['price', '値上げを知らせる'], ['review', '口コミをお願いする'], ['gift', 'ギフト券を案内する']];
+const TYPES = [['confirm', '予約を受ける'], ['other', '別の時間を提案する'], ['plan', '無料レッスンのあと'], ['pay', '支払いをお願いする'], ['remind', '前の日に知らせる'], ['price', '値上げを知らせる'], ['review', '口コミをお願いする'], ['gift', 'ギフト券を案内する'], ['group', 'グループに誘う'], ['quote', '会社に見積もりを送る']];
 const ZONES = [['Europe/Madrid', 'スペインと同じ時刻（フランス、ドイツなど）'], ['Atlantic/Canary', 'カナリア諸島'], ['Europe/London', 'イギリス、ポルトガル'], ['Europe/Athens', 'ギリシャ、ルーマニア、フィンランド'], ['Europe/Kyiv', 'ウクライナ'], ['America/New_York', 'アメリカ東部'], ['America/Los_Angeles', 'アメリカ西部'], ['America/Mexico_City', 'メキシコ'], ['America/Bogota', 'コロンビア、ペルー'], ['America/Santiago', 'チリ'], ['America/Argentina/Buenos_Aires', 'アルゼンチン'], ['America/Sao_Paulo', 'ブラジル'], ['Asia/Tokyo', '日本'], ['Australia/Sydney', 'オーストラリア東部']];
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/\u00AD/g, '');
 
@@ -61,9 +61,11 @@ input[type=date],input[type=datetime-local]{min-height:3.2rem}
 ${field('name', '相手のお名前', text('name'), '', '', true)}
 ${field('lang', '送る文章の言葉', `<select id="lang" name="lang">${langs.map(L => `<option value="${L.code}">${NAMES[L.code]}</option>`).join('')}</select>`, '', '', true)}
 <fieldset class="field" id="form-box"><legend>話し方</legend><div class="chips two"><label><input type="radio" name="form" value="0" checked><span id="form-0"></span></label><label><input type="radio" name="form" value="1"><span id="form-1"></span></label></div></fieldset>
-${field('when', '日時（スペイン時間）', text('when', 'datetime-local'), 'confirm plan remind', '', true)}
+${field('when', '日時（スペイン時間）', text('when', 'datetime-local'), 'confirm plan remind group', '', true)}
 <div class="field" data-on="other"><label for="when-1">ご提案する日時（スペイン時間、三つまで）</label>${text('when-1', 'datetime-local')}<div style="height:8px"></div>${text('when-2', 'datetime-local', ' aria-label="二つ目の日時"')}<div style="height:8px"></div>${text('when-3', 'datetime-local', ' aria-label="三つ目の日時"')}</div>
-${field('zone', '相手の住んでいる所', `<select id="zone" name="zone">${ZONES.map(([z, t]) => `<option value="${z}">${t}</option>`).join('')}</select>`, 'confirm remind', '時差があるときは、相手の時刻も書きます。', true)}
+${field('zone', '相手の住んでいる所', `<select id="zone" name="zone">${ZONES.map(([z, t]) => `<option value="${z}">${t}</option>`).join('')}</select>`, 'confirm remind group', '時差があるときは、相手の時刻も書きます。', true)}
+${field('count', 'レッスンの回数', text('count', 'text', ' inputmode="numeric" value="8"'), 'quote')}
+${field('each', '1回の料金（ユーロ）', text('each', 'text', ` inputmode="decimal" value="${P.companyFrom}"`), 'quote', '合計は自動で計算します。ワークショップのときは、下の文章を直してください。')}
 ${field('min', 'レッスンの長さ', `<select id="min" name="min">${[30, 45, 60, 90].map(n => `<option value="${n}"${n === P.firstLessonMinutes ? ' selected' : ''}>${n}分</option>`).join('')}</select>`, 'confirm', '', true)}
 ${field('link', 'ビデオ通話のリンク', text('link', 'url', ' placeholder="https://"'), 'confirm remind', `${link('https://meet.google.com/', 'Google Meet')}の「新しい会議を作成」で作れます。空欄なら「あとで送ります」と書きます。このスマートフォンやパソコンが覚えます。`)}
 ${field('plan', 'プラン', `<select id="plan" name="plan"><option value="oneMonth">1名、月${P.oneMonth}ユーロ</option><option value="twoMonth">2名、月${P.twoMonth}ユーロ</option></select>`, 'plan')}

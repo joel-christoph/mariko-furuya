@@ -116,6 +116,15 @@ export default {
     sent: 'Meldingen er sendt', sentP: 'Jeg svarer på e-post.', failed: 'Meldingen ble ikke sendt. Velg en annen måte her.',
     direct: 'Vil du heller skrive uten skjema?', nojs: 'Skjemaet virker ikke i denne nettleseren. Skriv til meg her:',
     giftFields: ['Hva du vil gi', 'Til (fornavn på gavekortet)', 'Må være fremme senest', 'Fra (fornavnet ditt)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Antall personer', 'Hva dere trenger japansk til', 'For eksempel: vi får besøk fra Osaka og skriver e-post til dem.', 'Trengs senest', 'Navn og bedrift eller skole'],
+    badDate: 'Velg i dag eller en senere dag.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Du skriver til meg', 'Fortell meg hvem gaven er til, og hva du vil gi.'], ['Du får gavekortet', 'Etter betalingen sender jeg det på WhatsApp eller e-post. Du kan skrive det ut eller sende det videre.'], ['Startdatoen er fri', 'Den som får kortet, skriver til meg og velger et tidspunkt. Gavekortet gjelder i tre år.']],
+      company: [['Du skriver til meg', 'Fortell meg hvor mange dere er, hva dere trenger og til når.'], ['Du får et tilbud', 'Jeg foreslår et kurs eller en workshop og oppgir totalprisen.'], ['Vi velger datoene', 'Timene er på nett. I Valencia holder jeg også workshoper på stedet.']],
+      wait: [['Du skriver til meg', 'Fortell meg hvilket nivå du har, og hvilke tider som passer.'], ['Gruppen samles', 'Når det er nok personer på ditt nivå, skriver jeg til deg med dag og tid.'], ['Du bestemmer', 'Da sier du ja eller nei. Ventelisten er gratis.']]
+    },
     gifts: ['Én time', 'Én måned, 4 timer', 'Japan på seks undervisningstimer', 'Japan på seks undervisningstimer, for to'],
     hello: 'Hei, Mariko. Jeg vil gjerne lære japansk.',
     waits: { group: 'Jeg vil gjerne stå på ventelisten til en gruppe.', club: 'Jeg vil gjerne stå på ventelisten til leseklubben.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Betal for timer | Mariko Furuya',
     desc: 'Side for å betale for japansktimer med Mariko Furuya.',
     h1: 'Betal for timer', lead: 'Velg det vi har avtalt.', first: ['Har vi ikke snakket sammen ennå?', 'Bestill en gratis time'],
-    what: 'Hva du betaler for', other: 'Annet beløp', amount: 'Beløp i euro', month: '{x} i måneden', total: 'Totalt',
+    what: 'Hva du betaler for', other: 'Annet beløp', amount: 'Beløp i euro', badAmount: 'Skriv beløpet slik: 85 eller 85,50.', month: '{x} i måneden', total: 'Totalt',
     card: 'Betal med kort', cardP: 'Den sikre siden til Stripe åpnes. Avhengig av landet kan du også betale med Apple Pay eller Google Pay. Jeg ser ikke kortopplysningene dine.',
     renew: 'Planen trekkes hver måned til du avslutter den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spania): {x}',
     askP: 'Vil du betale med bankoverføring? Be meg om opplysningene, så sender jeg dem i en melding.', askWa: 'Be om opplysningene på WhatsApp', askMail: 'Be om opplysningene på e-post',

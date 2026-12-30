@@ -8,7 +8,13 @@
   const c = JSON.parse($('#pay-text').textContent), f = form.elements;
   const to = (s => { if (!s || s.includes('@')) return s || ''; try { return atob(s); } catch { return ''; } })(c.mail);
   const money = n => c.money.replace('{x}', Number.isInteger(n) ? n : n.toFixed(2).replace('.', c.comma ? ',' : '.'));
-  const number = s => { const n = parseFloat(s.replace(/[\s€]/g, '').replace(',', '.')); return n >= 1 && n < 5000 ? Math.round(n * 100) / 100 : 0; };
+  /* 85, 85,50 and 85.50, also 1.200, 1,200.00 and 1 200,00. A point or comma before three digits separates thousands, because euros have two decimals.
+     Everything else, such as 1.200.00, is no clear amount and gives 0, and so does an amount of 10,000 or more. */
+  const number = s => {
+    const t = s.normalize('NFKC').replace(/€|EUR|ユーロ/gi, '').trim(), m = t.match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/);
+    if (!m || (m[3] && m[3] === m[2])) return 0;
+    const n = +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; return n >= 1 && n < 10000 ? n : 0;
+  };
   const mail = (subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const whatsapp = text => `https://wa.me/${c.wa}?text=${encodeURIComponent(text)}`;
 
@@ -33,18 +39,24 @@
       if (link) card.href = `${link}${link.includes('?') ? '&' : '?'}locale=${{ ca: 'es', uk: 'auto' }[c.code] || c.code}`;
       $('#renew').hidden = !s.month;
     }
-    if (paypal) paypal.hidden = false;
-    if (paypal) paypal.href = `https://www.paypal.com/paypalme/${encodeURIComponent(c.paypal)}/${s.sum}EUR`;
+    if (paypal) { paypal.hidden = false; paypal.href = `https://www.paypal.com/paypalme/${encodeURIComponent(c.paypal)}/${s.sum}EUR`; }
     const what = [s.key && s.title, s.pair && c.people[1], s.total].filter(Boolean).join(c.code === 'ja' ? '、' : ', ');
     const text = c.hello.replace('{x}', what) + (c.code === 'ja' ? '' : `\n\n【日本語】\n振込先を聞いています。\n内容：${[s.key && s.ja, s.pair && c.ja[1], `${s.sum}ユーロ${s.month ? '（毎月）' : ''}`].filter(Boolean).join('、')}`);
     if (wa) wa.href = whatsapp(text);
     if (to) { email.href = mail(c.subject + (c.code === 'ja' ? '' : '（お支払い）'), text); email.hidden = false; }
+    /* Without a clear amount, no button leads anywhere. */
+    ways.forEach(a => { if (s.sum) a.removeAttribute('aria-disabled'); else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); a.tabIndex = 0; } });
+    /* The links to the other languages keep the choice: pay/#twoMonth or pay/#85 */
+    others.forEach(a => { a.hash = s.key || String(s.sum || ''); });
   };
   const error = t => { $('#e-amount').textContent = t; f.amount.setAttribute('aria-invalid', !!t); };
-  [card, paypal, wa, email].forEach(a => a?.addEventListener('click', e => {
-    if (now().sum) return;
-    e.preventDefault(); error(c.required); f.amount.focus();
-  }));
+  const complain = () => { error(f.amount.value.trim() ? c.badAmount : c.required); };
+  const ways = [card, paypal, wa, email].filter(Boolean), others = $$('a[hreflang]');
+  ways.forEach(a => {
+    a.addEventListener('click', e => { if (now().sum) return; e.preventDefault(); complain(); f.amount.focus(); });
+    a.addEventListener('keydown', e => { if (e.key === 'Enter' && !a.href) a.click(); });
+  });
+  f.amount.addEventListener('blur', () => { if (f.amount.value.trim() && !now().sum) complain(); });
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('input', show);
   form.addEventListener('change', show);
@@ -52,12 +64,10 @@
   const fromAddress = () => {
     const h = decodeURIComponent(location.hash.slice(1)), i = c.items.findIndex(x => h && (x[1] === h || x[2] === h));
     if (i > -1) { f.what.value = i; if (c.items[i][2]) f.people.value = c.items[i][2] === h ? '1' : '0'; }
-    else if (/^\d+([.,]\d+)?$/.test(h) && number(h)) { f.what.value = c.items.length - 1; f.amount.value = h.replace('.', c.comma ? ',' : '.'); }
+    else if (number(h)) { f.what.value = c.items.length - 1; const n = number(h); f.amount.value = Number.isInteger(n) ? n : n.toFixed(2).replace('.', c.comma ? ',' : '.'); }
     show();
   };
   addEventListener('hashchange', fromAddress);
-  /* A change of language keeps the choice. */
-  $$('a[hreflang]').forEach(a => a.addEventListener('click', () => { const n = now(); a.hash = n.key || String(n.sum || ''); }));
   fromAddress();
 
   /* Stop the plan, or withdraw. The message goes from the student's own WhatsApp or email, so both sides keep a copy with the date. */

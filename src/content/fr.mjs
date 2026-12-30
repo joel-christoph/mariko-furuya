@@ -244,6 +244,14 @@ export default {
     sent: 'Message envoyé', sentP: 'Je vous répondrai par e-mail.', failed: 'Le message n’est pas parti. Choisissez ici un autre moyen de l’envoyer.',
     direct: 'Vous préférez écrire sans formulaire ?', nojs: 'Le formulaire ne fonctionne pas dans ce navigateur. Écrivez-moi ici :',
     giftFields: ['Ce que vous voulez offrir', 'Pour (prénom sur la carte)', 'Doit arriver au plus tard le', 'De la part de (votre prénom)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Nombre de personnes', 'Ce que vous devez faire en japonais', 'Par exemple : nous recevons des visiteurs d’Osaka et leur écrivons des e-mails.', 'Pour quand', 'Nom et entreprise ou école'],
+    badDate: 'Choisissez aujourd’hui ou une date ultérieure.',
+    /* What happens after the message, when it is for a company or for a waiting list */
+    next: {
+      company: [['Vous m’écrivez', 'Dites-moi combien vous êtes, ce dont vous avez besoin et pour quand.'], ['Vous recevez un devis', 'Je propose un cours ou un atelier et vous indique le prix total.'], ['Nous choisissons les dates', 'Les cours ont lieu en ligne. À Valence, en Espagne, j’anime aussi des ateliers sur place.']],
+      wait: [['Vous m’écrivez', 'Dites-moi votre niveau et les horaires qui vous arrangent.'], ['Le groupe se forme', 'Dès qu’il y a assez de personnes de votre niveau, je vous écris le jour et l’heure.'], ['Vous décidez', 'Vous dites alors oui ou non. La liste d’attente est gratuite.']]
+    },
     hello: 'Bonjour Mariko, je voudrais apprendre le japonais.',
     waits: { group: 'Je voudrais m’inscrire sur la liste d’attente pour un groupe.', club: 'Je voudrais m’inscrire sur la liste d’attente du club de lecture.' },
     subject: 'Premier cours de japonais', subjectCompany: 'Japonais en entreprise'
@@ -423,7 +431,7 @@ export default {
     title: 'Payer les cours | Mariko Furuya',
     desc: 'Page pour payer les cours de japonais avec Mariko Furuya.',
     h1: 'Payer les cours', lead: 'Choisissez ce que nous avons convenu.', first: ['Nous ne nous sommes pas encore parlé ?', 'Réservez le cours offert'],
-    what: 'Ce que vous payez', other: 'Autre montant', amount: 'Montant en euros', month: '{x} par mois', total: 'Total',
+    what: 'Ce que vous payez', other: 'Autre montant', amount: 'Montant en euros', badAmount: 'Écrivez le montant ainsi : 85 ou 85,50.', month: '{x} par mois', total: 'Total',
     card: 'Payer par carte', cardP: 'La page sécurisée de Stripe s’ouvre. Selon votre pays, vous pouvez aussi payer avec Apple Pay, Google Pay ou Bizum. Je ne vois pas les données de votre carte.',
     renew: 'La formule est prélevée chaque mois jusqu’à ce que vous l’arrêtiez.', paypal: 'Payer avec PayPal', bizum: 'Bizum (Espagne) : {x}',
     askP: 'Pour payer par virement, demandez-moi les coordonnées bancaires. Je vous les envoie par message.', askWa: 'Demander les coordonnées par WhatsApp', askMail: 'Demander les coordonnées par e-mail',

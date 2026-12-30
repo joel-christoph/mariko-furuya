@@ -241,6 +241,14 @@ export default {
     sent: 'Bericht verzonden', sentP: 'Ik antwoord je per e-mail.', failed: 'Het bericht is niet verzonden. Kies hier een andere manier.',
     direct: 'Schrijf je liever zonder formulier?', nojs: 'Het formulier werkt niet in deze browser. Schrijf me hier:',
     giftFields: ['Wat je cadeau wilt geven', 'Voor (voornaam op de bon)', 'Moet er uiterlijk zijn op', 'Van (je voornaam)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Aantal personen', 'Waarvoor jullie Japans nodig hebben', 'Bijvoorbeeld: we krijgen bezoek uit Osaka en schrijven e-mails naar collega’s daar.', 'Voor wanneer', 'Naam en bedrijf of school'],
+    badDate: 'Kies vandaag of een latere dag.',
+    /* What happens after the message, when it is for a company or for a waiting list */
+    next: {
+      company: [['Je schrijft me', 'Vertel me met hoeveel jullie zijn, wat jullie nodig hebben en voor wanneer.'], ['Je krijgt een offerte', 'Ik stel een cursus of een workshop voor en zeg je de totaalprijs.'], ['We kiezen de data', 'De lessen zijn online. In Valencia geef ik ook workshops ter plaatse.']],
+      wait: [['Je schrijft me', 'Vertel me welk niveau je hebt en welke tijden je goed uitkomen.'], ['De groep komt bij elkaar', 'Zodra er genoeg mensen van jouw niveau zijn, schrijf ik je de dag en de tijd.'], ['Jij beslist', 'Dan zeg je ja of nee. De wachtlijst kost niets.']]
+    },
     hello: 'Hallo Mariko, ik wil graag Japans leren.',
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
@@ -420,7 +428,7 @@ export default {
     title: 'Lessen betalen | Mariko Furuya',
     desc: 'Pagina om de Japanse lessen bij Mariko Furuya te betalen.',
     h1: 'Betalen', lead: 'Kies wat we hebben afgesproken.', first: ['Hebben we elkaar nog niet gesproken?', 'Boek de gratis proefles'],
-    what: 'Wat je betaalt', other: 'Ander bedrag', amount: 'Bedrag in euro', month: '{x} per maand', total: 'Totaal',
+    what: 'Wat je betaalt', other: 'Ander bedrag', amount: 'Bedrag in euro', badAmount: 'Schrijf het bedrag zo: 85 of 85,50.', month: '{x} per maand', total: 'Totaal',
     card: 'Betalen met kaart', cardP: 'De beveiligde pagina van Stripe gaat open. Afhankelijk van je land kun je ook betalen met iDEAL, Apple Pay, Google Pay of Bizum. Ik zie je kaartgegevens niet.',
     renew: 'Het maandplan wordt elke maand afgeschreven tot je het stopt.', paypal: 'Betalen met PayPal', bizum: 'Bizum (Spanje): {x}',
     askP: 'Wil je het bedrag overmaken? Vraag me om de bankgegevens. Ik stuur ze in een bericht.', askWa: 'Bankgegevens vragen via WhatsApp', askMail: 'Bankgegevens vragen per e-mail',

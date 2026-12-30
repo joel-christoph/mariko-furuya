@@ -241,6 +241,14 @@ export default {
     sent: 'Nachricht gesendet', sentP: 'Ich antworte Ihnen per E-Mail.', failed: 'Die Nachricht wurde nicht gesendet. Wählen Sie hier einen anderen Weg.',
     direct: 'Möchten Sie lieber ohne Formular schreiben?', nojs: 'Das Formular funktioniert in diesem Browser nicht. Schreiben Sie mir hier:',
     giftFields: ['Was Sie schenken möchten', 'Für (Vorname auf dem Gutschein)', 'Muss spätestens da sein am', 'Von (Ihr Vorname)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Anzahl der Personen', 'Wofür Sie Japanisch brauchen', 'Zum Beispiel: Wir empfangen Besuch aus Osaka und schreiben E-Mails dorthin.', 'Bis wann', 'Name und Firma oder Schule'],
+    badDate: 'Bitte wählen Sie heute oder einen späteren Tag.',
+    /* What happens after the message, when it is for a company or for a waiting list */
+    next: {
+      company: [['Sie schreiben mir', 'Sagen Sie mir, wie viele Sie sind, was Sie brauchen und bis wann.'], ['Sie bekommen ein Angebot', 'Ich schlage einen Kurs oder einen Workshop vor und sage Ihnen den Gesamtpreis.'], ['Wir wählen die Termine', 'Der Unterricht ist online. In Valencia gebe ich auch Workshops vor Ort.']],
+      wait: [['Sie schreiben mir', 'Sagen Sie mir, welches Niveau Sie haben und wann Sie Zeit haben.'], ['Die Gruppe kommt zusammen', 'Sobald genug Personen auf Ihrem Niveau da sind, schreibe ich Ihnen Tag und Uhrzeit.'], ['Sie entscheiden', 'Dann sagen Sie zu oder ab. Die Warteliste kostet nichts.']]
+    },
     hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'
@@ -422,7 +430,7 @@ export default {
     title: 'Unterricht bezahlen | Mariko Furuya',
     desc: 'Seite zum Bezahlen des Japanischunterrichts bei Mariko Furuya.',
     h1: 'Bezahlen', lead: 'Wählen Sie, was wir vereinbart haben.', first: ['Haben wir noch nicht miteinander gesprochen?', 'Kostenlose Probestunde buchen'],
-    what: 'Was Sie bezahlen', other: 'Anderer Betrag', amount: 'Betrag in Euro', month: '{x} im Monat', total: 'Summe',
+    what: 'Was Sie bezahlen', other: 'Anderer Betrag', amount: 'Betrag in Euro', badAmount: 'Bitte schreiben Sie den Betrag so: 85 oder 85,50.', month: '{x} im Monat', total: 'Summe',
     card: 'Mit Karte bezahlen', cardP: 'Es öffnet sich die sichere Seite von Stripe. Je nach Land können Sie auch mit Apple Pay, Google Pay oder Bizum bezahlen. Ihre Kartendaten sehe ich nicht.',
     renew: 'Der Plan wird jeden Monat abgebucht, bis Sie ihn beenden.', paypal: 'Mit PayPal bezahlen', bizum: 'Bizum (Spanien): {x}',
     askP: 'Für eine Überweisung fragen Sie mich nach den Bankdaten. Ich schicke sie Ihnen per Nachricht.', askWa: 'Bankdaten per WhatsApp anfragen', askMail: 'Bankdaten per E-Mail anfragen',

@@ -116,6 +116,15 @@ export default {
     sent: 'Zpráva odeslána', sentP: 'Odpovím vám e-mailem.', failed: 'Zpráva neodešla. Vyberte tady jiný způsob.',
     direct: 'Chcete raději napsat bez formuláře?', nojs: 'Formulář v tomto prohlížeči nefunguje. Napište mi zde:',
     giftFields: ['Co chcete darovat', 'Pro (jméno na poukazu)', 'Má dorazit nejpozději', 'Od (vaše jméno)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Počet osob', 'K čemu japonštinu potřebujete', 'Například: přijímáme hosty z Ósaky a píšeme jim e-maily.', 'Do kdy', 'Jméno a firma nebo škola'],
+    badDate: 'Vyberte dnešní nebo pozdější den.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Napíšete mi', 'Řekněte mi, pro koho poukaz je a co chcete darovat.'], ['Dostanete poukaz', 'Po zaplacení ho pošlu přes WhatsApp nebo e-mailem. Můžete ho vytisknout nebo přeposlat.'], ['Začít se dá kdykoli', 'Obdarovaný mi napíše a vybere si čas. Poukaz platí tři roky.']],
+      company: [['Napíšete mi', 'Řekněte mi, kolik vás je, co potřebujete a do kdy.'], ['Dostanete nabídku', 'Navrhnu kurz nebo workshop a řeknu vám celkovou cenu.'], ['Vybereme termíny', 'Lekce jsou online. Ve Valencii vedu i workshopy na místě.']],
+      wait: [['Napíšete mi', 'Řekněte mi, jakou máte úroveň a které časy vám vyhovují.'], ['Sejde se skupina', 'Až bude dost lidí na vaší úrovni, napíšu vám den a hodinu.'], ['Rozhodnutí je na vás', 'Pak mi řeknete ano, nebo ne. Čekací listina je zdarma.']]
+    },
     gifts: ['Jedna lekce', 'Měsíc, 4 lekce', 'Japonsko v šesti lekcích', 'Japonsko v šesti lekcích, pro dva'],
     hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
     waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Platba za lekce | Mariko Furuya',
     desc: 'Stránka pro platbu lekcí japonštiny u Mariko Furuya.',
     h1: 'Platba za lekce', lead: 'Vyberte, na čem jsme se domluvili.', first: ['Ještě jsme spolu nemluvili?', 'Rezervujte si lekci zdarma'],
-    what: 'Za co platíte', other: 'Jiná částka', amount: 'Částka v eurech', month: '{x} měsíčně', total: 'Celkem',
+    what: 'Za co platíte', other: 'Jiná částka', amount: 'Částka v eurech', badAmount: 'Napište částku takto: 85 nebo 85,50.', month: '{x} měsíčně', total: 'Celkem',
     card: 'Zaplatit kartou', cardP: 'Otevře se zabezpečená stránka Stripe. Podle země můžete zaplatit i přes Apple Pay nebo Google Pay. Údaje o vaší kartě nevidím.',
     renew: 'Plán se strhává každý měsíc, dokud ho neukončíte.', paypal: 'Zaplatit přes PayPal', bizum: 'Bizum (Španělsko): {x}',
     askP: 'Chcete zaplatit převodem? Napište si o údaje. Pošlu vám je ve zprávě.', askWa: 'Požádat o údaje přes WhatsApp', askMail: 'Požádat o údaje e-mailem',

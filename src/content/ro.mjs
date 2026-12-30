@@ -116,6 +116,15 @@ export default {
     sent: 'Mesaj trimis', sentP: 'Îți răspund prin e-mail.', failed: 'Mesajul nu a plecat. Alege aici alt mod de a-l trimite.',
     direct: 'Preferi să scrii fără formular?', nojs: 'Formularul nu funcționează în acest browser. Scrie-mi aici:',
     giftFields: ['Ce vrei să dăruiești', 'Pentru (prenumele de pe card)', 'Trebuie să ajungă până la', 'De la (prenumele tău)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Numărul de persoane', 'Pentru ce aveți nevoie de japoneză', 'De exemplu: primim vizitatori din Osaka și le scriem e-mailuri.', 'Până când', 'Nume și companie sau școală'],
+    badDate: 'Alege ziua de azi sau una ulterioară.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Îmi scrii', 'Spune-mi pentru cine este și ce vrei să dăruiești.'], ['Primești cardul', 'După plată, ți-l trimit pe WhatsApp sau prin e-mail. Îl poți tipări sau trimite mai departe.'], ['Data de început este la alegere', 'Persoana care îl primește îmi scrie și alege ora. Cardul este valabil trei ani.']],
+      company: [['Îmi scrii', 'Spune-mi câți sunteți, de ce aveți nevoie și până când.'], ['Primești o ofertă', 'Îți propun un curs sau un atelier și îți spun prețul total.'], ['Alegem datele', 'Lecțiile sunt online. La Valencia țin și ateliere față în față.']],
+      wait: [['Îmi scrii', 'Spune-mi ce nivel ai și ce ore ți se potrivesc.'], ['Se formează grupul', 'Când sunt destule persoane de nivelul tău, îți scriu ziua și ora.'], ['Tu decizi', 'Atunci îmi spui da sau nu. Lista de așteptare este gratuită.']]
+    },
     gifts: ['O lecție', 'O lună, 4 lecții', 'Japonia în șase lecții', 'Japonia în șase lecții, pentru doi'],
     hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
     waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Plata lecțiilor | Mariko Furuya',
     desc: 'Pagina pentru plata lecțiilor de japoneză cu Mariko Furuya.',
     h1: 'Plata lecțiilor', lead: 'Alege ce am stabilit împreună.', first: ['Încă nu am vorbit?', 'Rezervă lecția gratuită'],
-    what: 'Ce plătești', other: 'Altă sumă', amount: 'Suma în euro', month: '{x} pe lună', total: 'Total',
+    what: 'Ce plătești', other: 'Altă sumă', amount: 'Suma în euro', badAmount: 'Scrie suma așa: 85 sau 85,50.', month: '{x} pe lună', total: 'Total',
     card: 'Plătește cu cardul', cardP: 'Se deschide pagina securizată Stripe. În funcție de țară, poți plăti și cu Apple Pay sau Google Pay. Eu nu văd datele cardului tău.',
     renew: 'Planul se încasează în fiecare lună, până când renunți la el.', paypal: 'Plătește cu PayPal', bizum: 'Bizum (Spania): {x}',
     askP: 'Pentru plata prin transfer bancar, cere-mi datele. Ți le trimit prin mesaj.', askWa: 'Cere datele prin WhatsApp', askMail: 'Cere datele prin e-mail',

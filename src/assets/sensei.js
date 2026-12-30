@@ -16,18 +16,21 @@
   const date = (s, code, minus = 0) => s ? first(new Intl.DateTimeFormat(T.langs[code].tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(s + 'T12:00Z') - minus * 86400000), code) : '';
 
   /* ---------- Money ---------- */
-  const number = s => { const n = parseFloat(String(s).replace(',', '.')); return n > 0 ? Math.round(n * 100) / 100 : 0; };
+  /* 85, 85,50 or 85.50, also 1.200 and 1,200.00. The same rule as on the payment page. */
+  const number = s => { const m = String(s).normalize('NFKC').replace(/€|ユーロ/g, '').trim().match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/); return !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; };
   const money = (n, code) => n ? T.langs[code].money.replace('{x}', Number.isInteger(n) ? n : n.toFixed(2).replace('.', T.langs[code].comma ? ',' : '.')) : '';
 
   /* ---------- One message in one language ---------- */
   const type = () => f.type.value;
   const values = code => {
     const L = T.langs[code], v = { n: f.name.value.trim(), min: f.min.value }, t = type(), ms = fromField(f.when.value);
-    if (['confirm', 'plan', 'remind'].includes(t)) v.when = ms ? say(ms, code) : '';
+    if (['confirm', 'plan', 'remind', 'group'].includes(t)) v.when = ms ? say(ms, code) : '';
     if (ms && f.zone.value !== SPAIN && ahead(ms, f.zone.value) !== ahead(ms, SPAIN)) v.x = say(ms, code, f.zone.value);
     v.link = f.link.value.trim();
     if (t === 'other') v.list = ['when-1', 'when-2', 'when-3'].map(k => fromField(f[k].value)).filter(Boolean).sort((a, b) => a - b).map(m => `${code === 'ja' ? '・' : '- '}${say(m, code)}`).join('\n');
     if (t === 'plan') v.price = money(T.prices[f.plan.value], code);
+    if (t === 'group') v.price = money(T.prices.groupMonth, code);
+    if (t === 'quote') { const n = Math.round(number(f.count.value)), each = number(f.each.value); Object.assign(v, { count: n ? String(n) : '', each: money(each, code), price: money(n * each, code) }); }
     if (t === 'pay') {
       const i = f.what.value, it = T.items[i], sum = it ? T.prices[it[0]] : number(f.sum.value);
       v.what = it ? (code === 'ja' ? it[1] : L.what[i]) : ''; v.price = it && it[2] ? L.month.replace('{x}', money(sum, code)) : money(sum, code);
@@ -90,20 +93,27 @@
   if (h.has('l') || h.has('n')) {
     document.documentElement.classList.add('one'); $('#title').textContent = '返事を書く'; $('#for-others').hidden = false;
     const code = T.langs[h.get('l')] ? h.get('l') : 'es', z = h.get('z'), at = (h.get('t') || '').split('-').map(x => parseInt(x, 36) * MIN).filter(x => x > 1.7e12 && x < 4e12);
-    f.lang.value = code; f.name.value = (h.get('n') || '').slice(0, 80); if (code === 'de' || code === 'fr') f.form.value = '1';
+    /* "Ana Pérez, ACME": the greeting needs only the first part. */
+    f.lang.value = code; f.name.value = (h.has('c') ? (h.get('n') || '').split(/\s*[,;(/|–—、（]/)[0] : h.get('n') || '').slice(0, 80); if (code === 'de' || code === 'fr') f.form.value = '1';
     if (z) { try { wall(Date.now(), z); if (![...f.zone.options].some(o => o.value === z)) f.zone.add(new Option(z.split('/').pop().replace(/_/g, ' '), z)); f.zone.value = z; } catch { /* unknown zone */ } }
     $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）${at.length ? 'の希望の日時です（スペイン時間）。どれか一つを押してください。' : 'への返事です。'}`;
     $('#asked-times').append(...at.map(ms => { const b = document.createElement('button'); b.type = 'button'; b.dataset.at = ms; b.textContent = say(ms, 'ja'); b.addEventListener('click', () => { f.type.value = 'confirm'; f.when.value = toField(ms); update(); }); return b; }));
     /* A gift: ask for the payment first, then make the card with the same names. */
-    const g = +h.get('g'), present = h.has('g') && T.items.filter(x => x[3])[g], to = (h.get('to') || '').slice(0, 60), d = h.get('d');
+    const g = +h.get('g'), present = h.has('g') && T.items.filter(x => x[3])[g], to = (h.get('to') || '').slice(0, 60), d = h.get('d'), full = (h.get('n') || '').slice(0, 80), who = `${full ? full + 'さん' : 'お客さま'}（${T.names[code]}）`;
+    const by = /^\d{4}-\d\d-\d\d$/.test(d) ? `${new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' }).format(Date.parse(d + 'T12:00Z'))}までに必要です。` : '';
+    /* A company or a waiting list: the kind of message that comes next. Mariko writes offers in the languages that she speaks. */
+    const next = h.has('c') ? 'quote' : h.get('w') === 'group' ? 'group' : '';
+    if (next && T.langs[code][next]) { f.type.value = next; $(`[name=type][value=${next}]`).closest('label').classList.remove('full'); }
+    if (h.has('c')) { const n = h.get('c').slice(0, 20); f.form.value = '1'; $('#asked-who').textContent = `${who}から、会社や学校のレッスンの問い合わせです。${n ? `人数は${/^\d+$/.test(n) ? n + '名' : n}。` : ''}${by}`; }
+    if (h.has('w')) $('#asked-who').textContent = `${who}から、${h.get('w') === 'club' ? '読書会' : 'グループ'}の順番待ちの申し込みです。${h.get('w') === 'club' ? '' : '下の文章は、グループが始まるときに送ります。'}`;
     if (h.has('g')) {
       f.type.value = 'pay'; if (present && h.get('g') !== '') f.what.value = T.items.indexOf(present);
-      $('#asked-who').textContent = `${f.name.value ? f.name.value + 'さん' : 'お客さま'}（${T.names[code]}）からギフト券の申し込みです。${h.get('g') !== '' && present ? `${present[1].replace('ギフト券、', '')}、${T.prices[present[0]]}ユーロ。` : ''}${to ? `受け取る方は${to}さん。` : ''}${/^\d{4}-\d\d-\d\d$/.test(d) ? `${new Intl.DateTimeFormat('ja', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'UTC' }).format(Date.parse(d + 'T12:00Z'))}までに必要です。` : ''}`;
+      $('#asked-who').textContent = `${who}からギフト券の申し込みです。${h.get('g') !== '' && present ? `${present[1].replace('ギフト券、', '')}、${T.prices[present[0]]}ユーロ。` : ''}${to ? `受け取る方は${to}さん。` : ''}${by}`;
       $('#asked-card').hidden = false; $('#asked-card a').href = `../card/#${new URLSearchParams({ l: code, w: h.get('g') || '0', to, by: f.name.value })}`;
     }
     /* She reads six languages. For the others, the page offers a translation. */
     $('#asked-read').hidden = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja'].includes(code);
-    if (at.length) f.when.value = toField(at[0]); else if (!h.has('g')) document.documentElement.classList.add('more');
+    if (at.length) f.when.value = toField(at[0]); else if (!h.has('g') && !(h.has('c') && next && T.langs[code].quote)) document.documentElement.classList.add('more');
     $('#more').addEventListener('click', () => { document.documentElement.classList.add('more'); f.name.focus(); });
   }
   $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); update(); });

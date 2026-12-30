@@ -241,6 +241,14 @@ export default {
     sent: 'Message sent', sentP: 'I will reply by email.', failed: 'The message did not go out. Choose another way to send it here.',
     direct: 'Would you rather write without a form?', nojs: 'The form does not work in this browser. Write to me here:',
     giftFields: ['What you would like to give', 'To (first name on the card)', 'It has to arrive by', 'From (your first name)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Number of people', 'What you need Japanese for', 'For example: we receive visitors from Osaka and write emails to them.', 'Needed by', 'Name and company or school'],
+    badDate: 'Choose today or a later day.',
+    /* What happens after the message, when it is for a company or for a waiting list */
+    next: {
+      company: [['You write to me', 'Tell me how many you are, what you need and by when.'], ['You receive a quote', 'I suggest a course or a workshop and tell you the total price.'], ['We choose the dates', 'Lessons are online. In Valencia I also give workshops in person.']],
+      wait: [['You write to me', 'Tell me your level and the times that are good for you.'], ['The group comes together', 'When there are enough people at your level, I write to you with the day and the time.'], ['You decide', 'You can say yes or no then. The waiting list is free.']]
+    },
     hello: 'Hello Mariko. I would like to learn Japanese.',
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company'
@@ -414,7 +422,7 @@ export default {
     title: 'Pay for lessons | Mariko Furuya',
     desc: 'Page for paying for Japanese lessons with Mariko Furuya.',
     h1: 'Pay for lessons', lead: 'Choose what we agreed.', first: ['Have we not spoken yet?', 'Book the free lesson'],
-    what: 'What you are paying for', other: 'Another amount', amount: 'Amount in euros', month: '{x} a month', total: 'Total',
+    what: 'What you are paying for', other: 'Another amount', amount: 'Amount in euros', badAmount: 'Write the amount like this: 85 or 85.50.', month: '{x} a month', total: 'Total',
     card: 'Pay by card', cardP: 'This opens the secure page of Stripe. Depending on your country, you can also use Apple Pay, Google Pay or Bizum. I never see your card details.',
     renew: 'The plan is charged every month until you stop it.', paypal: 'Pay with PayPal', bizum: 'Bizum (Spain): {x}',
     askP: 'To pay by bank transfer, ask me for the details. I will send them in a message.', askWa: 'Ask for the details by WhatsApp', askMail: 'Ask for the details by email',

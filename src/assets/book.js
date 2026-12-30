@@ -46,14 +46,16 @@
   const has = (k, v) => v !== null && $$(`[name="${k}"][value="${CSS.escape(v)}"],[name="${k}"] option[value="${CSS.escape(v)}"]`, form).length;
   const pick = (k, v) => { if (has(k, v)) f[k].value = v; };
   for (const k of ['goal', 'level', 'people']) pick(k, q.get(k));
-  if (q.get('goal') === String(c.companyIndex)) pick('people', '2');
-  const wait = q.get('wait'); if (c.waits[wait]) { f.text.value = c.waits[wait]; pick('people', '0'); }
+  const wait = q.get('wait'), what = q.get('what'), ready = c.waits[wait] || (what === 'workshop' ? c.workshop : '');   // a sentence that is already written
+  if (ready) f.text.value = ready;
+  if (c.waits[wait]) pick('people', '0');
   /* A link from the page about gifts brings the chosen gift. */
   pick('gift', q.get('gift'));
   /* A change of language keeps what is already written. The next page takes it over once and deletes it. */
   let kept = null; try { const k = JSON.parse(sessionStorage.getItem('form')); sessionStorage.removeItem('form'); if (k && Date.now() - k.at < 600000) kept = k; } catch { /* nothing kept */ }
   if (kept) for (const [k, v] of Object.entries(kept.fields)) { if (!f[k]) continue; if (f[k].tagName === 'INPUT' || f[k].tagName === 'TEXTAREA') f[k].value = v; else pick(k, v); }
-  const today = new Date(); f.giftDate.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+  f.date.min = today();
 
   /* ---------- Calendar ---------- */
   const box = $('#when'), cal = $('#cal'), times = $('#times'), list = $('#picked');
@@ -62,9 +64,9 @@
   /* Nobody wants a lesson at four in the morning: the hours from midnight to six on the visitor's clock stay out. */
   const awake = () => { const s = slots.filter(ms => wall(ms, zone).hour > 5); return s.length ? s : slots; };
   const most = () => live ? 1 : 3;
-  /* Orders and questions of companies need no time. */
-  const isGift = () => f.goal.value === String(c.giftIndex);
-  const needsTime = () => !c.waits[wait] && ![String(c.companyIndex), String(c.giftIndex)].includes(f.goal.value);
+  /* Gifts, companies and waiting lists need no time. */
+  const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex);
+  const needsTime = () => !c.waits[wait] && !isGift() && !isCompany();
 
   /* Without a calendar: the hours of settings.json, in Spanish time */
   const usual = () => {
@@ -152,14 +154,17 @@
     showCal(); goal();
   };
 
-  /* The heading of the page follows what the visitor came for. */
+  /* The heading, the questions and the steps follow what the visitor came for. */
   const head = $('[data-heads]'), heads = head ? JSON.parse(head.dataset.heads) : {}, plainHead = head?.innerHTML;
   const goal = () => {
-    const on = needsTime() && slots.length > 0; root.classList.toggle('no-time', !on); root.classList.toggle('is-gift', isGift()); f.text.placeholder = isGift() ? '' : hint;
+    const on = needsTime() && slots.length > 0, waits = !!c.waits[wait];
+    for (const [k, v] of Object.entries({ 'no-time': !on, 'is-gift': isGift(), 'is-company': isCompany(), 'is-wait': waits && !isGift() && !isCompany() })) root.classList.toggle(k, v);
+    /* The usual example is about one goal. It stays away from the others. */
+    f.text.placeholder = isCompany() ? c.companyHint : !waits && ['', c.hintGoal].includes(f.goal.value) ? hint : '';
     $$('.only-live').forEach(n => { n.hidden = !(live && on); });
-    if (head) { const h = wait && c.waits[wait] ? heads.wait : heads[f.goal.value]; if (h) head.textContent = h; else head.innerHTML = plainHead; }
+    if (head) { const h = heads[f.goal.value] || (waits && heads.wait); if (h) head.textContent = h; else head.innerHTML = plainHead; }
   };
-  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; if (f.goal.value === String(c.companyIndex) && !f.people.value) f.people.value = '2'; goal(); if (B.cal && !asked && needsTime()) fill(); });
+  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); if (B.cal && !asked && needsTime()) fill(); });
 
   f.tz.value = shownZone(zone);
   f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: z.replace(/_/g, ' ') }))); f.tz.select(); });
@@ -169,9 +174,17 @@
   if (kept) { try { clock(kept.zone); zone = kept.zone; f.tz.value = shownZone(zone); } catch { /* unknown zone */ } chosen = kept.times.filter(ms => B.cal || slots.includes(ms)).slice(0, 3); }
   showCal(); if (chosen.length) showDay(key(wall(chosen[0], zone))); goal();
   if (B.cal && needsTime()) fill();
-  $$('a[hreflang]').forEach(a => a.addEventListener('click', () => {
+  /* The links to the other languages keep the offer in their address: goal, gift, level, number of people. Names and texts never go into an address. */
+  const others = $$('a[hreflang]'), offerOf = () => {
+    const p = new URLSearchParams();
+    for (const k of ['goal', ...(isGift() ? ['gift'] : isCompany() ? [] : ['level', 'people'])]) if (f[k].value) p.set(k, f[k].value);
+    if (c.waits[wait]) p.set('wait', wait); if (what === 'workshop') p.set('what', what);
+    others.forEach(a => { a.search = p; a.dataset.offer = 1; });
+  };
+  form.addEventListener('change', offerOf); offerOf();
+  others.forEach(a => a.addEventListener('click', () => {
     const fields = {}; for (const n of $$('input,select,textarea', form)) if (n.name && !['tz', 'website'].includes(n.name) && n.value.trim() && (n.type !== 'radio' || n.checked)) fields[n.name] = n.value;
-    if (fields.text === c.waits[wait]) delete fields.text;   // the next page has this sentence in its own language
+    if (fields.text === ready) delete fields.text;   // the next page has this sentence in its own language
     const r = form.closest('.talk').getBoundingClientRect();
     try { sessionStorage.setItem('form', JSON.stringify({ at: Date.now(), fields, times: chosen, zone, near: r.top < innerHeight })); } catch { /* private window */ }
   }));
@@ -179,14 +192,15 @@
 
   /* ---------- Checks ---------- */
   const check = n => {
-    const bad = !n.value.trim() ? c.required : n.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(n.value.trim()) ? c.badEmail : '';
+    const bad = n.type === 'date' ? (n.validity.badInput || (n.value && n.value < today()) ? c.badDate : '') : !n.value.trim() ? c.required : n.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(n.value.trim()) ? c.badEmail : '';
     $('#e-' + n.name).textContent = bad; n.setAttribute('aria-invalid', !!bad); return !bad;
   };
   const fields = $$('[data-need]', form);
   fields.forEach(n => {
     n.addEventListener('blur', () => { if (n.value) check(n); });
-    /* A corrected field loses its note at once. Later, the button would move away under the pointer. */
-    n.addEventListener('input', () => { if (n.getAttribute('aria-invalid') === 'true') check(n); });
+    /* A corrected field loses its note at once, and a day in the past gets it at once. Later, the button would move away under the pointer.
+       While somebody types a year, it is 0002 or 0202 for a moment. */
+    n.addEventListener('input', () => { if (n.getAttribute('aria-invalid') === 'true' || (n.type === 'date' && n.value >= '1000')) check(n); });
   });
   f.text.addEventListener('input', () => { $('#e-when').textContent = ''; });
 
@@ -194,20 +208,22 @@
   const typed = k => (f[k]?.value || '').trim();
   const shown = k => !typed(k) ? '' : k === 'people' ? $('[name=people]:checked', form).parentElement.textContent.trim() : f[k].selectedOptions[0].textContent;
   const sent = () => needsTime() ? chosen : [];
-  const giftDay = (t, options) => f.giftDate.value ? new Intl.DateTimeFormat(t, { ...options, timeZone: 'UTC' }).format(Date.parse(f.giftDate.value + 'T12:00Z')) : '';
-  const visitorPart = () => [['goal', isGift() && typed('gift') ? '' : shown('goal')], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftBy', typed('name')], ['giftDate', giftDay(tag, DAY)]] : [['level', shown('level')], ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', isGift() ? '' : typed('name')], ['email', typed('email')]]
+  /* The day of a gift or of a company, always with the year */
+  const until = (t, options) => f.date.value ? new Intl.DateTimeFormat(t, { year: 'numeric', ...options, timeZone: 'UTC' }).format(Date.parse(f.date.value + 'T12:00Z')) : '', size = () => typed('size').normalize('NFKC');
+  const visitorPart = () => [['goal', isGift() && typed('gift') ? '' : shown('goal')], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftBy', typed('name')], ['giftDate', until(tag, DAY)]] : isCompany() ? [['size', size()], ['companyDate', until(tag, DAY)], ['explain', f.explain ? shown('explain') : ''], ['companyBy', typed('name')]] : [['level', shown('level')], ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', isGift() || isCompany() ? '' : typed('name')], ['email', typed('email')]]
     .filter(([, v]) => v).map(([k, v]) => `${c[k]}: ${v}`).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
   /* This page writes the answer to the visitor. The facts stand after the #, so no server ever sees them. */
-  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name'), ...(isGift() ? { g: f.gift.value, to: typed('giftTo'), ...(f.giftDate.value ? { d: f.giftDate.value } : {}) } : {}) })}`;
+  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name'), ...(isGift() ? { g: f.gift.value, to: typed('giftTo') } : isCompany() ? { c: size() } : c.waits[wait] ? { w: wait } : {}), ...((isGift() || isCompany()) && f.date.value ? { d: f.date.value } : {}) })}`;
   const japanesePart = brief => {
     if (!J) return `\n\n${c.forTeacher}：${answer()}`;
     const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
     const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
     const time = sent().map(ms => say(ms, { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, SPAIN, 'ja')).join('、');
-    const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], [J.giftDate, giftDay('ja', { month: 'numeric', day: 'numeric', weekday: 'short' })]] : [[J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : '']];
+    const date = [J.date, until('ja', { month: 'numeric', day: 'numeric', weekday: 'short' })], explain = [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''];
+    const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], date] : isCompany() ? [[J.people, /^\d+$/.test(size()) ? `${size()}名` : size()], date, explain, [J.company, typed('name')]] : [[J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], explain];
     const facts = [at(J.goals, 'goal'), ...present.slice(0, 2).map(x => x[1]), time && `${time}（${J.spain}）`];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, isGift() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], ...present, [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
   const compose = brief => visitorPart() + japanesePart(brief);
@@ -250,12 +266,12 @@
     /* A time or a few words: one of them is enough to begin. */
     const timeless = needsTime() && !chosen.length && (book || !typed('text'));
     $('#e-when').textContent = timeless ? B.need : '';
-    const need = fields.filter(n => n.name === 'email' ? book || c.endpoint : n.name === 'giftTo' ? isGift() : true), ok = need.map(check);
+    const asks = { email: book || c.endpoint, giftTo: isGift(), size: isCompany(), date: isGift() || isCompany(), text: isCompany() }, need = fields.filter(n => asks[n.name] ?? true), ok = need.map(check);
     if (timeless) { box.scrollIntoView({ block: 'start' }); ($('[aria-pressed=true]', cal) || $('button', cal))?.focus({ preventScroll: true }); return; }
     if (ok.includes(false)) { need[ok.indexOf(false)].focus(); return; }
     if (f.website.value) return;
     if (book) return reserve(e.submitter || $('[value=go]', form));
-    const kind = isGift() ? 'subjectGift' : f.goal.value === String(c.companyIndex) ? 'subjectCompany' : 'subject', subject = c[kind] + (J ? `（${J[kind]}）` : '');
+    const kind = isGift() ? 'subjectGift' : isCompany() ? 'subjectCompany' : 'subject', subject = c[kind] + (J ? `（${J[kind]}）` : '');
     if (c.endpoint) {
       const b = e.submitter || $('[type=submit]', form), script = c.endpoint.includes('script.google.com'); b.disabled = true;
       try {

@@ -116,6 +116,15 @@ export default {
     sent: 'Viesti lähetetty', sentP: 'Vastaan sähköpostilla.', failed: 'Viesti ei lähtenyt. Valitse tästä toinen tapa.',
     direct: 'Kirjoitatko mieluummin ilman lomaketta?', nojs: 'Lomake ei toimi tässä selaimessa. Kirjoita minulle tästä:',
     giftFields: ['Mitä haluat antaa lahjaksi', 'Kenelle (etunimi lahjakortissa)', 'Oltava perillä viimeistään', 'Keneltä (oma etunimesi)'],
+    /* For companies: how many, what for, an example, by when, who writes */
+    companyFields: ['Henkilömäärä', 'Mihin tarvitsette japania', 'Esimerkiksi: meille tulee vieraita Osakasta, ja kirjoitamme heille sähköposteja.', 'Mihin mennessä', 'Nimi ja yritys tai koulu'],
+    badDate: 'Valitse tämä päivä tai myöhempi päivä.',
+    /* What happens after the message, when it is a gift, for a company or for a waiting list */
+    next: {
+      gift: [['Kirjoitat minulle', 'Kerro, kenelle lahja on ja mitä haluat antaa.'], ['Saat lahjakortin', 'Maksun jälkeen lähetän sen WhatsAppilla tai sähköpostilla. Voit tulostaa sen tai lähettää sen eteenpäin.'], ['Aloituspäivän voi valita', 'Lahjan saaja kirjoittaa minulle ja valitsee ajan. Lahjakortti on voimassa kolme vuotta.']],
+      company: [['Kirjoitat minulle', 'Kerro, montako teitä on, mitä tarvitsette ja mihin mennessä.'], ['Saat tarjouksen', 'Ehdotan kurssia tai työpajaa ja kerron kokonaishinnan.'], ['Valitsemme ajat', 'Tunnit ovat verkossa. Valenciassa pidän työpajoja myös paikan päällä.']],
+      wait: [['Kirjoitat minulle', 'Kerro, mikä tasosi on ja mitkä ajat sopivat sinulle.'], ['Ryhmä kootaan', 'Kun sinun tasollasi on tarpeeksi osallistujia, kirjoitan sinulle päivän ja ajan.'], ['Sinä päätät', 'Silloin vastaat kyllä tai ei. Jonotuslista on maksuton.']]
+    },
     gifts: ['Yksi tunti', 'Kuukausi, 4 tuntia', 'Japani kuudella oppitunnilla', 'Japani kuudella oppitunnilla, kahdelle'],
     hello: 'Hei, Mariko. Haluaisin oppia japania.',
     waits: { group: 'Haluaisin ryhmän jonotuslistalle.', club: 'Haluaisin lukupiirin jonotuslistalle.' },
@@ -155,7 +164,7 @@ export default {
     title: 'Tuntien maksaminen | Mariko Furuya',
     desc: 'Sivu Mariko Furuyan japanin tuntien maksamiseen.',
     h1: 'Tuntien maksaminen', lead: 'Valitse, mistä olemme sopineet.', first: ['Emmekö ole vielä jutelleet?', 'Varaa ilmainen tunti'],
-    what: 'Mistä maksat', other: 'Muu summa', amount: 'Summa euroina', month: '{x} kuukaudessa', total: 'Yhteensä',
+    what: 'Mistä maksat', other: 'Muu summa', amount: 'Summa euroina', badAmount: 'Kirjoita summa näin: 85 tai 85,50.', month: '{x} kuukaudessa', total: 'Yhteensä',
     card: 'Maksa kortilla', cardP: 'Stripen suojattu sivu avautuu. Maasta riippuen voit käyttää myös Apple Payta tai Google Payta. En näe korttisi tietoja.',
     renew: 'Kuukausisopimus veloitetaan joka kuukausi, kunnes lopetat sen.', paypal: 'Maksa PayPalilla', bizum: 'Bizum (Espanja): {x}',
     askP: 'Jos haluat maksaa tilisiirrolla, pyydä tiedot minulta. Lähetän ne viestillä.', askWa: 'Pyydä tiedot WhatsAppilla', askMail: 'Pyydä tiedot sähköpostilla',
