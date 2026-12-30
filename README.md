@@ -14,6 +14,8 @@ This repository is public. Anyone can read what is written here.
 2. Change the number, or the text between the quotation marks.
 3. Click "Commit changes". The site rebuilds itself in about two minutes.
 
+Only people with access can change the files. Mariko needs a free GitHub account and an invitation for this: https://github.com/joel-christoph/mariko-furuya/settings/access
+
 | Setting | Effect |
 |---|---|
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
@@ -133,6 +135,8 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 2. 数字、または引用符の中の文字を変えます。
 3. 「Commit changes」を押します。2分ほどでサイトに反映されます。
 
+変更には、GitHub の無料アカウントと、このサイトへの招待が必要です。招待がないときは、変えたい内容を Joel に伝えてください。
+
 2026年12月30日から、Google などの検索に表示される設定です（`public` が `true`）。税番号（NIF）と住所は、`legal` に入れるとプライバシーのページに表示されます。
 
 ### ギフト券を作る
@@ -153,7 +157,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 2. 初めから入っている文字を消し、https://raw.githubusercontent.com/joel-christoph/mariko-furuya/main/service/form.gs の内容を貼り付けて保存します。
 3. 上の関数の欄で「test」を選び、「実行」を押します。許可の画面では「詳細」から進みます。自作のスクリプトなので「確認されていません」と表示されます。見本のメールが届けば成功です。
 4. 「デプロイ」、「新しいデプロイ」、「ウェブアプリ」の順に選びます。実行するユーザーは「自分」、アクセスできるユーザーは「全員」にして「デプロイ」を押し、`/exec` で終わるアドレスをコピーします。
-5. `settings.json` の `formEndpoint` の引用符の中にそのアドレスを貼り付け、「Commit changes」を押します。
+5. `settings.json` の `formEndpoint` の引用符の中にそのアドレスを貼り付け、「Commit changes」を押します。招待がないときは、アドレスを Joel に送ります。
 
 Gmail に直接届くメールについては、表示言語を日本語にしておくと、外国語のメールの上に翻訳の案内が出ます。設定は https://mail.google.com/mail/u/0/#settings/general です。
 
