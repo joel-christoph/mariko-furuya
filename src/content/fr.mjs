@@ -2,7 +2,7 @@ export default {
   code: 'fr', name: 'Français', og: 'fr_FR',
   slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite', languages: 'cours-espagnol-allemand', kana: 'tableau-hiragana-katakana', gift: 'offrir-des-cours-de-japonais', kids: 'japonais-pour-enfants', live: 'japonais-pour-vivre-au-japon', names: 'prenom-en-japonais', pay: 'payer' },
   ui: {
-    skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', more: 'Autres pages', source: 'Source',
+    skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', designed: 'Conçu par {x}', together: 'Essayer un cours à deux', more: 'Autres pages', source: 'Source',
     place: 'En ligne partout dans le monde, en présentiel sur demande', here: 'Ce site en français',
     size: 'Taille du texte', smaller: 'Texte plus petit', larger: 'Texte plus grand', dark: 'Mode sombre', light: 'Mode clair',
     nav: { lessons: 'Cours et tarifs', mini: 'Mini-leçon', about: 'Qui je suis', companies: 'Entreprises' },
@@ -68,16 +68,17 @@ export default {
     note: 'Tarifs {year}. Vous pouvez annuler un cours gratuitement jusqu’à 24 heures avant et arrêter la formule à la fin de chaque mois.',
     fx: 'Le paiement se fait en euros. Le montant dans votre monnaie est approximatif.'
   },
+  terms: { fifthTwo: 'À deux, il coûte {x}.', makeUp: 'Si vous annulez à temps, nous reportons le cours à un autre jour, dans les {x} jours.' },
   faqs: {
     h2: 'Questions fréquentes',
     items: [
       ['Puis-je commencer sans savoir lire le japonais ?', 'Oui. Nous commençons par une présentation simple. Les premiers signes arrivent avec les mots que vous utilisez déjà.'],
       ['Dans quelle langue expliquez-vous ?', 'Nous pratiquons en japonais. Je peux expliquer en français, anglais, espagnol, allemand ou néerlandais.'],
       ['Puis-je suivre les cours depuis un autre pays ?', 'Oui, depuis n’importe quel pays. Le formulaire me montre vos heures à l’heure espagnole. Le tarif est le même partout.'],
-      ['Et si le mois compte cinq semaines ?', 'La formule comprend quatre cours. La cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}.'],
+      ['Et si le mois compte cinq semaines ?', 'La formule comprend quatre cours. La cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}.{fifthTwo}'],
       ['Que faut-il pour un cours en ligne ?', 'Un ordinateur ou une tablette avec caméra, une connexion internet et un cahier.'],
       ['Y a-t-il un âge limite ?', 'Non. Mes élèves ont eu entre 12 et 93 ans.'],
-      ['Et si je dois annuler un cours ?', 'L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié.'],
+      ['Et si je dois annuler un cours ?', 'L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié.{makeUp}'],
       ['Avec quel livre travaillons-nous ?', 'Cela dépend de votre niveau et de votre objectif. Je connais la méthode <cite>Marugoto</cite> de l’intérieur, car je suis coautrice de sa grammaire en espagnol pour le niveau B1-2.'],
       ['Nous sommes deux et n’avons pas le même niveau. Est-ce possible ?', 'Oui, si l’écart est petit. Nous le voyons au premier cours.']
     ]
@@ -108,7 +109,7 @@ export default {
         'Je corrige vos exercices et vos textes. Nous travaillons la prononciation. Pour les jours sans cours, je conseille des lectures et des applications.',
         'Je crée mes propres supports. Nous apprenons aussi par le jeu.']
     },
-    rules: { h2: 'Changements et annulations', p: ['L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié du cours.', 'La formule hebdomadaire se paie au début du mois et comprend quatre cours. S’il y a une cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}. Vous pouvez arrêter la formule à la fin du mois.', 'Pendant les 14 premiers jours, vous pouvez arrêter la formule. Chaque cours donné compte alors pour un quart du prix mensuel. Après un cours de la formule à {oneMonth}, vous payez {perLesson} et je vous rembourse {refund}.'] }
+    rules: { h2: 'Changements et annulations', p: ['L’annulation est gratuite jusqu’à 24 heures avant. Après ce délai, vous payez la moitié du cours.{makeUp}', 'La formule hebdomadaire se paie au début du mois et comprend quatre cours. S’il y a une cinquième semaine, vous faites une pause ou vous ajoutez un cours pour {perLesson}.{fifthTwo} Vous pouvez arrêter la formule à la fin du mois.', 'Pendant les 14 premiers jours, vous pouvez arrêter la formule. Chaque cours donné compte alors pour un quart du prix mensuel. Après un cours de la formule à {oneMonth}, vous payez {perLesson} et je vous rembourse {refund}.'] }
   },
   trip: {
     title: 'Japonais pour voyager : cours en ligne en 6 séances | Mariko Furuya',
@@ -263,11 +264,12 @@ export default {
     badDate: 'Choisissez aujourd’hui ou une date ultérieure.',
     /* What happens after the message, when it is for a company or for a waiting list */
     next: {
-      company: [['Vous m’écrivez', 'Dites-moi combien vous êtes, ce dont vous avez besoin et pour quand.'], ['Vous recevez un devis', 'Je propose un cours ou un atelier et vous indique le prix total.'], ['Nous choisissons les dates', 'Les cours ont lieu en ligne. À Valence, en Espagne, j’anime aussi des ateliers sur place.']],
+      company: [['Vous m’écrivez', 'Si la date n’est pas encore fixée, laissez ce champ vide.'], ['Vous recevez un devis', 'Je propose un cours ou un atelier et vous indique le prix total.'], ['Nous choisissons les dates', 'Les cours ont lieu en ligne. À Valence, en Espagne, j’anime aussi des ateliers sur place.']],
       wait: [['Vous m’écrivez', 'Dites-moi votre niveau et les horaires qui vous arrangent.'], ['Le groupe se forme', 'Dès qu’il y a assez de personnes de votre niveau, je vous écris le jour et l’heure.'], ['Vous décidez', 'Vous dites alors oui ou non. La liste d’attente est gratuite.']]
     },
     hello: 'Bonjour Mariko, je voudrais apprendre le japonais.',
     wait: 'Liste d’attente', waitHint: 'Par exemple : je suis libre le mardi et le jeudi soir, à partir de mars.',
+    companyLead: 'Dites-moi combien de personnes sont concernées, ce qu’elles doivent savoir faire en japonais et pour quand. Je vous réponds avec un format et un prix total.',
     hellos: { gift: 'Bonjour Mariko, je voudrais offrir des cours de japonais.', companies: 'Bonjour Mariko, je m’intéresse aux cours de japonais en entreprise.', kids: 'Bonjour Mariko, je m’intéresse aux cours de japonais pour enfants.' },
     waits: { group: 'Je voudrais m’inscrire sur la liste d’attente pour un groupe.', club: 'Je voudrais m’inscrire sur la liste d’attente du club de lecture.' },
     subject: 'Premier cours de japonais', subjectCompany: 'Japonais en entreprise'

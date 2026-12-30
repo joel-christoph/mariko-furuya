@@ -54,6 +54,11 @@
     "companyFrom": 80,
     "workshopFrom": 320
   },
+  "rules": {
+    "fifthLessonForTwo": "",
+    "makeUpDays": 0
+  },
+  "designer": { "name": "Joel Naoki Christoph", "url": "https://joelchristoph.org/" },
   "groups": [],
   "reviews": {
     "linkPlatforms": false,

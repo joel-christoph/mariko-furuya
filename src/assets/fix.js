@@ -18,9 +18,14 @@
   /* The typed text gets back what she did not see: places for prices, links, book titles and marks around Japanese words. */
   const PIECE = /\{(\w+)\}|\[([^\]]+)\]\(([^)]+)\)|<(\w+)([^>]*)>(.*?)<\/\4>/g;
   const rebuild = (raw, typed, values, c) => {
-    let out = escape(typed.replace(/\s*\n\s*/g, c === 'ja' ? '' : ' ').trim()), at = 0;
+    let out = escape(typed.replace(/\s*\n\s*/g, c === 'ja' ? '' : ' ').trim()), at = 0, silent = '';
     for (const [piece] of raw.matchAll(PIECE)) {
-      const shown = escape(plain(piece, values)); if (!shown) continue;
+      const shown = escape(plain(piece, values));
+      if (!shown) {   // a rule that is not decided yet: it goes back behind the sentence with the amount before it, or to the end
+        if (piece[0] !== '{') continue;
+        const end = at ? out.slice(at).search(/[.。]/) : -1; if (end < 0) { silent += piece; continue; }
+        at += end + 1; out = out.slice(0, at) + piece + out.slice(at); at += piece.length; continue;
+      }
       let i = out.indexOf(shown, at); if (i < 0) i = out.search(new RegExp(shown.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s')));
       if (i > -1) { out = out.slice(0, i) + piece + out.slice(i + shown.length); at = i + piece.length; }
     }
@@ -28,7 +33,7 @@
       let inside = 0;
       out = out.split(/(<[^>]+>)/).map(x => { if (x[0] === '<') { inside += x[1] === '/' ? -1 : 1; return x; } return inside ? x : x.replace(/[\u3040-\u30FF\u4E00-\u9FFF々〜]+/g, '<span lang="ja">$&</span>'); }).join('');
     } else if (raw.includes('<wbr>')) out = out.replace(/([、。・])(?=.)|([\u3041-\u3096])(?=[\u4E00-\u9FFF\u30A1-\u30FA])/g, '$&<wbr>');
-    return out;
+    return out + silent;
   };
 
   /* ---------- Style ---------- */

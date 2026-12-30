@@ -2,7 +2,7 @@ export default {
   code: 'ro', name: 'Română', og: 'ro_RO', compact: true,
   slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate', pay: 'plata' },
   ui: {
-    skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
+    skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', designed: 'Design: {x}', more: 'Alte pagini', source: 'Sursă',
     place: 'Online în toată lumea, față în față la cerere', here: 'Acest site în română', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
     nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
     cta: 'Prima lecție gratuită', ctaLong: 'Rezervă {firstLessonMinutes} de minute gratuite', tryMini: 'Încearcă o lecție de 5 minute', speaks: 'Predau în engleză, spaniolă, franceză, germană, neerlandeză și japoneză.',
@@ -65,16 +65,17 @@ export default {
     note: 'Prețuri pentru {year}. Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.',
     fx: 'Plata se face în euro. Suma în moneda ta este aproximativă.'
   },
+  terms: { fifthTwo: 'Pentru două persoane costă {x}.', makeUp: 'Dacă anulezi la timp, mutăm lecția în altă zi, în următoarele {x} de zile.' },
   faqs: {
     h2: 'Întrebări frecvente',
     items: [
       ['Pot începe dacă nu știu să citesc japoneza?', 'Da. Începem cu o prezentare simplă. Primele semne vin odată cu cuvintele pe care deja le folosești.'],
       ['În ce limbă sunt lecțiile?', 'Exersăm în japoneză. Explic în engleză, spaniolă, franceză, germană sau neerlandeză. Nu vorbesc română, dar îmi poți scrie în română.'],
       ['Pot lua lecții din altă țară?', 'Da, din orice țară. Formularul îmi arată orele tale în ora Spaniei. Prețul este același peste tot.'],
-      ['Și dacă luna are cinci săptămâni?', 'Planul include patru lecții. În a cincea săptămână faci pauză sau adaugi o lecție cu {perLesson}.'],
+      ['Și dacă luna are cinci săptămâni?', 'Planul include patru lecții. În a cincea săptămână faci pauză sau adaugi o lecție cu {perLesson}.{fifthTwo}'],
       ['De ce am nevoie pentru o lecție online?', 'De un computer sau o tabletă cu cameră, de internet și de un caiet.'],
       ['Există o limită de vârstă?', 'Nu. Elevii mei au avut între 12 și 93 de ani.'],
-      ['Și dacă trebuie să anulez o lecție?', 'Este gratuit cu cel puțin 24 de ore înainte. Dacă anunți mai târziu, plătești jumătate.'],
+      ['Și dacă trebuie să anulez o lecție?', 'Este gratuit cu cel puțin 24 de ore înainte. Dacă anunți mai târziu, plătești jumătate.{makeUp}'],
       ['Cu ce carte lucrăm?', 'Depinde de nivelul și de scopul tău. Cunosc bine metoda <cite>Marugoto</cite>, pentru că sunt coautoare a gramaticii ei în spaniolă pentru nivelul B1-2.'],
       ['Suntem doi și nu avem același nivel. Putem învăța împreună?', 'Da, dacă diferența e mică. Vedem la prima lecție.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Îmi scrii', 'Spune-mi pentru cine este și ce vrei să dăruiești.'], ['Primești cardul', 'După plată, ți-l trimit pe WhatsApp sau prin e-mail. Îl poți tipări sau trimite mai departe.'], ['Data de început este la alegere', 'Persoana care îl primește îmi scrie și alege ora. Cardul este valabil trei ani.']],
-      company: [['Îmi scrii', 'Spune-mi câți sunteți, de ce aveți nevoie și până când.'], ['Primești o ofertă', 'Îți propun un curs sau un atelier și îți spun prețul total.'], ['Alegem datele', 'Lecțiile sunt online. La Valencia țin și ateliere față în față.']],
+      company: [['Îmi scrii', 'Dacă nu există încă o dată, lasă câmpul gol.'], ['Primești o ofertă', 'Îți propun un curs sau un atelier și îți spun prețul total.'], ['Alegem datele', 'Lecțiile sunt online. La Valencia țin și ateliere față în față.']],
       wait: [['Îmi scrii', 'Spune-mi ce nivel ai și ce ore ți se potrivesc.'], ['Se formează grupul', 'Când sunt destule persoane de nivelul tău, îți scriu ziua și ora.'], ['Tu decizi', 'Atunci îmi spui da sau nu. Lista de așteptare este gratuită.']]
     },
     gifts: ['O lecție', 'O lună, 4 lecții', 'Japonia în șase lecții', 'Japonia în șase lecții, pentru doi'],
     hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
     wait: 'Listă de așteptare', waitHint: 'De exemplu: pot marțea și joia seara, din martie.',
+    companyLead: 'Spune-mi câte persoane sunt, ce trebuie să facă în japoneză și până când. Îți răspund cu o propunere și un preț total.',
+    giftLead: 'Spune-mi numele și ziua în care ai nevoie de card. Îți răspund personal.',
     hellos: { gift: 'Bună, Mariko. Aș vrea să dăruiesc lecții de japoneză.', companies: 'Bună, Mariko. Mă interesează lecțiile de japoneză pentru o companie.', kids: 'Bună, Mariko. Mă interesează lecțiile de japoneză pentru copii.' },
     waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
     subject: 'Prima lecție de japoneză', subjectCompany: 'Japoneză pentru o companie'

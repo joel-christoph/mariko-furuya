@@ -2,7 +2,7 @@ export default {
   code: 'hu', name: 'Magyar', og: 'hu_HU', compact: true,
   slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem', pay: 'fizetes' },
   ui: {
-    skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
+    skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', designed: 'Tervezte: {x}', more: 'További oldalak', source: 'Forrás',
     place: 'Online a világ bármely pontjáról, személyesen egyeztetés alapján', here: 'Ez az oldal magyarul', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
     nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
     cta: 'Ingyenes első óra', ctaLong: 'Foglalj ingyenes órát, {firstLessonMinutes} perc', tryMini: 'Próbálj ki egy 5 perces órát', speaks: 'Angolul, spanyolul, franciául, németül, hollandul és japánul tanítok.',
@@ -65,16 +65,17 @@ export default {
     note: 'Árak {year}-re. Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.',
     fx: 'A fizetés euróban történik. A saját pénznemedben látható összeg hozzávetőleges.'
   },
+  terms: { fifthTwo: 'Két főnek {x}.', makeUp: 'Ha időben lemondod, {x} napon belül egy másik napon tartjuk meg az órát.' },
   faqs: {
     h2: 'Gyakori kérdések',
     items: [
       ['Elkezdhetem, ha nem tudok japánul olvasni?', 'Igen. Egyszerű bemutatkozással kezdünk. Az első írásjelek azokkal a szavakkal jönnek, amelyeket már használsz.'],
       ['Milyen nyelven zajlanak az órák?', 'Japánul gyakorlunk. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok. Magyarul nem beszélek, de írhatsz nekem magyarul.'],
       ['Más országból is tanulhatok?', 'Igen, bármelyik országból. Az űrlap spanyolországi idő szerint mutatja nekem a megadott időpontokat. Az ár mindenhol ugyanannyi.'],
-      ['És ha a hónap öt hétből áll?', 'A csomag négy órát tartalmaz. Az ötödik héten pihensz, vagy kérsz még egy órát {perLesson}-ért.'],
+      ['És ha a hónap öt hétből áll?', 'A csomag négy órát tartalmaz. Az ötödik héten pihensz, vagy kérsz még egy órát {perLesson}-ért.{fifthTwo}'],
       ['Mi kell egy online órához?', 'Kamerás számítógép vagy táblagép, internet és egy füzet.'],
       ['Van korhatár?', 'Nincs. A tanulóim 12 és 93 év közöttiek voltak.'],
-      ['És ha le kell mondanom egy órát?', 'Legkésőbb 24 órával előtte ingyenes. Később a díj felét fizeted.'],
+      ['És ha le kell mondanom egy órát?', 'Legkésőbb 24 órával előtte ingyenes. Később a díj felét fizeted.{makeUp}'],
       ['Milyen könyvből dolgozunk?', 'A szintedtől és a célodtól függ. A <cite>Marugoto</cite> tankönyvet jól ismerem, mert a B1-2 szint spanyol nyelvű nyelvtanának társszerzője vagyok.'],
       ['Ketten vagyunk, és nem azonos a szintünk. Tanulhatunk együtt?', 'Igen, ha kicsi a különbség. Az első órán kiderül.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Írsz nekem', 'Írd meg, kinek szól, és mit szeretnél ajándékozni.'], ['Megkapod a kártyát', 'Fizetés után WhatsAppon vagy e-mailben küldöm. Kinyomtathatod vagy továbbküldheted.'], ['Bármikor el lehet kezdeni', 'A megajándékozott ír nekem, és kiválasztja az időpontot. A kártya három évig érvényes.']],
-      company: [['Írsz nekem', 'Írd meg, hányan vagytok, mire van szükségetek és mikorra.'], ['Kapsz egy ajánlatot', 'Javaslok egy tanfolyamot vagy workshopot, és megírom a teljes árat.'], ['Kiválasztjuk az időpontokat', 'Az órák online vannak. Valenciában személyes workshopot is tartok.']],
+      company: [['Írsz nekem', 'Ha még nincs dátum, hagyd üresen azt a mezőt.'], ['Kapsz egy ajánlatot', 'Javaslok egy tanfolyamot vagy workshopot, és megírom a teljes árat.'], ['Kiválasztjuk az időpontokat', 'Az órák online vannak. Valenciában személyes workshopot is tartok.']],
       wait: [['Írsz nekem', 'Írd meg, milyen szinten vagy, és melyik időpontok jók neked.'], ['Összeáll a csoport', 'Amikor elég ember van a te szinteden, megírom neked a napot és az órát.'], ['Te döntesz', 'Akkor mondasz igent vagy nemet. A várólista ingyenes.']]
     },
     gifts: ['Egy óra', 'Egy hónap, 4 óra', 'Japán hat órában', 'Japán hat órában, két főnek'],
     hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
     wait: 'Várólista', waitHint: 'Például: kedden és csütörtökön este érek rá, márciustól.',
+    companyLead: 'Írd meg, hány emberről van szó, mit kell tudniuk japánul és mikorra. Javaslattal és teljes árral válaszolok.',
+    giftLead: 'Írd meg a nevet, és hogy mikorra kell a kártya. Én magam válaszolok.',
     hellos: { gift: 'Szia, Mariko! Japánórákat szeretnék ajándékozni.', companies: 'Szia, Mariko! Céges japánórák érdekelnek.', kids: 'Szia, Mariko! Gyerekeknek szóló japánórák érdekelnek.' },
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
     subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek'

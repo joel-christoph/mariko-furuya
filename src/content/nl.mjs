@@ -2,7 +2,7 @@ export default {
   code: 'nl', name: 'Nederlands', og: 'nl_NL',
   slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', languages: 'spaans-frans-duits-leren', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans', pay: 'betalen' },
   ui: {
-    skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', more: 'Meer pagina’s', source: 'Bron',
+    skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', designed: 'Ontworpen door {x}', together: 'Samen een proefles', more: 'Meer pagina’s', source: 'Bron',
     place: 'Online wereldwijd, op locatie in overleg', here: 'Deze site in het Nederlands',
     size: 'Lettergrootte', smaller: 'Kleinere letters', larger: 'Grotere letters', dark: 'Donkere modus', light: 'Lichte modus',
     nav: { lessons: 'Lessen en prijzen', mini: 'Minilesje', about: 'Over mij', companies: 'Bedrijven' },
@@ -68,16 +68,17 @@ export default {
     note: 'Prijzen voor {year}. Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
     fx: 'Je betaalt in euro’s. Het bedrag in jouw valuta is een benadering.'
   },
+  terms: { fifthTwo: 'Met z’n tweeën kost die {x}.', makeUp: 'Zeg je op tijd af, dan halen we de les binnen {x} dagen in.' },
   faqs: {
     h2: 'Veelgestelde vragen',
     items: [
       ['Kan ik beginnen als ik geen Japans kan lezen?', 'Ja. We beginnen met jezelf voorstellen. De eerste tekens komen met de woorden die je al gebruikt.'],
       ['In welke taal leg je uit?', 'We oefenen in het Japans. Uitleg geef ik in het Nederlands, Engels, Duits, Frans of Spaans.'],
       ['Kan ik vanuit een ander land les volgen?', 'Ja, vanuit elk land. Het formulier toont mij jouw uren in Spaanse tijd. De prijs is overal gelijk.'],
-      ['En als de maand vijf weken heeft?', 'Het plan bevat vier lessen. In de vijfde week neem je pauze of een extra les voor {perLesson}.'],
+      ['En als de maand vijf weken heeft?', 'Het plan bevat vier lessen. In de vijfde week neem je pauze of een extra les voor {perLesson}.{fifthTwo}'],
       ['Wat heb ik nodig voor een online les?', 'Een computer of tablet met camera, een internetverbinding en een schrift.'],
       ['Is er een leeftijdsgrens?', 'Nee. Mijn leerlingen waren tussen de 12 en 93 jaar oud.'],
-      ['En als ik een les moet afzeggen?', 'Dat is gratis tot 24 uur voor de les. Daarna betaal je de helft.'],
+      ['En als ik een les moet afzeggen?', 'Dat is gratis tot 24 uur voor de les. Daarna betaal je de helft.{makeUp}'],
       ['Met welk boek werken we?', 'Dat hangt af van je niveau en je doel. Ik ken de methode <cite>Marugoto</cite> van binnenuit, want ik schreef mee aan de grammatica in het Spaans voor niveau B1-2.'],
       ['We zijn met z’n tweeën en niet even ver. Kan dat samen?', 'Ja, als het verschil klein is. Dat zien we in de proefles.']
     ]
@@ -108,7 +109,7 @@ export default {
         'Ik verbeter je oefeningen en teksten. We oefenen de uitspraak. Voor de dagen tussen de lessen raad ik boeken en apps aan.',
         'Ik maak mijn eigen lesmateriaal. We leren ook met spelletjes.']
     },
-    rules: { h2: 'Wijzigen en afzeggen', p: ['Afzeggen is gratis tot 24 uur voor de les. Daarna betaal je de helft van de les.', 'Het maandplan betaal je aan het begin van de maand. Er zitten vier lessen in. Is er een vijfde week, dan neem je pauze of een extra les voor {perLesson}. Je kunt stoppen als de maand voorbij is.', 'In de eerste 14 dagen kun je met het plan stoppen. Elke les die we hebben gehad, telt dan als een kwart van de maandprijs. Na één les van het plan van {oneMonth} betaal je {perLesson} en krijg je {refund} terug.'] }
+    rules: { h2: 'Wijzigen en afzeggen', p: ['Afzeggen is gratis tot 24 uur voor de les. Daarna betaal je de helft van de les.{makeUp}', 'Het maandplan betaal je aan het begin van de maand. Er zitten vier lessen in. Is er een vijfde week, dan neem je pauze of een extra les voor {perLesson}.{fifthTwo} Je kunt stoppen als de maand voorbij is.', 'In de eerste 14 dagen kun je met het plan stoppen. Elke les die we hebben gehad, telt dan als een kwart van de maandprijs. Na één les van het plan van {oneMonth} betaal je {perLesson} en krijg je {refund} terug.'] }
   },
   trip: {
     title: 'Japans voor op reis: online cursus in 6 lessen | Mariko Furuya',
@@ -260,11 +261,12 @@ export default {
     badDate: 'Kies vandaag of een latere dag.',
     /* What happens after the message, when it is for a company or for a waiting list */
     next: {
-      company: [['Je schrijft me', 'Vertel me met hoeveel jullie zijn, wat jullie nodig hebben en voor wanneer.'], ['Je krijgt een offerte', 'Ik stel een cursus of een workshop voor en zeg je de totaalprijs.'], ['We kiezen de data', 'De lessen zijn online. In Valencia geef ik ook workshops ter plaatse.']],
+      company: [['Je schrijft me', 'Is er nog geen datum, laat dat veld dan leeg.'], ['Je krijgt een offerte', 'Ik stel een cursus of een workshop voor en zeg je de totaalprijs.'], ['We kiezen de data', 'De lessen zijn online. In Valencia geef ik ook workshops ter plaatse.']],
       wait: [['Je schrijft me', 'Vertel me welk niveau je hebt en welke tijden je goed uitkomen.'], ['De groep komt bij elkaar', 'Zodra er genoeg mensen van jouw niveau zijn, schrijf ik je de dag en de tijd.'], ['Jij beslist', 'Dan zeg je ja of nee. De wachtlijst kost niets.']]
     },
     hello: 'Hallo Mariko, ik wil graag Japans leren.',
     wait: 'Wachtlijst', waitHint: 'Bijvoorbeeld: ik kan op dinsdag- en donderdagavond, vanaf maart.',
+    companyLead: 'Vertel me om hoeveel mensen het gaat, wat ze in het Japans moeten kunnen en wanneer. Ik antwoord met een voorstel en een totaalprijs.',
     hellos: { gift: 'Hallo Mariko, ik wil graag lessen Japans cadeau geven.', companies: 'Hallo Mariko, ik heb interesse in lessen Japans voor een bedrijf.', kids: 'Hallo Mariko, ik heb interesse in lessen Japans voor kinderen.' },
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'

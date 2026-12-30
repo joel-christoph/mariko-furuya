@@ -2,7 +2,7 @@ export default {
   code: 'de', name: 'Deutsch', og: 'de_DE',
   slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', languages: 'spanisch-franzoesisch-lernen', kana: 'hiragana-katakana-tabelle', gift: 'japanisch-verschenken', kids: 'japanisch-fuer-kinder', live: 'japanisch-fuer-das-leben-in-japan', names: 'name-auf-japanisch', pay: 'bezahlen' },
   ui: {
-    skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', more: 'Weitere Seiten', source: 'Quelle',
+    skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', designed: 'Gestaltet von {x}', together: 'Probestunde zu zweit', more: 'Weitere Seiten', source: 'Quelle',
     place: 'Online weltweit, vor Ort auf Anfrage', here: 'Diese Website auf Deutsch',
     size: 'Schriftgröße', smaller: 'Kleinere Schrift', larger: 'Größere Schrift', dark: 'Dunkler Modus', light: 'Heller Modus',
     nav: { lessons: 'Unterricht und Preise', mini: 'Minilektion', about: 'Über mich', companies: 'Unternehmen' },
@@ -68,16 +68,17 @@ export default {
     note: 'Preise für {year}. Einen Termin können Sie bis 24 Stunden vorher kostenlos absagen. Den Plan können Sie zu jedem Monatsende beenden.',
     fx: 'Bezahlt wird in Euro. Der Betrag in Ihrer Währung ist ein Richtwert.'
   },
+  terms: { fifthTwo: 'Zu zweit kostet er {x}.', makeUp: 'Sagen Sie rechtzeitig ab, holen wir den Termin innerhalb von {x} Tagen nach.' },
   faqs: {
     h2: 'Häufige Fragen',
     items: [
       ['Kann ich anfangen, ohne Japanisch zu lesen?', 'Ja. Wir beginnen mit einer einfachen Vorstellung. Die ersten Zeichen kommen mit den Wörtern, die Sie schon benutzen.'],
       ['In welcher Sprache erklären Sie?', 'Wir üben auf Japanisch. Erklären kann ich auf Deutsch, Englisch, Französisch, Spanisch oder Niederländisch.'],
       ['Kann ich aus einem anderen Land teilnehmen?', 'Ja, aus jedem Land. Das Formular zeigt mir Ihre Zeiten in spanischer Zeit. Der Preis ist überall gleich.'],
-      ['Und wenn der Monat fünf Wochen hat?', 'Der Plan enthält vier Termine. In der fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu.'],
+      ['Und wenn der Monat fünf Wochen hat?', 'Der Plan enthält vier Termine. In der fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu.{fifthTwo}'],
       ['Was brauche ich für den Online-Unterricht?', 'Einen Computer oder ein Tablet mit Kamera, eine Internetverbindung und ein Heft.'],
       ['Gibt es eine Altersgrenze?', 'Nein. Meine Schülerinnen und Schüler waren zwischen 12 und 93 Jahre alt.'],
-      ['Und wenn ich einen Termin absagen muss?', 'Bis 24 Stunden vorher ist das kostenlos. Danach zahlen Sie die Hälfte.'],
+      ['Und wenn ich einen Termin absagen muss?', 'Bis 24 Stunden vorher ist das kostenlos. Danach zahlen Sie die Hälfte.{makeUp}'],
       ['Mit welchem Buch arbeiten wir?', 'Das hängt von Ihrem Niveau und Ihrem Ziel ab. Das Lehrwerk <cite>Marugoto</cite> kenne ich aus erster Hand, denn ich habe seine Grammatik auf Spanisch für die Stufe B1-2 mitverfasst.'],
       ['Wir sind zu zweit und nicht gleich weit. Können wir zusammen lernen?', 'Ja, wenn der Unterschied klein ist. Das sehen wir in der Probestunde.']
     ]
@@ -108,7 +109,7 @@ export default {
         'Ich korrigiere Ihre Übungen und Texte. Wir üben die Aussprache. Für die Tage dazwischen empfehle ich Lesestoff und Apps.',
         'Mein Material schreibe ich selbst. Wir lernen auch mit Spielen.']
     },
-    rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte des Termins.', 'Den Wochenplan zahlen Sie zu Beginn des Monats. Er enthält vier Termine. In einer fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu. Sie können den Plan zu jedem Monatsende beenden.', 'In den ersten 14 Tagen können Sie den Plan beenden. Jeder Termin, der stattgefunden hat, zählt dann als ein Viertel des Monatspreises. Nach einem Termin im Plan für {oneMonth} zahlen Sie {perLesson} und bekommen {refund} zurück.'] }
+    rules: { h2: 'Änderungen und Absagen', p: ['Bis 24 Stunden vorher können Sie kostenlos absagen. Danach zahlen Sie die Hälfte des Termins.{makeUp}', 'Den Wochenplan zahlen Sie zu Beginn des Monats. Er enthält vier Termine. In einer fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu.{fifthTwo} Sie können den Plan zu jedem Monatsende beenden.', 'In den ersten 14 Tagen können Sie den Plan beenden. Jeder Termin, der stattgefunden hat, zählt dann als ein Viertel des Monatspreises. Nach einem Termin im Plan für {oneMonth} zahlen Sie {perLesson} und bekommen {refund} zurück.'] }
   },
   trip: {
     title: 'Japanisch für die Reise: Online-Kurs mit 6 Terminen | Mariko Furuya',
@@ -260,11 +261,12 @@ export default {
     badDate: 'Bitte wählen Sie heute oder einen späteren Tag.',
     /* What happens after the message, when it is for a company or for a waiting list */
     next: {
-      company: [['Sie schreiben mir', 'Sagen Sie mir, wie viele Sie sind, was Sie brauchen und bis wann.'], ['Sie bekommen ein Angebot', 'Ich schlage einen Kurs oder einen Workshop vor und sage Ihnen den Gesamtpreis.'], ['Wir wählen die Termine', 'Der Unterricht ist online. In Valencia gebe ich auch Workshops vor Ort.']],
+      company: [['Sie schreiben mir', 'Wenn noch kein Datum feststeht, lassen Sie das Feld leer.'], ['Sie bekommen ein Angebot', 'Ich schlage einen Kurs oder einen Workshop vor und sage Ihnen den Gesamtpreis.'], ['Wir wählen die Termine', 'Der Unterricht ist online. In Valencia gebe ich auch Workshops vor Ort.']],
       wait: [['Sie schreiben mir', 'Sagen Sie mir, welches Niveau Sie haben und wann Sie Zeit haben.'], ['Die Gruppe kommt zusammen', 'Sobald genug Personen auf Ihrem Niveau da sind, schreibe ich Ihnen Tag und Uhrzeit.'], ['Sie entscheiden', 'Dann sagen Sie zu oder ab. Die Warteliste kostet nichts.']]
     },
     hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
     wait: 'Warteliste', waitHint: 'Zum Beispiel: Ich habe dienstags und donnerstags abends Zeit, ab März.',
+    companyLead: 'Schreiben Sie mir, wie viele Personen es sind, was sie auf Japanisch können sollen und bis wann. Ich antworte mit einem Vorschlag und einem Gesamtpreis.',
     hellos: { gift: 'Hallo Mariko, ich möchte Japanischstunden verschenken.', companies: 'Hallo Mariko, ich interessiere mich für Japanisch für ein Unternehmen.', kids: 'Hallo Mariko, ich interessiere mich für Japanisch für Kinder.' },
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'

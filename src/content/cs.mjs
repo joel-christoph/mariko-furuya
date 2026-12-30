@@ -2,7 +2,7 @@ export default {
   code: 'cs', name: 'Čeština', og: 'cs_CZ', compact: true,
   slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi', pay: 'platba' },
   ui: {
-    skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
+    skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', designed: 'Design: {x}', more: 'Další stránky', source: 'Zdroj',
     place: 'Online po celém světě, osobně po domluvě', here: 'Tento web česky', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
     cta: 'První lekce zdarma', ctaLong: 'Rezervujte si {firstLessonMinutes} minut zdarma', tryMini: 'Vyzkoušejte lekci na 5 minut', speaks: 'Učím anglicky, španělsky, francouzsky, německy, nizozemsky a japonsky.',
@@ -65,16 +65,17 @@ export default {
     note: 'Ceny pro rok {year}. Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.',
     fx: 'Platí se v eurech. Částka ve vaší měně je orientační.'
   },
+  terms: { fifthTwo: 'Pro dvě osoby stojí {x}.', makeUp: 'Když lekci zrušíte včas, přesuneme ji na jiný den do {x} dnů.' },
   faqs: {
     h2: 'Časté otázky',
     items: [
       ['Mohu začít, když neumím japonsky číst?', 'Ano. Začneme jednoduchým představením. První znaky přijdou se slovy, která už používáte.'],
       ['V jakém jazyce lekce probíhají?', 'Procvičujeme v japonštině. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky. Česky nemluvím, ale napsat mi česky můžete.'],
       ['Mohu se učit z jiné země?', 'Ano, z kterékoli země. Formulář mi ukáže vaše hodiny ve španělském čase. Cena je všude stejná.'],
-      ['A když má měsíc pět týdnů?', 'Plán obsahuje čtyři lekce. Pátý týden máte volno, nebo si přidáte lekci za {perLesson}.'],
+      ['A když má měsíc pět týdnů?', 'Plán obsahuje čtyři lekce. Pátý týden máte volno, nebo si přidáte lekci za {perLesson}.{fifthTwo}'],
       ['Co potřebuji na online lekci?', 'Počítač nebo tablet s kamerou, připojení k internetu a sešit.'],
       ['Je tu věková hranice?', 'Ne. Mým studentům bylo od 12 do 93 let.'],
-      ['A když musím lekci zrušit?', 'Nejpozději 24 hodin předem je to zdarma. Později platíte polovinu.'],
+      ['A když musím lekci zrušit?', 'Nejpozději 24 hodin předem je to zdarma. Později platíte polovinu.{makeUp}'],
       ['S jakou učebnicí pracujeme?', 'Záleží na vaší úrovni a cíli. Učebnici <cite>Marugoto</cite> znám velmi dobře, protože jsem spoluautorkou její gramatiky ve španělštině pro úroveň B1-2.'],
       ['Jsme dva a nejsme na stejné úrovni. Můžeme se učit spolu?', 'Ano, pokud je rozdíl malý. Zjistíme to na první lekci.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Napíšete mi', 'Řekněte mi, pro koho poukaz je a co chcete darovat.'], ['Dostanete poukaz', 'Po zaplacení ho pošlu přes WhatsApp nebo e-mailem. Můžete ho vytisknout nebo přeposlat.'], ['Začít se dá kdykoli', 'Obdarovaný mi napíše a vybere si čas. Poukaz platí tři roky.']],
-      company: [['Napíšete mi', 'Řekněte mi, kolik vás je, co potřebujete a do kdy.'], ['Dostanete nabídku', 'Navrhnu kurz nebo workshop a řeknu vám celkovou cenu.'], ['Vybereme termíny', 'Lekce jsou online. Ve Valencii vedu i workshopy na místě.']],
+      company: [['Napíšete mi', 'Pokud ještě neznáte termín, nechte pole prázdné.'], ['Dostanete nabídku', 'Navrhnu kurz nebo workshop a řeknu vám celkovou cenu.'], ['Vybereme termíny', 'Lekce jsou online. Ve Valencii vedu i workshopy na místě.']],
       wait: [['Napíšete mi', 'Řekněte mi, jakou máte úroveň a které časy vám vyhovují.'], ['Sejde se skupina', 'Až bude dost lidí na vaší úrovni, napíšu vám den a hodinu.'], ['Rozhodnutí je na vás', 'Pak mi řeknete ano, nebo ne. Čekací listina je zdarma.']]
     },
     gifts: ['Jedna lekce', 'Měsíc, 4 lekce', 'Japonsko v šesti lekcích', 'Japonsko v šesti lekcích, pro dva'],
     hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
     wait: 'Čekací listina', waitHint: 'Například: mohu v úterý a ve čtvrtek večer, od března.',
+    companyLead: 'Napište mi, kolika lidí se to týká, co mají japonsky zvládnout a do kdy. Odpovím s návrhem a celkovou cenou.',
+    giftLead: 'Napište mi jméno a den, kdy poukaz potřebujete. Odpovídám osobně.',
     hellos: { gift: 'Dobrý den, Mariko. Chci darovat lekce japonštiny.', companies: 'Dobrý den, Mariko. Mám zájem o lekce japonštiny pro firmu.', kids: 'Dobrý den, Mariko. Mám zájem o lekce japonštiny pro děti.' },
     waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
     subject: 'První lekce japonštiny', subjectCompany: 'Japonština pro firmu'

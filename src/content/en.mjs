@@ -2,7 +2,7 @@ export default {
   code: 'en', tag: 'en-GB', name: 'English', og: 'en_GB',
   slugs: { home: '', lessons: 'lessons', trip: 'japanese-for-travel', exam: 'jlpt', companies: 'companies', mini: 'mini-lesson', test: 'level-test', about: 'about', contact: 'contact', privacy: 'privacy', languages: 'spanish-french-german-lessons', kana: 'hiragana-katakana-chart', gift: 'japanese-lesson-gift', kids: 'japanese-for-children', live: 'japanese-for-living-in-japan', names: 'your-name-in-japanese', pay: 'pay' },
   ui: {
-    skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', more: 'More pages', source: 'Source',
+    skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', designed: 'Designed by {x}', together: 'Try a lesson together', more: 'More pages', source: 'Source',
     place: 'Online worldwide, in person on request', here: 'This website in English',
     size: 'Text size', smaller: 'Smaller text', larger: 'Larger text', dark: 'Dark mode', light: 'Light mode',
     nav: { lessons: 'Lessons and prices', mini: 'Mini lesson', about: 'About me', companies: 'Companies' },
@@ -68,16 +68,17 @@ export default {
     note: 'Prices for {year}. You can cancel a lesson for free up to 24 hours before, and leave the plan at the end of any month.',
     fx: 'You pay in euros. The amount in your currency is approximate.'
   },
+  terms: { fifthTwo: 'For two people it costs {x}.', makeUp: 'If you cancel in time, we have the lesson on another day within {x} days.' },
   faqs: {
     h2: 'Common questions',
     items: [
       ['Can I start if I cannot read Japanese?', 'Yes. We begin with a simple introduction. The first characters come with the words you are already using.'],
       ['Which language do you explain in?', 'We practise in Japanese. I can explain in English, Spanish, French, German or Dutch.'],
       ['Can I take lessons from another country?', 'Yes, from any country. The form shows me your hours in Spanish time. The price is the same everywhere.'],
-      ['What if the month has five weeks?', 'The plan includes four lessons. In the fifth week you rest or add a lesson for {perLesson}.'],
+      ['What if the month has five weeks?', 'The plan includes four lessons. In the fifth week you rest or add a lesson for {perLesson}.{fifthTwo}'],
       ['What do I need for an online lesson?', 'A computer or tablet with a camera, an internet connection and a notebook.'],
       ['Is there an age limit?', 'No. My students have been between 12 and 93 years old.'],
-      ['What if I have to cancel a lesson?', 'Cancelling is free up to 24 hours before. If you tell me later, you pay half.'],
+      ['What if I have to cancel a lesson?', 'Cancelling is free up to 24 hours before. If you tell me later, you pay half.{makeUp}'],
       ['Which book do we use?', 'That depends on your level and your goal. I know the <cite>Marugoto</cite> course from the inside, because I co-wrote its grammar in Spanish for level B1-2.'],
       ['There are two of us, at different levels. Can we learn together?', 'If the difference is small, yes. We find out in the first lesson.']
     ]
@@ -108,7 +109,7 @@ export default {
         'I correct your exercises and your texts. We practise pronunciation. I recommend books and apps for the days between lessons.',
         'I write my own materials. We also learn through games.']
     },
-    rules: { h2: 'Changes and cancellations', p: ['Cancelling is free up to 24 hours before. If you tell me later, you pay half of the lesson.', 'You pay for the weekly plan at the start of the month. It includes four lessons. If there is a fifth week, you rest or add a lesson for {perLesson}. You can leave when the month ends.', 'In the first 14 days you can leave the plan. Each lesson we have had then counts as a quarter of the monthly price. After one lesson of the {oneMonth} plan you pay {perLesson} and get {refund} back.'] }
+    rules: { h2: 'Changes and cancellations', p: ['Cancelling is free up to 24 hours before. If you tell me later, you pay half of the lesson.{makeUp}', 'You pay for the weekly plan at the start of the month. It includes four lessons. If there is a fifth week, you rest or add a lesson for {perLesson}.{fifthTwo} You can leave when the month ends.', 'In the first 14 days you can leave the plan. Each lesson we have had then counts as a quarter of the monthly price. After one lesson of the {oneMonth} plan you pay {perLesson} and get {refund} back.'] }
   },
   trip: {
     title: 'Japanese for travel: online course in 6 lessons | Mariko Furuya',
@@ -260,11 +261,12 @@ export default {
     badDate: 'Choose today or a later day.',
     /* What happens after the message, when it is for a company or for a waiting list */
     next: {
-      company: [['You write to me', 'Tell me how many you are, what you need and by when.'], ['You receive a quote', 'I suggest a course or a workshop and tell you the total price.'], ['We choose the dates', 'Lessons are online. In Valencia I also give workshops in person.']],
+      company: [['You write to me', 'If there is no date yet, leave that field empty.'], ['You receive a quote', 'I suggest a course or a workshop and tell you the total price.'], ['We choose the dates', 'Lessons are online. In Valencia I also give workshops in person.']],
       wait: [['You write to me', 'Tell me your level and the times that are good for you.'], ['The group comes together', 'When there are enough people at your level, I write to you with the day and the time.'], ['You decide', 'You can say yes or no then. The waiting list is free.']]
     },
     hello: 'Hello Mariko. I would like to learn Japanese.',
     wait: 'Waiting list', waitHint: 'For example: I am free on Tuesday and Thursday evenings, from March.',
+    companyLead: 'Tell me how many people, what they need to do in Japanese and when. I’ll reply with a format and a total price.',
     hellos: { gift: 'Hello Mariko. I would like to give Japanese lessons as a gift.', companies: 'Hello Mariko. I am interested in Japanese lessons for a company.', kids: 'Hello Mariko. I am interested in Japanese lessons for children.' },
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company'

@@ -2,7 +2,7 @@ export default {
   code: 'it', name: 'Italiano', og: 'it_IT', compact: true,
   slugs: { home: '', mini: 'mini-lezione', kana: 'tabella-hiragana-katakana', contact: 'contatti', privacy: 'privacy', pay: 'pagare' },
   ui: {
-    skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', more: 'Altre pagine', source: 'Fonte',
+    skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', designed: 'Design di {x}', more: 'Altre pagine', source: 'Fonte',
     place: 'Online in tutto il mondo, di persona su richiesta', here: 'Questo sito in italiano', size: 'Dimensione del testo', smaller: 'Testo più piccolo', larger: 'Testo più grande', dark: 'Modalità scura', light: 'Modalità chiara',
     nav: { 'home#prices': 'Prezzi', mini: 'Mini lezione', 'home#me': 'Chi sono', kana: 'Hiragana' },
     cta: 'Prima lezione gratuita', ctaLong: 'Prenota {firstLessonMinutes} minuti gratis', tryMini: 'Prova 5 minuti di lezione', speaks: 'Insegno in inglese, spagnolo, francese, tedesco, olandese e giapponese.',
@@ -65,16 +65,17 @@ export default {
     note: 'Prezzi {year}. Puoi annullare una lezione gratis fino a 24 ore prima e lasciare il piano alla fine di ogni mese.',
     fx: 'Si paga in euro. L’importe nella tua valuta è approssimativo.'
   },
+  terms: { fifthTwo: 'In due costa {x}.', makeUp: 'Se annulli in tempo, spostiamo la lezione a un altro giorno entro {x} giorni.' },
   faqs: {
     h2: 'Domande frequenti',
     items: [
       ['Posso iniziare senza saper leggere il giapponese?', 'Sì. Cominciamo con una presentazione semplice. I primi caratteri arrivano con le parole che già usi.'],
       ['In che lingua sono le lezioni?', 'Pratichiamo in giapponese. Spiego in inglese, spagnolo, francese, tedesco o olandese. Non parlo italiano, ma puoi scrivermi in italiano.'],
       ['Posso prendere lezioni da un altro Paese?', 'Sì, da qualsiasi Paese. Il modulo mi mostra i tuoi orari nell’ora spagnola. Il prezzo è lo stesso ovunque.'],
-      ['E se il mese ha cinque settimane?', 'Il piano comprende quattro lezioni. La quinta settimana fai una pausa o aggiungi una lezione a {perLesson}.'],
+      ['E se il mese ha cinque settimane?', 'Il piano comprende quattro lezioni. La quinta settimana fai una pausa o aggiungi una lezione a {perLesson}.{fifthTwo}'],
       ['Che cosa serve per una lezione online?', 'Un computer o un tablet con videocamera, una connessione a internet e un quaderno.'],
       ['C’è un limite di età?', 'No. I miei studenti avevano tra i 12 e i 93 anni.'],
-      ['E se devo annullare una lezione?', 'Fino a 24 ore prima è gratis. Se avvisi più tardi, paghi la metà.'],
+      ['E se devo annullare una lezione?', 'Fino a 24 ore prima è gratis. Se avvisi più tardi, paghi la metà.{makeUp}'],
       ['Con quale libro lavoriamo?', 'Dipende dal tuo livello e dal tuo obiettivo. Conosco bene il metodo <cite>Marugoto</cite>, perché sono coautrice della sua grammatica in spagnolo per il livello B1-2.'],
       ['Siamo in due, con livelli diversi. Possiamo studiare insieme?', 'Sì, se la differenza è piccola. Lo vediamo alla prima lezione.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Mi scrivi', 'Dimmi per chi è e che cosa vuoi regalare.'], ['Ricevi il buono', 'Dopo il pagamento te lo mando su WhatsApp o via e-mail. Puoi stamparlo o inoltrarlo.'], ['La data d’inizio è libera', 'Chi lo riceve mi scrive e sceglie l’orario. Il buono vale tre anni.']],
-      company: [['Mi scrivi', 'Dimmi quanti siete, di che cosa avete bisogno ed entro quando.'], ['Ricevi un preventivo', 'Ti propongo un corso o un workshop e ti dico il prezzo totale.'], ['Scegliamo le date', 'Le lezioni sono online. A Valencia tengo anche workshop in presenza.']],
+      company: [['Mi scrivi', 'Se non c’è ancora una data, lascia vuoto quel campo.'], ['Ricevi un preventivo', 'Ti propongo un corso o un workshop e ti dico il prezzo totale.'], ['Scegliamo le date', 'Le lezioni sono online. A Valencia tengo anche workshop in presenza.']],
       wait: [['Mi scrivi', 'Dimmi qual è il tuo livello e quali orari ti vanno bene.'], ['Il gruppo si forma', 'Quando ci sono abbastanza persone del tuo livello, ti scrivo il giorno e l’ora.'], ['Decidi tu', 'Allora mi dici sì o no. La lista d’attesa è gratuita.']]
     },
     gifts: ['Una lezione', 'Un mese, 4 lezioni', 'Il Giappone in sei lezioni', 'Il Giappone in sei lezioni, per due'],
     hello: 'Ciao Mariko, vorrei imparare il giapponese.',
     wait: 'Lista d’attesa', waitHint: 'Per esempio: posso il martedì e il giovedì sera, da marzo.',
+    companyLead: 'Dimmi quante persone sono, che cosa devono saper fare in giapponese e per quando. Ti rispondo con una proposta e un prezzo totale.',
+    giftLead: 'Dimmi il nome e per quale giorno ti serve il buono. Ti rispondo io stessa.',
     hellos: { gift: 'Ciao Mariko, vorrei regalare delle lezioni di giapponese.', companies: 'Ciao Mariko, mi interessano le lezioni di giapponese per un’azienda.', kids: 'Ciao Mariko, mi interessano le lezioni di giapponese per bambini.' },
     waits: { group: 'Vorrei entrare nella lista d’attesa per un gruppo.', club: 'Vorrei entrare nella lista d’attesa del club di lettura.' },
     subject: 'Prima lezione di giapponese', subjectCompany: 'Giapponese per un’azienda'

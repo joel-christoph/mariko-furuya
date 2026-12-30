@@ -10,7 +10,7 @@
   const text = (value = '', more = {}) => el('input', { type: 'text', value, autocomplete: 'off', ...more });
   const select = (options, value) => { const s = el('select', {}, ...options.map(([v, t]) => el('option', { value: v }, t))); s.value = value; return s; };
   /* 85, 85,50 or 85.50, also 1.200 and 1,200.00. The same rule as on the payment page. */
-  const number = s => { const m = String(s).normalize('NFKC').replace(/€|ユーロ/g, '').trim().match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/), x = !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; return x < 10000 ? x : 0; };
+  const number = s => { const m = String(s).normalize('NFKC').trim().replace(/^€\s*|\s*(?:€|ユーロ)$/, '').match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/), x = !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; return x < 10000 ? x : 0; };
   const two = x => String(x).padStart(2, '0'), iso = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, noon = s => new Date(`${s}T12:00:00`);
   const day = s => new Intl.DateTimeFormat('ja', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }).format(noon(s));
 
@@ -74,16 +74,22 @@
   /* ---------- Prices ---------- */
   const PRICES = [['1回だけのレッスン（60分）', ['one', '1名'], ['two', '2名']], ['毎週のプラン（60分を月4回）', ['oneMonth', '1名、1か月'], ['twoMonth', '2名、1か月']], ['旅行の6回コース', ['oneTrip', '1名'], ['twoTrip', '2名']], ['日本で暮らすための12回', ['oneLive', '1名'], ['twoLive', '2名']], ['子ども・中高生（45分を月4回）', ['kidsMonth', '1名、1か月'], ['kidsTwo', '2名、1か月']], ['グループと読書会', ['groupMonth', 'グループ、1か月'], ['readingClub', '読書会、1回']], ['会社と文章（「〜から」と出る金額）', ['companyFrom', '会社、60分'], ['workshopFrom', 'ワークショップ'], ['textHour', '文章、1時間']]];
   const prices = async () => {
-    const s = await settings(), f = {}, before = s.prices, hint = el('p', { className: 'small' });
+    const s = await settings(), f = {}, before = s.prices, hint = el('p', { className: 'small', style: 'margin-top:8px' });
     const money = (k, label) => { f[k] = text(before[k] ?? '', { inputMode: 'decimal', id: `p-${k}` }); return el('div', { className: 'field' }, el('label', { htmlFor: f[k].id }, label), el('div', { className: 'euro' }, f[k], el('span', {}, 'ユーロ'))); };
     const minutes = select([15, 20, 30, 45, 60].map(m => [m, `${m}分`]), before.firstLessonMinutes);
+    /* Two rules. The site mentions them only after she has chosen. */
+    const R = { fifthLessonForTwo: '', makeUpDays: 0, ...s.rules }, fifth = select([['', 'サイトに書かない'], ['month', ''], ['single', '']], R.fifthLessonForTwo), moved = select([[0, 'サイトに書かない'], ...[...new Set([30, 60, 90, R.makeUpDays])].filter(Boolean).sort((a, b) => a - b).map(d => [d, `${d}日以内の別の日に振り替える`])], R.makeUpDays);
+    const fifthHelp = el('span');
     const save = saver(() => {
       const list = Object.keys(f).filter(k => number(f[k].value) !== before[k]), names = Object.fromEntries(PRICES.flatMap(([t, ...r]) => r.map(([k, l]) => [k, `${t}、${l}`])));
-      const note = [...list.map(k => `${names[k]}：${before[k]}→${number(f[k].value)}ユーロ`), +minutes.value !== before.firstLessonMinutes ? `無料レッスン：${minutes.value}分` : ''].filter(Boolean).join('\n');
-      return saveSettings('prices', `料金を変えた\n${note}`, x => { for (const k of list) x.prices[k] = number(f[k].value); x.prices.firstLessonMinutes = +minutes.value; });
+      const note = [...list.map(k => `${names[k]}：${before[k]}→${number(f[k].value)}ユーロ`), +minutes.value !== before.firstLessonMinutes ? `無料レッスン：${minutes.value}分` : '', fifth.value !== R.fifthLessonForTwo ? `5回目のレッスン、2名：${fifth.selectedOptions[0].text}` : '', +moved.value !== R.makeUpDays ? `24時間前までのキャンセル：${moved.selectedOptions[0].text}` : ''].filter(Boolean).join('\n');
+      return saveSettings('prices', `料金を変えた\n${note}`, x => { for (const k of list) x.prices[k] = number(f[k].value); x.prices.firstLessonMinutes = +minutes.value; x.rules = { ...x.rules, fifthLessonForTwo: fifth.value, makeUpDays: +moved.value }; });
     }, () => { const bad = Object.values(f).find(i => !number(i.value)); if (bad) { bad.focus(); return '金額を数字で入れてください。'; } return ''; });
-    const check = () => { const m = number(f.oneMonth.value), o = number(f.one.value); hint.textContent = m && o ? `毎週のプランは、1回あたり${m / 4}ユーロです。${m / 4 >= o ? '1回だけのレッスンより高くなっています。金額をご確認ください。' : ''}` : ''; };
-    const form = el('form', { className: 'form' }, ...PRICES.map(([t, ...r]) => el('div', { className: 'box-e' }, el('h3', { style: 'margin-top:0' }, t), el('div', { className: 'pair' }, ...r.map(([k, l]) => money(k, l))), r[0][0] === 'oneMonth' ? hint : null)), el('div', { className: 'box-e' }, field('無料レッスンの長さ', minutes)));
+    const check = () => {
+      const m = number(f.oneMonth.value), o = number(f.one.value); fifth.options[1].text = `${number(f.twoMonth.value) / 4}ユーロ（月額の4分の1）`; fifth.options[2].text = `${number(f.two.value)}ユーロ（1回だけのレッスンと同じ）`; fifthHelp.textContent = `1名の場合は${m / 4}ユーロ（月額の4分の1）と、サイトに書いてあります。`;
+      hint.textContent = m && o ? `毎週のプランは、1回あたり${m / 4}ユーロです。${m / 4 >= o ? '1回だけのレッスンより高くなっています。金額をご確認ください。' : ''}` : '';
+    };
+    const form = el('form', { className: 'form' }, ...PRICES.map(([t, ...r]) => el('div', { className: 'box-e' }, el('h3', { style: 'margin-top:0' }, t), el('div', { className: 'pair' }, ...r.map(([k, l]) => money(k, l))), ...(r[0][0] === 'oneMonth' ? [hint, el('div', { style: 'margin-top:14px' }, field('5週ある月の5回目のレッスン（2名）', fifth, fifthHelp))] : []))), el('div', { className: 'box-e' }, field('24時間前までにキャンセルされたレッスン', moved)), el('div', { className: 'box-e' }, field('無料レッスンの長さ', minutes)));
     form.addEventListener('input', () => { save.changed(); check(); }); form.addEventListener('submit', e => e.preventDefault()); check();
     page('料金', ['20の言葉のすべてのページで、金額が一度に変わります。今の生徒さんへの値上げのお知らせは、', el('a', { href: '../sensei/#price' }, '返事を書くページ'), 'で作れます。'], form, save.bar);
   };

@@ -21,7 +21,7 @@
 
   /* ---------- Money ---------- */
   /* 85, 85,50 or 85.50, also 1.200 and 1,200.00. The same rule as on the payment page. */
-  const number = s => { const m = String(s).normalize('NFKC').replace(/€|ユーロ/g, '').trim().match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/); return !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; };
+  const number = s => { const m = String(s).normalize('NFKC').trim().replace(/^€\s*|\s*(?:€|ユーロ)$/, '').match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/); return !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; };
   const money = (n, code) => n ? T.langs[code].money.replace('{x}', Number.isInteger(n) ? n : n.toFixed(2).replace('.', T.langs[code].comma ? ',' : '.')) : '';
 
   /* ---------- One message in one language ---------- */

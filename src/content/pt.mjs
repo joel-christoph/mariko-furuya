@@ -2,7 +2,7 @@ export default {
   code: 'pt', name: 'Português', og: 'pt_PT', compact: true,
   slugs: { home: '', mini: 'mini-aula', kana: 'tabela-hiragana-katakana', contact: 'contacto', privacy: 'privacidade', pay: 'pagar' },
   ui: {
-    skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
+    skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', designed: 'Design de {x}', more: 'Mais páginas', source: 'Fonte',
     place: 'Online em todo o mundo, presencial a pedido', here: 'Este site em português', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
     nav: { 'home#prices': 'Preços', mini: 'Miniaula', 'home#me': 'Sobre mim', kana: 'Hiragana' },
     cta: 'Primeira aula grátis', ctaLong: 'Marque {firstLessonMinutes} minutos grátis', tryMini: 'Faça uma aula de 5 minutos', speaks: 'Dou aulas em inglês, espanhol, francês, alemão, neerlandês e japonês.',
@@ -65,16 +65,17 @@ export default {
     note: 'Preços de {year}. Pode cancelar uma aula sem custos até 24 horas antes e deixar o plano no fim de cada mês.',
     fx: 'O pagamento é em euros. O valor na sua moeda é aproximado.'
   },
+  terms: { fifthTwo: 'Para duas pessoas custa {x}.', makeUp: 'Se cancelar a tempo, passamos a aula para outro dia nos {x} dias seguintes.' },
   faqs: {
     h2: 'Perguntas frequentes',
     items: [
       ['Posso começar sem saber ler japonês?', 'Sim. Começamos com uma apresentação simples. Os primeiros carateres chegam com as palavras que já usa.'],
       ['Em que língua são as aulas?', 'Praticamos em japonês. Explico em inglês, espanhol, francês, alemão ou neerlandês. Não falo português, mas pode escrever-me em português.'],
       ['Posso ter aulas a partir de outro país?', 'Sim, a partir de qualquer país. O formulário mostra-me os seus horários na hora de Espanha. O preço é igual em todo o lado.'],
-      ['E se o mês tiver cinco semanas?', 'O plano inclui quatro aulas. Na quinta semana descansa ou acrescenta uma aula por {perLesson}.'],
+      ['E se o mês tiver cinco semanas?', 'O plano inclui quatro aulas. Na quinta semana descansa ou acrescenta uma aula por {perLesson}.{fifthTwo}'],
       ['O que preciso para uma aula online?', 'Um computador ou tablet com câmara, ligação à internet e um caderno.'],
       ['Há limite de idade?', 'Não. Os meus alunos tinham entre 12 e 93 anos.'],
-      ['E se tiver de cancelar uma aula?', 'É grátis até 24 horas antes. Se avisar mais tarde, paga metade.'],
+      ['E se tiver de cancelar uma aula?', 'É grátis até 24 horas antes. Se avisar mais tarde, paga metade.{makeUp}'],
       ['Com que livro trabalhamos?', 'Depende do seu nível e do seu objetivo. Conheço bem o método <cite>Marugoto</cite>, porque sou coautora da sua gramática em espanhol para o nível B1-2.'],
       ['Somos dois e não temos o mesmo nível. Podemos ter aulas juntos?', 'Sim, se a diferença for pequena. Vemos isso na primeira aula.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Escreve-me', 'Diga-me para quem é e o que quer oferecer.'], ['Recebe o cartão', 'Depois do pagamento, envio-o por WhatsApp ou por e-mail. Pode imprimi-lo ou reencaminhá-lo.'], ['A data de início é livre', 'Quem o recebe escreve-me e escolhe a hora. O cartão é válido por três anos.']],
-      company: [['Escreve-me', 'Diga-me quantos são, do que precisam e para quando.'], ['Recebe um orçamento', 'Proponho um curso ou um workshop e digo-lhe o preço total.'], ['Escolhemos as datas', 'As aulas são online. Em Valência também dou workshops presenciais.']],
+      company: [['Escreve-me', 'Se ainda não houver data, deixe esse campo vazio.'], ['Recebe um orçamento', 'Proponho um curso ou um workshop e digo-lhe o preço total.'], ['Escolhemos as datas', 'As aulas são online. Em Valência também dou workshops presenciais.']],
       wait: [['Escreve-me', 'Diga-me que nível tem e que horas lhe convêm.'], ['O grupo forma-se', 'Quando houver pessoas suficientes do seu nível, escrevo-lhe com o dia e a hora.'], ['A decisão é sua', 'Nessa altura diz-me sim ou não. A lista de espera é gratuita.']]
     },
     gifts: ['Uma aula', 'Um mês, 4 aulas', 'O Japão em seis aulas', 'O Japão em seis aulas, para dois'],
     hello: 'Olá, Mariko. Gostaria de aprender japonês.',
     wait: 'Lista de espera', waitHint: 'Por exemplo: posso às terças e quintas à noite, a partir de março.',
+    companyLead: 'Diga-me quantas pessoas são, o que precisam de fazer em japonês e para quando. Respondo com uma proposta e um preço total.',
+    giftLead: 'Diga-me o nome e para que dia precisa do cartão. Respondo eu mesma.',
     hellos: { gift: 'Olá, Mariko. Gostaria de oferecer aulas de japonês.', companies: 'Olá, Mariko. Tenho interesse em aulas de japonês para uma empresa.', kids: 'Olá, Mariko. Tenho interesse em aulas de japonês para crianças.' },
     waits: { group: 'Gostaria de entrar na lista de espera para um grupo.', club: 'Gostaria de entrar na lista de espera do clube de leitura.' },
     subject: 'Primeira aula de japonês', subjectCompany: 'Japonês para uma empresa'

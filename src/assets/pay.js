@@ -10,9 +10,9 @@
   const to = (s => { if (!s || s.includes('@')) return s || ''; try { return atob(s); } catch { return ''; } })(c.mail);
   const money = n => c.money.replace('{x}', Number.isInteger(n) ? n : n.toFixed(2).replace('.', c.comma ? ',' : '.'));
   /* 85, 85,50 and 85.50, also 1.200, 1,200.00 and 1 200,00. A point or comma before three digits separates thousands, because euros have two decimals.
-     Everything else, such as 1.200.00, is no clear amount and gives 0, and so does an amount of 10,000 or more. */
+     The sign for euros stands before or after the number. Everything else, such as 1.200.00 or 12€00, is no clear amount and gives 0, and so does an amount of 10,000 or more. */
   const number = s => {
-    const t = s.normalize('NFKC').replace(/€|EUR|ユーロ/gi, '').trim(), m = t.match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/);
+    const t = s.normalize('NFKC').trim().replace(/^(?:€|EUR)\s*|\s*(?:€|euros?|EUR|ユーロ)$/i, ''), m = t.match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/);
     if (!m || (m[3] && m[3] === m[2])) return 0;
     const n = +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; return n >= 1 && n < 10000 ? n : 0;
   };

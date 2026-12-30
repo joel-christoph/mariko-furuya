@@ -3,7 +3,7 @@ export default {
   code: 'ca', name: 'Valencià / Català', og: 'ca_ES',
   slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', languages: 'classes-de-frances-i-alemany', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana', gift: 'regalar-classes-de-japones', kids: 'japones-per-a-infants', live: 'japones-per-a-viure-al-japo', names: 'el-teu-nom-en-japones', pay: 'pagar' },
   ui: {
-    skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', more: 'Més pàgines', source: 'Font',
+    skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', designed: 'Dissenyat per {x}', together: 'Proveu una classe junts', more: 'Més pàgines', source: 'Font',
     place: 'En línia a tot el món, en persona a petició', here: 'Aquesta web en valencià / català',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
@@ -69,16 +69,17 @@ export default {
     note: 'Preus de {year}. Pots cancel·lar una classe gratis fins a 24 hores abans i deixar el pla al final de cada mes.',
     fx: 'Es paga en euros. L’import en la teua moneda és aproximat.'
   },
+  terms: { fifthTwo: 'Per a dues persones costa {x}.', makeUp: 'Si cancel·les a temps, passem la classe a un altre dia dins dels {x} dies següents.' },
   faqs: {
     h2: 'Preguntes freqüents',
     items: [
       ['Puc començar sense saber llegir japonès?', 'Sí. Comencem amb una presentació senzilla. Els primers signes arriben amb les paraules que ja fas servir.'],
       ['En quin idioma són les explicacions?', 'Practiquem en japonès. Les explicacions poden ser en castellà, anglès, francès, alemany o neerlandès.'],
       ['Puc fer classe des d’un altre país?', 'Sí, des de qualsevol país. El formulari em mostra les teues hores en l’hora d’Espanya. El preu és el mateix a tot arreu.'],
-      ['I si el mes té cinc setmanes?', 'El pla inclou quatre classes. La cinquena setmana descanses o afegeixes una classe per {perLesson}.'],
+      ['I si el mes té cinc setmanes?', 'El pla inclou quatre classes. La cinquena setmana descanses o afegeixes una classe per {perLesson}.{fifthTwo}'],
       ['Què cal per a una classe en línia?', 'Un ordinador o una tauleta amb càmera, connexió a internet i una llibreta.'],
       ['Hi ha una edat màxima?', 'No. Els meus alumnes han tingut entre 12 i 93 anys.'],
-      ['I si he de cancel·lar una classe?', 'Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat.'],
+      ['I si he de cancel·lar una classe?', 'Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat.{makeUp}'],
       ['Amb quin llibre treballem?', 'Depèn del teu nivell i del teu objectiu. Conec per dins el mètode <cite>Marugoto</cite>, perquè soc coautora de la gramàtica en castellà per al nivell B1-2.'],
       ['Som dos i no tenim el mateix nivell. Podem fer classe junts?', 'Si la diferència és petita, sí. Ho veiem a la primera classe.']
     ]
@@ -109,7 +110,7 @@ export default {
         'Reps corregits els exercicis i les redaccions. Practiquem la pronunciació. Per als dies sense classe, et recomanaré lectures i aplicacions.',
         'Els materials són propis. També aprenem jugant.']
     },
-    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.', 'El pla setmanal es paga en començar el mes i inclou quatre classes. Si hi ha una cinquena setmana, descanses o afegeixes una classe per {perLesson}. Pots deixar el pla quan acabe el mes.', 'En els primers 14 dies pots deixar el pla. Cada classe que hem fet compta aleshores com una quarta part del preu mensual. Després d’una classe del pla de {oneMonth} pagues {perLesson} i et torne {refund}.'] }
+    rules: { h2: 'Canvis i cancel·lacions', p: ['Cancel·lar és gratuït fins a 24 hores abans. Si avises més tard, pagues la meitat de la classe.{makeUp}', 'El pla setmanal es paga en començar el mes i inclou quatre classes. Si hi ha una cinquena setmana, descanses o afegeixes una classe per {perLesson}.{fifthTwo} Pots deixar el pla quan acabe el mes.', 'En els primers 14 dies pots deixar el pla. Cada classe que hem fet compta aleshores com una quarta part del preu mensual. Després d’una classe del pla de {oneMonth} pagues {perLesson} i et torne {refund}.'] }
   },
   trip: {
     title: 'Japonès per a viatjar al Japó: curs de 6 classes | Mariko Furuya',
@@ -261,11 +262,12 @@ export default {
     badDate: 'Tria hui o un dia posterior.',
     /* What happens after the message, when it is for a company or for a waiting list */
     next: {
-      company: [['M’escrius', 'Digues-me quants sou, què necessiteu i per a quan.'], ['Reps un pressupost', 'Et proposaré un curs o un taller i et diré el preu total.'], ['Triem les dates', 'Les classes són en línia. A València també faig tallers presencials.']],
+      company: [['M’escrius', 'Si encara no hi ha data, deixa el camp buit.'], ['Reps un pressupost', 'Et proposaré un curs o un taller i et diré el preu total.'], ['Triem les dates', 'Les classes són en línia. A València també faig tallers presencials.']],
       wait: [['M’escrius', 'Digues-me quin nivell tens i quines hores et van bé.'], ['Es forma el grup', 'Quan hi haja prou persones del teu nivell, t’escriuré amb el dia i l’hora.'], ['Tu decideixes', 'Aleshores em dius sí o no. Estar en la llista no costa res.']]
     },
     hello: 'Hola, Mariko. Vull aprendre japonès.',
     wait: 'Llista d’espera', waitHint: 'Per exemple: puc els dimarts i els dijous a la vesprada, des de març.',
+    companyLead: 'Digues-me quantes persones són, què necessiten fer en japonès i per a quan. Et respondré amb un format i un preu total.',
     hellos: { gift: 'Hola, Mariko. Vull regalar classes de japonès.', companies: 'Hola, Mariko. M’interessen les classes de japonès per a una empresa.', kids: 'Hola, Mariko. M’interessen les classes de japonès per a infants.' },
     waits: { group: 'Vull entrar en la llista d’espera per a un grup.', club: 'Vull entrar en la llista d’espera del club de lectura.' },
     subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa'

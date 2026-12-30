@@ -4,7 +4,7 @@ import { make, UNLISTED, GOAL } from './src/templates.mjs'; import { sensei } fr
 import { correct, prune, texts } from './src/edits.mjs'; import { share } from './src/share.mjs'; import { hanamaru } from './src/art.mjs';
 
 const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty;
-const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, ...read('settings.json') };
+const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, rules: {}, designer: {}, ...read('settings.json') };
 // "Prices for 2027": the year follows the calendar. From December on, it is the next year.
 S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
 // A group whose first day is over leaves the site.
@@ -29,7 +29,10 @@ const money = (L, n) => {
 };
 /* perLesson and refund: a lesson of the weekly plan counts as a quarter of the month, also when somebody withdraws in the first 14 days (Directive 2011/83/EU, Article 14(3)). */
 const quarter = Math.round(S.prices.oneMonth * 25) / 100, values = { ...S.prices, perLesson: quarter, refund: Math.round((S.prices.oneMonth - quarter) * 100) / 100, year: S.pricesYear };
-const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 'year'].includes(k) ? values[k] : values[k] === undefined ? m : money(L, values[k]))
+/* Two rules that Mariko decides on her editing page: the price of a fifth lesson for two people (a quarter of the month, or the price of a single lesson), and the days for a lesson that somebody cancels in time. Until then, the site does not mention them. */
+const fifthTwo = { month: Math.round(S.prices.twoMonth * 25) / 100, single: S.prices.two }[S.rules.fifthLessonForTwo], RULES = L => ({ fifthTwo: fifthTwo ? money(L, fifthTwo) : '', makeUp: S.rules.makeUpDays || '' });
+const rules = L => Object.fromEntries(Object.entries(RULES(L)).map(([k, x]) => [k, x && `${L.code === 'ja' ? '' : ' '}${L.terms[k].replace('{x}', x)}`]));
+const fill = (L, s) => s.replace(/\{(fifthTwo|makeUp)\}/g, (m, k) => rules(L)[k]).replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 'year'].includes(k) ? values[k] : values[k] === undefined ? m : money(L, values[k]))
   .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
@@ -56,7 +59,7 @@ if (langs.some(L => L.gift)) { const html = cardPage(); write('card/index.html',
 write('sensei/index.html', sensei({ langs, S, money }));
 /* Mariko's editing page. Its lists hold every sentence of the site, so that a pressed sentence can be found. */
 write('edit/index.html', editor({ langs, S, media }));
-for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ values: Object.fromEntries([...Object.keys(values).map(k => [k, ['firstLessonMinutes', 'year'].includes(k) ? String(values[k]) : money(L, values[k])]), ...rating(L)]), texts: texts(L) }));
+for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ values: Object.fromEntries([...Object.keys(values).map(k => [k, ['firstLessonMinutes', 'year'].includes(k) ? String(values[k]) : money(L, values[k])]), ...Object.entries(rules(L)), ...rating(L)]), texts: texts(L) }));
 write('edit/version.json', JSON.stringify({ commit: process.env.GITHUB_SHA || '', time: Date.now() }));
 if (fs.existsSync('key.json')) { fs.mkdirSync(`${OUT}/edit`, { recursive: true }); fs.copyFileSync('key.json', `${OUT}/edit/key.json`); }
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
@@ -73,7 +76,7 @@ ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.google
 <meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
 <script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];try{var k=localStorage.getItem('lang');if(k)w=[k].concat(w)}catch(e){}for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
-<body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></div></body></html>
+<body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul>${S.designer.name ? `<p style="margin-top:2em">${langs[0].ui.designed.replace('{x}', `<a href="${S.designer.url}">${S.designer.name}</a>`)}</p>` : ''}</main></div></body></html>
 `);
 
 // Page not found. GitHub shows it at any depth, so its addresses start from the site address.

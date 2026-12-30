@@ -2,7 +2,7 @@ export default {
   code: 'nb', name: 'Norsk', og: 'nb_NO', compact: true,
   slugs: { home: '', mini: 'minitime', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'personvern', pay: 'betal' },
   ui: {
-    skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', more: 'Flere sider', source: 'Kilde',
+    skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', designed: 'Design av {x}', more: 'Flere sider', source: 'Kilde',
     place: 'På nett i hele verden, ved oppmøte etter avtale', here: 'Nettstedet på norsk', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
     nav: { 'home#prices': 'Priser', mini: 'Minitime', 'home#me': 'Om meg', kana: 'Hiragana' },
     cta: 'Gratis første time', ctaLong: 'Bestill {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en 5-minutters leksjon', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
@@ -65,16 +65,17 @@ export default {
     note: 'Priser for {year}. Du kan avlyse en time gratis inntil 24 timer før og avslutte planen ved slutten av hver måned.',
     fx: 'Du betaler i euro. Beløpet i din valuta er omtrentlig.'
   },
+  terms: { fifthTwo: 'For to personer koster den {x}.', makeUp: 'Avlyser du i tide, flytter vi timen til en annen dag innen {x} dager.' },
   faqs: {
     h2: 'Vanlige spørsmål',
     items: [
       ['Kan jeg begynne hvis jeg ikke kan lese japansk?', 'Ja. Vi begynner med en enkel presentasjon. De første tegnene kommer med ordene du allerede bruker.'],
       ['Hvilket språk er timene på?', 'Vi øver på japansk. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk. Jeg snakker ikke norsk, men du kan skrive til meg på norsk.'],
       ['Kan jeg ta timer fra et annet land?', 'Ja, fra hvilket som helst land. Skjemaet viser meg tidene dine i spansk tid. Prisen er den samme overalt.'],
-      ['Hva om måneden har fem uker?', 'Planen inneholder fire timer. I den femte uken tar du pause eller legger til en time for {perLesson}.'],
+      ['Hva om måneden har fem uker?', 'Planen inneholder fire timer. I den femte uken tar du pause eller legger til en time for {perLesson}.{fifthTwo}'],
       ['Hva trenger jeg til en time på nett?', 'En datamaskin eller et nettbrett med kamera, internett og en skrivebok.'],
       ['Er det en aldersgrense?', 'Nei. Elevene mine har vært mellom 12 og 93 år.'],
-      ['Hva om jeg må avlyse en time?', 'Det er gratis inntil 24 timer før. Sier du fra senere, betaler du halvparten.'],
+      ['Hva om jeg må avlyse en time?', 'Det er gratis inntil 24 timer før. Sier du fra senere, betaler du halvparten.{makeUp}'],
       ['Hvilken bok bruker vi?', 'Det kommer an på nivået og målet ditt. Læreboken <cite>Marugoto</cite> kjenner jeg godt, fordi jeg er medforfatter av grammatikken på spansk for nivå B1-2.'],
       ['Vi er to på ulikt nivå. Kan vi lære sammen?', 'Ja, hvis forskjellen er liten. Det ser vi i den første timen.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Du skriver til meg', 'Fortell meg hvem gaven er til, og hva du vil gi.'], ['Du får gavekortet', 'Etter betalingen sender jeg det på WhatsApp eller e-post. Du kan skrive det ut eller sende det videre.'], ['Startdatoen er fri', 'Den som får kortet, skriver til meg og velger et tidspunkt. Gavekortet gjelder i tre år.']],
-      company: [['Du skriver til meg', 'Fortell meg hvor mange dere er, hva dere trenger og til når.'], ['Du får et tilbud', 'Jeg foreslår et kurs eller en workshop og oppgir totalprisen.'], ['Vi velger datoene', 'Timene er på nett. I Valencia holder jeg også workshoper på stedet.']],
+      company: [['Du skriver til meg', 'Hvis det ikke finnes noen dato ennå, lar du feltet stå tomt.'], ['Du får et tilbud', 'Jeg foreslår et kurs eller en workshop og oppgir totalprisen.'], ['Vi velger datoene', 'Timene er på nett. I Valencia holder jeg også workshoper på stedet.']],
       wait: [['Du skriver til meg', 'Fortell meg hvilket nivå du har, og hvilke tider som passer.'], ['Gruppen samles', 'Når det er nok personer på ditt nivå, skriver jeg til deg med dag og tid.'], ['Du bestemmer', 'Da sier du ja eller nei. Ventelisten er gratis.']]
     },
     gifts: ['Én time', 'Én måned, 4 timer', 'Japan på seks undervisningstimer', 'Japan på seks undervisningstimer, for to'],
     hello: 'Hei, Mariko. Jeg vil gjerne lære japansk.',
     wait: 'Venteliste', waitHint: 'For eksempel: jeg kan tirsdag og torsdag kveld, fra mars.',
+    companyLead: 'Fortell meg hvor mange det gjelder, hva de må kunne gjøre på japansk og til når. Jeg svarer med et forslag og en totalpris.',
+    giftLead: 'Skriv navnet og hvilken dag du trenger gavekortet. Jeg svarer selv.',
     hellos: { gift: 'Hei, Mariko. Jeg vil gjerne gi japansktimer i gave.', companies: 'Hei, Mariko. Jeg er interessert i japansk for en bedrift.', kids: 'Hei, Mariko. Jeg er interessert i japansk for barn.' },
     waits: { group: 'Jeg vil gjerne stå på ventelisten til en gruppe.', club: 'Jeg vil gjerne stå på ventelisten til leseklubben.' },
     subject: 'Første japansktime', subjectCompany: 'Japansk for en bedrift'

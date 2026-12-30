@@ -96,9 +96,11 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
 <details class="menu nav-m"><summary>${L.ui.menu}</summary><nav class="menu-panel" aria-label="${L.ui.menu}"><ul>${items}</ul>${cta}</nav></details></div></header>`;
   };
 
+  /* Browsers know no syllables for katakana and write Kat-akana. */
+  const syllables = s => s.replace(/([Kk]ata)(kana)(?=(\p{Ll}?))/gu, (m, a, b, more) => `${a}&shy;${b}${more && '&shy;'}`);
   const footer = (from, L, key) => {
-    const more = ['lessons', 'kids', 'trip', 'live', 'exam', 'companies', 'languages', 'gift', 'local', 'names', 'kana', 'mini', 'test', 'about', 'contact', 'pay', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${L.foot[k]}</a></li>`).join('');
-    return `<footer class="deep"><div class="wrap foot"><div class="who" data-site="${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b><p>${L.ui.place}</p>${S.contact.whatsapp ? `<p class="foot-wa"><a href="${wa(L, hello(L, key))}" target="_blank" rel="noopener">WhatsApp<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}</div><nav aria-label="${L.ui.more}"><ul>${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul><p class="speaks">${L.ui.speaks}</p></nav></div></footer>`;
+    const more = ['lessons', 'kids', 'trip', 'live', 'exam', 'companies', 'languages', 'gift', 'local', 'names', 'kana', 'mini', 'test', 'about', 'contact', 'pay', 'privacy'].filter(k => L.slugs[k] !== undefined).map(k => `<li><a href="${url(from, L, k)}"${k === key ? ' aria-current="page"' : ''}>${syllables(L.foot[k])}</a></li>`).join('');
+    return `<footer class="deep"><div class="wrap foot"><div class="who" data-site="${S.siteUrl.replace(/^https?:\/\/|\/$/g, '')}"><b>${L.code === 'ja' ? '古屋まり子' : 'Mariko Furuya'}</b><p>${L.ui.place}</p>${S.contact.whatsapp ? `<p class="foot-wa"><a href="${wa(L, hello(L, key))}" target="_blank" rel="noopener">WhatsApp<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}</div><nav aria-label="${L.ui.more}"><ul>${more}</ul></nav><nav aria-label="${L.ui.language}"><ul>${langLinks(from, L, key).map(a => `<li>${a}</li>`).join('')}</ul><p class="speaks">${L.ui.speaks}</p></nav>${S.designer.name ? `<p class="credit">${L.ui.designed.replace('{x}', ext(S.designer.url, S.designer.name, L))}</p>` : ''}</div></footer>`;
   };
   const end = (from, L, key, q = '', own) => `<section class="wrap end" aria-labelledby="end"><h2 id="end">${own ? own.end : L.talk.h2}</h2><div><p class="lead">${own ? own.endP : L.talk.p}</p><div class="btns"><a class="btn" href="${own ? url(from, L, 'contact') + q : book(from, L, q)}">${own ? own.cta : L.ui.cta}</a></div></div></section>`;
   const DOCK = { home: '', lessons: '', trip: GOAL.trip, exam: GOAL.exam, kids: GOAL.kids, live: GOAL.live, languages: GOAL.languages, local: '', about: '', companies: GOAL.companies, gift: GOAL.gift };
@@ -129,7 +131,8 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
   const list = (L, items) => `<ul class="list">${items.map(([t, d]) => `<li><h3>${t}</h3><p>${M(L, d)}</p></li>`).join('')}</ul>`;
   /* An amount in euros that the script can also show in the visitor's currency */
   const priced = (L, s) => M(L, s.replace(/\{(\w+)\}/g, (m, k) => k !== 'firstLessonMinutes' && S.prices[k] ? `<span data-eur="${S.prices[k]}">${m}</span>` : m));
-  const priceLine = (L, p) => `<div class="wrap"><p class="price-line">${priced(L, p.price)}</p>${p.alt ? `<p class="alt">${M(L, p.alt)}</p>` : ''}<p class="small fx-note" hidden>${L.prices.fx}</p></div>`;
+  /* On the pages about a course for one or two people, two people have a button of their own next to the price. */
+  const priceLine = (L, p, two = '') => `<div class="wrap">${two ? `<div class="price-line price-two"><p>${priced(L, p.price)}</p><a class="btn btn-line" href="${two}">${L.ui.together}</a></div>` : `<p class="price-line">${priced(L, p.price)}</p>`}${p.alt ? `<p class="alt">${M(L, p.alt)}</p>` : ''}<p class="small fx-note" hidden>${L.prices.fx}</p></div>`;
   const ps = (L, a) => a.map(p => `<p>${M(L, p)}</p>`).join('');
   const split = (h2, body, id = '', cls = '') => `<section class="wrap section${cls}"${id ? ` id="${id}"` : ''}><div class="split"><h2>${h2}</h2><div>${body}</div></div></section>`;
   const head = (L, p, extra = '') => `<div class="wrap head"><h1>${p.h1}</h1><div><p class="lead">${M(L, p.lead || '')}</p>${extra}</div></div>`;
@@ -199,7 +202,7 @@ ${mail ? `<div class="field${c.formEndpoint ? '' : ' only-live'}"${c.formEndpoin
   /* On a phone, the calendar comes right after the heading. The steps and the direct way follow it. */
   const talk = (from, L, h1) => {
     const more = id => (L.prices.more.find(r => r[0] === id) || [])[4], heads = { [GOAL.companies]: more('company'), [GOAL.gift]: L.gift ? L.gift.cta : more('gift'), wait: more('group') };
-    return `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div class="talk-a">${h1 ? `<h1 id="talk-h" data-heads="${attr(JSON.stringify(heads))}">${L.book.h1}</h1>` : `<h2 id="talk-h">${L.talk.h2}</h2>`}<p class="lead${L.gift ? ' goal-lead' : ''}">${L.talk.p} ${L.talk.fast}</p>${L.gift ? `<p class="lead gift-lead">${L.gift.endP}</p>` : ''}${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}</div>${form(from, L)}<div class="talk-b">${steps(L, h1 ? 'h2' : 'h3')}${PHONE ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div></div></section>`;
+    return `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div class="talk-a">${h1 ? `<h1 id="talk-h" data-heads="${attr(JSON.stringify(heads))}">${L.book.h1}</h1>` : `<h2 id="talk-h">${L.talk.h2}</h2>`}<p class="lead goal-lead">${L.talk.p} ${L.talk.fast}</p><p class="lead gift-lead">${L.gift ? L.gift.endP : L.contact.giftLead}</p><p class="lead company-lead">${L.contact.companyLead}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}</div>${form(from, L)}<div class="talk-b">${steps(L, h1 ? 'h2' : 'h3')}${PHONE ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div></div></section>`;
   };
 
   const sound = key => media.find(f => f.replace(/\.\w+$/, '') === key) || '';
@@ -286,7 +289,7 @@ html h2,html[lang=ja] h2{font-size:15.5pt;line-height:1.2;letter-spacing:0;margi
 </style></head><body><main><div class="pad"><p class="top-c">${hanamaru('', 12)}<b>Mariko Furuya</b><span lang="ja">古屋まり子</span><a href="${S.siteUrl}">${host}</a></p><h1>${p.h1}</h1><p class="lead">${p.lead}</p></div>
 <div class="band pad">${p.phrases ? `<h2>${p.phrases.h2}</h2><dl>${p.phrases.rows.map(([a, b, c]) => `<dt><span lang="ja">${a}</span><i lang="ja-Latn">${b}</i></dt><dd>${c}</dd>`).join('')}</dl>` : `<h2>${p.use.h2}</h2><ul>${items(p.use.items)}</ul>`}</div>
 <div class="two pad"><div>${p.phrases ? `<h2>${p.use.h2}</h2><ul>${items(p.use.items)}</ul>` : `<h2>${p.schools.h2}</h2>${ps(L, p.schools.p)}`}</div><div><h2>${p.proof.h2}</h2>${S.photo ? `<img src="${up}${S.photo}" alt="">` : ''}<p>${L.about.p[1].match(/^.*?[.。]/)[0]}</p>${ps(L, p.proof.p)}<p>${rated(L, L.home.proof[0])}${stop}${L.home.proof[1]}${stop.trim()}</p></div></div>${p.phrases ? '' : `
-<ol class="way pad">${L.contact.next.company.map(([t, d], i) => `<li><span lang="ja">${KANJI[i][0]}</span><b>${t}</b>${d}</li>`).join('')}</ol>`}
+<ol class="way pad">${L.contact.next.company.map(([t, d], i) => `<li><span lang="ja">${KANJI[i][0]}</span><b>${t}</b>${i ? d : L.contact.companyLead.match(/^.*?[.。]/)[0]}</li>`).join('')}</ol>`}
 <div class="cost pad">${[row('company'), off('workshop') ? null : row('workshop')].filter(Boolean).map(r => `<p><b>${M(L, r[3])}</b>${r[0] === 'company' ? '' : `${r[1]}${ja ? '。' : ' '}`}${M(L, r[2])}</p>`).join('')}</div>
 <div class="call"><div><b>${p.end}</b><p>${p.endP}</p><p><a href="${page}">${page.replace(/^https?:\/\/|\/$/g, '')}</a></p>${own}</div><div class="code">${qr(page)}</div></div></main></body></html>
 `.replace(/\b(e-mails?|Co-author)\b/gi, '<span class="nb">$1</span>'); };
@@ -323,7 +326,7 @@ ${end(from, L, 'lessons')}</main>${footer(from, L, 'lessons')}`;
     trip(from, L) {
       const p = L.trip, q = `?goal=${GOAL.trip}`;
       return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div></div>${vignette(from, 'torii', 610, 450)}</div>
-${priceLine(L, p)}
+${priceLine(L, p, book(from, L, `${q}&amp;people=1`))}
 ${study(L, p.phrases, phraseRows(L, p.phrases.rows, 'phrase'))}
 <div class="wrap print-row"><button type="button" class="btn btn-line js-only" data-print>${p.print}</button>${pdf(from, L, 'trip')}</div>${paper(L)}
 ${split(p.plan.h2, plan(p.plan.items))}
@@ -427,7 +430,7 @@ ${end(from, L, 'languages', q, p.end && { ...p, cta: L.ui.cta })}</main>${footer
     live(from, L) {
       const p = L.live, q = `?goal=${GOAL.live}`;
       return `<main id="main"><div class="wrap head head-pic"><div><h1>${p.h1}</h1><p class="lead">${p.lead}</p><div class="btns"><a class="btn" data-first href="${book(from, L, q)}">${L.ui.cta}</a></div></div><div class="art-train" aria-hidden="true">${scene(from, 'train', 'train-night', 836, 470, '', true)}</div></div>
-${priceLine(L, p)}
+${priceLine(L, p, book(from, L, `${q}&amp;people=1`))}
 ${study(L, p.phrases, phraseRows(L, p.phrases.rows, 'live'))}
 <section class="wrap section"><h2 class="mid">${p.plan.h2}</h2>${plan(p.plan.items, ' plan-2')}${off('companies') ? '' : `<p class="lead after-plan">${p.after} <a href="${url(from, L, 'companies')}">${p.link}</a></p>`}</section>
 ${end(from, L, 'live', q)}</main>${footer(from, L, 'live')}`;

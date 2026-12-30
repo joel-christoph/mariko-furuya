@@ -2,7 +2,7 @@ export default {
   code: 'fi', name: 'Suomi', og: 'fi_FI', compact: true,
   slugs: { home: '', mini: 'minitunti', kana: 'hiragana-katakana-taulukko', contact: 'yhteys', privacy: 'tietosuoja', pay: 'maksaminen' },
   ui: {
-    skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
+    skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', designed: 'Suunnittelu: {x}', more: 'Lisää sivuja', source: 'Lähde',
     place: 'Verkossa kaikkialla maailmassa, paikan päällä sopimuksen mukaan', here: 'Sivusto suomeksi', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
     nav: { 'home#prices': 'Hinnat', mini: 'Minitunti', 'home#me': 'Minusta', kana: 'Hiragana' },
     cta: 'Ilmainen ensitunti', ctaLong: 'Varaa {firstLessonMinutes} ilmaista minuuttia', tryMini: 'Kokeile minituntia (5 min)', speaks: 'Opetan englanniksi, espanjaksi, ranskaksi, saksaksi, hollanniksi ja japaniksi.',
@@ -65,16 +65,17 @@ export default {
     note: 'Hinnat vuodelle {year}. Voit perua tunnin maksutta viimeistään 24 tuntia ennen ja lopettaa kuukausisopimuksen jokaisen kuun lopussa.',
     fx: 'Maksu tapahtuu euroissa. Summa omassa valuutassasi on suuntaa antava.'
   },
+  terms: { fifthTwo: 'Kahdelle se maksaa {x}.', makeUp: 'Jos perut ajoissa, siirrämme tunnin toiseen päivään {x} päivän sisällä.' },
   faqs: {
     h2: 'Usein kysyttyä',
     items: [
       ['Voinko aloittaa, jos en osaa lukea japania?', 'Kyllä. Aloitamme yksinkertaisella esittelyllä. Ensimmäiset merkit tulevat niiden sanojen mukana, joita jo käytät.'],
       ['Millä kielellä tunnit pidetään?', 'Harjoittelemme japaniksi. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi. En puhu suomea, mutta voit kirjoittaa minulle suomeksi.'],
       ['Voinko opiskella toisesta maasta käsin?', 'Kyllä, mistä maasta tahansa. Lomake muuntaa aikasi minulle Espanjan aikaan. Hinta on kaikkialla sama.'],
-      ['Entä jos kuussa on viisi viikkoa?', 'Kuukausihintaan kuuluu neljä tuntia. Viidennellä viikolla pidät taukoa tai otat lisätunnin hintaan {perLesson}.'],
+      ['Entä jos kuussa on viisi viikkoa?', 'Kuukausihintaan kuuluu neljä tuntia. Viidennellä viikolla pidät taukoa tai otat lisätunnin hintaan {perLesson}.{fifthTwo}'],
       ['Mitä tarvitsen verkkotuntia varten?', 'Tietokoneen tai tabletin, jossa on kamera, sekä internetyhteyden ja vihkon.'],
       ['Onko ikärajaa?', 'Ei. Oppilaani ovat olleet 12–93-vuotiaita.'],
-      ['Entä jos minun täytyy perua tunti?', 'Se on ilmaista viimeistään 24 tuntia ennen. Myöhemmin maksat puolet.'],
+      ['Entä jos minun täytyy perua tunti?', 'Se on ilmaista viimeistään 24 tuntia ennen. Myöhemmin maksat puolet.{makeUp}'],
       ['Mitä kirjaa käytämme?', 'Se riippuu tasostasi ja tavoitteestasi. Tunnen <cite>Marugoto</cite>-oppikirjan hyvin, koska olen yksi sen espanjankielisen B1-2-tason kieliopin kirjoittajista.'],
       ['Meitä on kaksi, ja olemme eri tasolla. Voimmeko opiskella yhdessä?', 'Kyllä, jos ero on pieni. Se selviää ensimmäisellä tunnilla.']
     ]
@@ -123,12 +124,14 @@ export default {
     /* What happens after the message, when it is a gift, for a company or for a waiting list */
     next: {
       gift: [['Kirjoitat minulle', 'Kerro, kenelle lahja on ja mitä haluat antaa.'], ['Saat lahjakortin', 'Maksun jälkeen lähetän sen WhatsAppilla tai sähköpostilla. Voit tulostaa sen tai lähettää sen eteenpäin.'], ['Aloituspäivän voi valita', 'Lahjan saaja kirjoittaa minulle ja valitsee ajan. Lahjakortti on voimassa kolme vuotta.']],
-      company: [['Kirjoitat minulle', 'Kerro, montako teitä on, mitä tarvitsette ja mihin mennessä.'], ['Saat tarjouksen', 'Ehdotan kurssia tai työpajaa ja kerron kokonaishinnan.'], ['Valitsemme ajat', 'Tunnit ovat verkossa. Valenciassa pidän työpajoja myös paikan päällä.']],
+      company: [['Kirjoitat minulle', 'Jos päivää ei ole vielä päätetty, jätä kenttä tyhjäksi.'], ['Saat tarjouksen', 'Ehdotan kurssia tai työpajaa ja kerron kokonaishinnan.'], ['Valitsemme ajat', 'Tunnit ovat verkossa. Valenciassa pidän työpajoja myös paikan päällä.']],
       wait: [['Kirjoitat minulle', 'Kerro, mikä tasosi on ja mitkä ajat sopivat sinulle.'], ['Ryhmä kootaan', 'Kun sinun tasollasi on tarpeeksi osallistujia, kirjoitan sinulle päivän ja ajan.'], ['Sinä päätät', 'Silloin vastaat kyllä tai ei. Jonotuslista on maksuton.']]
     },
     gifts: ['Yksi tunti', 'Kuukausi, 4 tuntia', 'Japani kuudella oppitunnilla', 'Japani kuudella oppitunnilla, kahdelle'],
     hello: 'Hei, Mariko. Haluaisin oppia japania.',
     wait: 'Jonotuslista', waitHint: 'Esimerkiksi: minulle sopivat tiistai- ja torstai-illat, maaliskuusta alkaen.',
+    companyLead: 'Kerro, montako henkilöä on mukana, mitä heidän pitää osata tehdä japaniksi ja mihin mennessä. Vastaan ehdotuksella ja kokonaishinnalla.',
+    giftLead: 'Kerro nimi ja mihin päivään mennessä tarvitset lahjakortin. Vastaan itse.',
     hellos: { gift: 'Hei, Mariko. Haluaisin antaa japanin tunteja lahjaksi.', companies: 'Hei, Mariko. Olen kiinnostunut japanin tunneista yritykselle.', kids: 'Hei, Mariko. Olen kiinnostunut lasten japanin tunneista.' },
     waits: { group: 'Haluaisin ryhmän jonotuslistalle.', club: 'Haluaisin lukupiirin jonotuslistalle.' },
     subject: 'Ensimmäinen japanin tunti', subjectCompany: 'Japania yritykselle'
