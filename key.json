@@ -1,0 +1,7 @@
+{
+  "note": "The key of the editing page, encrypted with the password. See README.md.",
+  "rounds": 1000000,
+  "salt": "LtYtkGA1vCjAUlBiA+J7kg==",
+  "iv": "7lLV/Uq7lvgQbDFe",
+  "data": "jY6d24lOkxSIPQuCHXUY7oaDaNnW/0ZgxSLu40M4GX9fLazl5OcKAMCeVoYWATwhS/Z7ArCkAp7Jmh8f4f2zdt/IR3ZWzgK/HKR3CS+ywtdVhvJYkW5TE0v2XquWV8QzpVWTyk+ZftofvFSudw=="
+}
