@@ -129,6 +129,7 @@ export default {
     gifts: ['Yksi tunti', 'Kuukausi, 4 tuntia', 'Japani kuudella oppitunnilla', 'Japani kuudella oppitunnilla, kahdelle'],
     hello: 'Hei, Mariko. Haluaisin oppia japania.',
     wait: 'Jonotuslista', waitHint: 'Esimerkiksi: minulle sopivat tiistai- ja torstai-illat, maaliskuusta alkaen.',
+    hellos: { gift: 'Hei, Mariko. Haluaisin antaa japanin tunteja lahjaksi.', companies: 'Hei, Mariko. Olen kiinnostunut japanin tunneista yritykselle.', kids: 'Hei, Mariko. Olen kiinnostunut lasten japanin tunneista.' },
     waits: { group: 'Haluaisin ryhmän jonotuslistalle.', club: 'Haluaisin lukupiirin jonotuslistalle.' },
     subject: 'Ensimmäinen japanin tunti', subjectCompany: 'Japania yritykselle'
   },

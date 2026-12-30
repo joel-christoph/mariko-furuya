@@ -126,7 +126,7 @@ A browser keeps the key of the editing page for each address separately. So Mari
 
 ## What the form asks
 
-The form asks for what the request needs. The end of the address chooses it, and the links to the other languages keep that choice. Names and texts never go into an address.
+The form asks for what the request needs. The end of the address chooses it, and the links to the other languages keep that choice. When the visitor chooses something else on the contact page, the address changes with it. So a reload and a copied link keep the choice. Names and texts never go into an address.
 
 | Request | Address | Questions |
 |---|---|---|
@@ -139,6 +139,8 @@ The form asks for what the request needs. The end of the address chooses it, and
 A waiting list or a workshop appears at the top of the form, with its price. In the message it is a line of its own, in the visitor's language and in Japanese: `Waiting list: Group of 3 to 6` and `順番待ち：グループ`. The note belongs to the visitor alone. So a deleted or changed note takes nothing away from the request.
 
 The three steps next to the form change with the request. Their texts are in `src/content` under `contact.next`.
+
+The WhatsApp link without a form says what the visitor wants too: a gift with its price, lessons for a company or for children, a waiting list. The sentences are under `contact.hello`, `contact.hellos` and `contact.waits`.
 
 ## Lessons in Spanish, French and German
 

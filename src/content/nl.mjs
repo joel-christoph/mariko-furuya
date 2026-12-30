@@ -265,6 +265,7 @@ export default {
     },
     hello: 'Hallo Mariko, ik wil graag Japans leren.',
     wait: 'Wachtlijst', waitHint: 'Bijvoorbeeld: ik kan op dinsdag- en donderdagavond, vanaf maart.',
+    hellos: { gift: 'Hallo Mariko, ik wil graag lessen Japans cadeau geven.', companies: 'Hallo Mariko, ik heb interesse in lessen Japans voor een bedrijf.', kids: 'Hallo Mariko, ik heb interesse in lessen Japans voor kinderen.' },
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
   },

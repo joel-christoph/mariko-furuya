@@ -129,6 +129,7 @@ export default {
     gifts: ['En lektion', 'En måned, 4 lektioner', 'Japan på seks lektioner', 'Japan på seks lektioner, for to'],
     hello: 'Hej Mariko. Jeg vil gerne lære japansk.',
     wait: 'Venteliste', waitHint: 'For eksempel: jeg kan tirsdag og torsdag aften, fra marts.',
+    hellos: { gift: 'Hej Mariko. Jeg vil gerne give japanskundervisning i gave.', companies: 'Hej Mariko. Jeg er interesseret i japansk til en virksomhed.', kids: 'Hej Mariko. Jeg er interesseret i japansk for børn.' },
     waits: { group: 'Jeg vil gerne på ventelisten til en gruppe.', club: 'Jeg vil gerne på ventelisten til læseklubben.' },
     subject: 'Første lektion i japansk', subjectCompany: 'Japansk til en virksomhed'
   },

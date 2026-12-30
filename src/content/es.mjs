@@ -265,6 +265,7 @@ export default {
     },
     hello: 'Hola, Mariko. Quiero aprender japonés.',
     wait: 'Lista de espera', waitHint: 'Por ejemplo: puedo los martes y los jueves por la tarde, desde marzo.',
+    hellos: { gift: 'Hola, Mariko. Quiero regalar clases de japonés.', companies: 'Hola, Mariko. Me interesan las clases de japonés para una empresa.', kids: 'Hola, Mariko. Me interesan las clases de japonés para niños.' },
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
     subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa'
   },

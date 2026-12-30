@@ -129,6 +129,7 @@ export default {
     gifts: ['Una lezione', 'Un mese, 4 lezioni', 'Il Giappone in sei lezioni', 'Il Giappone in sei lezioni, per due'],
     hello: 'Ciao Mariko, vorrei imparare il giapponese.',
     wait: 'Lista d’attesa', waitHint: 'Per esempio: posso il martedì e il giovedì sera, da marzo.',
+    hellos: { gift: 'Ciao Mariko, vorrei regalare delle lezioni di giapponese.', companies: 'Ciao Mariko, mi interessano le lezioni di giapponese per un’azienda.', kids: 'Ciao Mariko, mi interessano le lezioni di giapponese per bambini.' },
     waits: { group: 'Vorrei entrare nella lista d’attesa per un gruppo.', club: 'Vorrei entrare nella lista d’attesa del club di lettura.' },
     subject: 'Prima lezione di giapponese', subjectCompany: 'Giapponese per un’azienda'
   },

@@ -265,6 +265,7 @@ export default {
     },
     hello: 'Hello Mariko. I would like to learn Japanese.',
     wait: 'Waiting list', waitHint: 'For example: I am free on Tuesday and Thursday evenings, from March.',
+    hellos: { gift: 'Hello Mariko. I would like to give Japanese lessons as a gift.', companies: 'Hello Mariko. I am interested in Japanese lessons for a company.', kids: 'Hello Mariko. I am interested in Japanese lessons for children.' },
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company'
   },

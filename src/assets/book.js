@@ -165,9 +165,6 @@
     /* The usual example is about one goal. It stays away from the others. */
     f.text.placeholder = isCompany() ? c.companyHint : waits() ? c.waitHint : ['', c.hintGoal].includes(f.goal.value) ? hint : '';
     $$('.only-live').forEach(n => { n.hidden = !(live && on); });
-    /* The direct way to WhatsApp also says which list or workshop it is about. */
-    const direct = $('.direct a[href*="text="]'), more = waits() ? c.waits[wait] : isWorkshop() ? c.workshop + (J ? '.' : '。') : '';
-    if (direct) direct.href = direct.href.replace(/text=.*$/, `text=${encodeURIComponent(c.hello[+isOther()] + (more && (J ? ' ' : '') + more))}`);
     if (head) { const h = heads[f.goal.value] || (queue && heads.wait); if (h) head.textContent = h; else head.innerHTML = plainHead; }
   };
   f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); if (B.cal && !asked && needsTime()) fill(); });
@@ -180,14 +177,25 @@
   if (kept) { try { clock(kept.zone); zone = kept.zone; f.tz.value = shownZone(zone); } catch { /* unknown zone */ } chosen = kept.times.filter(ms => B.cal || slots.includes(ms)).slice(0, 3); }
   showCal(); if (chosen.length) showDay(key(wall(chosen[0], zone))); goal();
   if (B.cal && needsTime()) fill();
-  /* The links to the other languages keep the offer in their address: goal, gift, level, number of people. Names and texts never go into an address. */
-  const others = $$('a[hreflang]'), offerOf = () => {
+  const typed = k => (f[k]?.value || '').trim();
+  const shown = k => !typed(k) ? '' : f[k].selectedOptions ? f[k].selectedOptions[0].textContent : $$('span,strong', $(`[name=${k}]:checked`, form).parentElement).map(n => n.textContent.trim()).join(J ? ', ' : '、');
+  /* The links to the other languages keep the offer in their address: goal, gift, level, number of people. Names and texts never go into an address.
+     The direct way to WhatsApp says what it is about: a gift, a company, children, a waiting list. */
+  const others = $$('a[hreflang]'), direct = $('.direct a[href*="text="]'), offerOf = () => {
     const p = new URLSearchParams();
     for (const k of ['goal', ...(isGift() ? ['gift'] : isCompany() ? [] : isOther() ? ['language', 'step', 'people'] : ['level', 'people'])]) if (f[k].value) p.set(k, f[k].value);
     if (queue) p.set('wait', wait); if (what) p.set('what', 'workshop');
     others.forEach(a => { a.search = p; a.dataset.offer = 1; });
+    const end = J ? '.' : '。', more = waits() ? c.waits[wait] : isWorkshop() ? c.workshop + end : isGift() && typed('gift') ? shown('gift') + end : '';
+    if (direct) direct.href = direct.href.replace(/text=.*$/, `text=${encodeURIComponent((c.hello[f.goal.value] || c.hello['']) + (more && (J ? ' ' : '') + more))}`);
+    return p;
   };
-  form.addEventListener('change', offerOf); offerOf();
+  offerOf();
+  /* On the contact page the address follows the choice, so a reload and a copied link keep it. The question about the goal stays visible if the visitor chose the goal here. */
+  form.addEventListener('change', () => {
+    const p = offerOf().toString(); if (!head) return;
+    try { history.replaceState({ chosen: !root.matches('.from-gift,.from-other') }, '', location.pathname + (p && '?' + p) + location.hash); } catch { /* Safari allows 100 changes in 30 seconds */ }
+  });
   others.forEach(a => a.addEventListener('click', () => {
     const fields = {}; for (const n of $$('input,select,textarea', form)) if (n.name && !['tz', 'website'].includes(n.name) && n.value.trim() && (n.type !== 'radio' || n.checked)) fields[n.name] = n.value;
     const r = form.closest('.talk').getBoundingClientRect();
@@ -210,8 +218,6 @@
   f.text.addEventListener('input', () => { $('#e-when').textContent = ''; });
 
   /* ---------- The message ---------- */
-  const typed = k => (f[k]?.value || '').trim();
-  const shown = k => !typed(k) ? '' : f[k].selectedOptions ? f[k].selectedOptions[0].textContent : $$('span,strong', $(`[name=${k}]:checked`, form).parentElement).map(n => n.textContent.trim()).join(J ? ', ' : '、');
   const sent = () => needsTime() ? chosen : [];
   /* The day of a gift or of a company, always with the year */
   const until = (t, options) => f.date.value ? new Intl.DateTimeFormat(t, { year: 'numeric', ...options, timeZone: 'UTC' }).format(Date.parse(f.date.value + 'T12:00Z')) : '', size = () => typed('size').normalize('NFKC');
