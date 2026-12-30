@@ -207,6 +207,7 @@ export default {
     who: { h2: 'Who these lessons are for', items: [['You live in Spain, or you are about to move there', 'We begin with what you need this week: the doctor, the town hall, a chat with the neighbours.'], ['You are going to work or study in France or Germany', 'We prepare the interview, the flat and the first day with your own cases.'], ['You learned it years ago', 'We find out what you remember and start speaking from there.']] },
     how: { h2: 'Your teacher', p: ['I am Japanese. I learned Spanish, French and German from zero, as you are doing now. I know where beginners get stuck.', 'I live in Spain and teach French here too. In Munich I taught Japanese at universities for nine years.', 'For a high-level exam or a perfect accent, I recommend a native teacher.'] },
     end: 'Which language would you like to speak?', endP: 'Tell me which one and what for. I reply myself, in English.',
+    hello: 'Hello Mariko. I am interested in Spanish, French or German lessons.',
     faqH2: 'Common questions',
     items: [['Can I combine it with Japanese?', 'Yes. You can change the language from one lesson to the next within the same plan.'], ['Are there lessons for children?', 'Yes. They take 45 minutes, and four a month cost {kidsMonth}.'], ['Do I need a book?', 'Not at first. If you continue, I recommend one for your level.']]
   },

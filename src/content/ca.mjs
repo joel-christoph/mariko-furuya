@@ -208,6 +208,7 @@ export default {
     who: { h2: 'Per a qui són', items: [['Te’n vas a treballar o a estudiar fora', 'Preparem l’entrevista, el pis, el banc i el metge amb els teus propis casos.'], ['Tens parella o família que parla una altra llengua', 'Assagem les converses que tindràs amb ells a casa i per telèfon.'], ['Ho vas estudiar fa anys', 'Veiem què recordes i comencem a parlar des d’ací.']] },
     how: { h2: 'Qui t’ensenya', p: ['Soc japonesa. Vaig aprendre francès i alemany des de zero, com tu. Sé on s’encalla qui comença.', 'A Espanya faig també classes de francès. A Munic vaig ensenyar japonès a la universitat durant nou anys.', 'Per a un examen de nivell alt o per a polir l’accent, és millor un professor natiu.'] },
     end: 'Quin idioma vols parlar?', endP: 'Digues-me quin i per a què. Et respondré jo mateixa, en castellà.',
+    hello: 'Hola, Mariko. M’interessen les classes de francès o alemany.',
     faqH2: 'Preguntes freqüents',
     items: [['Ho puc combinar amb el japonès?', 'Sí. Pots canviar d’idioma d’una classe a l’altra dins del mateix pla.'], ['Hi ha classes per a infants?', 'Sí. Duren 45 minuts, i quatre al mes costen {kidsMonth}.'], ['Cal un llibre?', 'Al principi no. Si continues, te’n recomanaré un per al teu nivell.']]
   },

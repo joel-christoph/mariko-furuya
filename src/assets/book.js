@@ -164,6 +164,7 @@
     /* The usual example is about one goal. It stays away from the others. */
     f.text.placeholder = isCompany() ? c.companyHint : !waits && ['', c.hintGoal].includes(f.goal.value) ? hint : '';
     $$('.only-live').forEach(n => { n.hidden = !(live && on); });
+    const direct = $('.direct a[href*="text="]'); if (direct) direct.href = direct.href.replace(/text=.*$/, `text=${encodeURIComponent(c.hello[+isOther()])}`);
     if (head) { const h = heads[f.goal.value] || (waits && heads.wait); if (h) head.textContent = h; else head.innerHTML = plainHead; }
   };
   f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); if (B.cal && !asked && needsTime()) fill(); });

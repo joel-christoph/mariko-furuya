@@ -210,6 +210,7 @@ export default {
     who: { h2: 'À qui s’adressent ces cours', items: [['Vous vivez en Espagne ou vous allez y habiter', 'Nous commençons par ce dont vous avez besoin cette semaine : le médecin, la mairie, une conversation avec les voisins.'], ['Vous allez travailler ou étudier à l’étranger', 'Nous préparons l’entretien, le logement et le premier jour avec vos propres exemples.'], ['Vous l’avez appris il y a longtemps', 'Nous voyons ce qu’il vous reste et nous parlons à partir de là.']] },
     how: { h2: 'Votre professeure', p: ['Je suis japonaise. J’ai appris l’espagnol et l’allemand en partant de zéro, comme vous. Je sais où l’on bute quand on commence.', 'Je vis en Espagne. À Munich, j’ai enseigné le japonais à l’université pendant neuf ans.', 'Pour un examen de haut niveau ou un accent parfait, je recommande un professeur natif.'] },
     end: 'Quelle langue aimeriez-vous parler ?', endP: 'Dites-moi laquelle et dans quel but. Je réponds moi-même, en français.',
+    hello: 'Bonjour Mariko, je m’intéresse aux cours d’espagnol ou d’allemand.',
     faqH2: 'Questions fréquentes',
     items: [['Puis-je combiner avec le japonais ?', 'Oui. Vous pouvez changer de langue d’un cours à l’autre dans la même formule.'], ['Y a-t-il des cours pour enfants ?', 'Oui. Ils durent 45 minutes, et quatre cours par mois coûtent {kidsMonth}.'], ['Faut-il un livre ?', 'Pas au début. Si vous continuez, je vous en conseille un pour votre niveau.']]
   },

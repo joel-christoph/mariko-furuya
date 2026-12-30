@@ -207,6 +207,7 @@ export default {
     who: { h2: 'Für wen dieser Unterricht ist', items: [['Sie leben in Spanien oder ziehen bald dorthin', 'Wir beginnen mit dem, was Sie diese Woche brauchen: Arzt, Rathaus, ein Gespräch mit den Nachbarn.'], ['Sie arbeiten oder studieren bald im Ausland', 'Wir bereiten das Bewerbungsgespräch, die Wohnungssuche und den ersten Tag mit Ihren eigenen Beispielen vor.'], ['Sie haben die Sprache vor Jahren gelernt', 'Wir schauen, was noch da ist, und sprechen von dort aus weiter.']] },
     how: { h2: 'Ihre Lehrerin', p: ['Ich bin Japanerin. Spanisch und Französisch habe ich selbst von Anfang an gelernt, so wie Sie. Ich weiß, wo man zu Beginn hängen bleibt.', 'Ich lebe in Spanien und unterrichte hier auch Französisch. In München habe ich neun Jahre an Universitäten Japanisch unterrichtet.', 'Für eine Prüfung auf hohem Niveau oder eine akzentfreie Aussprache empfehle ich eine muttersprachliche Lehrkraft.'] },
     end: 'Welche Sprache möchten Sie sprechen?', endP: 'Schreiben Sie mir, welche und wofür. Ich antworte selbst, auf Deutsch.',
+    hello: 'Hallo Mariko, ich interessiere mich für Spanisch oder Französisch.',
     faqH2: 'Häufige Fragen',
     items: [['Kann ich das mit Japanisch verbinden?', 'Ja. Im selben Plan können Sie die Sprache von Termin zu Termin wechseln.'], ['Gibt es Unterricht für Kinder?', 'Ja. Ein Termin dauert 45 Minuten. Vier im Monat kosten {kidsMonth}.'], ['Brauche ich ein Buch?', 'Am Anfang nicht. Wenn Sie weitermachen, empfehle ich Ihnen eines für Ihr Niveau.']]
   },

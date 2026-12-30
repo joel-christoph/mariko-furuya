@@ -207,6 +207,7 @@ export default {
     who: { h2: 'Voor wie', items: [['Je woont in Spanje of gaat er wonen', 'We beginnen met wat je deze week nodig hebt: de dokter, het gemeentehuis, een praatje met de buren.'], ['Je gaat in het buitenland werken of studeren', 'We bereiden het sollicitatiegesprek, de woning en de eerste dag voor met je eigen voorbeelden.'], ['Je leerde het jaren geleden', 'We kijken wat je nog weet en praten vanaf daar verder.']] },
     how: { h2: 'Je docent', p: ['Ik ben Japanse. Spaans, Frans en Duits leerde ik zelf vanaf nul, net als jij. Ik weet waar beginners vastlopen.', 'Ik woon in Spanje en geef hier ook Franse les. In München gaf ik negen jaar Japans aan universiteiten.', 'Voor een examen op hoog niveau of een perfecte uitspraak raad ik een moedertaalspreker aan.'] },
     end: 'Welke taal wil je spreken?', endP: 'Vertel me welke en waarvoor. Ik antwoord zelf, in het Nederlands.',
+    hello: 'Hallo Mariko, ik heb interesse in les Spaans, Frans of Duits.',
     faqH2: 'Veelgestelde vragen',
     items: [['Kan ik het combineren met Japans?', 'Ja. Binnen hetzelfde plan kun je per les van taal wisselen.'], ['Zijn er lessen voor kinderen?', 'Ja. Die duren 45 minuten. Vier lessen per maand kosten {kidsMonth}.'], ['Heb ik een boek nodig?', 'In het begin niet. Als je doorgaat, raad ik er een aan voor jouw niveau.']]
   },

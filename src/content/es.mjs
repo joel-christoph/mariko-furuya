@@ -207,6 +207,7 @@ export default {
     who: { h2: 'Para quién son', items: [['Te vas a trabajar o a estudiar fuera', 'Preparamos la entrevista, el piso, el banco y el médico con tus propios casos.'], ['Tienes pareja o familia que habla otra lengua', 'Ensayamos las conversaciones que vas a tener con ellos en casa y por teléfono.'], ['Lo estudiaste hace años', 'Vemos qué recuerdas y empezamos a hablar desde ahí.']] },
     how: { h2: 'Quién te enseña', p: ['Soy japonesa. Aprendí francés y alemán desde cero, como tú. Sé dónde se atasca quien empieza.', 'En España doy también clases de francés. En Múnich enseñé japonés en la universidad durante nueve años.', 'Para un examen de nivel alto o para pulir el acento, te recomiendo un profesor nativo.'] },
     end: '¿Qué idioma quieres hablar?', endP: 'Dime cuál y para qué. Te contesto yo misma, en español.',
+    hello: 'Hola, Mariko. Me interesan las clases de francés o alemán.',
     faqH2: 'Preguntas frecuentes',
     items: [['¿Puedo combinarlo con el japonés?', 'Sí. Puedes cambiar de idioma de una clase a otra dentro del mismo plan.'], ['¿Hay clases para niños?', 'Sí. Duran 45 minutos, y cuatro al mes cuestan {kidsMonth}.'], ['¿Necesito un libro?', 'Al principio no. Si sigues, te recomiendo uno para tu nivel.']]
   },
