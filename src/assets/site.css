@@ -362,7 +362,7 @@ button.k{cursor:pointer}button.k:hover{background:var(--tint)}
 .next .sq{--s:68px;grid-row:1/3}
 ol.next li :is(h2,h3){align-self:end;margin:0;font-size:1.3rem;line-height:1.3;font-weight:700;letter-spacing:0}
 .next p{line-height:1.45}
-@container page (max-width:60rem){.talk-b .next{margin-top:.4em}}
+@container page (max-width:60rem){.talk-b .next{margin-top:.4em}main>.talk{padding-top:clamp(26px,5cqi,56px)}}
 .talk-box{background:var(--paper);border:2px solid var(--ink);padding:clamp(20px,3cqi,40px)}
 /* On a phone the form uses the full width, so that a day in the calendar is wide enough for a thumb. */
 @container page (max-width:44rem){.talk-in>.talk-box,.pay-in>.talk-box{margin-inline:calc(-1*var(--pad));border-inline:0;padding:26px var(--pad) 30px}.form .btns .btn,.out .btns .btn,.wide{flex:1 1 100%;width:100%}}
@@ -392,7 +392,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 .when p+p{margin-top:.5em}
 .zone .quiet{padding:.2em 0;font-size:1rem}
 #zone-box{margin-top:10px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px}
+/* The first height is that of four weeks, so nothing moves when the script fills the calendar. */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;min-height:14.8rem;align-content:start}
 .cal .wd{text-align:center;font-size:1rem;line-height:1.3;padding-bottom:2px}
 .cal button,.cal .off{position:relative;display:grid;align-content:center;justify-items:center;height:3.1rem;width:100%;padding:0;border:2px solid var(--ink);border-radius:0;font:400 1.1875rem/1.1 var(--serif);color:var(--ink);background:var(--paper)}
 .cal button{cursor:pointer}
@@ -405,7 +406,8 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 .when[aria-busy=true] :is(.cal,.times,.day-name){opacity:.35;pointer-events:none}
 .day-name{font-weight:700;margin-top:18px;min-height:1.62em}
 .day-name::first-letter{text-transform:uppercase}
-.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.9rem,1fr));gap:8px;margin-top:8px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.9rem,1fr));gap:8px;margin-top:8px;align-content:start}
+@container page (max-width:44rem){.times{min-height:6.3rem}}
 .times.long{grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr))}
 .times button{min-height:2.9rem;padding:.3em .1em;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.2 var(--serif);white-space:nowrap;cursor:pointer}
 .times button:hover{background:var(--tint)}

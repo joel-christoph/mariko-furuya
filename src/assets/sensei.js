@@ -79,6 +79,8 @@
 
   /* First values: a notice about prices leaves at least 45 days, and the second step comes in March or September. */
   const soon = new Date(Date.now() + 45 * 86400000), start = new Date(Date.UTC(soon.getFullYear(), soon.getMonth() + 1, 1)), later = new Date(Date.UTC(start.getUTCFullYear() + (start.getUTCMonth() > 5 ? 1 : 0), start.getUTCMonth() > 5 ? 2 : 8, 1)), iso = d => d.toISOString().slice(0, 10), full = T.prices.oneMonth / 4;
+  /* sensei/#price opens the page with that kind of message. */
+  const kind = $(`[name=type][value="${CSS.escape(location.hash.slice(1))}"]`); if (kind) kind.checked = true;
   f.from.value = iso(start); f.from2.value = iso(later); f.p2.value = full; f.link.value = keep('sensei-link');
   let ownStep = false;
   f.p1.addEventListener('input', () => { ownStep = true; });

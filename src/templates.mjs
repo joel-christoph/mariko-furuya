@@ -139,10 +139,10 @@ ${full ? `<ul class="also">${p.more.map(([id, t, d, c, a, to]) => `<li id="${id}
       book: { need: L.code === 'ja' ? '日時をお選びください。' : `${b.pick}.`, hint: b.hint, zone: b.zone, remove: b.remove, minutes: S.prices.firstLessonMinutes, hours: B.hours, closed: B.closed, notice: B.noticeHours, days: B.days, cal: B.cal, ...(B.cal ? { live: b.live, loading: b.loading, done: b.done, doneP: b.doneP, taken: b.taken } : {}) } };
     const buttons = `${B.cal ? `<button class="btn only-live" type="submit" name="by" value="go" hidden>${b.go}</button>` : ''}${c.formEndpoint ? `<button class="btn" type="submit" name="by" value="send">${p.submit}</button>` : `${PHONE ? `<button class="btn" type="submit" name="by" value="wa">${p.byWa}</button>` : ''}<button class="btn${PHONE ? ' btn-line' : ''}" type="submit" name="by" value="mail">${p.byMail}</button>`}`;
     return `<div class="talk-box"><form class="form" id="form" novalidate method="get" action="${PHONE ? `https://wa.me/${PHONE}` : local(LINKS.superprof, L)}">
-<fieldset class="field when js-only" id="when" hidden><legend>${b.pick}</legend><p class="small" id="when-hint">${b.hint}</p>
-<p class="small zone"><span id="zone-name"></span> <button type="button" class="quiet" id="zone-edit" aria-expanded="false" aria-controls="zone-box">${b.change}</button></p>
+<fieldset class="field when js-only" id="when"><legend>${b.pick}</legend><p class="small" id="when-hint">${b.hint}</p>
+<p class="small zone"><span id="zone-name">${b.zone.replace('{x}', 'Madrid (UTC+1)')}</span> <button type="button" class="quiet" id="zone-edit" aria-expanded="false" aria-controls="zone-box">${b.change}</button></p>
 <div id="zone-box" hidden><label for="tz">${p.tz}</label><input type="text" id="tz" name="tz" list="zones" autocomplete="off" spellcheck="false"><datalist id="zones"></datalist></div>
-<div class="cal" id="cal"></div><p class="day-name" id="day-name"></p><div class="times" id="times" role="group" aria-labelledby="day-name"></div>
+<div class="cal" id="cal"></div><p class="day-name" id="day-name"> </p><div class="times" id="times" role="group" aria-labelledby="day-name"></div>
 <ul class="picked" id="picked" aria-live="polite" hidden></ul><p class="err" id="e-when" role="alert"></p><p class="small">${b.none}</p></fieldset>
 ${sel('goal', p.goal, p.goals, p.order || ORDER)}${sel('level', p.level, p.levels)}
 <fieldset class="field"><legend>${p.people}</legend>${chips('people', p.peoples)}</fieldset>
