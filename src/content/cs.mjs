@@ -5,7 +5,7 @@ export default {
     skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
     place: 'Online po celém světě, osobně ve Španělsku', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
-    cta: 'První lekce zdarma', ctaLong: 'Lekce zdarma se mnou, {firstLessonMinutes} minut', tryMini: 'Samostatná minilekce, 5 minut',
+    cta: 'První lekce zdarma', ctaLong: 'Rezervujte si {firstLessonMinutes} minut zdarma', tryMini: 'Vyzkoušejte minilekci, 5 minut', speaks: 'Učím anglicky, španělsky, francouzsky, německy, nizozemsky a japonsky.',
     sheetGrip: 'Posuňte červenou fólii', sheetName: 'Červená fólie', sheetOn: 'Řešení jsou zakrytá', sheetOff: 'Řešení jsou vidět', sheetCover: 'Zakrýt červenou', sheetUncover: 'Odebrat fólii',
     listen: 'Poslechnout', voice: 'Je to automatický hlas vašeho zařízení.', noVoice: 'Vaše zařízení nemá japonský hlas. Na první lekci uslyšíte mě.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Lekce japonštiny online s rodilou mluvčí | Mariko Furuya',
     desc: 'Lekce japonštiny online s rodilou mluvčí, spoluautorkou gramatiky vydané Japonskou nadací v Madridu. Pro jednoho nebo pro dva. První lekce zdarma.',
-    h1: 'Lekce japonštiny s Mariko Furuya',
-    lead: 'Jsem Japonka a svůj jazyk učím 15 let. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky.',
+    h1: 'Mluvte japonsky od první lekce',
+    lead: 'Jsem Mariko, učitelka z Japonska s 15 lety zkušeností. Napište mi, co byste chtěli japonsky říct, a společně to procvičíme. Vysvětluji anglicky, španělsky, francouzsky, německy nebo nizozemsky.',
     after: 'Jedna lekce stojí {one}. Čtyři lekce měsíčně stojí {oneMonth}.', afterLink: 'Ceny pro dva a pro skupiny',
     proof: ['{rating} z 5 v {count} hodnoceních studentů', 'Spoluautorka <cite>Marugoto Gramática B1-2</cite>, Japonská nadace, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o nabídku', 'contact?goal=6'],
       ['gift', 'Dárkový poukaz.', 'Jedna lekce, měsíc nebo kurz. Platí tři roky.', 'od {one}', 'Objednat poukaz', 'contact?goal=9']],
     next: 'Další skupina: {level}, {date}, {time} (španělský čas). Volná místa: {places}.',
-    note: 'Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.',
+    note: 'Ceny pro rok {year}. Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.',
     fx: 'Platí se v eurech. Částka ve vaší měně je orientační.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Odeslat', byWa: 'Poslat přes WhatsApp', byMail: 'Poslat e-mailem', required: 'Vyplňte toto pole.', badEmail: 'Napište celou adresu, například anna@mail.cz.',
     ready: 'Vaše zpráva je připravená', readyP: 'Pokud se nic neotevřelo, vyberte tady, jak ji poslat.', mail: 'E-mail', copy: 'Kopírovat zprávu', copied: 'Zkopírováno', edit: 'Něco změnit',
     sent: 'Zpráva odeslána', sentP: 'Odpovím vám e-mailem.', failed: 'Zpráva neodešla. Vyberte tady jiný způsob.',
-    direct: 'Chcete raději napsat bez formuláře?', hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
+    direct: 'Chcete raději napsat bez formuláře?', nojs: 'Formulář v tomto prohlížeči nefunguje. Napište mi zde:',
+    giftFields: ['Co chcete darovat', 'Jméno obdarovaného', 'Kdy poukaz potřebujete'],
+    gifts: ['Jedna lekce', 'Měsíc, 4 lekce', 'Japonsko v šesti lekcích', 'Japonsko v šesti lekcích, pro dva'],
+    hello: 'Dobrý den, Mariko. Chci se učit japonsky.',
     waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
     subject: 'První lekce japonštiny', subjectCompany: 'Japonština pro firmu'
   },

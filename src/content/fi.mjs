@@ -5,7 +5,7 @@ export default {
     skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
     place: 'Verkossa kaikkialla maailmassa, paikan päällä Espanjassa', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
     nav: { 'home#prices': 'Hinnat', mini: 'Minitunti', 'home#me': 'Minusta', kana: 'Hiragana' },
-    cta: 'Ilmainen ensitunti', ctaLong: 'Ilmainen tunti kanssani, {firstLessonMinutes} minuuttia', tryMini: 'Minitunti itsenäisesti, 5 minuuttia',
+    cta: 'Ilmainen ensitunti', ctaLong: 'Varaa {firstLessonMinutes} ilmaista minuuttia', tryMini: 'Kokeile 5 minuutin minituntia', speaks: 'Opetan englanniksi, espanjaksi, ranskaksi, saksaksi, hollanniksi ja japaniksi.',
     sheetGrip: 'Siirrä punaista kalvoa', sheetName: 'Punainen kalvo', sheetOn: 'Ratkaisut on peitetty', sheetOff: 'Ratkaisut näkyvät', sheetCover: 'Peitä punainen', sheetUncover: 'Poista kalvo',
     listen: 'Kuuntele', voice: 'Ääni on laitteesi automaattinen ääni.', noVoice: 'Laitteessasi ei ole japanilaista ääntä. Ensimmäisellä tunnilla kuulet minut.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Japanin tunnit verkossa japanilaisen opettajan kanssa | Mariko Furuya',
     desc: 'Japanin kielen tunteja verkossa. Olen japanilainen opettaja ja yksi Japan Foundationin espanjankielisen kieliopin kirjoittajista. Ensimmäinen tunti on ilmainen.',
-    h1: 'Japanin tunnit Mariko Furuyan kanssa',
-    lead: 'Olen japanilainen ja olen opettanut kieltäni 15 vuotta. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi.',
+    h1: 'Puhu japania ensimmäisestä tunnista alkaen',
+    lead: 'Olen Mariko, japanilainen opettaja, ja olen opettanut kieltäni 15 vuotta. Kerro, mitä haluaisit sanoa japaniksi, niin harjoittelemme sitä yhdessä. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi.',
     after: 'Yksittäinen tunti maksaa {one}. Neljä tuntia kuussa maksaa {oneMonth}.', afterLink: 'Hinnat kahdelle ja ryhmille',
     proof: ['{rating}/5, {count} arviota oppilailta', 'Kirjoittajana teoksessa <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Työpaja Valenciassa.', 'Puoli päivää yrityksille, kouluille ja yhdistyksille.', 'alkaen {workshopFrom}', 'Pyydä tarjous', 'contact?goal=6'],
       ['gift', 'Lahjakortti.', 'Yksi tunti, kuukausi tai kurssi. Voimassa kolme vuotta.', 'alkaen {one}', 'Tilaa lahjakortti', 'contact?goal=9']],
     next: 'Seuraava ryhmä: {level}, {date}, {time} (Espanjan aikaa). Paikkoja: {places}.',
-    note: 'Voit perua tunnin maksutta viimeistään 24 tuntia ennen ja lopettaa kuukausisopimuksen jokaisen kuun lopussa.',
+    note: 'Hinnat vuodelle {year}. Voit perua tunnin maksutta viimeistään 24 tuntia ennen ja lopettaa kuukausisopimuksen jokaisen kuun lopussa.',
     fx: 'Maksu tapahtuu euroissa. Summa omassa valuutassasi on suuntaa antava.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Lähetä', byWa: 'Lähetä WhatsAppilla', byMail: 'Lähetä sähköpostilla', required: 'Täytä tämä kenttä.', badEmail: 'Kirjoita koko osoite, esimerkiksi anna@mail.fi.',
     ready: 'Viestisi on valmis', readyP: 'Jos mitään ei avautunut, valitse tästä, miten lähetät sen.', mail: 'Sähköposti', copy: 'Kopioi viesti', copied: 'Kopioitu', edit: 'Muuta jotain',
     sent: 'Viesti lähetetty', sentP: 'Vastaan sähköpostilla.', failed: 'Viesti ei lähtenyt. Valitse tästä toinen tapa.',
-    direct: 'Kirjoitatko mieluummin ilman lomaketta?', hello: 'Hei, Mariko. Haluaisin oppia japania.',
+    direct: 'Kirjoitatko mieluummin ilman lomaketta?', nojs: 'Lomake ei toimi tässä selaimessa. Kirjoita minulle tästä:',
+    giftFields: ['Mitä haluat antaa lahjaksi', 'Lahjan saajan nimi', 'Mihin mennessä tarvitset lahjakortin'],
+    gifts: ['Yksi tunti', 'Kuukausi, 4 tuntia', 'Japani kuudella oppitunnilla', 'Japani kuudella oppitunnilla, kahdelle'],
+    hello: 'Hei, Mariko. Haluaisin oppia japania.',
     waits: { group: 'Haluaisin ryhmän jonotuslistalle.', club: 'Haluaisin lukupiirin jonotuslistalle.' },
     subject: 'Ensimmäinen japanin tunti', subjectCompany: 'Japania yritykselle'
   },

@@ -5,7 +5,7 @@ export default {
     skip: 'Przejdź do treści', menu: 'Menu', language: 'Język', newTab: 'otwiera się w nowej karcie', more: 'Więcej stron', source: 'Źródło',
     place: 'Online na całym świecie, na miejscu w Hiszpanii', size: 'Wielkość tekstu', smaller: 'Mniejszy tekst', larger: 'Większy tekst', dark: 'Tryb ciemny', light: 'Tryb jasny',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekcja', 'home#me': 'O mnie', kana: 'Hiragana' },
-    cta: 'Pierwsza lekcja gratis', ctaLong: 'Darmowa lekcja ze mną, {firstLessonMinutes} minut', tryMini: 'Samodzielna minilekcja, 5 minut',
+    cta: 'Pierwsza lekcja gratis', ctaLong: 'Zarezerwuj {firstLessonMinutes} minut gratis', tryMini: 'Wypróbuj minilekcję, 5 minut', speaks: 'Uczę po angielsku, hiszpańsku, francusku, niemiecku, niderlandzku i japońsku.',
     sheetGrip: 'Przesuń czerwoną folię', sheetName: 'Czerwona folia', sheetOn: 'Rozwiązania są zakryte', sheetOff: 'Rozwiązania są widoczne', sheetCover: 'Zakryj czerwone', sheetUncover: 'Zdejmij folię',
     listen: 'Posłuchaj', voice: 'To automatyczny głos twojego urządzenia.', noVoice: 'Twoje urządzenie nie ma japońskiego głosu. Na pierwszej lekcji usłyszysz mnie.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Lekcje japońskiego online z rodowitą Japonką | Mariko Furuya',
     desc: 'Lekcje japońskiego online z Japonką, współautorką gramatyki wydanej przez Fundację Japońską w Madrycie. Dla jednej lub dwóch osób. Pierwsza lekcja gratis.',
-    h1: 'Lekcje japońskiego z Mariko Furuyą',
-    lead: 'Jestem Japonką i uczę swojego języka od 15 lat. Objaśniam po angielsku, hiszpańsku, francusku, niemiecku lub niderlandzku.',
+    h1: 'Mów po japońsku od pierwszej lekcji',
+    lead: 'Jestem Mariko, nauczycielka z Japonii z 15-letnim doświadczeniem. Napisz mi, co chcesz powiedzieć po japońsku, a przećwiczymy to razem. Objaśniam po angielsku, hiszpańsku, francusku, niemiecku lub niderlandzku.',
     after: 'Jedna lekcja kosztuje {one}. Cztery lekcje w miesiącu kosztują {oneMonth}.', afterLink: 'Ceny dla dwóch osób i dla grup',
     proof: ['{rating} na 5 w {count} opiniach uczniów', 'Współautorka <cite>Marugoto Gramática B1-2</cite>, Fundacja Japońska, Madryt'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Warsztaty w Walencji.', 'Pół dnia dla firm, szkół i stowarzyszeń.', 'od {workshopFrom}', 'Poproś o wycenę', 'contact?goal=6'],
       ['gift', 'Karta podarunkowa.', 'Jedna lekcja, miesiąc albo kurs. Ważna trzy lata.', 'od {one}', 'Zamów kartę', 'contact?goal=9']],
     next: 'Następna grupa: {level}, {date}, {time} (czas hiszpański). Miejsca: {places}.',
-    note: 'Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.',
+    note: 'Ceny na {year} rok. Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.',
     fx: 'Płatność odbywa się w euro. Kwota w twojej walucie jest przybliżona.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Wyślij', byWa: 'Wyślij przez WhatsApp', byMail: 'Wyślij e-mailem', required: 'Wypełnij to pole.', badEmail: 'Wpisz pełny adres, na przykład anna@mail.pl.',
     ready: 'Twoja wiadomość jest gotowa', readyP: 'Jeśli nic się nie otworzyło, wybierz tutaj sposób wysłania.', mail: 'E-mail', copy: 'Skopiuj wiadomość', copied: 'Skopiowano', edit: 'Zmień coś',
     sent: 'Wiadomość wysłana', sentP: 'Odpowiem e-mailem.', failed: 'Wiadomość nie została wysłana. Wybierz tutaj inny sposób.',
-    direct: 'Wolisz napisać bez formularza?', hello: 'Dzień dobry, Mariko. Chcę uczyć się japońskiego.',
+    direct: 'Wolisz napisać bez formularza?', nojs: 'Formularz nie działa w tej przeglądarce. Napisz do mnie tutaj:',
+    giftFields: ['Co chcesz podarować', 'Imię osoby obdarowanej', 'Na kiedy potrzebujesz karty'],
+    gifts: ['Jedna lekcja', 'Miesiąc, 4 lekcje', 'Japonia w sześciu lekcjach', 'Japonia w sześciu lekcjach, dla dwóch osób'],
+    hello: 'Dzień dobry, Mariko. Chcę uczyć się japońskiego.',
     waits: { group: 'Chcę zapisać się na listę oczekujących do grupy.', club: 'Chcę zapisać się na listę oczekujących do klubu czytelniczego.' },
     subject: 'Pierwsza lekcja japońskiego', subjectCompany: 'Japoński dla firmy'
   },

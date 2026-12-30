@@ -5,7 +5,7 @@ export default {
     skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', more: 'Altre pagine', source: 'Fonte',
     place: 'Online in tutto il mondo, di persona in Spagna', size: 'Dimensione del testo', smaller: 'Testo più piccolo', larger: 'Testo più grande', dark: 'Modalità scura', light: 'Modalità chiara',
     nav: { 'home#prices': 'Prezzi', mini: 'Mini lezione', 'home#me': 'Chi sono', kana: 'Hiragana' },
-    cta: 'Prima lezione gratuita', ctaLong: 'Lezione gratuita con me, {firstLessonMinutes} minuti', tryMini: 'Mini lezione in autonomia, 5 minuti',
+    cta: 'Prima lezione gratuita', ctaLong: 'Prenota {firstLessonMinutes} minuti gratis', tryMini: 'Prova una mini lezione di 5 minuti', speaks: 'Insegno in inglese, spagnolo, francese, tedesco, olandese e giapponese.',
     sheetGrip: 'Sposta il foglio rosso', sheetName: 'Foglio rosso', sheetOn: 'Le soluzioni sono coperte', sheetOff: 'Le soluzioni sono visibili', sheetCover: 'Copri il rosso', sheetUncover: 'Togli il foglio',
     listen: 'Ascolta', voice: 'La voce è quella automatica del tuo dispositivo.', noVoice: 'Il tuo dispositivo non ha una voce giapponese. Alla prima lezione la senti da me.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Lezioni di giapponese online con insegnante madrelingua | Mariko Furuya',
     desc: 'Lezioni di giapponese online con un’insegnante madrelingua, coautrice di una grammatica della Japan Foundation di Madrid. Da soli o in due. Prima lezione gratuita.',
-    h1: 'Lezioni di giapponese con Mariko Furuya',
-    lead: 'Sono giapponese e insegno la mia lingua da 15 anni. Spiego in inglese, spagnolo, francese, tedesco o olandese.',
+    h1: 'Parla giapponese dalla prima lezione',
+    lead: 'Sono Mariko, insegnante giapponese con 15 anni di esperienza. Dimmi una cosa che vorresti dire e la proviamo insieme. Spiego in inglese, spagnolo, francese, tedesco o olandese.',
     after: 'Una lezione singola costa {one}. Quattro lezioni al mese costano {oneMonth}.', afterLink: 'Prezzi per due persone e per gruppi',
     proof: ['{rating} su 5 in {count} recensioni di studenti', 'Coautrice di <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop a Valencia.', 'Mezza giornata per aziende, scuole e associazioni.', 'da {workshopFrom}', 'Chiedi un preventivo', 'contact?goal=6'],
       ['gift', 'Buono regalo.', 'Una lezione, un mese o un corso. Vale tre anni.', 'da {one}', 'Chiedi un buono', 'contact?goal=9']],
     next: 'Prossimo gruppo: {level}, {date}, {time} (ora della Spagna). Posti: {places}.',
-    note: 'Puoi annullare una lezione gratis fino a 24 ore prima e lasciare il piano alla fine di ogni mese.',
+    note: 'Prezzi {year}. Puoi annullare una lezione gratis fino a 24 ore prima e lasciare il piano alla fine di ogni mese.',
     fx: 'Si paga in euro. L’importe nella tua valuta è approssimativo.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Invia', byWa: 'Invia con WhatsApp', byMail: 'Invia per e-mail', required: 'Compila questo campo.', badEmail: 'Scrivi un indirizzo completo, per esempio anna@mail.it.',
     ready: 'Il tuo messaggio è pronto', readyP: 'Se non si è aperto nulla, scegli qui come inviarlo.', mail: 'E-mail', copy: 'Copia il messaggio', copied: 'Copiato', edit: 'Cambia qualcosa',
     sent: 'Messaggio inviato', sentP: 'Ti risponderò per e-mail.', failed: 'Il messaggio non è partito. Scegli qui un altro modo per inviarlo.',
-    direct: 'Preferisci scrivere senza modulo?', hello: 'Ciao Mariko, vorrei imparare il giapponese.',
+    direct: 'Preferisci scrivere senza modulo?', nojs: 'Il modulo non funziona in questo browser. Scrivimi qui:',
+    giftFields: ['Che cosa vuoi regalare', 'Nome di chi lo riceve', 'Quando ti serve il buono'],
+    gifts: ['Una lezione', 'Un mese, 4 lezioni', 'Il Giappone in sei lezioni', 'Il Giappone in sei lezioni, per due'],
+    hello: 'Ciao Mariko, vorrei imparare il giapponese.',
     waits: { group: 'Vorrei entrare nella lista d’attesa per un gruppo.', club: 'Vorrei entrare nella lista d’attesa del club di lettura.' },
     subject: 'Prima lezione di giapponese', subjectCompany: 'Giapponese per un’azienda'
   },

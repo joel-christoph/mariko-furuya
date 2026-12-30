@@ -15,8 +15,8 @@ const money = (L, n) => {
   const x = Number.isInteger(n) ? n : n.toFixed(2).replace('.', ['en', 'ja'].includes(L.code) ? '.' : ',');
   return ({ nl: `€\u00A0${x}`, en: `€${x}`, ja: `${x}ユーロ` })[L.code] || `${x}\u00A0€`;
 };
-const values = { ...S.prices, perLesson: Math.round(S.prices.oneMonth / 4) };
-const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => k === 'firstLessonMinutes' ? values[k] : values[k] === undefined ? m : money(L, values[k]))
+const values = { ...S.prices, perLesson: Math.round(S.prices.oneMonth / 4), year: S.pricesYear };
+const fill = (L, s) => s.replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 'year'].includes(k) ? values[k] : values[k] === undefined ? m : money(L, values[k]))
   .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
@@ -85,6 +85,10 @@ for (const f of handouts) { const [, code, key] = f.match(/^(\w+)-(\w+)\./), L =
 const DARK = ':root[data-theme=dark]', AUTO = ':root:not([data-theme=light])';
 css = css.replace(/\/\*DARK\{([\s\S]*?)\}DARK\*\//g, (m, b) => `${DARK}{${b}}\n@media (prefers-color-scheme:dark){${AUTO}{${b}}}`)
   .replace(/\/\*DARK ([\s\S]*?) DARK\*\//g, (m, b) => { const on = r => b.replace(/(^|\})\s*(\.[^{]+)\{/g, (x, c, sel) => `${c}${r} ${sel}{`); return `${on(DARK)}\n@media (prefers-color-scheme:dark){${on(AUTO)}}`; });
+
+// The email address for visitors without scripts, in two pieces
+const mail = S.contact.email && (S.contact.email.includes('@') ? S.contact.email : Buffer.from(S.contact.email, 'base64').toString());
+if (mail) css += `\n.at::after{content:"${mail.replace('@', '\\40 ')}"}\n`;
 
 // A touch screen keeps the hover colour after a tap, so these rules apply only where a pointer can hover.
 css = css.replace(/([^{}@\n]*:hover[^{}]*)\{([^{}]*)\}/g, (m, sel, body) => {

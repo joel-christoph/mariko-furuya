@@ -6,7 +6,7 @@ export default {
     place: 'Online worldwide, in person in Spain',
     size: 'Text size', smaller: 'Smaller text', larger: 'Larger text', dark: 'Dark mode', light: 'Light mode',
     nav: { lessons: 'Lessons and prices', mini: 'Mini lesson', about: 'About me', companies: 'Companies' },
-    cta: 'Free first lesson', ctaLong: 'Free lesson with me, {firstLessonMinutes} minutes', tryMini: 'Mini lesson on your own, 5 minutes', prices: 'Children, groups and companies',
+    cta: 'Free first lesson', ctaLong: 'Book a free {firstLessonMinutes}-minute lesson', tryMini: 'Try a 5-minute mini lesson', speaks: 'I teach in English, Spanish, French, German, Dutch and Japanese.', prices: 'Children, groups and companies',
     sheetGrip: 'Slide the red sheet', sheetName: 'Red sheet', sheetOn: 'The solutions are covered', sheetOff: 'The solutions are visible', sheetCover: 'Cover the red', sheetUncover: 'Take the sheet away',
     listen: 'Listen', voice: 'The voice is the automatic voice of your device.', noVoice: 'Your device has no Japanese voice. In the first lesson you hear it from me.'
   },
@@ -14,8 +14,8 @@ export default {
   home: {
     title: 'Japanese lessons online with a native teacher | Mariko Furuya',
     desc: 'Japanese lessons with a native teacher who co-wrote a grammar for the Japan Foundation, Madrid. For one or two people, for travel and for the JLPT. Free first lesson.',
-    h1: 'Japanese lessons with Mariko Furuya',
-    lead: 'I am Japanese and have taught my language for 15 years. From the first day, we practise something you want to say.',
+    h1: 'Speak Japanese from your first lesson',
+    lead: 'I am Mariko, a native Japanese teacher with 15 years of experience. Tell me one thing you would like to say and we will practise it together.',
     after: 'A single lesson costs {one}. Four lessons a month cost {oneMonth}.', afterLink: 'Prices for two and for groups',
     proof: ['{rating} out of 5 in {count} student reviews', 'Co-author of <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -64,7 +64,7 @@ export default {
       ['workshop', 'Workshop in Valencia.', 'Half a day for companies, schools and associations.', 'from {workshopFrom}', 'Ask for a quote', 'contact?goal=6'],
       ['gift', 'Gift card.', 'One lesson, a month or a course. Valid for three years.', 'from {one}', 'Give lessons', 'gift']],
     next: 'Next group: {level}, {date}, {time} (time in Spain). Places: {places}.',
-    note: 'You can cancel a lesson for free up to 24 hours before, and leave the plan at the end of any month.',
+    note: 'Prices for {year}. You can cancel a lesson for free up to 24 hours before, and leave the plan at the end of any month.',
     fx: 'You pay in euros. The amount in your currency is approximate.'
   },
   faqs: {
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'You write to me', 'Tell me what you want to achieve and which times are good for you.'],
     ['二', 'ni', 'We have the first lesson', 'It is online, takes {firstLessonMinutes} minutes and is free.'],
     ['三', 'san', 'You receive a plan', 'I suggest what to work on and at what time. You decide.']],
-  talk: { h2: 'What would you like to say in Japanese?', p: 'Tell me your goal. I reply myself, in the language you prefer.', fast: 'On Superprof, I reply within an hour on average.' },
+  talk: { h2: 'What would you like to say in Japanese?', p: 'Tell me your goal. I reply myself, in English.', fast: 'On Superprof, I reply within an hour on average.' },
   lessons: {
     title: 'Online Japanese lessons: prices and formats | Mariko Furuya',
     desc: 'Prices of my Japanese lessons, from {perLesson} per lesson. For one or two people, travel, the JLPT, children and companies. Free first lesson.',
@@ -239,7 +239,9 @@ export default {
     submit: 'Send', byWa: 'Send by WhatsApp', byMail: 'Send by email', required: 'Please fill in this field.', badEmail: 'Write a full email address, for example ana@mail.com.',
     ready: 'Your message is ready', readyP: 'If nothing has opened, choose here how to send it.', mail: 'Email', copy: 'Copy the message', copied: 'Copied', edit: 'Change something',
     sent: 'Message sent', sentP: 'I will reply by email.', failed: 'The message did not go out. Choose another way to send it here.',
-    direct: 'Would you rather write without a form?', hello: 'Hello Mariko. I would like to learn Japanese.',
+    direct: 'Would you rather write without a form?', nojs: 'The form does not work in this browser. Write to me here:',
+    giftFields: ['What you would like to give', 'Name of the person receiving it', 'Date you need the card'],
+    hello: 'Hello Mariko. I would like to learn Japanese.',
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
     giftText: 'I would like to give: {x}.\nIt is for: ',
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company'

@@ -83,7 +83,11 @@ html:not(.js) .site{position:static}
 .tools svg{width:1.35rem;height:1.35rem;flex:none}
 .theme .i-sun{display:none}
 /*DARK .theme .i-sun{display:block} .theme .i-moon{display:none} DARK*/
-html:not(.js) :is(.sizes,.theme,.js-only){display:none}
+html:not(.js) :is(.sizes,.theme,.js-only,[data-mail]),.js .no-js,.fallback{display:none}
+/* Without the script of a form, plain links take its place. */
+html:not(.js) .fallback,.no-form .fallback{display:grid;gap:14px}
+html:not(.js) :is(#form,#stop),.no-form :is(#form,#stop){display:none}
+.fallback .btns{margin-top:0}
 .lang{position:relative}
 .lang>summary,.menu>summary{cursor:pointer;list-style:none}
 .lang>summary::-webkit-details-marker,.menu>summary::-webkit-details-marker{display:none}

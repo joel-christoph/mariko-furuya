@@ -5,7 +5,7 @@ export default {
     skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
     place: 'Online a világ bármely pontjáról, személyesen Spanyolországban', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
     nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
-    cta: 'Ingyenes első óra', ctaLong: 'Ingyenes óra velem, {firstLessonMinutes} perc', tryMini: 'Minilecke önállóan, 5 perc',
+    cta: 'Ingyenes első óra', ctaLong: 'Foglalj ingyenes órát, {firstLessonMinutes} perc', tryMini: 'Próbáld ki az 5 perces minileckét', speaks: 'Angolul, spanyolul, franciául, németül, hollandul és japánul tanítok.',
     sheetGrip: 'Húzd el a piros lapot', sheetName: 'Piros lap', sheetOn: 'A megoldások le vannak takarva', sheetOff: 'A megoldások láthatók', sheetCover: 'Takard le a pirosat', sheetUncover: 'Vedd le a lapot',
     listen: 'Meghallgatom', voice: 'Ez a készüléked automatikus hangja.', noVoice: 'A készülékednek nincs japán hangja. Az első órán tőlem hallod.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Online japánórák anyanyelvi tanárral | Mariko Furuya',
     desc: 'Online japánórák anyanyelvi tanárral, aki a madridi Japán Alapítvány nyelvtankönyvének társszerzője. Egy vagy két főnek. Az első óra ingyenes.',
-    h1: 'Japánórák Mariko Furuyával',
-    lead: 'Japán vagyok, és 15 éve tanítom az anyanyelvemet. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok.',
+    h1: 'Beszélj japánul már az első órán',
+    lead: 'Mariko vagyok, japán anyanyelvű tanár 15 év tapasztalattal. Írd meg, mit szeretnél japánul mondani, és együtt gyakoroljuk. Angolul, spanyolul, franciául, németül vagy hollandul magyarázok.',
     after: 'Egy óra ára {one}. Havi négy óra ára {oneMonth}.', afterLink: 'Árak két főnek és csoportoknak',
     proof: ['{rating} az 5-ből {count} tanulói értékelés alapján', 'A <cite>Marugoto Gramática B1-2</cite> társszerzője, Japán Alapítvány, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
       ['gift', 'Ajándékkártya.', 'Egy óra, egy hónap vagy egy tanfolyam. Három évig érvényes.', '{one}-tól', 'Kérj kártyát', 'contact?goal=9']],
     next: 'Következő csoport: {level}, {date}, {time} (spanyolországi idő). Helyek: {places}.',
-    note: 'Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.',
+    note: 'Árak {year}-re. Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.',
     fx: 'A fizetés euróban történik. A saját pénznemedben látható összeg hozzávetőleges.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Küldés', byWa: 'Küldés WhatsAppon', byMail: 'Küldés e-mailben', required: 'Töltsd ki ezt a mezőt.', badEmail: 'Írj be egy teljes címet, például anna@mail.hu.',
     ready: 'Az üzeneted elkészült', readyP: 'Ha semmi sem nyílt meg, itt válaszd ki, hogyan küldöd el.', mail: 'E-mail', copy: 'Üzenet másolása', copied: 'Másolva', edit: 'Módosítok valamit',
     sent: 'Üzenet elküldve', sentP: 'E-mailben válaszolok.', failed: 'Az üzenet nem ment el. Válassz itt másik módot.',
-    direct: 'Inkább űrlap nélkül írnál?', hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
+    direct: 'Inkább űrlap nélkül írnál?', nojs: 'Az űrlap ebben a böngészőben nem működik. Írj nekem itt:',
+    giftFields: ['Mit szeretnél ajándékozni', 'A megajándékozott neve', 'Mikorra kell az ajándékkártya'],
+    gifts: ['Egy óra', 'Egy hónap, 4 óra', 'Japán hat órában', 'Japán hat órában, két főnek'],
+    hello: 'Szia, Mariko! Japánul szeretnék tanulni.',
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
     subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek'
   },

@@ -5,7 +5,7 @@ export default {
     skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
     place: 'Online em todo o mundo, presencial em Espanha', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
     nav: { 'home#prices': 'Preços', mini: 'Miniaula', 'home#me': 'Sobre mim', kana: 'Hiragana' },
-    cta: 'Primeira aula grátis', ctaLong: 'Aula grátis comigo, {firstLessonMinutes} minutos', tryMini: 'Miniaula ao seu ritmo, 5 minutos',
+    cta: 'Primeira aula grátis', ctaLong: 'Marque {firstLessonMinutes} minutos grátis', tryMini: 'Experimente uma miniaula de 5 minutos', speaks: 'Dou aulas em inglês, espanhol, francês, alemão, neerlandês e japonês.',
     sheetGrip: 'Deslize a folha vermelha', sheetName: 'Folha vermelha', sheetOn: 'As soluções estão tapadas', sheetOff: 'As soluções estão visíveis', sheetCover: 'Tapar o vermelho', sheetUncover: 'Retirar a folha',
     listen: 'Ouvir', voice: 'A voz é a voz automática do seu dispositivo.', noVoice: 'O seu dispositivo não tem voz japonesa. Na primeira aula, vai ouvir-me a mim.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Aulas de japonês online com professora nativa | Mariko Furuya',
     desc: 'Aulas de japonês online com professora nativa, coautora de uma gramática da Fundação Japão em Madrid. Para uma ou duas pessoas. Primeira aula grátis.',
-    h1: 'Aulas de japonês com Mariko Furuya',
-    lead: 'Sou japonesa e ensino a minha língua há 15 anos. Explico em inglês, espanhol, francês, alemão ou neerlandês.',
+    h1: 'Fale japonês desde a primeira aula',
+    lead: 'Sou a Mariko, professora japonesa com 15 anos de experiência. Diga-me uma frase que gostaria de dizer e praticamo-la na aula. Explico em inglês, espanhol, francês, alemão ou neerlandês.',
     after: 'Uma aula avulsa custa {one}. Quatro aulas por mês custam {oneMonth}.', afterLink: 'Preços para dois e para grupos',
     proof: ['{rating} de 5 em {count} opiniões de alunos', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundação Japão, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop em Valência.', 'Meio dia para empresas, escolas e associações.', 'desde {workshopFrom}', 'Pedir um orçamento', 'contact?goal=6'],
       ['gift', 'Cartão-presente.', 'Uma aula, um mês ou um curso. Válido por três anos.', 'desde {one}', 'Pedir um cartão', 'contact?goal=9']],
     next: 'Próximo grupo: {level}, {date}, {time} (hora de Espanha). Vagas: {places}.',
-    note: 'Pode cancelar uma aula sem custos até 24 horas antes e deixar o plano no fim de cada mês.',
+    note: 'Preços de {year}. Pode cancelar uma aula sem custos até 24 horas antes e deixar o plano no fim de cada mês.',
     fx: 'O pagamento é em euros. O valor na sua moeda é aproximado.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Enviar', byWa: 'Enviar por WhatsApp', byMail: 'Enviar por e-mail', required: 'Preencha este campo.', badEmail: 'Escreva um endereço completo, por exemplo ana@mail.pt.',
     ready: 'A sua mensagem está pronta', readyP: 'Se nada se abriu, escolha aqui como a enviar.', mail: 'E-mail', copy: 'Copiar a mensagem', copied: 'Copiado', edit: 'Alterar algo',
     sent: 'Mensagem enviada', sentP: 'Respondo por e-mail.', failed: 'A mensagem não seguiu. Escolha aqui outra forma de a enviar.',
-    direct: 'Prefere escrever sem formulário?', hello: 'Olá, Mariko. Gostaria de aprender japonês.',
+    direct: 'Prefere escrever sem formulário?', nojs: 'O formulário não funciona neste navegador. Escreva-me por aqui:',
+    giftFields: ['O que quer oferecer', 'Nome de quem o recebe', 'Data em que precisa do cartão'],
+    gifts: ['Uma aula', 'Um mês, 4 aulas', 'O Japão em seis aulas', 'O Japão em seis aulas, para dois'],
+    hello: 'Olá, Mariko. Gostaria de aprender japonês.',
     waits: { group: 'Gostaria de entrar na lista de espera para um grupo.', club: 'Gostaria de entrar na lista de espera do clube de leitura.' },
     subject: 'Primeira aula de japonês', subjectCompany: 'Japonês para uma empresa'
   },

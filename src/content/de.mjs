@@ -6,7 +6,7 @@ export default {
     place: 'Online weltweit, vor Ort in Spanien',
     size: 'Schriftgröße', smaller: 'Kleinere Schrift', larger: 'Größere Schrift', dark: 'Dunkler Modus', light: 'Heller Modus',
     nav: { lessons: 'Unterricht und Preise', mini: 'Minilektion', about: 'Über mich', companies: 'Unternehmen' },
-    cta: 'Kostenlose Probestunde', ctaLong: 'Kostenlose Probestunde mit mir, {firstLessonMinutes} Minuten', tryMini: 'Minilektion allein, 5 Minuten', prices: 'Kinder, Gruppen und Unternehmen',
+    cta: 'Kostenlose Probestunde', ctaLong: '{firstLessonMinutes} Minuten gratis buchen', tryMini: '5-Minuten-Lektion ausprobieren', speaks: 'Ich unterrichte auf Deutsch, Englisch, Französisch, Spanisch, Niederländisch und Japanisch.', prices: 'Kinder, Gruppen und Unternehmen',
     sheetGrip: 'Rote Folie verschieben', sheetName: 'Rote Folie', sheetOn: 'Die Lösungen sind verdeckt', sheetOff: 'Die Lösungen sind sichtbar', sheetCover: 'Rot abdecken', sheetUncover: 'Folie wegnehmen',
     listen: 'Anhören', voice: 'Die Stimme ist die automatische Stimme Ihres Geräts.', noVoice: 'Ihr Gerät hat keine japanische Stimme. In der Probestunde hören Sie es von mir.'
   },
@@ -14,8 +14,8 @@ export default {
   home: {
     title: 'Japanischunterricht online mit Muttersprachlerin | Mariko Furuya',
     desc: 'Japanischunterricht online. Ich habe neun Jahre an Münchner Universitäten unterrichtet und eine Grammatik der Japan Foundation mitverfasst. Kostenlose Probestunde.',
-    h1: 'Japanisch\u00ADunterricht mit Mariko Furuya',
-    lead: 'Ich bin Japanerin und unterrichte seit 15 Jahren meine Sprache. Vom ersten Tag an üben wir etwas, das Sie sagen möchten.',
+    h1: 'Sprechen Sie Japanisch ab der ersten Stunde',
+    lead: 'Ich bin Mariko, Japanerin und Lehrerin mit 15 Jahren Erfahrung. Schreiben Sie mir einen Satz, den Sie sagen möchten, und wir üben ihn zusammen.',
     after: 'Ein einzelner Termin kostet {one}. Vier Termine im Monat kosten {oneMonth}.', afterLink: 'Preise für zwei und für Gruppen',
     proof: ['{rating} von 5 bei {count} Bewertungen', 'Mitautorin der <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -64,7 +64,7 @@ export default {
       ['workshop', 'Workshop in Valencia.', 'Ein halber Tag für Unternehmen, Schulen und Vereine.', 'ab {workshopFrom}', 'Angebot anfragen', 'contact?goal=6'],
       ['gift', 'Gutschein.', 'Eine Stunde, ein Monat oder ein Kurs. Drei Jahre gültig.', 'ab {one}', 'Unterricht verschenken', 'gift']],
     next: 'Nächste Gruppe: {level}, {date}, {time} (Zeit in Spanien). Plätze: {places}.',
-    note: 'Einen Termin können Sie bis 24 Stunden vorher kostenlos absagen. Den Plan können Sie zu jedem Monatsende beenden.',
+    note: 'Preise für {year}. Einen Termin können Sie bis 24 Stunden vorher kostenlos absagen. Den Plan können Sie zu jedem Monatsende beenden.',
     fx: 'Bezahlt wird in Euro. Der Betrag in Ihrer Währung ist ein Richtwert.'
   },
   faqs: {
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Sie schreiben mir', 'Nennen Sie mir Ihr Ziel und Ihre freien Zeiten.'],
     ['二', 'ni', 'Wir machen die Probestunde', 'Sie ist online, dauert {firstLessonMinutes} Minuten und ist kostenlos.'],
     ['三', 'san', 'Sie bekommen einen Plan', 'Ich schlage vor, woran wir arbeiten und wann. Sie entscheiden.']],
-  talk: { h2: 'Was möchten Sie auf Japanisch sagen?', p: 'Schreiben Sie mir Ihr Ziel. Ich antworte selbst, in der Sprache, die Ihnen am liebsten ist.', fast: 'Auf Superprof antworte ich im Schnitt innerhalb einer Stunde.' },
+  talk: { h2: 'Was möchten Sie auf Japanisch sagen?', p: 'Schreiben Sie mir Ihr Ziel. Ich antworte selbst, auf Deutsch.', fast: 'Auf Superprof antworte ich im Schnitt innerhalb einer Stunde.' },
   lessons: {
     title: 'Japanischunterricht online: Preise und Formate | Mariko Furuya',
     desc: 'Preise für meinen Japanischunterricht, ab {perLesson} pro Termin. Für eine oder zwei Personen, für Reise, JLPT, Kinder und Unternehmen. Kostenlose Probestunde.',
@@ -239,7 +239,9 @@ export default {
     submit: 'Senden', byWa: 'Per WhatsApp senden', byMail: 'Per E-Mail senden', required: 'Bitte füllen Sie dieses Feld aus.', badEmail: 'Bitte geben Sie eine vollständige Adresse ein, etwa ana@mail.de.',
     ready: 'Ihre Nachricht ist fertig', readyP: 'Falls sich nichts geöffnet hat, wählen Sie hier, wie Sie sie senden.', mail: 'E-Mail', copy: 'Nachricht kopieren', copied: 'Kopiert', edit: 'Etwas ändern',
     sent: 'Nachricht gesendet', sentP: 'Ich antworte Ihnen per E-Mail.', failed: 'Die Nachricht wurde nicht gesendet. Wählen Sie hier einen anderen Weg.',
-    direct: 'Möchten Sie lieber ohne Formular schreiben?', hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
+    direct: 'Möchten Sie lieber ohne Formular schreiben?', nojs: 'Das Formular funktioniert in diesem Browser nicht. Schreiben Sie mir hier:',
+    giftFields: ['Was Sie schenken möchten', 'Name der beschenkten Person', 'Wann Sie den Gutschein brauchen'],
+    hello: 'Hallo Mariko, ich möchte Japanisch lernen.',
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
     giftText: 'Ich möchte verschenken: {x}.\nFür: ',
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'

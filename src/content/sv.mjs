@@ -5,7 +5,7 @@ export default {
     skip: 'Hoppa till innehållet', menu: 'Meny', language: 'Språk', newTab: 'öppnas i en ny flik', more: 'Fler sidor', source: 'Källa',
     place: 'Online i hela världen, på plats i Spanien', size: 'Textstorlek', smaller: 'Mindre text', larger: 'Större text', dark: 'Mörkt läge', light: 'Ljust läge',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
-    cta: 'Gratis första lektion', ctaLong: 'Gratis lektion med mig, {firstLessonMinutes} minuter', tryMini: 'Minilektion på egen hand, 5 minuter',
+    cta: 'Gratis första lektion', ctaLong: 'Boka {firstLessonMinutes} minuter gratis', tryMini: 'Prova en minilektion på 5 minuter', speaks: 'Jag undervisar på engelska, spanska, franska, tyska, nederländska och japanska.',
     sheetGrip: 'Dra i den röda plasten', sheetName: 'Röd plast', sheetOn: 'Lösningarna är täckta', sheetOff: 'Lösningarna syns', sheetCover: 'Täck det röda', sheetUncover: 'Ta bort plasten',
     listen: 'Lyssna', voice: 'Rösten är den automatiska rösten i din enhet.', noVoice: 'Din enhet har ingen japansk röst. På första lektionen hör du mig.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Lektioner i japanska online med infödd lärare | Mariko Furuya',
     desc: 'Lektioner i japanska online med en infödd lärare, medförfattare till en grammatik från Japan Foundation i Madrid. För en eller två. Första lektionen är gratis.',
-    h1: 'Lektioner i japanska med Mariko Furuya',
-    lead: 'Jag kommer från Japan och har undervisat i mitt språk i 15 år. Jag förklarar på engelska, spanska, franska, tyska eller nederländska.',
+    h1: 'Tala japanska från första lektionen',
+    lead: 'Jag heter Mariko och är lärare från Japan med 15 års erfarenhet. Berätta vad du skulle vilja säga på japanska, så övar vi på det tillsammans. Jag förklarar på engelska, spanska, franska, tyska eller nederländska.',
     after: 'En enstaka lektion kostar {one}. Fyra lektioner i månaden kostar {oneMonth}.', afterLink: 'Priser för två och för grupper',
     proof: ['{rating} av 5 i {count} omdömen från elever', 'Medförfattare till <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop i Valencia.', 'En halv dag för företag, skolor och föreningar.', 'från {workshopFrom}', 'Be om en offert', 'contact?goal=6'],
       ['gift', 'Presentkort.', 'En lektion, en månad eller en kurs. Gäller i tre år.', 'från {one}', 'Beställ ett presentkort', 'contact?goal=9']],
     next: 'Nästa grupp: {level}, {date}, {time} (spansk tid). Platser: {places}.',
-    note: 'Du kan avboka en lektion gratis fram till 24 timmar före och avsluta planen i slutet av varje månad.',
+    note: 'Priser för {year}. Du kan avboka en lektion gratis fram till 24 timmar före och avsluta planen i slutet av varje månad.',
     fx: 'Du betalar i euro. Beloppet i din valuta är ungefärligt.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Skicka', byWa: 'Skicka med WhatsApp', byMail: 'Skicka med e-post', required: 'Fyll i det här fältet.', badEmail: 'Skriv en fullständig adress, till exempel anna@mail.se.',
     ready: 'Ditt meddelande är klart', readyP: 'Om inget har öppnats väljer du här hur du skickar det.', mail: 'E-post', copy: 'Kopiera meddelandet', copied: 'Kopierat', edit: 'Ändra något',
     sent: 'Meddelandet är skickat', sentP: 'Jag svarar med e-post.', failed: 'Meddelandet gick inte iväg. Välj ett annat sätt här.',
-    direct: 'Vill du hellre skriva utan formulär?', hello: 'Hej Mariko! Jag vill lära mig japanska.',
+    direct: 'Vill du hellre skriva utan formulär?', nojs: 'Formuläret fungerar inte i den här webbläsaren. Skriv till mig här:',
+    giftFields: ['Vad du vill ge bort', 'Namn på den som får presenten', 'När du behöver presentkortet'],
+    gifts: ['En lektion', 'En månad, 4 lektioner', 'Japan på sex lektioner', 'Japan på sex lektioner, för två'],
+    hello: 'Hej Mariko! Jag vill lära mig japanska.',
     waits: { group: 'Jag vill stå på väntelistan till en grupp.', club: 'Jag vill stå på väntelistan till läsecirkeln.' },
     subject: 'Första lektionen i japanska', subjectCompany: 'Japanska för ett företag'
   },

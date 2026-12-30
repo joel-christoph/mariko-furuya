@@ -6,7 +6,7 @@ export default {
     place: 'Online en todo el mundo, en persona en España',
     size: 'Tamaño de la letra', smaller: 'Letra más pequeña', larger: 'Letra más grande', dark: 'Modo oscuro', light: 'Modo claro',
     nav: { lessons: 'Clases y precios', mini: 'Miniclase', about: 'Sobre mí', companies: 'Empresas' },
-    cta: 'Primera clase gratis', ctaLong: 'Clase gratis conmigo, {firstLessonMinutes} minutos', tryMini: 'Miniclase por libre, 5 minutos', prices: 'Niños, grupos y empresas',
+    cta: 'Primera clase gratis', ctaLong: 'Reserva {firstLessonMinutes} minutos gratis conmigo', tryMini: 'Prueba una miniclase de 5 minutos', speaks: 'Doy clase en español, inglés, francés, alemán, neerlandés y japonés.', prices: 'Niños, grupos y empresas',
     sheetGrip: 'Desliza la lámina roja', sheetName: 'Lámina roja', sheetOn: 'Las soluciones están tapadas', sheetOff: 'Las soluciones se ven', sheetCover: 'Tapar el rojo', sheetUncover: 'Quitar la lámina',
     listen: 'Escuchar', voice: 'La voz es la voz automática de tu dispositivo.', noVoice: 'Tu dispositivo no tiene voz japonesa. En la primera clase lo escuchas de mí.'
   },
@@ -14,8 +14,8 @@ export default {
   home: {
     title: 'Clases de japonés online con profesora nativa | Mariko Furuya',
     desc: 'Clases de japonés con profesora nativa, coautora de Marugoto Gramática B1-2. Para una persona o para dos, para viajar y para el Noken. Primera clase gratis.',
-    h1: 'Clases de japonés con Mariko Furuya',
-    lead: 'Soy japonesa y llevo 15 años enseñando mi lengua. Desde el primer día practicamos algo que quieras decir de verdad.',
+    h1: 'Habla japonés desde la primera clase',
+    lead: 'Soy Mariko, profesora nativa de japonés con 15 años de experiencia. Dime algo que te gustaría decir y lo practicamos en la clase.',
     after: 'Una clase individual cuesta {one}. Cuatro clases al mes, {oneMonth}.', afterLink: 'Precios para dos y para grupos',
     proof: ['{rating} de 5 en {count} opiniones de alumnos', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundación Japón, Madrid'],
     study: {
@@ -64,7 +64,7 @@ export default {
       ['workshop', 'Taller en Valencia.', 'Media jornada para empresas, colegios y asociaciones.', 'desde {workshopFrom}', 'Pedir un presupuesto', 'contact?goal=6'],
       ['gift', 'Tarjeta regalo.', 'Una clase, un mes o un curso. Vale tres años.', 'desde {one}', 'Regalar clases', 'gift']],
     next: 'Próximo grupo: {level}, {date}, {time} (hora de España). Plazas: {places}.',
-    note: 'Puedes cancelar una clase gratis hasta 24 horas antes y dejar el plan al final de cada mes.',
+    note: 'Precios de {year}. Puedes cancelar una clase gratis hasta 24 horas antes y dejar el plan al final de cada mes.',
     fx: 'Se paga en euros. El importe en tu moneda es aproximado.'
   },
   faqs: {
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Me escribes', 'Cuéntame qué quieres conseguir y qué horas te van bien.'],
     ['二', 'ni', 'Hacemos la primera clase', 'Es online, dura {firstLessonMinutes} minutos y es gratis.'],
     ['三', 'san', 'Recibes un plan', 'Te propongo qué trabajar y a qué hora. Tú decides.']],
-  talk: { h2: '¿Qué te gustaría decir en japonés?', p: 'Cuéntame tu objetivo. Te contesto yo misma, en el idioma que prefieras.', fast: 'En Superprof contesto de media en una hora.' },
+  talk: { h2: '¿Qué te gustaría decir en japonés?', p: 'Cuéntame tu objetivo. Te contesto yo misma, en español.', fast: 'En Superprof contesto de media en una hora.' },
   lessons: {
     title: 'Clases de japonés online: precios y formatos | Mariko Furuya',
     desc: 'Precios de mis clases de japonés, desde {perLesson} por clase. Para una persona o para dos, viaje a Japón, Noken, niños y empresas. Primera clase gratis.',
@@ -239,7 +239,9 @@ export default {
     submit: 'Enviar', byWa: 'Enviar por WhatsApp', byMail: 'Enviar por correo', required: 'Rellena este campo.', badEmail: 'Escribe un correo completo, por ejemplo ana@correo.es.',
     ready: 'Tu mensaje está listo', readyP: 'Si no se ha abierto nada, elige aquí cómo enviarlo.', mail: 'Correo', copy: 'Copiar el mensaje', copied: 'Copiado', edit: 'Cambiar algo',
     sent: 'Mensaje enviado', sentP: 'Te contestaré por correo.', failed: 'El mensaje no ha salido. Elige aquí otra forma de enviarlo.',
-    direct: '¿Prefieres escribir sin formulario?', hello: 'Hola, Mariko. Quiero aprender japonés.',
+    direct: '¿Prefieres escribir sin formulario?', nojs: 'El formulario no funciona en este navegador. Escríbeme por aquí:',
+    giftFields: ['Qué quieres regalar', 'Nombre de quien lo recibe', 'Fecha en la que necesitas la tarjeta'],
+    hello: 'Hola, Mariko. Quiero aprender japonés.',
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
     giftText: 'Quiero regalar: {x}.\nEs para: ',
     subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa'

@@ -5,7 +5,7 @@ export default {
     skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
     place: 'Online în toată lumea, față în față în Spania', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
     nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
-    cta: 'Prima lecție gratuită', ctaLong: 'Lecție gratuită cu mine, {firstLessonMinutes} de minute', tryMini: 'Mini-lecție pe cont propriu, 5 minute',
+    cta: 'Prima lecție gratuită', ctaLong: 'Rezervă {firstLessonMinutes} de minute gratuite', tryMini: 'Încearcă o mini-lecție de 5 minute', speaks: 'Predau în engleză, spaniolă, franceză, germană, neerlandeză și japoneză.',
     sheetGrip: 'Glisează folia roșie', sheetName: 'Folie roșie', sheetOn: 'Soluțiile sunt acoperite', sheetOff: 'Soluțiile sunt vizibile', sheetCover: 'Acoperă roșul', sheetUncover: 'Ia folia',
     listen: 'Ascultă', voice: 'Vocea este vocea automată a dispozitivului tău.', noVoice: 'Dispozitivul tău nu are voce japoneză. La prima lecție mă auzi pe mine.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Lecții de japoneză online cu profesoară nativă | Mariko Furuya',
     desc: 'Lecții de japoneză online cu o profesoară nativă, coautoare a unei gramatici a Fundației Japonia din Madrid. Pentru una sau două persoane. Prima lecție e gratuită.',
-    h1: 'Lecții de japoneză cu Mariko Furuya',
-    lead: 'Sunt japoneză și îmi predau limba de 15 ani. Explic în engleză, spaniolă, franceză, germană sau neerlandeză.',
+    h1: 'Vorbește japoneză de la prima lecție',
+    lead: 'Sunt Mariko, profesoară din Japonia cu 15 ani de experiență. Spune-mi ce ai vrea să spui în japoneză și exersăm împreună. Explic în engleză, spaniolă, franceză, germană sau neerlandeză.',
     after: 'O singură lecție costă {one}. Patru lecții pe lună costă {oneMonth}.', afterLink: 'Prețuri pentru doi și pentru grupuri',
     proof: ['{rating} din 5 în {count} recenzii ale elevilor', 'Coautoare a <cite>Marugoto Gramática B1-2</cite>, Fundația Japonia, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Atelier la Valencia.', 'O jumătate de zi pentru companii, școli și asociații.', 'de la {workshopFrom}', 'Cere o ofertă', 'contact?goal=6'],
       ['gift', 'Card cadou.', 'O lecție, o lună sau un curs. Valabil trei ani.', 'de la {one}', 'Cere un card', 'contact?goal=9']],
     next: 'Următorul grup: {level}, {date}, {time} (ora Spaniei). Locuri: {places}.',
-    note: 'Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.',
+    note: 'Prețuri pentru {year}. Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.',
     fx: 'Plata se face în euro. Suma în moneda ta este aproximativă.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Trimite', byWa: 'Trimite prin WhatsApp', byMail: 'Trimite prin e-mail', required: 'Completează acest câmp.', badEmail: 'Scrie o adresă completă, de exemplu ana@mail.ro.',
     ready: 'Mesajul tău este gata', readyP: 'Dacă nu s-a deschis nimic, alege aici cum îl trimiți.', mail: 'E-mail', copy: 'Copiază mesajul', copied: 'Copiat', edit: 'Schimbă ceva',
     sent: 'Mesaj trimis', sentP: 'Îți răspund prin e-mail.', failed: 'Mesajul nu a plecat. Alege aici alt mod de a-l trimite.',
-    direct: 'Preferi să scrii fără formular?', hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
+    direct: 'Preferi să scrii fără formular?', nojs: 'Formularul nu funcționează în acest browser. Scrie-mi aici:',
+    giftFields: ['Ce vrei să dăruiești', 'Numele persoanei care primește cadoul', 'Data până la care ai nevoie de card'],
+    gifts: ['O lecție', 'O lună, 4 lecții', 'Japonia în șase lecții', 'Japonia în șase lecții, pentru doi'],
+    hello: 'Bună, Mariko. Aș vrea să învăț japoneza.',
     waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
     subject: 'Prima lecție de japoneză', subjectCompany: 'Japoneză pentru o companie'
   },

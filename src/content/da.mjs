@@ -5,7 +5,7 @@ export default {
     skip: 'Gå til indholdet', menu: 'Menu', language: 'Sprog', newTab: 'åbner i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'Online i hele verden, ved fremmøde i Spanien', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
-    cta: 'Gratis første lektion', ctaLong: 'Gratis lektion med mig, {firstLessonMinutes} minutter', tryMini: 'Minilektion på egen hånd, 5 minutter',
+    cta: 'Gratis første lektion', ctaLong: 'Book {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en minilektion på 5 minutter', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
     sheetGrip: 'Træk i den røde folie', sheetName: 'Rød folie', sheetOn: 'Løsningerne er dækket', sheetOff: 'Løsningerne kan ses', sheetCover: 'Dæk det røde', sheetUncover: 'Fjern folien',
     listen: 'Lyt', voice: 'Stemmen er den automatiske stemme på din enhed.', noVoice: 'Din enhed har ingen japansk stemme. I den første lektion hører du mig.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Japanskundervisning online med japansk lærer | Mariko Furuya',
     desc: 'Japanskundervisning online med en japansk lærer, som er medforfatter til en grammatik fra Japan Foundation i Madrid. For en eller to. Første lektion er gratis.',
-    h1: 'Japansk\u00ADundervisning med Mariko Furuya',
-    lead: 'Jeg er fra Japan og har undervist i mit sprog i 15 år. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
+    h1: 'Tal japansk fra første lektion',
+    lead: 'Jeg hedder Mariko og er lærer fra Japan med 15 års erfaring. Fortæl mig, hvad du gerne vil sige på japansk, så øver vi det sammen. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
     after: 'En enkelt lektion koster {one}. Fire lektioner om måneden koster {oneMonth}.', afterLink: 'Priser for to og for grupper',
     proof: ['{rating} ud af 5 i {count} anmeldelser fra elever', 'Medforfatter til <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop i Valencia.', 'En halv dag for virksomheder, skoler og foreninger.', 'fra {workshopFrom}', 'Bed om et tilbud', 'contact?goal=6'],
       ['gift', 'Gavekort.', 'En lektion, en måned eller et kursus. Gælder i tre år.', 'fra {one}', 'Bestil et gavekort', 'contact?goal=9']],
     next: 'Næste gruppe: {level}, {date}, {time} (spansk tid). Pladser: {places}.',
-    note: 'Du kan aflyse en lektion gratis indtil 24 timer før og stoppe planen ved udgangen af hver måned.',
+    note: 'Priser for {year}. Du kan aflyse en lektion gratis indtil 24 timer før og stoppe planen ved udgangen af hver måned.',
     fx: 'Du betaler i euro. Beløbet i din valuta er omtrentligt.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Send', byWa: 'Send med WhatsApp', byMail: 'Send med e-mail', required: 'Udfyld dette felt.', badEmail: 'Skriv en fuld adresse, for eksempel anna@mail.dk.',
     ready: 'Din besked er klar', readyP: 'Hvis intet er åbnet, kan du her vælge, hvordan du sender den.', mail: 'E-mail', copy: 'Kopiér beskeden', copied: 'Kopieret', edit: 'Ret noget',
     sent: 'Beskeden er sendt', sentP: 'Jeg svarer med e-mail.', failed: 'Beskeden blev ikke sendt. Vælg en anden måde her.',
-    direct: 'Vil du hellere skrive uden formular?', hello: 'Hej Mariko. Jeg vil gerne lære japansk.',
+    direct: 'Vil du hellere skrive uden formular?', nojs: 'Formularen virker ikke i denne browser. Skriv til mig her:',
+    giftFields: ['Hvad du vil give', 'Navn på den, der får gaven', 'Hvornår du skal bruge gavekortet'],
+    gifts: ['En lektion', 'En måned, 4 lektioner', 'Japan på seks lektioner', 'Japan på seks lektioner, for to'],
+    hello: 'Hej Mariko. Jeg vil gerne lære japansk.',
     waits: { group: 'Jeg vil gerne på ventelisten til en gruppe.', club: 'Jeg vil gerne på ventelisten til læseklubben.' },
     subject: 'Første lektion i japansk', subjectCompany: 'Japansk til en virksomhed'
   },

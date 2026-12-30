@@ -18,7 +18,7 @@ const BOOK = LINKS.marugoto;
 
 /* Every message also gets these lines in Japanese, so Mariko can read it at once in any language. */
 const JA = {
-  title: '【日本語】', subject: '日本語レッスンの問い合わせ', subjectCompany: '法人からの問い合わせ', site: '相手の言語', goal: 'ご用件', level: 'レベル', people: '人数', explain: '説明の言語', tz: 'タイムゾーン', when: '希望の日時', name: '名前', email: 'メール', text: '本文の日本語訳', answer: '返事を書く',
+  title: '【日本語】', subject: '日本語レッスンの問い合わせ', subjectCompany: '法人からの問い合わせ', site: '相手の言語', goal: 'ご用件', level: 'レベル', people: '人数', explain: '説明の言語', tz: 'タイムゾーン', when: '希望の日時', name: '名前', email: 'メール', answer: '返事を書く',
   goals: ['ゼロから始めたい', '旅行のため', 'JLPT（Noken）対策', '会話・学び直し', '文学を読みたい', '子どものため', '会社・学校のため', 'その他', '日本で暮らすため', 'ギフトとして贈りたい'],
   levels: ['なし', 'かなが読める', 'N5', 'N4', 'N3', 'N2以上', 'わからない'], peoples: ['1名', '2名', 'グループ'],
   same: 'スペインと同じ時刻', later: 'スペインより{n}時間進んでいる', earlier: 'スペインより{n}時間遅れている', spain: 'スペイン時間',
@@ -132,13 +132,17 @@ ${full ? `<ul class="also">${p.more.map(([id, t, d, c, a, to]) => `<li id="${id}
   /* Booking calendar and contact form, see assets/book.js. Lists begin empty, so nobody sends a level or a goal by accident. */
   const PHONE = S.contact.whatsapp.replace(/\D/g, ''), HOME = S.siteUrl.replace(/\/?$/, '/');
   const chips = (name, items, on = -1, cls = '') => `<div class="chips${cls}">${items.map((t, i) => `<label><input type="radio" name="${name}" value="${i}"${i === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
+  /* The form needs its script. Until that is ready, its buttons do nothing. If it never comes, or without scripts, two plain ways to write take its place.
+     The style sheet writes the email address (class "at"), so it is readable without scripts and not in the page for address collectors. */
+  const fallback = (L, text) => `<div class="fallback"><p>${text}</p>${PHONE ? `<div class="btns">${waLink(L, 'btn')}</div>` : ''}${S.contact.email ? `<p>${L.contact.email}: <b class="at"></b></p>` : ''}</div>`;
+  const script = (from, file) => `<script>setTimeout(function(){if(!window.ready)document.documentElement.classList.add('no-form')},9000)</script><script src="${from.up}assets/${file}" defer onerror="document.documentElement.classList.add('no-form')"></script>`;
   const form = (from, L) => {
     const p = L.contact, b = L.book, c = S.contact, B = S.booking, own = TEACHES.some(([k]) => k === L.code) || L.code === 'ca', mail = B.cal || c.formEndpoint;
     const sel = (n, label, opts, order = opts.map((o, i) => i)) => `<div class="field"><label for="${n}">${label}</label><select id="${n}" name="${n}"><option value="">${p.choose}</option>${order.map(i => `<option value="${i}">${opts[i]}</option>`).join('')}</select></div>`;
     const text = { goal: p.goal, level: p.level, people: p.people, explain: p.explain, tz: p.tz, when: p.when, name: p.name, email: p.email, required: p.required, badEmail: p.badEmail, copy: p.copy, copied: p.copied, failed: p.failed, subject: p.subject, subjectCompany: p.subjectCompany, waits: p.waits, endpoint: c.formEndpoint, mail: c.email, wa: PHONE, readyP: p.readyP, companyIndex: GOAL.companies, giftIndex: GOAL.gift, gifts: L.gift ? L.gift.rows.map(r => r[0]) : null, giftText: p.giftText, code: L.code, site: HOME, ja: L.code === 'ja' ? null : JA, forTeacher: '先生用',
       book: { need: L.code === 'ja' ? '日時をお選びください。' : `${b.pick}.`, hint: b.hint, zone: b.zone, remove: b.remove, minutes: S.prices.firstLessonMinutes, hours: B.hours, closed: B.closed, notice: B.noticeHours, days: B.days, cal: B.cal, ...(B.cal ? { live: b.live, loading: b.loading, done: b.done, doneP: b.doneP, taken: b.taken } : {}) } };
-    const buttons = `${B.cal ? `<button class="btn only-live" type="submit" name="by" value="go" hidden>${b.go}</button>` : ''}${c.formEndpoint ? `<button class="btn" type="submit" name="by" value="send">${p.submit}</button>` : `${PHONE ? `<button class="btn" type="submit" name="by" value="wa">${p.byWa}</button>` : ''}<button class="btn${PHONE ? ' btn-line' : ''}" type="submit" name="by" value="mail">${p.byMail}</button>`}`;
-    return `<div class="talk-box"><form class="form" id="form" novalidate method="get" action="${PHONE ? `https://wa.me/${PHONE}` : local(LINKS.superprof, L)}">
+    const buttons = `${B.cal ? `<button class="btn only-live" type="submit" name="by" value="go" hidden disabled>${b.go}</button>` : ''}${c.formEndpoint ? `<button class="btn" type="submit" name="by" value="send" disabled>${p.submit}</button>` : `${PHONE ? `<button class="btn" type="submit" name="by" value="wa" disabled>${p.byWa}</button>` : ''}<button class="btn${PHONE ? ' btn-line' : ''}" type="submit" name="by" value="mail" disabled>${p.byMail}</button>`}`;
+    return `<div class="talk-box">${fallback(L, p.nojs)}<form class="form" id="form" novalidate>
 <fieldset class="field when js-only" id="when"><legend>${b.pick}</legend><p class="small" id="when-hint">${b.hint}</p>
 <p class="small zone"><span id="zone-name">${b.zone.replace('{x}', 'Madrid (UTC+1)')}</span> <button type="button" class="quiet" id="zone-edit" aria-expanded="false" aria-controls="zone-box">${b.change}</button></p>
 <div id="zone-box" hidden><label for="tz">${p.tz}</label><input type="text" id="tz" name="tz" list="zones" autocomplete="off" spellcheck="false"><datalist id="zones"></datalist></div>
@@ -155,7 +159,7 @@ ${mail ? `<div class="field${c.formEndpoint ? '' : ' only-live'}"${c.formEndpoin
 <p class="small">${p.consent} <a href="${url(from, L, 'privacy')}">${p.privacy}</a></p></form>
 <div class="out" id="copybox" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.ready}</h3><p id="copy-lead">${p.readyP}</p><div class="btns">${PHONE ? '<a class="btn" id="by-wa" target="_blank" rel="noopener">WhatsApp</a>' : ''}<a class="btn btn-line" id="by-mail" hidden>${p.mail}</a><a class="btn btn-line" id="by-gmail" target="_blank" rel="noopener" hidden>Gmail</a><button type="button" class="btn btn-line" id="copy">${p.copy}</button></div><pre id="text"></pre>${c.email ? '<p class="small"><span id="address"></span></p>' : ''}<button type="button" class="quiet" id="edit">${p.edit}</button></div>
 <div class="out" id="sent" hidden>${hanamaru('hana-wait', 8)}<h3 tabindex="-1">${p.sent}</h3><p class="lead" id="sent-when"></p><p id="sent-text">${p.sentP}</p></div>
-<script type="application/json" id="form-text">${json(text)}</script><script src="${from.up}assets/book.js" defer></script></div>`;
+<script type="application/json" id="form-text">${json(text)}</script>${script(from, 'book.js')}</div>`;
   };
   const steps = (L, h) => `<ol class="next">${L.steps.map(([k, r, t, d]) => `<li><span class="sq" aria-hidden="true"><span lang="ja">${k}</span></span><${h}>${t}</${h}><p>${M(L, d)}</p></li>`).join('')}</ol>`;
   /* On a phone, the calendar comes right after the heading. The three steps and the direct way follow it. */
@@ -318,7 +322,7 @@ ${end(from, L, 'about')}</main>${footer(from, L, 'about')}`;
       const p = L.privacy;
       /* Spanish law asks for name, tax number, address and email. The script turns the encoded address into a link. */
       const wa = S.contact.whatsapp.replace(/\D/g, '');
-      const mail = S.contact.email ? `<dt>${L.contact.email}</dt><dd><a data-mail="${S.contact.email}"${wa ? ` href="https://wa.me/${wa}">WhatsApp` : '>'}</a></dd>` : '';
+      const mail = S.contact.email ? `<dt>${L.contact.email}</dt><dd><a data-mail="${S.contact.email}"${wa ? ` href="https://wa.me/${wa}">WhatsApp` : '>'}</a><span class="no-js at"></span></dd>` : '';
       const legal = (S.legal.taxNumber ? `<dt>NIF</dt><dd>${S.legal.taxNumber}${S.legal.address ? `, ${S.legal.address}` : ''}</dd>` : '') + mail;
       return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${d}${i === 1 ? [S.contact.formEndpoint && p.service, S.booking.cal && p.cal, (Object.keys(S.links).length || S.payments.paypal) && p.pay].filter(Boolean).map(t => ' ' + t).join('') : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
     },
@@ -400,10 +404,10 @@ ${end(from, L, 'names')}</main>${footer(from, L, 'names')}`;
 <fieldset class="field" id="pay-people"><legend class="vh">${L.contact.people}</legend>${chips('people', two, 0, ' two')}</fieldset>
 <div class="field" id="pay-amount" hidden><label for="amount">${p.amount}</label><input type="text" inputmode="decimal" id="amount" name="amount" autocomplete="off" aria-describedby="e-amount"><p class="err" id="e-amount" role="alert"></p></div>
 <p class="total" aria-live="polite"><span>${p.total}</span><strong id="total">${amount('oneMonth', 1)}</strong></p>
-${Object.keys(S.links).length ? `<div id="card"><a class="btn wide" id="by-card" href="#">${p.card}</a><p class="small">${p.cardP} <span id="renew">${p.renew}</span></p></div>` : ''}${W.paypal ? `<a class="btn${Object.keys(S.links).length ? ' btn-line' : ''} wide" id="by-paypal" href="#">${p.paypal}</a>` : ''}${W.bizum ? `<p class="bizum">${p.bizum.replace('{x}', W.bizum)}</p>` : ''}
-<div class="ask-bank"><p>${p.askP}</p><div class="btns">${PHONE ? `<a class="btn btn-line" id="ask-wa" href="${wa(L)}" target="_blank" rel="noopener">${p.askWa}</a>` : ''}<a class="btn btn-line" id="ask-mail" hidden>${p.askMail}</a></div></div></form></div>
-${split(p.stopH2, `<p>${p.stopP}</p>${W.portal ? `<p><a class="more" href="${W.portal}" target="_blank" rel="noopener">${p.portal}<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}<form class="form stop js-only" id="stop" novalidate><div class="field"><label for="stop-what">${p.stopWhat}</label><select id="stop-what" name="what">${p.stops.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></div><div class="field"><label for="stop-name">${L.contact.name}</label><input type="text" id="stop-name" name="name" autocomplete="name" aria-describedby="e-stop"><p class="err" id="e-stop" role="alert"></p></div><div class="btns">${PHONE ? `<button class="btn btn-line" type="submit" value="wa">${p.stopWa}</button>` : ''}<button class="btn btn-line" type="submit" value="mail">${p.stopMail}</button></div></form>`, 'stop-plan')}
-<script type="application/json" id="pay-text">${json(text)}</script><script src="${from.up}assets/pay.js" defer></script></main>${footer(from, L, 'pay')}`;
+${Object.keys(S.links).length ? `<div id="card" hidden><a class="btn wide" id="by-card" href="#">${p.card}</a><p class="small">${p.cardP} <span id="renew">${p.renew}</span></p></div>` : ''}${W.paypal ? `<a class="btn${Object.keys(S.links).length ? ' btn-line' : ''} wide" id="by-paypal" href="#" hidden>${p.paypal}</a>` : ''}${W.bizum ? `<p class="bizum">${p.bizum.replace('{x}', W.bizum)}</p>` : ''}
+<div class="ask-bank"><p>${p.askP}</p><div class="btns">${PHONE ? `<a class="btn btn-line" id="ask-wa" href="${wa(L)}" target="_blank" rel="noopener">${p.askWa}</a>` : ''}<a class="btn btn-line" id="ask-mail" hidden>${p.askMail}</a></div>${S.contact.email ? `<p class="no-js">${L.contact.email}: <b class="at"></b></p>` : ''}</div></form></div>
+${split(p.stopH2, `<p>${p.stopP}</p>${W.portal ? `<p><a class="more" href="${W.portal}" target="_blank" rel="noopener">${p.portal}<span class="vh"> (${L.ui.newTab})</span></a></p>` : ''}${fallback(L, L.contact.nojs)}<form class="form stop" id="stop" novalidate><div class="field"><label for="stop-what">${p.stopWhat}</label><select id="stop-what" name="what">${p.stops.map((t, i) => `<option value="${i}">${t}</option>`).join('')}</select></div><div class="field"><label for="stop-name">${L.contact.name}</label><input type="text" id="stop-name" name="name" autocomplete="name" aria-describedby="e-stop"><p class="err" id="e-stop" role="alert"></p></div><div class="btns">${PHONE ? `<button class="btn btn-line" type="submit" value="wa" disabled>${p.stopWa}</button>` : ''}<button class="btn btn-line" type="submit" value="mail" disabled>${p.stopMail}</button></div></form>`, 'stop-plan')}
+<script type="application/json" id="pay-text">${json(text)}</script>${script(from, 'pay.js')}</main>${footer(from, L, 'pay')}`;
     },
     missing(from, L) {
       const p = L.notFound;

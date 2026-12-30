@@ -6,7 +6,7 @@ export default {
     place: 'Online wereldwijd, ter plaatse in Spanje',
     size: 'Lettergrootte', smaller: 'Kleinere letters', larger: 'Grotere letters', dark: 'Donkere modus', light: 'Lichte modus',
     nav: { lessons: 'Lessen en prijzen', mini: 'Minilesje', about: 'Over mij', companies: 'Bedrijven' },
-    cta: 'Gratis proefles', ctaLong: 'Gratis proefles met mij, {firstLessonMinutes} minuten', tryMini: 'Minilesje in je eentje, 5 minuten', prices: 'Kinderen, groepen en bedrijven',
+    cta: 'Gratis proefles', ctaLong: 'Boek {firstLessonMinutes} minuten gratis les', tryMini: 'Probeer een minilesje van 5 minuten', speaks: 'Ik geef les in het Nederlands, Engels, Duits, Frans, Spaans en Japans.', prices: 'Kinderen, groepen en bedrijven',
     sheetGrip: 'Schuif het rode vel', sheetName: 'Rood vel', sheetOn: 'De oplossingen zijn bedekt', sheetOff: 'De oplossingen zijn zichtbaar', sheetCover: 'Bedek het rood', sheetUncover: 'Haal het vel weg',
     listen: 'Luister', voice: 'De stem is de automatische stem van je apparaat.', noVoice: 'Je apparaat heeft geen Japanse stem. In de proefles hoor je het van mij.'
   },
@@ -14,8 +14,8 @@ export default {
   home: {
     title: 'Japanse les online van een Japanse docent | Mariko Furuya',
     desc: 'Japanse les online van een Japanse docent. Ik gaf les aan de International School of Amsterdam en de British School in Den Haag. Gratis proefles.',
-    h1: 'Japanse les van Mariko Furuya',
-    lead: 'Ik ben Japanse en geef al 15 jaar les in mijn taal. Vanaf de eerste dag oefenen we iets wat jij wilt zeggen.',
+    h1: 'Spreek Japans vanaf de eerste les',
+    lead: 'Ik ben Mariko, een Japanse docent met 15 jaar ervaring. Vertel me wat je in het Japans zou willen zeggen, dan oefenen we het samen.',
     after: 'Een losse les kost {one}. Vier lessen per maand kosten {oneMonth}.', afterLink: 'Prijzen voor twee en voor groepen',
     proof: ['{rating} van 5 bij {count} beoordelingen', 'Medeauteur van <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -64,7 +64,7 @@ export default {
       ['workshop', 'Workshop in Valencia.', 'Een halve dag voor bedrijven, scholen en verenigingen.', 'vanaf {workshopFrom}', 'Vraag een offerte aan', 'contact?goal=6'],
       ['gift', 'Cadeaubon.', 'Eén les, een maand of een cursus. Drie jaar geldig.', 'vanaf {one}', 'Les cadeau geven', 'gift']],
     next: 'Volgende groep: {level}, {date}, {time} (tijd in Spanje). Plaatsen: {places}.',
-    note: 'Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
+    note: 'Prijzen voor {year}. Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
     fx: 'Je betaalt in euro’s. Het bedrag in jouw valuta is een benadering.'
   },
   faqs: {
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Je schrijft me', 'Vertel me wat je wilt bereiken en welke tijden je goed uitkomen.'],
     ['二', 'ni', 'We doen de proefles', 'Die is online, duurt {firstLessonMinutes} minuten en is gratis.'],
     ['三', 'san', 'Je krijgt een plan', 'Ik stel voor waaraan we werken en wanneer. Jij beslist.']],
-  talk: { h2: 'Wat zou je in het Japans willen zeggen?', p: 'Vertel me je doel. Ik antwoord zelf, in de taal die je het liefst gebruikt.', fast: 'Op Superprof antwoord ik gemiddeld binnen een uur.' },
+  talk: { h2: 'Wat zou je in het Japans willen zeggen?', p: 'Vertel me je doel. Ik antwoord zelf, in het Nederlands.', fast: 'Op Superprof antwoord ik gemiddeld binnen een uur.' },
   lessons: {
     title: 'Japanse les online: prijzen en lesvormen | Mariko Furuya',
     desc: 'Prijzen van mijn Japanse lessen, vanaf {perLesson} per les. Voor één of twee personen, op reis, JLPT, kinderen en bedrijven. Gratis proefles.',
@@ -239,7 +239,9 @@ export default {
     submit: 'Versturen', byWa: 'Verstuur via WhatsApp', byMail: 'Verstuur per e-mail', required: 'Vul dit veld in.', badEmail: 'Schrijf een volledig adres, bijvoorbeeld ana@mail.nl.',
     ready: 'Je bericht is klaar', readyP: 'Is er niets geopend, kies dan hier hoe je het verstuurt.', mail: 'E-mail', copy: 'Kopieer het bericht', copied: 'Gekopieerd', edit: 'Iets wijzigen',
     sent: 'Bericht verzonden', sentP: 'Ik antwoord je per e-mail.', failed: 'Het bericht is niet verzonden. Kies hier een andere manier.',
-    direct: 'Schrijf je liever zonder formulier?', hello: 'Hallo Mariko, ik wil graag Japans leren.',
+    direct: 'Schrijf je liever zonder formulier?', nojs: 'Het formulier werkt niet in deze browser. Schrijf me hier:',
+    giftFields: ['Wat je cadeau wilt geven', 'Naam van de ontvanger', 'Wanneer je de bon nodig hebt'],
+    hello: 'Hallo Mariko, ik wil graag Japans leren.',
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     giftText: 'Ik wil cadeau geven: {x}.\nVoor: ',
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'

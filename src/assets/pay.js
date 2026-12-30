@@ -33,6 +33,7 @@
       if (link) card.href = `${link}${link.includes('?') ? '&' : '?'}locale=${{ ca: 'es', uk: 'auto' }[c.code] || c.code}`;
       $('#renew').hidden = !s.month;
     }
+    if (paypal) paypal.hidden = false;
     if (paypal) paypal.href = `https://www.paypal.com/paypalme/${encodeURIComponent(c.paypal)}/${s.sum}EUR`;
     const what = [s.key && s.title, s.pair && c.people[1], s.total].filter(Boolean).join(c.code === 'ja' ? '、' : ', ');
     const text = c.hello.replace('{x}', what) + (c.code === 'ja' ? '' : `\n\n【日本語】\n振込先を聞いています。\n内容：${[s.key && s.ja, s.pair && c.ja[1], `${s.sum}ユーロ${s.month ? '（毎月）' : ''}`].filter(Boolean).join('、')}`);
@@ -68,4 +69,6 @@
     if (e.submitter?.value === 'mail' || !c.wa) location.href = mail(c.stopSubject + (c.code === 'ja' ? '' : '（プランの終了・契約の解除）'), text);
     else open(whatsapp(text), '_blank', 'noopener');
   });
+  /* Everything is in place: only now can the form be sent. */
+  window.ready = true; document.documentElement.classList.remove('no-form'); $$('[type=submit]', stop).forEach(b => { b.disabled = false; });
 })();

@@ -5,7 +5,7 @@ export default {
     skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'På nett i hele verden, på stedet i Spania', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
     nav: { 'home#prices': 'Priser', mini: 'Minitime', 'home#me': 'Om meg', kana: 'Hiragana' },
-    cta: 'Gratis første time', ctaLong: 'Gratis time med meg, {firstLessonMinutes} minutter', tryMini: 'Minitime på egen hånd, 5 minutter',
+    cta: 'Gratis første time', ctaLong: 'Bestill {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en minitime på 5 minutter', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
     sheetGrip: 'Dra i den røde folien', sheetName: 'Rød folie', sheetOn: 'Løsningene er dekket', sheetOff: 'Løsningene vises', sheetCover: 'Dekk det røde', sheetUncover: 'Ta bort folien',
     listen: 'Lytt', voice: 'Stemmen er den automatiske stemmen på enheten din.', noVoice: 'Enheten din har ingen japansk stemme. I den første timen hører du meg.'
   },
@@ -13,8 +13,8 @@ export default {
   home: {
     title: 'Japanskundervisning på nett med japansk lærer | Mariko Furuya',
     desc: 'Japanskundervisning på nett med en japansk lærer som er medforfatter av en grammatikk fra Japan Foundation i Madrid. For én eller to. Første time er gratis.',
-    h1: 'Japansk\u00ADundervisning med Mariko Furuya',
-    lead: 'Jeg er fra Japan og har undervist i språket mitt i 15 år. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
+    h1: 'Snakk japansk fra første time',
+    lead: 'Jeg heter Mariko og er lærer fra Japan med 15 års erfaring. Fortell meg hva du gjerne vil si på japansk, så øver vi på det sammen. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
     after: 'Én enkelt time koster {one}. Fire timer i måneden koster {oneMonth}.', afterLink: 'Priser for to og for grupper',
     proof: ['{rating} av 5 i {count} anmeldelser fra elever', 'Medforfatter av <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid'],
     study: {
@@ -61,7 +61,7 @@ export default {
       ['workshop', 'Workshop i Valencia.', 'En halv dag for bedrifter, skoler og foreninger.', 'fra {workshopFrom}', 'Be om et tilbud', 'contact?goal=6'],
       ['gift', 'Gavekort.', 'Én time, én måned eller et kurs. Gjelder i tre år.', 'fra {one}', 'Bestill et gavekort', 'contact?goal=9']],
     next: 'Neste gruppe: {level}, {date}, {time} (spansk tid). Plasser: {places}.',
-    note: 'Du kan avlyse en time gratis inntil 24 timer før og avslutte planen ved slutten av hver måned.',
+    note: 'Priser for {year}. Du kan avlyse en time gratis inntil 24 timer før og avslutte planen ved slutten av hver måned.',
     fx: 'Du betaler i euro. Beløpet i din valuta er omtrentlig.'
   },
   faqs: {
@@ -114,7 +114,10 @@ export default {
     submit: 'Send', byWa: 'Send med WhatsApp', byMail: 'Send med e-post', required: 'Fyll ut dette feltet.', badEmail: 'Skriv en fullstendig adresse, for eksempel anna@mail.no.',
     ready: 'Meldingen din er klar', readyP: 'Hvis ingenting har åpnet seg, velger du her hvordan du sender den.', mail: 'E-post', copy: 'Kopier meldingen', copied: 'Kopiert', edit: 'Endre noe',
     sent: 'Meldingen er sendt', sentP: 'Jeg svarer på e-post.', failed: 'Meldingen ble ikke sendt. Velg en annen måte her.',
-    direct: 'Vil du heller skrive uten skjema?', hello: 'Hei, Mariko. Jeg vil gjerne lære japansk.',
+    direct: 'Vil du heller skrive uten skjema?', nojs: 'Skjemaet virker ikke i denne nettleseren. Skriv til meg her:',
+    giftFields: ['Hva du vil gi', 'Navn på den som får gaven', 'Når du trenger gavekortet'],
+    gifts: ['Én time', 'Én måned, 4 timer', 'Japan på seks undervisningstimer', 'Japan på seks undervisningstimer, for to'],
+    hello: 'Hei, Mariko. Jeg vil gjerne lære japansk.',
     waits: { group: 'Jeg vil gjerne stå på ventelisten til en gruppe.', club: 'Jeg vil gjerne stå på ventelisten til leseklubben.' },
     subject: 'Første japansktime', subjectCompany: 'Japansk for en bedrift'
   },

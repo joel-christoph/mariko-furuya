@@ -7,7 +7,7 @@ export default {
     place: 'En línia a tot el món, en persona a Espanya',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },
-    cta: 'Primera classe gratuïta', ctaLong: 'Classe gratuïta amb mi, {firstLessonMinutes} minuts', tryMini: 'Miniclasse pel teu compte, 5 minuts', prices: 'Infants, grups i empreses',
+    cta: 'Primera classe gratuïta', ctaLong: 'Reserva {firstLessonMinutes} minuts gratis amb mi', tryMini: 'Prova una miniclasse de 5 minuts', speaks: 'Faig classe en castellà, anglès, francès, alemany, neerlandès i japonès.', prices: 'Infants, grups i empreses',
     sheetGrip: 'Mou la làmina roja', sheetName: 'Làmina roja', sheetOn: 'Les solucions estan tapades', sheetOff: 'Les solucions són visibles', sheetCover: 'Tapa el roig', sheetUncover: 'Destapa el roig',
     listen: 'Escolta', voice: 'La veu és l’automàtica del teu dispositiu.', noVoice: 'El teu dispositiu no té veu japonesa. A la primera classe m’escoltaràs a mi.'
   },
@@ -15,8 +15,8 @@ export default {
   home: {
     title: 'Classes de japonès en línia amb professora nativa | Mariko Furuya',
     desc: 'Classes de japonès amb professora nativa, coautora de Marugoto Gramática B1-2. Per a una o dues persones, per a viatjar i per al Noken. Primera classe gratuïta.',
-    h1: 'Classes de japonès amb Mariko Furuya',
-    lead: 'Soc japonesa i fa 15 anys que faig classes del meu idioma. Des del primer dia practiquem alguna cosa que vols dir de veritat.',
+    h1: 'Parla japonès des de la primera classe',
+    lead: 'Soc Mariko, professora nativa de japonès amb 15 anys d’experiència. Digues-me alguna cosa que t’agradaria dir i la practiquem a classe.',
     after: 'Una classe individual costa {one}. Quatre classes al mes, {oneMonth}.', afterLink: 'Preus per a dos i per a grups',
     proof: ['{rating} de 5 en {count} opinions d’alumnes', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundació Japó, Madrid'],
     study: {
@@ -65,7 +65,7 @@ export default {
       ['workshop', 'Taller a València.', 'Mitja jornada per a empreses, escoles i associacions.', 'des de {workshopFrom}', 'Demana un pressupost', 'contact?goal=6'],
       ['gift', 'Targeta regal.', 'Una classe, un mes o un curs. Val tres anys.', 'des de {one}', 'Regalar classes', 'gift']],
     next: 'Pròxim grup: {level}, {date}, {time} (hora d’Espanya). Places: {places}.',
-    note: 'Pots cancel·lar una classe gratis fins a 24 hores abans i deixar el pla al final de cada mes.',
+    note: 'Preus de {year}. Pots cancel·lar una classe gratis fins a 24 hores abans i deixar el pla al final de cada mes.',
     fx: 'Es paga en euros. L’import en la teua moneda és aproximat.'
   },
   faqs: {
@@ -240,7 +240,9 @@ export default {
     submit: 'Envia', byWa: 'Envia per WhatsApp', byMail: 'Envia per correu', required: 'Omple aquest camp.', badEmail: 'Escriu un correu complet, per exemple anna@correu.cat.',
     ready: 'El missatge està preparat', readyP: 'Si no s’ha obert res, tria aquí com enviar-lo.', mail: 'Correu', copy: 'Copia el missatge', copied: 'Copiat', edit: 'Canvia alguna cosa',
     sent: 'Missatge enviat', sentP: 'Et respondré per correu.', failed: 'El missatge no ha eixit. Tria aquí una altra manera d’enviar-lo.',
-    direct: 'Prefereixes escriure sense formulari?', hello: 'Hola, Mariko. Vull aprendre japonès.',
+    direct: 'Prefereixes escriure sense formulari?', nojs: 'El formulari no funciona en este navegador. Escriu-me per ací:',
+    giftFields: ['Què vols regalar', 'Nom de qui el rep', 'Data en què necessites la targeta'],
+    hello: 'Hola, Mariko. Vull aprendre japonès.',
     waits: { group: 'Vull entrar en la llista d’espera per a un grup.', club: 'Vull entrar en la llista d’espera del club de lectura.' },
     giftText: 'Vull regalar: {x}.\nÉs per a: ',
     subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa'

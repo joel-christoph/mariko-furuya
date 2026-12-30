@@ -181,33 +181,30 @@
   const sent = () => needsTime() ? chosen : [];
   const visitorPart = () => [['goal', shown('goal')], ['level', shown('level')], ['people', shown('people')], ['explain', f.explain ? shown('explain') : ''], ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', typed('name')], ['email', typed('email')]]
     .filter(([, v]) => v).map(([k, v]) => `${c[k]}: ${v}`).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
-  const google = (sl, tl, t) => `https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate${t ? `&text=${encodeURIComponent(t)}` : ''}`;
   /* This page writes the answer to the visitor. The facts stand after the #, so no server ever sees them. */
   const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name') })}`;
-  const japanesePart = (room, brief) => {
+  const japanesePart = brief => {
     if (!J) return `\n\n${c.forTeacher}：${answer()}`;
     const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
     const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
     const time = sent().map(ms => say(ms, { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, SPAIN, 'ja')).join('、');
     const facts = [at(J.goals, 'goal'), at(J.levels, 'level'), at(J.peoples, 'people'), time && `${time}（${J.spain}）`];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const t = typed('text'), full = google('auto', 'ja', t);
-    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], [J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''], [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, typed('name')], [J.email, typed('email')], [J.text, t && room !== null && (encodeURIComponent(full).length < room ? full : google('auto', 'ja', ''))], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.goal, at(J.goals, 'goal')], [J.level, at(J.levels, 'level')], [J.people, at(J.peoples, 'people')], [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''], [J.when, time && `${time}（${J.spain}）`], [J.tz, needsTime() ? `${shownZone(zone)}（${far}）` : ''], [J.name, typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
-  const compose = (room, brief) => visitorPart() + japanesePart(room, brief);
+  const compose = brief => visitorPart() + japanesePart(brief);
   const finish = id => {
     const out = $(id); form.hidden = true; out.hidden = false;
     out.scrollIntoView(); $('h3', out).focus({ preventScroll: true }); draw(out);
   };
   const offer = subject => {
-    const s = encodeURIComponent(subject), long = encodeURIComponent(compose(5000)), w = $('#by-wa');
-    $('#text').textContent = compose(5000);
+    const s = encodeURIComponent(subject), text = compose(), long = encodeURIComponent(text), w = $('#by-wa');
+    $('#text').textContent = text;
     if (to) {
       const mail = $('#by-mail'), gmail = $('#by-gmail'), link = body => `mailto:${to}?subject=${s}&body=${encodeURIComponent(body)}`;
       /* Windows opens an email link only up to about 2,000 characters, so a long message gets a shorter Japanese part. */
-      const links = [link(compose(900)), link(compose(0)), link(compose(0, true))];
-      mail.href = links.find(h => h.length < 1950) || links[2];
+      mail.href = link(text).length < 1950 ? link(text) : link(compose(true));
       gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${s}&body=${long}`;
       mail.hidden = gmail.hidden = false; $('#address').textContent = to;
     }
@@ -218,7 +215,7 @@
   /* ---------- Sending ---------- */
   const reserve = async button => {
     button.disabled = true;
-    const send = language => ask('bookings', '2026-02-25', { start: new Date(chosen[0]).toISOString(), eventTypeSlug: live.slug, username: B.cal, attendee: { name: typed('name'), email: typed('email'), timeZone: zone, language }, bookingFieldsResponses: { notes: compose(1500).slice(0, 4000) } });
+    const send = language => ask('bookings', '2026-02-25', { start: new Date(chosen[0]).toISOString(), eventTypeSlug: live.slug, username: B.cal, attendee: { name: typed('name'), email: typed('email'), timeZone: zone, language }, bookingFieldsResponses: { notes: compose().slice(0, 4000) } });
     const code = c.code === 'nb' ? 'no' : c.code;
     try {
       try { await send(code); } catch (e) { if (e.status === 400 && /language/i.test(e.message)) await send('en'); else throw e; }
@@ -246,7 +243,7 @@
       const b = e.submitter || $('[type=submit]', form), script = c.endpoint.includes('script.google.com'); b.disabled = true;
       try {
         /* The Google service accepts only plain text from another address. */
-        const r = await fetch(c.endpoint, { method: 'POST', headers: script ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subject, name: typed('name'), email: typed('email'), text: typed('text'), ...(script ? { kind: J ? (firm ? J.subjectCompany : J.subject) : subject, facts: japanesePart(null).trim(), original: visitorPart() } : { message: compose(5000) }) }) });
+        const r = await fetch(c.endpoint, { method: 'POST', headers: script ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subject, name: typed('name'), email: typed('email'), text: typed('text'), ...(script ? { kind: J ? (firm ? J.subjectCompany : J.subject) : subject, facts: japanesePart().trim(), original: visitorPart() } : { message: compose() }) }) });
         if (!r.ok || (script && !(await r.json()).ok)) throw 0; finish('#sent');
       } catch { $('#copy-lead').textContent = c.failed; offer(subject); }
       b.disabled = false; return;
@@ -262,4 +259,7 @@
     catch { const r = document.createRange(); r.selectNodeContents(text); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
     e.target.textContent = c.copied; setTimeout(() => { e.target.textContent = c.copy; }, 2200);
   });
+
+  /* Everything is in place: only now can the form be sent. */
+  window.ready = true; root.classList.remove('no-form'); $$('[type=submit]', form).forEach(b => { b.disabled = false; });
 })();
