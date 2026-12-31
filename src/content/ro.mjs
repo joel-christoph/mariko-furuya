@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Această parte are nevoie de JavaScript. O poți face și cu mine la prima lecție.' },
   contact: {
+    heads: { gift: 'Dăruiește lecții de japoneză', wait: 'Înscrie-te pe lista de așteptare' },
     title: 'Rezervă prima lecție de japoneză gratuită | Mariko Furuya',
     desc: 'Rezervă prima lecție de japoneză cu Mariko Furuya: {firstLessonMinutes} de minute online, gratuit. Spune-mi scopul, nivelul și orele tale.',
     goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv', 'ca să locuiesc în Japonia', 'drept cadou pentru cineva', 'altă limbă: spaniolă, franceză sau germană'],
@@ -171,7 +172,7 @@ export default {
     title: 'Plata lecțiilor | Mariko Furuya',
     desc: 'Pagina pentru plata lecțiilor de japoneză cu Mariko Furuya.',
     h1: 'Plata lecțiilor', lead: 'Alege ce am stabilit împreună.', first: ['Încă nu am vorbit?', 'Rezervă lecția gratuită'],
-    what: 'Ce plătești', other: 'Altă sumă', amount: 'Suma în euro', badAmount: 'Scrie suma așa: 85 sau 85,50.', month: '{x} pe lună', total: 'Total',
+    what: 'Ce plătești', other: 'Altă sumă', amount: 'Suma în euro', badAmount: 'Scrie suma așa: 85 sau 85,50.', badLink: 'Nu am recunoscut acest link de plată. Alege-ți lecția și verifică totalul.', month: '{x} pe lună', total: 'Total',
     card: 'Plătește cu cardul', cardP: 'Se deschide pagina securizată Stripe. În funcție de țară, poți plăti și cu Apple Pay sau Google Pay. Eu nu văd datele cardului tău.',
     renew: 'Planul se încasează în fiecare lună, până când renunți la el.', paypal: 'Plătește cu PayPal', bizum: 'Bizum (Spania): {x}',
     plan: 'Plan săptămânal', by: { card: 'card', transfer: 'transfer bancar', paypal: 'PayPal', bizum: 'Bizum (Spania)' },

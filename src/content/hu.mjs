@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Ehhez a részhez JavaScript kell. Az első órán velem is megcsinálhatod.' },
   contact: {
+    heads: { gift: 'Ajándékozz japánórákat', wait: 'Iratkozz fel a várólistára' },
     title: 'Foglald le az ingyenes első japánórát | Mariko Furuya',
     desc: 'Foglald le az első japánórádat Mariko Furuyával: {firstLessonMinutes} perc online, ingyen. Írd meg a célodat, a szintedet és a jó időpontokat.',
     goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek', 'másik nyelv: spanyol, francia vagy német'],
@@ -171,7 +172,7 @@ export default {
     title: 'Órák kifizetése | Mariko Furuya',
     desc: 'Oldal Mariko Furuya japánóráinak kifizetéséhez.',
     h1: 'Órák kifizetése', lead: 'Válaszd ki, miben állapodtunk meg.', first: ['Még nem beszéltünk?', 'Foglald le az ingyenes órát'],
-    what: 'Mit fizetsz ki', other: 'Más összeg', amount: 'Összeg euróban', badAmount: 'Így írd be az összeget: 85 vagy 85,50.', month: 'havi {x}', total: 'Összesen',
+    what: 'Mit fizetsz ki', other: 'Más összeg', amount: 'Összeg euróban', badAmount: 'Így írd be az összeget: 85 vagy 85,50.', badLink: 'Nem ismertem fel ezt a fizetési linket. Válaszd ki az órádat, és ellenőrizd a végösszeget.', month: 'havi {x}', total: 'Összesen',
     card: 'Fizetés kártyával', cardP: 'Megnyílik a Stripe biztonságos oldala. Országtól függően Apple Pay vagy Google Pay is használható. A kártyád adatait nem látom.',
     renew: 'A csomag díját minden hónapban levonják, amíg ki nem lépsz.', paypal: 'Fizetés PayPallal', bizum: 'Bizum (Spanyolország): {x}',
     plan: 'Heti csomag', by: { card: 'kártyával', transfer: 'átutalással', paypal: 'PayPallal', bizum: 'Bizummal (Spanyolország)' },

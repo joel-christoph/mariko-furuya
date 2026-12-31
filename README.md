@@ -83,7 +83,7 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 ## Take payments
 
-Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it.
+Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it. A code that the page does not know, such as `#twomonth`, shows a sentence and no total. The buttons work as soon as the visitor chooses a lesson. The sentence is in `src/content` under `pay.badLink`.
 
 The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. The same number belongs to her WhatsApp, so `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
 
@@ -143,7 +143,7 @@ The form asks for what the request needs. The end of the address chooses it, and
 
 A waiting list or a workshop appears at the top of the form, with its price. In the message it is a line of its own, in the visitor's language and in Japanese: `Waiting list: Group of 3 to 6` and `順番待ち：グループ`. The note belongs to the visitor alone. So a deleted or changed note takes nothing away from the request.
 
-The three steps next to the form change with the request. Their texts are in `src/content` under `contact.next`.
+The heading, the browser title and the three steps change with the request. The texts of the steps are in `src/content` under `contact.next`, the headings under `contact.heads`. If `company` is missing there, the heading takes the words of the button in the price list.
 
 The WhatsApp or email link without a form says what the visitor wants too: a gift with its price, lessons for a company or for children, a waiting list. The sentences are under `contact.hello`, `contact.hellos` and `contact.waits`.
 

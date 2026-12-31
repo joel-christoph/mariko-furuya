@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Esta parte precisa de JavaScript. Também a pode fazer comigo na primeira aula.' },
   contact: {
+    heads: { company: 'Peça um orçamento', gift: 'Ofereça aulas de japonês', wait: 'Inscreva-se na lista de espera' },
     title: 'Marque a primeira aula de japonês grátis | Mariko Furuya',
     desc: 'Marque a primeira aula de japonês com Mariko Furuya: {firstLessonMinutes} minutos online, grátis. Diga-me o seu objetivo, o seu nível e os seus horários.',
     goal: 'Quero aprender japonês', goals: ['do zero', 'para uma viagem', 'para o JLPT', 'para conversar ou retomar', 'para ler literatura', 'para os meus filhos', 'para a minha empresa ou escola', 'por outro motivo', 'para viver no Japão', 'para oferecer a alguém', 'outra língua: espanhol, francês ou alemão'],
@@ -171,7 +172,7 @@ export default {
     title: 'Pagar as aulas | Mariko Furuya',
     desc: 'Página para pagar as aulas de japonês com Mariko Furuya.',
     h1: 'Pagar as aulas', lead: 'Escolha o que combinámos.', first: ['Ainda não falámos?', 'Marque a aula grátis'],
-    what: 'O que paga', other: 'Outro valor', amount: 'Valor em euros', badAmount: 'Escreva o valor assim: 85 ou 85,50.', month: '{x} por mês', total: 'Total',
+    what: 'O que paga', other: 'Outro valor', amount: 'Valor em euros', badAmount: 'Escreva o valor assim: 85 ou 85,50.', badLink: 'Não reconheci esta ligação de pagamento. Escolha a sua aula e confirme o total.', month: '{x} por mês', total: 'Total',
     card: 'Pagar com cartão', cardP: 'Abre-se a página segura do Stripe. Conforme o país, também pode pagar com Apple Pay ou Google Pay. Eu não vejo os dados do seu cartão.',
     renew: 'O plano é cobrado todos os meses até o terminar.', paypal: 'Pagar com PayPal', bizum: 'Bizum (Espanha): {x}',
     plan: 'Plano semanal', by: { card: 'cartão', transfer: 'transferência', paypal: 'PayPal', bizum: 'Bizum (Espanha)' },

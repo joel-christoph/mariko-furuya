@@ -242,6 +242,7 @@ export default {
     see: 'Bekijk de lessen', note: 'Dit is een eerste schatting. De test meet niet hoe je spreekt. Dat bekijken we in de proefles.'
   },
   contact: {
+    heads: { gift: 'Geef Japanse les cadeau', wait: 'Meld je aan voor de wachtlijst' },
     title: 'Boek je gratis proefles Japans | Mariko Furuya',
     desc: 'Boek je proefles Japans met Mariko Furuya: {firstLessonMinutes} minuten online, gratis. Vertel me je doel, je niveau en je vrije tijden.',
     goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden', 'om in Japan te wonen', 'als cadeau voor iemand', 'een andere taal: Spaans, Frans of Duits'],
@@ -447,7 +448,7 @@ export default {
     title: 'Lessen betalen | Mariko Furuya',
     desc: 'Pagina om de Japanse lessen bij Mariko Furuya te betalen.',
     h1: 'Betalen', lead: 'Kies wat we hebben afgesproken.', first: ['Hebben we elkaar nog niet gesproken?', 'Boek de gratis proefles'],
-    what: 'Wat je betaalt', other: 'Ander bedrag', amount: 'Bedrag in euro', badAmount: 'Schrijf het bedrag zo: 85 of 85,50.', month: '{x} per maand', total: 'Totaal',
+    what: 'Wat je betaalt', other: 'Ander bedrag', amount: 'Bedrag in euro', badAmount: 'Schrijf het bedrag zo: 85 of 85,50.', badLink: 'Ik herken deze betaallink niet. Kies je les en controleer het totaal.', month: '{x} per maand', total: 'Totaal',
     card: 'Betalen met kaart', cardP: 'De beveiligde pagina van Stripe gaat open. Afhankelijk van je land kun je ook betalen met iDEAL, Apple Pay, Google Pay of Bizum. Ik zie je kaartgegevens niet.',
     renew: 'Het maandplan wordt elke maand afgeschreven tot je het stopt.', paypal: 'Betalen met PayPal', bizum: 'Bizum (Spanje): {x}',
     plan: 'Maandplan', by: { card: 'een betaalkaart', transfer: 'een overschrijving', paypal: 'PayPal', bizum: 'Bizum (Spanje)' },

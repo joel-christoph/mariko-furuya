@@ -19,8 +19,11 @@
   const mail = (subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const whatsapp = text => `https://wa.me/${c.wa}?text=${encodeURIComponent(text)}`;
 
-  /* What is chosen now */
+  /* What is chosen now. After a link with a wrong code, no lesson is chosen and there is no total. */
+  let wrong = '';
+  const none = () => !f.what.value;
   const now = () => {
+    if (none()) return { sum: 0, total: '' };
     const [title, one, two, month, ja] = c.items[+f.what.value], pair = !!two && f.people.value === '1', key = pair ? two : one;
     const sum = key ? c.prices[key] : number(f.amount.value);
     return { title, two, month, ja, pair, key, sum, total: !sum ? '' : month ? c.month.replace('{x}', money(sum)) : money(sum) };
@@ -28,8 +31,9 @@
   const card = $('#by-card'), paypal = $('#by-paypal'), wa = $('#ask-wa'), email = $('#ask-mail');
   const show = () => {
     const s = now(), pair = f.people.value === '1';
+    $('#e-what').textContent = none() ? c.badLink : '';
     $('#pay-people').hidden = !s.two;
-    $('#pay-amount').hidden = !!s.key;
+    $('#pay-amount').hidden = none() || !!s.key;
     if (s.key || s.sum) error('');
     $('.total', form).hidden = !s.sum;
     $('#total').textContent = s.total;
@@ -51,15 +55,16 @@
     ways.forEach(a => { if (s.sum) a.removeAttribute('aria-disabled'); else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); a.tabIndex = 0; } });
     /* The links to the other languages keep the choice. */
     others.forEach(a => { a.hash = end(s); });
+    document.documentElement.classList.remove('coded');
   };
-  /* The choice at the end of an address: twoMonth, 85 or, before an amount is there, other */
-  const end = s => s.key || String(s.sum || 'other');
+  /* The choice at the end of an address: twoMonth, 85 or, before an amount is there, other. A wrong code stays, so a reload and the other languages say the same. */
+  const end = s => none() ? wrong : s.key || String(s.sum || 'other');
   const follow = () => { show(); const h = `#${end(now())}`; if (location.hash !== h) try { history.replaceState(null, '', h); } catch { /* Safari allows 100 changes in 30 seconds. The next one brings the address up to date. */ } };
   const error = t => { $('#e-amount').textContent = t; f.amount.setAttribute('aria-invalid', !!t); };
-  const complain = () => { error(f.amount.value.trim() ? c.badAmount : c.required); };
+  const complain = () => { if (none()) $('#e-what').textContent = c.badLink; else error(f.amount.value.trim() ? c.badAmount : c.required); };
   const ways = [card, paypal, wa, email].filter(Boolean), others = $$('a[hreflang]');
   ways.forEach(a => {
-    a.addEventListener('click', e => { if (now().sum) return; e.preventDefault(); complain(); f.amount.focus(); });
+    a.addEventListener('click', e => { if (now().sum) return; e.preventDefault(); complain(); (none() ? $('[name=what]') : f.amount).focus(); });
     a.addEventListener('keydown', e => { if (e.key === 'Enter' && !a.href) a.click(); });
   });
   f.amount.addEventListener('blur', () => { if (f.amount.value.trim() && !now().sum) complain(); });
@@ -70,10 +75,13 @@
   form.addEventListener('change', e => { follow(); if (e.target.name === 'what' && !now().key) window.bring?.($('#pay-amount')); });
 
   const fromAddress = () => {
-    const h = decodeURIComponent(location.hash.slice(1)), i = c.items.findIndex(x => h && (x[1] === h || x[2] === h));
+    const raw = location.hash.slice(1), h = (() => { try { return decodeURIComponent(raw); } catch { return raw; } })(), i = c.items.findIndex((x, i) => h && (x[1] === h || x[2] === h) && $(`[name=what][value="${i}"]`));
     if (i > -1) { f.what.value = i; if (c.items[i][2]) f.people.value = c.items[i][2] === h ? '1' : '0'; }
     else if (h === 'other') f.what.value = c.items.length - 1;
     else if (number(h)) { f.what.value = c.items.length - 1; const n = number(h); f.amount.value = Number.isInteger(n) ? n : n.toFixed(2).replace('.', c.comma ? ',' : '.'); }
+    /* Without a code, the usual choice stays, also after a link inside the page. Any other code is wrong, such as twomonth or the code of an offer that is gone.
+       A guess could ask for the wrong amount, so the visitor chooses the lesson again. */
+    else if (h && !$$('a[href^="#"]').some(a => a.getAttribute('href') === `#${h}`)) { wrong = raw; $$('[name=what]').forEach(n => { n.checked = false; }); f.people.value = '0'; f.amount.value = ''; }
     show();
   };
   /* A link inside the page, such as the one to the main text, takes the place of the choice in the address. The choice goes back in. */

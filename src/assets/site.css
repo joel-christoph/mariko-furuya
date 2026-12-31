@@ -419,6 +419,7 @@ textarea{min-height:6.4em;resize:vertical}
 input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text);border-width:3px}
 .err{color:var(--red-text);font-weight:700;margin-top:.4em}
 .err:empty{display:none}
+#e-what{margin:.1em 0 .9em}.coded .total{visibility:hidden}
 /* Radio buttons as wide keys */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;display:block;flex:1 1 auto;cursor:pointer}
@@ -647,7 +648,7 @@ html[lang=ja] cite{font-style:normal}
 html[lang=ja] :is(.kana.latin,.rows .jp.latin,.ans[lang=es],.prices tbody td,.also strong){font-family:Schola,Kaku,serif;letter-spacing:-.01em}
 html[lang=ja] p{text-wrap:pretty;overflow-wrap:anywhere;line-break:strict}
 html[lang=ja] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-html[lang=ja] :is(.faq summary,.names-all summary,legend,label){word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.btn,.bar p){word-break:keep-all;overflow-wrap:break-word}html[lang=ja] .lang>summary{white-space:nowrap}
+html[lang=ja] :is(.faq summary,.names-all summary,legend,label,#e-what,.first a){word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.btn,.bar p){word-break:keep-all;overflow-wrap:break-word}html[lang=ja] .lang>summary{white-space:nowrap}
 html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li,.options label)>span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.lead,.for b,.also b,.next p){word-break:normal;word-break:auto-phrase}
 html[lang=ja] :is(.bar,.small,.prices tbody th span,.also li,.proof){line-height:1.6}
 html[lang=ja] .rows .by{font-size:1.0625rem}
@@ -661,6 +662,7 @@ html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}
   .also li{flex-wrap:wrap}.cal{gap:2px}.cal button,.cal .off{font-size:1rem;height:2.4rem}.cal small{font-size:.6rem}.cal .wd{font-size:.75rem;overflow:hidden}.options label{padding-left:40px}.options strong{white-space:normal}.total{flex-wrap:wrap}.chips span{overflow-wrap:anywhere}.foot{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
   h1{font-size:1.75rem;overflow-wrap:anywhere;hyphens:auto}h2,.talk h1,.talk h2,.end h2{font-size:1.5rem;overflow-wrap:anywhere;hyphens:auto}h3,.quote p{font-size:1.25rem;overflow-wrap:anywhere}
   .levels tbody th{font-size:1.4rem;padding-right:14px}.levels td,.works td{overflow-wrap:anywhere;hyphens:auto}.works .y{font-size:1.1rem;padding-right:12px}
+  .next li{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.next .sq{--s:56px;grid-row:1}ol.next li :is(h2,h3),.talk ol.next li :is(h2,h3){align-self:center}.next p{grid-column:1/-1}.next li :is(h2,h3,p){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:9 3 3}
   .rev{display:block}.rev li{overflow-wrap:anywhere}.proof{flex-wrap:wrap}.ask.big{font-size:3.2rem}.ans{font-size:1.4rem}.cell-word .ans{font-size:1.8rem}.duo h3{padding-inline:20px;overflow-wrap:anywhere}
 }
 

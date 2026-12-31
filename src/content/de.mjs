@@ -242,6 +242,7 @@ export default {
     see: 'Unterricht ansehen', note: 'Das ist eine erste Einschätzung. Das Sprechen misst der Test nicht. Das sehen wir in der Probestunde.'
   },
   contact: {
+    heads: { gift: 'Japanisch verschenken', wait: 'In die Warteliste eintragen' },
     title: 'Kostenlose Probestunde Japanisch buchen | Mariko Furuya',
     desc: 'Buchen Sie Ihre Probestunde Japanisch mit Mariko Furuya: {firstLessonMinutes} Minuten online, kostenlos. Nennen Sie mir Ziel, Niveau und Zeiten.',
     goal: 'Ich möchte Japanisch lernen', goals: ['von Anfang an', 'für eine Reise', 'für den JLPT', 'für Gespräche oder zum Auffrischen', 'um Literatur zu lesen', 'für meine Kinder', 'für mein Unternehmen oder meine Schule', 'aus einem anderen Grund', 'um in Japan zu leben', 'als Geschenk für jemanden', 'eine andere Sprache: Spanisch oder Französisch'],
@@ -449,7 +450,7 @@ export default {
     title: 'Unterricht bezahlen | Mariko Furuya',
     desc: 'Seite zum Bezahlen des Japanischunterrichts bei Mariko Furuya.',
     h1: 'Bezahlen', lead: 'Wählen Sie, was wir vereinbart haben.', first: ['Haben wir noch nicht miteinander gesprochen?', 'Kostenlose Probestunde buchen'],
-    what: 'Was Sie bezahlen', other: 'Anderer Betrag', amount: 'Betrag in Euro', badAmount: 'Bitte schreiben Sie den Betrag so: 85 oder 85,50.', month: '{x} im Monat', total: 'Summe',
+    what: 'Was Sie bezahlen', other: 'Anderer Betrag', amount: 'Betrag in Euro', badAmount: 'Bitte schreiben Sie den Betrag so: 85 oder 85,50.', badLink: 'Ich konnte diesen Zahlungslink nicht zuordnen. Wählen Sie Ihren Unterricht und prüfen Sie die Summe.', month: '{x} im Monat', total: 'Summe',
     card: 'Mit Karte bezahlen', cardP: 'Es öffnet sich die sichere Seite von Stripe. Je nach Land können Sie auch mit Apple Pay, Google Pay oder Bizum bezahlen. Ihre Kartendaten sehe ich nicht.',
     renew: 'Der Plan wird jeden Monat abgebucht, bis Sie ihn beenden.', paypal: 'Mit PayPal bezahlen', bizum: 'Bizum (Spanien): {x}',
     plan: 'Wochenplan', by: { card: 'Karte', transfer: 'Überweisung', paypal: 'PayPal', bizum: 'Bizum (Spanien)' },

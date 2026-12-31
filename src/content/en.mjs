@@ -242,6 +242,7 @@ export default {
     see: 'See the lessons', note: 'This is a first estimate. It does not measure how you speak. We look at that in the first lesson.'
   },
   contact: {
+    heads: { gift: 'Give Japanese lessons as a gift', wait: 'Join the waiting list' },
     title: 'Book your free first Japanese lesson | Mariko Furuya',
     desc: 'Book your first Japanese lesson with Mariko Furuya: {firstLessonMinutes} minutes online, free. Tell me your goal, your level and your times.',
     goal: 'I want to learn Japanese', goals: ['from zero', 'for a trip', 'for the JLPT', 'for conversation, or to take it up again', 'to read literature', 'for my children', 'for my company or school', 'for another reason', 'to live in Japan', 'as a gift for someone', 'another language: Spanish, French or German'],
@@ -441,7 +442,7 @@ export default {
     title: 'Pay for lessons | Mariko Furuya',
     desc: 'Page for paying for Japanese lessons with Mariko Furuya.',
     h1: 'Pay for lessons', lead: 'Choose what we agreed.', first: ['Have we not spoken yet?', 'Book the free lesson'],
-    what: 'What you are paying for', other: 'Another amount', amount: 'Amount in euros', badAmount: 'Write the amount like this: 85 or 85.50.', month: '{x} a month', total: 'Total',
+    what: 'What you are paying for', other: 'Another amount', amount: 'Amount in euros', badAmount: 'Write the amount like this: 85 or 85.50.', badLink: 'I couldn’t recognise this payment link. Choose your lesson and confirm the total.', month: '{x} a month', total: 'Total',
     card: 'Pay by card', cardP: 'This opens the secure page of Stripe. Depending on your country, you can also use Apple Pay, Google Pay or Bizum. I never see your card details.',
     renew: 'The plan is charged every month until you stop it.', paypal: 'Pay with PayPal', bizum: 'Bizum (Spain): {x}',
     plan: 'Weekly plan', by: { card: 'card', transfer: 'bank transfer', paypal: 'PayPal', bizum: 'Bizum (Spain)' },

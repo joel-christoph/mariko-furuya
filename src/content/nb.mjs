@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Denne delen trenger JavaScript. Du kan også gjøre den med meg i den første timen.' },
   contact: {
+    heads: { gift: 'Gi japansktimer i gave', wait: 'Sett deg på ventelisten' },
     title: 'Bestill gratis første time i japansk | Mariko Furuya',
     desc: 'Bestill den første japansktimen med Mariko Furuya: {firstLessonMinutes} minutter på nett, gratis. Fortell meg om målet, nivået og tidene dine.',
     goal: 'Jeg vil lære japansk', goals: ['fra null', 'til en reise', 'til JLPT', 'for å samtale eller ta det opp igjen', 'for å lese litteratur', 'for barna mine', 'for bedriften eller skolen min', 'av en annen grunn', 'for å bo i Japan', 'som gave til noen', 'et annet språk: spansk, fransk eller tysk'],
@@ -171,7 +172,7 @@ export default {
     title: 'Betal for timer | Mariko Furuya',
     desc: 'Side for å betale for japansktimer med Mariko Furuya.',
     h1: 'Betal for timer', lead: 'Velg det vi har avtalt.', first: ['Har vi ikke snakket sammen ennå?', 'Bestill en gratis time'],
-    what: 'Hva du betaler for', other: 'Annet beløp', amount: 'Beløp i euro', badAmount: 'Skriv beløpet slik: 85 eller 85,50.', month: '{x} i måneden', total: 'Totalt',
+    what: 'Hva du betaler for', other: 'Annet beløp', amount: 'Beløp i euro', badAmount: 'Skriv beløpet slik: 85 eller 85,50.', badLink: 'Jeg kjente ikke igjen denne betalingslenken. Velg timen din, og sjekk totalbeløpet.', month: '{x} i måneden', total: 'Totalt',
     card: 'Betal med kort', cardP: 'Den sikre siden til Stripe åpnes. Avhengig av landet kan du også betale med Apple Pay eller Google Pay. Jeg ser ikke kortopplysningene dine.',
     renew: 'Planen trekkes hver måned til du avslutter den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spania): {x}',
     plan: 'Ukeplan', by: { card: 'kort', transfer: 'bankoverføring', paypal: 'PayPal', bizum: 'Bizum (Spania)' },

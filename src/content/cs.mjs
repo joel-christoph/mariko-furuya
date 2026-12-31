@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Tato část potřebuje JavaScript. Můžete ji také udělat se mnou na první lekci.' },
   contact: {
+    heads: { company: 'Požádejte o nabídku', gift: 'Darujte lekce japonštiny', wait: 'Zapište se na čekací listinu' },
     title: 'Objednejte si první lekci japonštiny zdarma | Mariko Furuya',
     desc: 'Objednejte si první lekci japonštiny s Mariko Furuya: {firstLessonMinutes} minut online, zdarma. Napište mi svůj cíl, úroveň a časy.',
     goal: 'Chci se učit japonsky', goals: ['od nuly', 'na cestu', 'na zkoušku JLPT', 'kvůli konverzaci nebo oživení', 'kvůli četbě literatury', 'pro své děti', 'pro svou firmu nebo školu', 'z jiného důvodu', 'pro život v Japonsku', 'jako dárek pro někoho', 'jiný jazyk: španělština, francouzština nebo němčina'],
@@ -171,7 +172,7 @@ export default {
     title: 'Platba za lekce | Mariko Furuya',
     desc: 'Stránka pro platbu lekcí japonštiny u Mariko Furuya.',
     h1: 'Platba za lekce', lead: 'Vyberte, na čem jsme se domluvili.', first: ['Ještě jsme spolu nemluvili?', 'Rezervujte si lekci zdarma'],
-    what: 'Za co platíte', other: 'Jiná částka', amount: 'Částka v eurech', badAmount: 'Napište částku takto: 85 nebo 85,50.', month: '{x} měsíčně', total: 'Celkem',
+    what: 'Za co platíte', other: 'Jiná částka', amount: 'Částka v eurech', badAmount: 'Napište částku takto: 85 nebo 85,50.', badLink: 'Tento odkaz na platbu jsem nerozpoznala. Vyberte svou lekci a zkontrolujte celkovou částku.', month: '{x} měsíčně', total: 'Celkem',
     card: 'Zaplatit kartou', cardP: 'Otevře se zabezpečená stránka Stripe. Podle země můžete zaplatit i přes Apple Pay nebo Google Pay. Údaje o vaší kartě nevidím.',
     renew: 'Plán se strhává každý měsíc, dokud ho neukončíte.', paypal: 'Zaplatit přes PayPal', bizum: 'Bizum (Španělsko): {x}',
     plan: 'Týdenní plán', by: { card: 'kartou', transfer: 'převodem', paypal: 'přes PayPal', bizum: 'přes Bizum (Španělsko)' },

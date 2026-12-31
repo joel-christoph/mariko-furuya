@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Denne del kræver JavaScript. Du kan også lave den med mig i den første lektion.' },
   contact: {
+    heads: { gift: 'Giv lektioner i japansk i gave', wait: 'Skriv dig på ventelisten' },
     title: 'Book din gratis første lektion i japansk | Mariko Furuya',
     desc: 'Book din første lektion i japansk med Mariko Furuya: {firstLessonMinutes} minutter online, gratis. Fortæl mig om dit mål, dit niveau og dine tider.',
     goal: 'Jeg vil lære japansk', goals: ['fra nul', 'til en rejse', 'til JLPT', 'for at samtale eller genopfriske det', 'for at læse litteratur', 'til mine børn', 'til min virksomhed eller skole', 'af en anden grund', 'for at bo i Japan', 'som gave til en anden', 'et andet sprog: spansk, fransk eller tysk'],
@@ -171,7 +172,7 @@ export default {
     title: 'Betal for lektioner | Mariko Furuya',
     desc: 'Side til betaling af lektioner i japansk hos Mariko Furuya.',
     h1: 'Betal for lektioner', lead: 'Vælg det, vi har aftalt.', first: ['Har vi ikke talt sammen endnu?', 'Book den gratis lektion'],
-    what: 'Hvad du betaler for', other: 'Andet beløb', amount: 'Beløb i euro', badAmount: 'Skriv beløbet sådan: 85 eller 85,50.', month: '{x} om måneden', total: 'I alt',
+    what: 'Hvad du betaler for', other: 'Andet beløb', amount: 'Beløb i euro', badAmount: 'Skriv beløbet sådan: 85 eller 85,50.', badLink: 'Jeg kunne ikke genkende dette betalingslink. Vælg din lektion, og tjek det samlede beløb.', month: '{x} om måneden', total: 'I alt',
     card: 'Betal med kort', cardP: 'Stripes sikre side åbner. Afhængigt af landet kan du også betale med Apple Pay eller Google Pay. Jeg ser ikke dine kortoplysninger.',
     renew: 'Planen trækkes hver måned, indtil du stopper den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spanien): {x}',
     plan: 'Ugeplan', by: { card: 'kort', transfer: 'bankoverførsel', paypal: 'PayPal', bizum: 'Bizum (Spanien)' },

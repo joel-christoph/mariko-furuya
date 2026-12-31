@@ -245,6 +245,7 @@ export default {
     see: 'Voir les cours', note: 'C’est une première estimation. Le test ne mesure pas l’oral. Nous le voyons au premier cours.'
   },
   contact: {
+    heads: { company: 'Demandez un devis', gift: 'Offrez des cours de japonais', wait: 'Inscrivez-vous sur la liste d’attente' },
     title: 'Réservez votre premier cours de japonais offert | Mariko Furuya',
     desc: 'Réservez votre premier cours de japonais avec Mariko Furuya : {firstLessonMinutes} minutes en ligne, offertes. Dites-moi votre objectif, votre niveau et vos horaires.',
     goal: 'Je veux apprendre le japonais', goals: ['à partir de zéro', 'pour un voyage', 'pour le JLPT', 'pour converser ou le reprendre', 'pour lire de la littérature', 'pour mes enfants', 'pour mon entreprise ou mon école', 'pour une autre raison', 'pour vivre au Japon', 'pour l’offrir à quelqu’un', 'une autre langue : espagnol ou allemand'],
@@ -450,7 +451,7 @@ export default {
     title: 'Payer les cours | Mariko Furuya',
     desc: 'Page pour payer les cours de japonais avec Mariko Furuya.',
     h1: 'Payer les cours', lead: 'Choisissez ce que nous avons convenu.', first: ['Nous ne nous sommes pas encore parlé ?', 'Réservez le cours offert'],
-    what: 'Ce que vous payez', other: 'Autre montant', amount: 'Montant en euros', badAmount: 'Écrivez le montant ainsi : 85 ou 85,50.', month: '{x} par mois', total: 'Total',
+    what: 'Ce que vous payez', other: 'Autre montant', amount: 'Montant en euros', badAmount: 'Écrivez le montant ainsi : 85 ou 85,50.', badLink: 'Je n’ai pas reconnu ce lien de paiement. Choisissez votre cours et vérifiez le total.', month: '{x} par mois', total: 'Total',
     card: 'Payer par carte', cardP: 'La page sécurisée de Stripe s’ouvre. Selon votre pays, vous pouvez aussi payer avec Apple Pay, Google Pay ou Bizum. Je ne vois pas les données de votre carte.',
     renew: 'La formule est prélevée chaque mois jusqu’à ce que vous l’arrêtiez.', paypal: 'Payer avec PayPal', bizum: 'Bizum (Espagne) : {x}',
     plan: 'Formule hebdomadaire', by: { card: 'carte', transfer: 'virement', paypal: 'PayPal', bizum: 'Bizum (Espagne)' },

@@ -104,6 +104,7 @@ export default {
   },
   test: { nojs: 'Tämä osa tarvitsee JavaScriptin. Voit tehdä sen myös kanssani ensimmäisellä tunnilla.' },
   contact: {
+    heads: { gift: 'Anna lahjaksi japanin tunteja', wait: 'Ilmoittaudu jonotuslistalle' },
     title: 'Varaa ilmainen japanin ensitunti | Mariko Furuya',
     desc: 'Varaa ensimmäinen japanin tuntisi Mariko Furuyan kanssa: {firstLessonMinutes} minuuttia verkossa, ilmaiseksi. Kerro tavoitteesi, tasosi ja aikasi.',
     goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä', 'Japanissa asumista varten', 'lahjaksi jollekin', 'toinen kieli: espanja, ranska tai saksa'],
@@ -171,7 +172,7 @@ export default {
     title: 'Tuntien maksaminen | Mariko Furuya',
     desc: 'Sivu Mariko Furuyan japanin tuntien maksamiseen.',
     h1: 'Tuntien maksaminen', lead: 'Valitse, mistä olemme sopineet.', first: ['Emmekö ole vielä jutelleet?', 'Varaa ilmainen tunti'],
-    what: 'Mistä maksat', other: 'Muu summa', amount: 'Summa euroina', badAmount: 'Kirjoita summa näin: 85 tai 85,50.', month: '{x} kuukaudessa', total: 'Yhteensä',
+    what: 'Mistä maksat', other: 'Muu summa', amount: 'Summa euroina', badAmount: 'Kirjoita summa näin: 85 tai 85,50.', badLink: 'En tunnistanut tätä maksulinkkiä. Valitse tuntisi ja tarkista loppusumma.', month: '{x} kuukaudessa', total: 'Yhteensä',
     card: 'Maksa kortilla', cardP: 'Stripen suojattu sivu avautuu. Maasta riippuen voit käyttää myös Apple Payta tai Google Payta. En näe korttisi tietoja.',
     renew: 'Kuukausisopimus veloitetaan joka kuukausi, kunnes lopetat sen.', paypal: 'Maksa PayPalilla', bizum: 'Bizum (Espanja): {x}',
     plan: 'Viikoittaiset tunnit', by: { card: 'kortilla', transfer: 'tilisiirrolla', paypal: 'PayPalilla', bizum: 'Bizumilla (Espanja)' },
