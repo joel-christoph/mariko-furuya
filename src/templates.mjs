@@ -96,6 +96,8 @@ export function make({ langs, S, fill, money, media, handouts, sheets }) {
 <details class="menu nav-m"><summary>${L.ui.menu}</summary><nav class="menu-panel" aria-label="${L.ui.menu}"><ul>${items}</ul>${cta}</nav></details></div></header>`;
   };
 
+  /* The word e-mail stays on one line. Tags, scripts and lists of options are left as they are. */
+  const together = html => html.replace(/<(script|template|select)\b[\s\S]*?<\/\1>|<[^>]+>|(?<![\p{L}-])e-(?:mail|post)\p{L}*/giu, m => m[0] === '<' ? m : `<span class="nb">${m}</span>`);
   /* Browsers know no syllables for katakana and write Kat-akana. */
   const syllables = s => s.replace(/([Kk]ata)(kana)(?=(\p{Ll}?))/gu, (m, a, b, more) => `${a}&shy;${b}${more && '&shy;'}`);
   const footer = (from, L, key) => {
@@ -524,7 +526,7 @@ ${data.map(x => `<script type="application/ld+json">${json(x)}</script>\n`).join
 <a class="skip" href="#main">${L.ui.skip}</a>
 <div class="all">
 ${nav(from, L, key)}
-${body.replace(/(Marugoto Gramática )B1-2(?=<\/cite>|』)/g, '$1<span class="nb">B1-2</span>')}
+${together(body.replace(/(Marugoto Gramática )B1-2(?=<\/cite>|』)/g, '$1<span class="nb">B1-2</span>'))}
 </div>
 ${dock(from, L, key)}</body>
 </html>
