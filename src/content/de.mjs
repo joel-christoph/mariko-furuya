@@ -198,7 +198,7 @@ export default {
     },
     proof: { h2: 'Erfahrung', p: ['Ich habe am Europäischen Patentamt und an der Technischen Universität München unterrichtet. Ich erkläre auf Deutsch, Englisch, Französisch oder Spanisch, wie es dem Team am liebsten ist.'] },
     schools: { h2: 'Schulen, Bibliotheken und Vereine', p: ['Ich bereite auch einzelne Workshops über japanische Schrift und Sprache vor, online oder in Valencia. Nennen Sie mir das Alter der Gruppe und den Termin.'] },
-    end: 'Wie viele sind Sie, und was müssen Sie auf Japanisch können?', endP: 'Mit diesen zwei Angaben und einem Termin erstelle ich ein Angebot.'
+    end: 'Wie viele sind Sie, und was müssen Sie auf Japanisch können?', endP: 'Mit diesen Angaben und einem Termin erstelle ich ein Angebot.'
   },
   languages: {
     title: 'Spanisch und Französisch online lernen | Mariko Furuya',

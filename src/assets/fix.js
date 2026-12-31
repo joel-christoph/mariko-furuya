@@ -27,7 +27,9 @@
         at += end + 1; out = out.slice(0, at) + piece + out.slice(at); at += piece.length; continue;
       }
       let i = out.indexOf(shown, at); if (i < 0) i = out.search(new RegExp(shown.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s')));
-      if (i > -1) { out = out.slice(0, i) + piece + out.slice(i + shown.length); at = i + piece.length; }
+      /* A rule brings its own space, so the one before it goes. */
+      const from = i > 0 && /^\s/.test(values[piece.slice(1, -1)] || '') && /\s/.test(out[i - 1]) ? i - 1 : i;
+      if (i > -1) { out = out.slice(0, from) + piece + out.slice(i + shown.length); at = from + piece.length; }
     }
     if (c !== 'ja') {
       let inside = 0;

@@ -8,7 +8,7 @@ import { CITIES, GIFTS, LINKS } from './templates.mjs';
 const NAMES = { es: 'スペイン語', ca: 'バレンシア語', en: '英語', de: 'ドイツ語', fr: 'フランス語', nl: 'オランダ語', ja: '日本語', it: 'イタリア語', pt: 'ポルトガル語', pl: 'ポーランド語', ro: 'ルーマニア語', cs: 'チェコ語', hu: 'ハンガリー語', sv: 'スウェーデン語', da: 'デンマーク語', nb: 'ノルウェー語', fi: 'フィンランド語', el: 'ギリシャ語', uk: 'ウクライナ語', ru: 'ロシア語' };
 /* How a language says "you" to a friend and to someone else */
 const FORMS = { es: ['tú', 'usted'], ca: ['tu', 'vosté'], de: ['du', 'Sie'], fr: ['tu', 'vous'], nl: ['je', 'u'] };
-const TYPES = [['confirm', '予約を受ける'], ['other', '別の時間を提案する'], ['plan', '無料レッスンのあと'], ['pay', '支払いをお願いする'], ['remind', '前の日に知らせる'], ['price', '値上げを知らせる'], ['review', '口コミをお願いする'], ['gift', 'ギフト券を案内する'], ['group', 'グループに誘う'], ['quote', '会社に見積もりを送る']];
+const TYPES = [['confirm', '予約を受ける'], ['other', '別の時間を提案する'], ['plan', '無料レッスンのあと'], ['pay', '支払いをお願いする'], ['remind', '前の日に知らせる'], ['price', '値上げを知らせる'], ['same', '料金は同じと伝える'], ['review', '口コミをお願いする'], ['gift', 'ギフト券を案内する'], ['group', 'グループに誘う'], ['quote', '会社に見積もりを送る']];
 const ZONES = [['Europe/Madrid', 'スペインと同じ時刻（フランス、ドイツなど）'], ['Atlantic/Canary', 'カナリア諸島'], ['Europe/London', 'イギリス、ポルトガル'], ['Europe/Athens', 'ギリシャ、ルーマニア、フィンランド'], ['Europe/Kyiv', 'ウクライナ'], ['America/New_York', 'アメリカ東部'], ['America/Los_Angeles', 'アメリカ西部'], ['America/Mexico_City', 'メキシコ'], ['America/Bogota', 'コロンビア、ペルー'], ['America/Santiago', 'チリ'], ['America/Argentina/Buenos_Aires', 'アルゼンチン'], ['America/Sao_Paulo', 'ブラジル'], ['Asia/Tokyo', '日本'], ['Australia/Sydney', 'オーストラリア東部']];
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/\u00AD/g, '');
 
@@ -32,7 +32,7 @@ export function sensei({ langs, S, money }) {
   const week = [['mon', '月'], ['tue', '火'], ['wed', '水'], ['thu', '木'], ['fri', '金'], ['sat', '土'], ['sun', '日']], hours = [];
   for (const [k, d] of week) { const h = S.booking.hours[k], last = hours[hours.length - 1]; if (last && last[1] === h) last[0].push(d); else hours.push([[d], h]); }
   const times = hours.map(([d, h]) => `<li><b>${d.length > 1 ? `${d[0]}〜${d[d.length - 1]}` : d[0]}</b> ${h ? h.replace(/-/g, '〜').replace(/ /g, '、') : 'なし'}</li>`).join('');
-  const md = d => `${+d.slice(5, 7)}月${+d.slice(8)}日`, stays = (S.booking.japan || []).filter(x => x.to >= new Date().toISOString().slice(0, 10)).map(x => `<li><b>${md(x.from)}〜${md(x.to)}</b> 日本時間 ${x.hours.replace('-', '〜')}</li>`).join('');
+  const md = d => `${+d.slice(5, 7)}月${+d.slice(8)}日`, own = (S.booking.periods || []).filter(x => x.to >= new Date().toISOString().slice(0, 10)).map(x => `<li data-own="${x.from} ${x.utc.join(' ')}"><b>${md(x.from)}〜${md(x.to)}</b> </li>`).join('');
   const yes = (on, t, no) => `<li><b>${t}</b> ${on ? '使えます' : no}</li>`;
   const shown = (t, k, what) => `<li><b>${t}</b> ${S.payments[k] ? `サイトに${what}を出しています` : (S.payments.ways || []).includes(k) ? `サイトには「使える」とだけ書いてあります。${what}は出していません` : 'サイトに書いていません'}</li>`;
   /* "known": already clear when the page is opened from a request, so these places stay closed there */
@@ -55,13 +55,13 @@ html[lang=ja] h1{font-size:clamp(1.7rem,6cqi,2.6rem);font-weight:700;letter-spac
 #asked-times{display:grid;gap:8px;margin-top:10px}#asked-times button{text-align:left;padding:.7em .9em;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}#asked-times button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .one .full,.one:not(.more) .known{display:none!important}html:not(.one) .part,.more .part{display:none}html:not(.one) .asked{display:none}
 input[type=date],input[type=datetime-local]{min-height:3.2rem}
-.pay-to{border:2px solid var(--ink);padding:14px 16px}.pay-to>summary{cursor:pointer;font-weight:700;line-height:1.5}.pay-to[open]>summary{margin-bottom:.4em}.pay-to .field{margin-top:16px}
+.pay-to{border:2px solid var(--ink);padding:14px 16px}.pay-to>summary{cursor:pointer;font-weight:700;line-height:1.5}.pay-to[open]>summary{margin-bottom:.4em}.pay-to .field{margin-top:16px}#write fieldset>.small{margin-top:.8em}#my-saved{font-weight:700;margin-top:.6em}#my-saved:empty{display:none}
 .fixes{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:10px}
 </style></head><body><div class="all"><main class="wrap">
 <header class="top-s">${hanamaru('', 11)}<h1 id="title">まり子の道具箱</h1><p class="full">生徒さんに送る文章を作るページです。検索には出ません。</p><p class="small" id="for-others" hidden>Mariko’s page for writing her reply. / Página de Mariko para escribir su respuesta.</p>
 <div class="asked"><p id="asked-who"></p><div id="asked-times"></div><p id="asked-card" hidden>お支払いを確認したら、<a href="../card/">ギフト券を作ります</a>。</p><p id="asked-read" hidden>本文を日本語で読むときは、<a href="#read-box">ここ</a>に貼り付けます。</p></div></header>
 <section class="box" id="write-box"><h2 class="full">文章を作る</h2><form class="form" id="write" onsubmit="return false">
-<fieldset class="field"><legend>何を送りますか</legend><div class="chips">${TYPES.map(([k, t], i) => `<label${i > 4 ? ' class="full"' : ''}><input type="radio" name="type" value="${k}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div></fieldset>
+<fieldset class="field"><legend>何を送りますか</legend><div class="chips">${TYPES.map(([k, t], i) => `<label${i > 4 ? ' class="full"' : ''}><input type="radio" name="type" value="${k}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('')}</div><p class="small" data-on="same">サイトの料金を見て、今の生徒さんが心配したときの文章です。</p><p class="small" data-on="gift">サイトの料金は、新しい方の料金です。今の生徒さんには送らなくて大丈夫です。</p></fieldset>
 ${field('name', '相手のお名前', text('name'), '', '', true)}
 ${field('lang', '送る文章の言葉', `<select id="lang" name="lang">${langs.map(L => `<option value="${L.code}">${NAMES[L.code]}</option>`).join('')}</select>`, '', '', true)}
 <fieldset class="field" id="form-box"><legend>話し方</legend><div class="chips two"><label><input type="radio" name="form" value="0" checked><span id="form-0"></span></label><label><input type="radio" name="form" value="1"><span id="form-1"></span></label></div></fieldset>
@@ -75,11 +75,11 @@ ${field('link', 'ビデオ通話のリンク', text('link', 'url', ' placeholder
 ${field('plan', 'プラン', `<select id="plan" name="plan"><option value="oneMonth">1名、月${P.oneMonth}ユーロ</option><option value="twoMonth">2名、月${P.twoMonth}ユーロ</option></select>`, 'plan')}
 ${field('what', 'お支払いの内容', `<select id="what" name="what">${ITEMS.map(([k, t, m], i) => `<option value="${i}">${t}、${m ? '月' : ''}${P[k]}ユーロ</option>`).join('')}<option value="x">その他の金額</option></select>`, 'pay')}
 ${field('sum', '金額（ユーロ）', text('sum', 'text', ' inputmode="decimal"'), 'sum')}
-<details class="field pay-to" id="pay-to" data-on="pay"><summary>自分の支払い先</summary><p class="small">入れたものは、生徒さんへの文章に入ります。このスマートフォンやパソコンだけが覚えます。サイトには出ません。使わないものは空欄のままにします。</p>
+<details class="field pay-to" id="pay-to" data-on="pay"><summary>自分の支払い先<span id="my-state"></span></summary><p class="small">入れたものは、生徒さんへの文章に入ります。サイトには出ません。使わないものは空欄のままにします。</p>
 ${field('my-bizum', 'Bizumの番号', text('my-bizum', 'text', ' inputmode="tel"'), '')}
 ${field('my-paypal', 'PayPalのメールアドレス、またはPayPal.meのアドレス', text('my-paypal', 'text', ' inputmode="email" autocapitalize="off" spellcheck="false"'), '')}
-${field('my-iban', '銀行口座（IBAN）', text('my-iban', 'text', ' autocapitalize="characters" spellcheck="false" aria-describedby="e-iban"'), '')}<p class="err" id="e-iban" role="alert"></p></details>
-${field('old', '今の料金（60分、ユーロ）', text('old', 'text', ' inputmode="decimal"'), 'price')}
+${field('my-iban', '銀行口座（IBAN）', text('my-iban', 'text', ' autocapitalize="characters" spellcheck="false" aria-describedby="e-iban"'), '')}<p class="err" id="e-iban" role="alert"></p><div class="btns" style="margin-top:16px"><button type="button" class="btn" id="my-save">保存する</button></div><p id="my-saved" role="status"></p><p class="small">覚えるのは、このスマートフォンやパソコンだけです。iPhoneでは、1週間以上このページを開かないと消えることがあります。そのときは、もう一度入れてください。</p></details>
+${field('old', '今の料金（60分、ユーロ）', text('old', 'text', ' inputmode="decimal"'), 'price same')}
 ${field('p1', '新しい料金（60分、ユーロ）', text('p1', 'text', ' inputmode="decimal"'), 'price', '今の料金に1ユーロを足した金額が入ります。変えることもできます。')}
 ${field('from', '新しい料金の始まる日', text('from', 'date'), 'price', '1か月以上先の日にすると、考える時間があります。')}
 ${field('site', '書いてもらう場所', '<select id="site" name="site"><option value="">このメッセージへの返事</option><option value="superprof">Superprof</option><option value="tusclases">Tusclasesparticulares・Vos Cours</option></select>', 'review')}
@@ -91,7 +91,7 @@ ${field('site', '書いてもらう場所', '<select id="site" name="site"><opti
 <section class="box" id="read-box"><h2>届いた文章を日本語で読む</h2><div class="form"><div class="field"><label for="got">文章を貼り付けてください</label><textarea id="got"></textarea></div><div class="btns keys"><button type="button" class="btn btn-line" id="paste" hidden>貼り付ける</button><a class="btn btn-line" id="to-ja" target="_blank" rel="noopener" href="https://translate.google.com/?sl=auto&amp;tl=ja&amp;op=translate">日本語に訳す</a></div></div></section>
 <section class="box full"><h2>サイトを直す</h2><p>文、料金、教える時間、写真、声を自分で変えられます。</p><div class="btns"><a class="btn btn-line" href="../edit/">サイトの編集を開く</a></div></section>
 <section class="box full"><h2>ギフト券を作る</h2><p>お支払いを確認してから作り、PDFで送ります。</p><div class="btns"><a class="btn btn-line" href="../card/">ギフト券の画面を開く</a></div></section>
-<section class="box full"><h2>今のサイトの設定</h2><p><b>予約できる時間（スペイン時間）</b></p><ul class="state">${times}${stays}</ul><p style="margin-top:1.2em"><b>予約と支払い</b></p><ul class="state">${yes(S.booking.cal, '自動の予約', '準備中。今は希望の時間がメッセージで届きます')}${yes(Object.keys(S.links).length, 'カード', '準備中')}${shown('Bizum', 'bizum', '番号')}${shown('PayPal', 'paypal', 'アドレス')}<li><b>銀行振込</b> サイトには「使える」とだけ書いてあります。口座番号は出していません</li></ul><p style="margin-top:1.2em">支払い先を聞かれたら、上の「支払いをお願いする」で送れます。</p><p style="margin-top:.6em"><a href="../edit/#hours">時間</a>と<a href="../edit/#contact">支払い方法</a>は、「サイトの編集」で変えられます。</p></section>
+<section class="box full"><h2>今のサイトの設定</h2><p><b>予約できる時間（スペイン時間）</b></p><ul class="state">${times}${own}</ul><p style="margin-top:1.2em"><b>予約と支払い</b></p><ul class="state">${yes(S.booking.cal, '自動の予約', '準備中。今は希望の時間がメッセージで届きます')}${yes(Object.keys(S.links).length, 'カード', '準備中')}${shown('Bizum', 'bizum', '番号')}${shown('PayPal', 'paypal', 'アドレス')}<li><b>銀行振込</b> サイトには「使える」とだけ書いてあります。口座番号は出していません</li></ul><p style="margin-top:1.2em">支払い先を聞かれたら、上の「支払いをお願いする」で送れます。</p><p style="margin-top:.6em"><a href="../edit/#hours">時間</a>と<a href="../edit/#contact">支払い方法</a>は、「サイトの編集」で変えられます。</p></section>
 <section class="box full"><h2>カード払いを始める</h2><ol><li>${link('https://dashboard.stripe.com/register', 'Stripe')}に登録します。</li><li>画面の案内に従って、本人確認の書類、NIF、住所、入金用の口座（IBAN）を入れます。これは必ず自分で入れてください。</li><li>${link('https://dashboard.stripe.com/settings/team', 'チームの設定')}で、Joelを「開発者」として招待します。料金ごとの支払いリンクはJoelが作り、サイトに載せます。</li></ol></section>
 <section class="box full"><h2>自動の予約を始める</h2><ol><li>${link('https://cal.com/signup', 'Cal.com')}に、Googleのアカウントで登録します。一人で使う分は無料です。</li><li>${link('https://app.cal.com/apps/google-calendar', 'Googleカレンダー')}をつなぎます。予定のある時間は、自動で予約できなくなります。</li><li>${link('https://app.cal.com/availability', '教えられる時間')}を入れます。</li><li>${link('https://app.cal.com/event-types', '予約の種類')}に${P.firstLessonMinutes}分のレッスンを作り、場所をGoogle Meetにします。</li><li>自分のページのアドレス（cal.com/…）をJoelに送ります。</li></ol></section>
 </main></div><script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script><script src="../assets/sensei.js" defer></script></body></html>

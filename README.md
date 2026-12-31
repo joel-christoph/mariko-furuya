@@ -64,7 +64,7 @@ The times come from `booking` in `settings.json`:
 | Setting | Effect |
 |---|---|
 | `hours` | Teaching hours of each day in Spanish time. Example: `"tue": "10:00-13:00 16:00-21:00"`. Empty: no lessons on that day. |
-| `japan` | Stays in Japan, with hours in Japanese time. Example: `[{"from": "2027-03-01", "to": "2027-03-20", "hours": "16:00-22:00"}]`. On these days the calendar offers these hours in place of the usual ones. A weekday without lessons stays free. |
+| `periods` | Other hours for some days. Example: `[{"from": "2027-03-01", "to": "2027-03-20", "utc": [420, 780]}]`. The two numbers are minutes after midnight in UTC, here 7:00 to 13:00. On these days the calendar offers these hours in place of the usual ones. A weekday without lessons stays free. The editing page writes this list from the times that Mariko enters. This file is public, so it does not say where she is. |
 | `closed` | Days without lessons. Example: `["2027-04-02"]` |
 | `yearly` | Holidays that return every year, month and day. Example: `["01-01", "01-06", "12-25"]` |
 | `noticeHours` | Hours between the request and the earliest lesson |

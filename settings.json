@@ -5,7 +5,7 @@
   "indexNowKey": "b66974d188c67da94a81ec86546bf961",
   "googleVerification": "",
   "contact": {
-    "email": "bWFyaWtvLmZ1cnV5YUBnbWFpbC5jb20=",
+    "email": "aG9sYUBtYXJpa29mdXJ1eWEuY29t",
     "whatsapp": "",
     "bookingUrl": "",
     "formEndpoint": ""
@@ -21,7 +21,16 @@
       "sat": "",
       "sun": ""
     },
-    "japan": [],
+    "periods": [
+      {
+        "from": "2027-01-04",
+        "to": "2027-01-10",
+        "utc": [
+          540,
+          720
+        ]
+      }
+    ],
     "closed": ["2026-12-31"],
     "yearly": ["01-01", "01-06", "12-25"],
     "noticeHours": 20,
@@ -59,8 +68,8 @@
     "workshopFrom": 320
   },
   "rules": {
-    "fifthLessonForTwo": "",
-    "makeUpDays": 0
+    "fifthLessonForTwo": "month",
+    "makeUpDays": 30
   },
   "designer": { "name": "Joel Naoki Christoph", "url": "https://joelchristoph.org/" },
   "groups": [],

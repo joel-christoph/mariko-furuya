@@ -17,6 +17,11 @@
   const HERE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || SPAIN; } catch { return SPAIN; } })();
   const dayIn = (ms, zone) => { const v = wall(ms, zone); return `${v.month}-${v.day}`; };
   const mine = ms => ms && ahead(ms, HERE) !== ahead(ms, SPAIN) ? `${HERE === 'Asia/Tokyo' ? '日本時間' : 'ここの時刻'} ${dayIn(ms, HERE) === dayIn(ms, SPAIN) ? new Intl.DateTimeFormat('ja', { ...HOUR, timeZone: HERE }).format(ms) : say(ms, 'ja', HERE)}` : '';
+  /* Days with other hours: in Spanish time, and on the clock of this device if that is a different one */
+  $$('[data-own]').forEach(n => {
+    const [day, ...m] = n.dataset.own.split(' '), at = m.map(x => Date.parse(`${day}T00:00Z`) + x * MIN), span = zone => at.map(ms => new Intl.DateTimeFormat('ja', { ...HOUR, timeZone: zone }).format(ms)).join('〜');
+    n.append(span(SPAIN) + (ahead(at[0], HERE) === ahead(at[0], SPAIN) ? '' : `（${HERE === 'Asia/Tokyo' ? '日本時間' : 'ここの時刻'} ${span(HERE)}）`));
+  });
   const date = (s, code, minus = 0) => s ? first(new Intl.DateTimeFormat(T.langs[code].tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(s + 'T12:00Z') - minus * 86400000), code) : '';
 
   /* ---------- Money ---------- */
@@ -54,6 +59,7 @@
       const a = f.from.value;
       Object.assign(v, { old: money(number(f.old.value), code), p1: money(number(f.p1.value), code), d0: date(a, code, 1), d1: date(a, code) });
     }
+    if (t === 'same') v.old = money(number(f.old.value), code);
     if (t === 'review') { const r = T.reviews[f.site.value]; v.url = r ? r[code] || r.es : ''; }
     if (t === 'gift') Object.assign(v, { one: money(T.prices.one, code), oneMonth: money(T.prices.oneMonth, code), url: T.site + L.giftUrl });
     return v;
@@ -75,7 +81,7 @@
 
   /* ---------- The page ---------- */
   const out = $('#out'), links = () => {
-    const text = encodeURIComponent(out.value), L = T.langs[f.lang.value], subject = { pay: L.paySubject, gift: L.giftSubject }[type()] || (type() === 'price' || type() === 'review' || h.get('x') ? 'Mariko Furuya' : L.subject);
+    const text = encodeURIComponent(out.value), L = T.langs[f.lang.value], subject = { pay: L.paySubject, gift: L.giftSubject }[type()] || (['price', 'same', 'review'].includes(type()) || h.get('x') ? 'Mariko Furuya' : L.subject);
     $('#wa').href = `https://wa.me/?text=${text}`;
     $('#mail').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${text}`;
   };
@@ -104,6 +110,15 @@
   const kind = $(`[name=type][value="${CSS.escape(location.hash.slice(1))}"]`); if (kind) kind.checked = true;
   f.from.value = iso(start); f.link.value = keep('sensei-link');
   MINE.forEach(k => { f[k].value = keep(`sensei-${k}`); }); $('#pay-to').open = !MINE.some(k => f[k].value);
+  /* The page stores every letter at once. The button is there to confirm it: it reads the stored text again, so "saved" is always true. */
+  const state = () => { $('#my-state').textContent = MINE.some(k => keep(`sensei-${k}`)) ? '（保存済み）' : ''; };
+  state();
+  $('#my-save').addEventListener('click', () => {
+    MINE.forEach(k => keep(`sensei-${k}`, mineNow(k)));
+    const same = MINE.every(k => (keep(`sensei-${k}`) || '') === mineNow(k)), some = MINE.some(mineNow), wrong = mineNow('my-iban') && !iban(mineNow('my-iban'));
+    $('#my-saved').textContent = !same ? 'このブラウザでは保存できません。プライベートモードを閉じて、もう一度お試しください。' : !some ? 'まだ入っていません。' : wrong ? '保存しました。でも、口座番号が合いません。もう一度ご確認ください。' : '保存しました。';
+    state(); if (same && some) navigator.storage?.persist?.().catch(() => {});
+  });
   let ownStep = false;
   f.p1.addEventListener('input', () => { ownStep = true; });
   f.old.addEventListener('input', () => { const o = number(f.old.value); if (!ownStep) f.p1.value = o ? String(o + 1).replace('.', ',') : ''; });
@@ -141,7 +156,7 @@
     if (at.length) f.when.value = toField(at[0]); else if (!h.has('g') && !h.has('p') && !(h.has('c') && next && T.langs[code].quote)) document.documentElement.classList.add('more');
     $('#more').addEventListener('click', () => { document.documentElement.classList.add('more'); f.name.focus(); });
   }
-  $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); if (MINE.includes(e.target.id)) keep(`sensei-${e.target.id}`, e.target.value.trim()); update(); });
+  $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); if (MINE.includes(e.target.id)) { keep(`sensei-${e.target.id}`, e.target.value.trim()); $('#my-saved').textContent = ''; state(); } update(); });
   $('#copy').addEventListener('click', async e => {
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText(out.value); } catch { out.select(); document.execCommand('copy'); }

@@ -75,18 +75,20 @@
   const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex), isOther = () => f.goal.value === String(c.otherIndex);   // another language than Japanese
   const needsTime = () => !queue && !isGift() && !isCompany(), waits = () => !!queue && !isGift() && !isCompany(), isWorkshop = () => what && isCompany();
 
-  /* Without a calendar: the hours of settings.json, in Spanish time. During a stay in Japan, the hours of that stay count, in Japanese time. */
-  const JAPAN = 'Asia/Tokyo', stays = date => B.japan.filter(s => s.from <= date && date <= s.to);
+  /* Without a calendar: the hours of settings.json, in Spanish time. A period can have other hours. They are minutes after midnight in UTC. */
+  const JAPAN = 'Asia/Tokyo', other = date => B.periods.filter(s => s.from <= date && date <= s.to);
   const dateIn = (ms, zone) => { const v = wall(ms, zone); return new Date(Date.UTC(v.year, v.month - 1, v.day)).toISOString().slice(0, 10); };
   const usual = () => {
     const out = new Set(), first = Date.now() + B.notice * 60 * MIN, s = wall(Date.now(), SPAIN);
     for (let i = 0; i < far; i++) {
-      const d = new Date(Date.UTC(s.year, s.month - 1, s.day + i)), date = d.toISOString().slice(0, 10), there = stays(date);
+      const d = new Date(Date.UTC(s.year, s.month - 1, s.day + i)), date = d.toISOString().slice(0, 10), own = other(date);
       if (B.closed.includes(date) || B.yearly.includes(date.slice(5))) continue;
-      const week = B.hours[['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()]] || '', hours = week && there.length ? there.map(x => x.hours).join(' ') : week;
-      for (const [, a, b, x, y] of hours.matchAll(/(\d+):(\d+)\s*[-–]\s*(\d+):(\d+)/g))
-        for (let t = a * 60 + +b; t + B.minutes <= x * 60 + +y; t += 30) {
-          const ms = moment(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), t, there.length ? JAPAN : SPAIN);
+      const week = B.hours[['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()]];
+      if (!week) continue;
+      const spans = own.length ? own.map(x => x.utc) : [...week.matchAll(/(\d+):(\d+)\s*[-–]\s*(\d+):(\d+)/g)].map(([, a, b, x, y]) => [a * 60 + +b, x * 60 + +y]);
+      for (const [a, z] of spans)
+        for (let t = a; t + B.minutes <= z; t += 30) {
+          const ms = moment(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), t, own.length ? 'UTC' : SPAIN);
           if (ms > first) out.add(ms);
         }
     }
@@ -242,9 +244,9 @@
     if (!J) return `\n\n${c.forTeacher}：${answer()}`;
     const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
     const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
-    /* Mariko reads the times of the place where she is on that day. */
-    const D = { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, away = sent().some(ms => stays(dateIn(ms, JAPAN)).length);
-    const time = sent().map(ms => !away ? say(ms, D, SPAIN, 'ja') : stays(dateIn(ms, JAPAN)).length ? `${say(ms, D, JAPAN, 'ja')}（${J.japan}、${J.spain}は${say(ms, HOUR, SPAIN, 'ja')}）` : `${say(ms, D, SPAIN, 'ja')}（${J.spain}）`).join('、') + (away || !sent().length ? '' : `（${J.spain}）`);
+    /* On days with other hours, Mariko reads both clocks. */
+    const D = { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, away = sent().some(ms => other(dateIn(ms, JAPAN)).length);
+    const time = sent().map(ms => !away ? say(ms, D, SPAIN, 'ja') : other(dateIn(ms, JAPAN)).length ? `${say(ms, D, JAPAN, 'ja')}（${J.japan}、${J.spain}は${say(ms, HOUR, SPAIN, 'ja')}）` : `${say(ms, D, SPAIN, 'ja')}（${J.spain}）`).join('、') + (away || !sent().length ? '' : `（${J.spain}）`);
     const date = [J.date, until('ja', { month: 'numeric', day: 'numeric', weekday: 'short' })], explain = [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''];
     const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], date] : isCompany() ? [[J.people, /^\d+$/.test(size()) ? `${size()}名` : size()], date, explain, [J.company, typed('name')]] : [...(isOther() ? [[J.language, J.langs[f.language.value]], [J.level, at(J.steps, 'step')]] : [[J.level, at(J.levels, 'level')]]), [J.people, at(J.peoples, 'people')], explain];
     const facts = [waits() ? `${J.waits[wait]}の${J.wait}` : '', at(J.goals, 'goal'), isWorkshop() ? J.workshop : '', ...present.slice(0, 2).map(x => x[1]), time];
