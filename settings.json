@@ -25,7 +25,7 @@
     "closed": ["2026-12-31"],
     "yearly": ["01-01", "01-06", "12-25"],
     "noticeHours": 20,
-    "days": 21
+    "days": 28
   },
   "payments": {
     "ways": [

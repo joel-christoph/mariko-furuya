@@ -68,7 +68,7 @@ The times come from `booking` in `settings.json`:
 | `closed` | Days without lessons. Example: `["2027-04-02"]` |
 | `yearly` | Holidays that return every year, month and day. Example: `["01-01", "01-06", "12-25"]` |
 | `noticeHours` | Hours between the request and the earliest lesson |
-| `days` | How many days ahead the calendar goes |
+| `days` | How far the calendar goes, in whole weeks: `28` shows four weeks. The first is the week of the first free time. |
 | `cal` | User name at Cal.com. With it, the free times come from Mariko's calendar and a lesson is booked at once. |
 
 Bookings at once, free for one person:

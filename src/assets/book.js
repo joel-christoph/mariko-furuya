@@ -62,8 +62,14 @@
   const box = $('#when'), cal = $('#cal'), times = $('#times'), list = $('#picked');
   const hint = f.text.placeholder;
   let slots = [], chosen = [], day = '', live = null, asked = false;
+  /* The calendar shows whole weeks, always the same number. It begins with the week of the first free time, also after a long holiday. */
+  const weeks = Math.ceil(B.days / 7), far = weeks * 7 + 28;
   /* Nobody wants a lesson at four in the morning: the hours from midnight to six on the visitor's clock stay out. */
-  const awake = () => { const s = slots.filter(ms => wall(ms, zone).hour > 5); return s.length ? s : slots; };
+  const awake = () => {
+    const s = slots.filter(ms => wall(ms, zone).hour > 5), all = s.length ? s : slots; if (!all.length) return all;
+    const v = wall(all[0], zone), monday = v.day - (new Date(Date.UTC(v.year, v.month - 1, v.day)).getUTCDay() + 6) % 7, end = moment(v.year, v.month, monday + weeks * 7, 0, zone);
+    return all.filter(ms => ms < end);
+  };
   const most = () => live ? 1 : 3;
   /* Gifts, companies and waiting lists need no time. */
   const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex), isOther = () => f.goal.value === String(c.otherIndex);   // another language than Japanese
@@ -74,7 +80,7 @@
   const dateIn = (ms, zone) => { const v = wall(ms, zone); return new Date(Date.UTC(v.year, v.month - 1, v.day)).toISOString().slice(0, 10); };
   const usual = () => {
     const out = new Set(), first = Date.now() + B.notice * 60 * MIN, s = wall(Date.now(), SPAIN);
-    for (let i = 0; i < B.days; i++) {
+    for (let i = 0; i < far; i++) {
       const d = new Date(Date.UTC(s.year, s.month - 1, s.day + i)), date = d.toISOString().slice(0, 10), there = stays(date);
       if (B.closed.includes(date) || B.yearly.includes(date.slice(5))) continue;
       const week = B.hours[['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()]] || '', hours = week && there.length ? there.map(x => x.hours).join(' ') : week;
@@ -101,7 +107,7 @@
       if (!t) throw new Error('no type'); live = { slug: t.slug };
     }
     const iso = n => new Date(Date.now() + n * 24 * 60 * MIN).toISOString().slice(0, 10);
-    const s = await ask(`slots?username=${name}&eventTypeSlug=${encodeURIComponent(live.slug)}&start=${iso(0)}&end=${iso(B.days)}&timeZone=UTC`, '2024-09-04');
+    const s = await ask(`slots?username=${name}&eventTypeSlug=${encodeURIComponent(live.slug)}&start=${iso(0)}&end=${iso(far)}&timeZone=UTC`, '2024-09-04');
     return Object.values(s).flat().map(x => Date.parse(x.start || x)).filter(x => x > Date.now()).sort((a, b) => a - b);
   };
 
@@ -138,8 +144,9 @@
     const cells = [], short = new Intl.DateTimeFormat(tag, { month: 'short', timeZone: 'UTC' });
     for (let i = 0; i < 7; i++) cells.push(el('span', { className: 'wd', 'aria-hidden': 'true' }, new Intl.DateTimeFormat(tag, { weekday: root.lang === 'ja' ? 'narrow' : 'short', timeZone: 'UTC' }).format(Date.UTC(2027, 0, 4 + i)).replace(/\.$/, '')));
     for (const d = new Date(from); +d <= end || d.getUTCDay() !== 1; d.setUTCDate(d.getUTCDate() + 1)) {
-      const k = key({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }), n = d.getUTCDate(), m = cells.length === 7 || n === 1 ? [el('small', {}, short.format(d).replace(/\.$/, ''))] : [], here = byDay.get(k);
-      cells.push(here ? el('button', { type: 'button', 'data-day': k, 'aria-pressed': 'false', 'aria-label': say(here.ms, DAY), onclick: e => { showDay(k); follow(e.currentTarget); } }, ...m, el('b', {}, String(n))) : el('span', { className: 'off', 'aria-hidden': 'true' }, ...m, String(n)));
+      const k = key({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }), n = d.getUTCDate(), m = cells.length === 7 || n === 1 ? [el('small', { 'aria-hidden': 'true' }, short.format(d).replace(/\.$/, ''))] : [], here = byDay.get(k);
+      /* The spoken name is the whole date. The number, with the month on the first day, is for the eye. */
+      cells.push(here ? el('button', { type: 'button', 'data-day': k, 'aria-pressed': 'false', onclick: e => { showDay(k); follow(e.currentTarget); } }, el('span', { className: 'vh' }, say(here.ms, DAY)), ...m, el('b', { 'aria-hidden': 'true' }, String(n))) : el('span', { className: 'off', 'aria-hidden': 'true' }, ...m, String(n)));
     }
     cal.replaceChildren(...cells);
     $('#zone-name').textContent = B.zone.replace('{x}', shownZone(zone));
