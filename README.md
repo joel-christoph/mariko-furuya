@@ -237,6 +237,8 @@ The site uses the automatic voice of the visitor's device. Some devices have no 
 
 Spanish, Valencian/Catalan, English, German, French, Dutch and Japanese have the full site. Thirteen more languages have a shorter one: Italian, Portuguese, Polish, Romanian, Czech, Hungarian, Swedish, Danish, Norwegian, Finnish, Greek, Ukrainian, Russian. Corrections by native speakers are welcome.
 
+In the Japanese pages, a heading, a button or a question ends a line only between two phrases, never inside a word. The build finds these places by itself, also in texts that Mariko has corrected.
+
 Each language has one file: https://github.com/joel-christoph/mariko-furuya/tree/main/src/content
 
 Words in braces such as `{oneMonth}` take their value from `settings.json`.

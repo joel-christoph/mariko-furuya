@@ -46,7 +46,7 @@ const attr = s => plain(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-export function make({ langs, S, fill, money, media, handouts, sheets }) {
+export function make({ langs, S, fill, money, media, handouts, sheets, phrase }) {
   const M = (L, s) => fill(L, s);
   /* Offers that Mariko has switched off, see edits.mjs */
   const off = k => S.hide.includes(k), GONE = Object.keys(GOAL).filter(off).map(k => GOAL[k]);
@@ -205,7 +205,7 @@ ${mail ? `<div class="field${c.formEndpoint ? '' : ' only-live'}"${c.formEndpoin
   };
   /* On a phone, the calendar comes right after the heading. The steps and the direct way follow it. */
   const talk = (from, L, h1) => {
-    const more = id => (L.prices.more.find(r => r[0] === id) || [])[4], heads = { [GOAL.companies]: more('company'), [GOAL.gift]: L.gift ? L.gift.cta : more('gift'), wait: more('group') };
+    const more = id => (L.prices.more.find(r => r[0] === id) || [])[4], heads = Object.fromEntries(Object.entries({ [GOAL.companies]: more('company'), [GOAL.gift]: L.gift ? L.gift.cta : more('gift'), wait: more('group') }).map(([k, t]) => [k, L.code === 'ja' && t ? phrase(t, '\u200B') : t]));
     return `<section class="tint talk" id="talk" aria-labelledby="talk-h"><div class="wrap talk-in"><div class="talk-a">${h1 ? `<h1 id="talk-h" data-heads="${attr(JSON.stringify(heads))}">${L.book.h1}</h1>` : `<h2 id="talk-h">${L.talk.h2}</h2>`}<p class="lead goal-lead">${L.talk.p} ${L.talk.fast}</p><p class="lead gift-lead">${L.gift ? L.gift.endP : L.contact.giftLead}</p><p class="lead company-lead">${L.contact.companyLead}</p>${S.availability[L.code] ? `<p class="free">${S.availability[L.code]}</p>` : ''}</div>${form(from, L)}<div class="talk-b">${steps(L, h1 ? 'h2' : 'h3')}${CHAT ? `<div class="direct"><p>${L.contact.direct}</p>${waLink(L)}</div>` : ''}</div></div></section>`;
   };
 

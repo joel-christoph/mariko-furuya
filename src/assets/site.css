@@ -392,7 +392,7 @@ button.k{cursor:pointer}@media (hover:hover){button.k:hover{background:var(--tin
 .talk-b .next{margin-top:.6em}
 .next li{display:grid;grid-template-columns:auto 1fr;gap:4px 20px}
 .next .sq{--s:68px;grid-row:1/3}
-ol.next li :is(h2,h3){align-self:end;margin:0;font-size:1.3rem;line-height:1.3;font-weight:700;letter-spacing:0}
+ol.next li :is(h2,h3),.talk ol.next li :is(h2,h3){align-self:end;margin:0;font-size:1.3rem;line-height:1.3;font-weight:700;letter-spacing:0}
 .next p{line-height:1.45}
 @container page (max-width:60rem){.talk-b .next{margin-top:.4em}main>.talk{padding-top:clamp(26px,5cqi,56px)}}
 .talk-box{background:var(--paper);border:2px solid var(--ink);padding:clamp(20px,3cqi,40px)}
@@ -638,6 +638,7 @@ html[lang=ja] :is(h1,h2,h3,.brand,.prices tbody th b,.q,.done,.price-line,.faq s
 html[lang=ja] h1{font-size:clamp(2.1rem,5cqi,4.2rem);line-height:1.25}
 html[lang=ja] h2{line-height:1.4;font-size:clamp(1.6rem,2.7cqi,2.4rem)}
 html[lang=ja] :is(.talk h1,.talk h2,.end h2){font-size:clamp(1.8rem,3.4cqi,3rem);line-height:1.35}
+html[lang=ja] .talk h1{font-size:clamp(1.7rem,3cqi,2.7rem)}
 html[lang=ja] :is(input,select,textarea,.btn,.quiet,.picks button,.say,.cal button,.cal .off,.times button,.picked button){font-family:Kaku,sans-serif}
 html[lang=ja] :is(.options,.chips,.picked,.day-name){line-height:1.5}
 html[lang=ja] :is(.options strong,.total strong){font-family:Schola,Kaku,serif}
@@ -645,7 +646,8 @@ html[lang=ja] cite{font-style:normal}
 html[lang=ja] :is(.kana.latin,.rows .jp.latin,.ans[lang=es],.prices tbody td,.also strong){font-family:Schola,Kaku,serif;letter-spacing:-.01em}
 html[lang=ja] p{text-wrap:pretty;overflow-wrap:anywhere;line-break:strict}
 html[lang=ja] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li,.options label)>span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.lead,.for b,.also b){word-break:normal;word-break:auto-phrase}
+html[lang=ja] :is(.faq summary,.names-all summary,legend,label){word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.btn,.bar p){word-break:keep-all;overflow-wrap:break-word}html[lang=ja] .lang>summary{white-space:nowrap}
+html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li,.options label)>span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.lead,.for b,.also b,.next p){word-break:normal;word-break:auto-phrase}
 html[lang=ja] :is(.bar,.small,.prices tbody th span,.also li,.proof){line-height:1.6}
 html[lang=ja] .rows .by{font-size:1.0625rem}
 html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}

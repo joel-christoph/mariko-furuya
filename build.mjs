@@ -1,6 +1,7 @@
 // Builds the whole site into ./docs. Run: node build.mjs   (needs Node 20+, Python 3 with fonttools and brotli for the fonts)
 import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto'; import { execFileSync } from 'child_process';
 import { make, UNLISTED, GOAL } from './src/templates.mjs'; import { sensei } from './src/sensei.mjs'; import { editor } from './src/edit.mjs';
+import { phrase } from './src/phrase.mjs';
 import { correct, prune, texts } from './src/edits.mjs'; import { share } from './src/share.mjs'; import { hanamaru } from './src/art.mjs';
 
 const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty;
@@ -46,15 +47,17 @@ const fill = (L, s) => s.replace(/\{(fifthTwo|makeUp)\}/g, (m, k) => rules(L)[k]
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
 const handouts = fs.existsSync('handouts') ? fs.readdirSync('handouts').filter(f => /^[a-z]{2}-[a-z]+\.pdf$/.test(f)) : [];
 const sheets = fs.readdirSync('pictures').filter(f => f.startsWith('kana-'));
-const { pages, doc, abs, site, poster, company, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets });
+const { pages, doc, abs, site, poster, company, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets, phrase });
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
+/* The Japanese pages: headings, buttons, questions, labels and the line at the top end a line only between two phrases. */
+const phrased = (L, h) => L.code !== 'ja' ? h : h.replace(/<(h1|h2|h3|summary|legend|label)\b[^>]*>[\s\S]*?<\/\1>|<(a|button)\b[^>]*class="btn[^"]*"[^>]*>[\s\S]*?<\/\2>|<div class="wrap bar-in"><p>[\s\S]*?<\/p>/g, m => m.includes('<option') ? m : m.split(/(<[^>]+>)/).map(x => x[0] === '<' ? x : phrase(x)).join(''));
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
 
 const all = { ja: '', rest: '' }, list = [], marks = {};
 for (const L of langs) for (const key of Object.keys(L.slugs)) {
   const slug = L.slugs[key], from = { up: slug ? '../../' : '../' };
-  const html = fixFr(L, doc(L, key, from, pages[key](from, L), L[key]));
+  const html = phrased(L, fixFr(L, doc(L, key, from, pages[key](from, L), L[key])));
   write(`${L.code}/${slug ? slug + '/' : ''}index.html`, html);
   list.push([L, key]);
   if (S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)) marks[abs(L, key)] = createHash('sha1').update(html).digest('hex').slice(0, 10);
