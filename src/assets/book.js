@@ -118,6 +118,8 @@
     else { if (live) chosen = []; if (chosen.length >= most()) return; chosen = [...chosen, ms].sort((a, b) => a - b); }
     showPicked();
   };
+  /* On a phone, the times of a day can be below the screen. The page moves just enough to show them. The day stays on the screen. */
+  const follow = b => { const t = $('#day-name').getBoundingClientRect().top, by = t + Math.min(times.offsetHeight, 160) + 56 - innerHeight; if (by > 0) scrollBy({ top: Math.min(by, b.getBoundingClientRect().top - 12), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const showDay = d => {
     day = d;
     const now = awake().filter(ms => key(wall(ms, zone)) === d);
@@ -137,7 +139,7 @@
     for (let i = 0; i < 7; i++) cells.push(el('span', { className: 'wd', 'aria-hidden': 'true' }, new Intl.DateTimeFormat(tag, { weekday: root.lang === 'ja' ? 'narrow' : 'short', timeZone: 'UTC' }).format(Date.UTC(2027, 0, 4 + i)).replace(/\.$/, '')));
     for (const d = new Date(from); +d <= end || d.getUTCDay() !== 1; d.setUTCDate(d.getUTCDate() + 1)) {
       const k = key({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }), n = d.getUTCDate(), m = cells.length === 7 || n === 1 ? [el('small', {}, short.format(d).replace(/\.$/, ''))] : [], here = byDay.get(k);
-      cells.push(here ? el('button', { type: 'button', 'data-day': k, 'aria-pressed': 'false', 'aria-label': say(here.ms, DAY), onclick: () => showDay(k) }, ...m, el('b', {}, String(n))) : el('span', { className: 'off', 'aria-hidden': 'true' }, ...m, String(n)));
+      cells.push(here ? el('button', { type: 'button', 'data-day': k, 'aria-pressed': 'false', 'aria-label': say(here.ms, DAY), onclick: e => { showDay(k); follow(e.currentTarget); } }, ...m, el('b', {}, String(n))) : el('span', { className: 'off', 'aria-hidden': 'true' }, ...m, String(n)));
     }
     cal.replaceChildren(...cells);
     $('#zone-name').textContent = B.zone.replace('{x}', shownZone(zone));
