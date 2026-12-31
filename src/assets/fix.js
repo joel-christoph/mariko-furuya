@@ -77,7 +77,7 @@
   const notes = v => v === undefined ? S.store('site-notes') || [] : S.store('site-notes', v.length ? v : null);
   const count = () => Object.values(S.drafts()).flat().length + (S.key() ? 0 : notes().length);
   const say = el('p', { role: 'status' }), go = el('button', { type: 'button', className: 'go' }), HOW = '直したい文を押してください。';
-  const bar = el('div', { className: 'fix-bar', lang: 'ja' }, say, go, ...(S.key() ? [el('a', { href: `${up}edit/` }, 'メニュー')] : []), el('button', { type: 'button', onclick: () => { try { sessionStorage.removeItem('fix'); } catch { /* fine */ } location.href = here; } }, '終わる'));
+  const bar = el('div', { className: 'fix-bar', lang: 'ja' }, say, go, ...(S.key() ? [el('a', { href: `${up}edit/` }, '編集メニュー')] : []), el('button', { type: 'button', onclick: () => { try { sessionStorage.removeItem('fix'); } catch { /* fine */ } location.href = here; } }, '終わる'));
   const label = () => { const n = count(); go.textContent = S.key() ? `公開する（${n}）` : `Joelに送る（${n}）`; go.disabled = !n; go.hidden = !n; };
   say.textContent = HOW; document.body.append(bar); label();
   const STATE = { wait: '公開しています。あと1分ほどで、サイトに出ます。', done: '公開できました。', late: 'まだ公開中です。あとでもう一度見てください。', failed: '公開できませんでした。サイトは前のままです。Joelに知らせてください。' };

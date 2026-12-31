@@ -8,6 +8,8 @@
   let n = 0;
   const field = (label, input, help) => { input.id ||= `f${++n}`; return el('div', { className: 'field' }, el('label', { htmlFor: input.id }, label), input, help ? el('p', { className: 'small', style: 'margin-top:.4em' }, ...[].concat(help)) : null); };
   const text = (value = '', more = {}) => el('input', { type: 'text', value, autocomplete: 'off', ...more });
+  /* The first press selects the whole number, so she types the new one without deleting the old one. A second press sets the cursor as usual. */
+  const amount = value => { const i = text(value, { inputMode: 'decimal' }); let first = false; i.addEventListener('focus', () => { first = true; }); i.addEventListener('click', () => { if (first) i.setSelectionRange(0, i.value.length); first = false; }); return i; };
   const select = (options, value) => { const s = el('select', {}, ...options.map(([v, t]) => el('option', { value: v }, t))); s.value = value; return s; };
   /* 85, 85,50 or 85.50, also 1.200 and 1,200.00. The same rule as on the payment page. */
   const number = s => { const m = String(s).normalize('NFKC').trim().replace(/^€\s*|\s*(?:€|ユーロ)$/, '').match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/), x = !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; return x < 10000 ? x : 0; };
@@ -75,7 +77,7 @@
   const PRICES = [['1回だけのレッスン（60分）', ['one', '1名'], ['two', '2名']], ['毎週のプラン（60分を月4回）', ['oneMonth', '1名、1か月'], ['twoMonth', '2名、1か月']], ['旅行の6回コース', ['oneTrip', '1名'], ['twoTrip', '2名']], ['日本で暮らすための12回', ['oneLive', '1名'], ['twoLive', '2名']], ['子ども・中高生（45分を月4回）', ['kidsMonth', '1名、1か月'], ['kidsTwo', '2名、1か月']], ['グループと読書会', ['groupMonth', 'グループ、1か月'], ['readingClub', '読書会、1回']], ['会社と文章（「〜から」と出る金額）', ['companyFrom', '会社、60分'], ['workshopFrom', 'ワークショップ'], ['textHour', '文章、1時間']]];
   const prices = async () => {
     const s = await settings(), f = {}, before = s.prices, hint = el('p', { className: 'small', style: 'margin-top:8px' });
-    const money = (k, label) => { f[k] = text(before[k] ?? '', { inputMode: 'decimal', id: `p-${k}` }); return el('div', { className: 'field' }, el('label', { htmlFor: f[k].id }, label), el('div', { className: 'euro' }, f[k], el('span', {}, 'ユーロ'))); };
+    const money = (k, label) => { f[k] = amount(before[k] ?? ''); f[k].id = `p-${k}`; return el('div', { className: 'field' }, el('label', { htmlFor: f[k].id }, label), el('div', { className: 'euro' }, f[k], el('span', {}, 'ユーロ'))); };
     const minutes = select([15, 20, 30, 45, 60].map(m => [m, `${m}分`]), before.firstLessonMinutes);
     /* Two rules. The site mentions them only after she has chosen. */
     const R = { fifthLessonForTwo: '', makeUpDays: 0, ...s.rules }, fifth = select([['', 'サイトに書かない'], ['month', ''], ['single', '']], R.fifthLessonForTwo), moved = select([[0, 'サイトに書かない'], ...[...new Set([30, 60, 90, R.makeUpDays])].filter(Boolean).sort((a, b) => a - b).map(d => [d, `${d}日以内の別の日に振り替える`])], R.makeUpDays);
@@ -235,9 +237,9 @@
   /* ---------- Reviews ---------- */
   const reviews = async () => {
     const s = await settings(), R = s.reviews, f = {}; let list = [...(s.testimonials || [])];
-    const num = (p, k) => (f[`${p}.${k}`] = text(R[p][k], { inputMode: 'decimal' }));
+    const num = (p, k) => (f[`${p}.${k}`] = amount(R[p][k]));
     const save = saver(() => saveSettings('reviews', '感想を変えた', x => { for (const p of ['superprof', 'tusclases']) { x.reviews[p].rating = Math.min(5, number(f[`${p}.rating`].value)) || x.reviews[p].rating; x.reviews[p].count = Math.round(number(f[`${p}.count`].value)) || x.reviews[p].count; } x.testimonials = list; }));
-    const box = el('ul', { className: 'list-e' }), draw = () => box.replaceChildren(...list.map((t, i) => el('li', {}, el('span', {}, Object.values(t.text)[0], el('br'), el('b', {}, t.name)), el('button', { type: 'button', className: 'x', 'aria-label': 'この感想を消す', onclick: () => { list.splice(i, 1); save.changed(); draw(); } }, '×')))); draw();
+    const box = el('ul', { className: 'list-e' }), draw = () => box.replaceChildren(...(list.length ? [] : [el('li', {}, 'まだありません。')]), ...list.map((t, i) => el('li', {}, el('span', {}, Object.values(t.text)[0], el('br'), el('b', {}, t.name)), el('button', { type: 'button', className: 'x', 'aria-label': 'この感想を消す', onclick: () => { list.splice(i, 1); save.changed(); draw(); } }, '×')))); draw();
     const who = text('', { placeholder: 'Ana, Valencia' }), lang = select(D.langs, 'es'), words = el('textarea', { rows: 4 }), ok = el('input', { type: 'checkbox' }), err = el('p', { className: 'err' });
     const add = button('感想を足す', () => { err.textContent = !words.value.trim() ? '感想を入れてください。' : !who.value.trim() ? '名前の出し方を入れてください。' : !ok.checked ? '本人の許可をもらってから、のせてください。' : ''; if (err.textContent) return; list.push({ name: who.value.trim(), text: { [lang.value]: words.value.trim().replace(/\s+/g, ' ') } }); who.value = words.value = ''; ok.checked = false; save.changed(); draw(); });
     const site = (p, t) => el('div', { className: 'box-e' }, el('b', {}, t), el('div', { className: 'pair', style: 'margin-top:8px' }, field('評価（5点満点）', num(p, 'rating')), field('口コミの数', num(p, 'count'))));
@@ -324,7 +326,7 @@
       try { await PANELS[id](); $('h2', panel)?.focus({ preventScroll: true }); } catch (e) { console.error(e); page('開けませんでした', S.why(e), button('もう一度開く', route)); if (e.status === 401) { S.signOut(); } }
       return;
     }
-    show('home'); const n = Object.values(S.drafts()).flat().length, row = $('.menu-e a[href="#texts"] span'); row.dataset.text ||= row.textContent; row.textContent = n ? `まだ公開していない直しが${n}か所あります` : row.dataset.text;
+    show('home'); const n = Object.values(S.drafts()).flat().length, row = $('.menu-e a[href="#texts"] span'); row.dataset.text ||= row.textContent; row.textContent = n ? `まだ公開していない\u200B直しが\u200B${n}か所\u200Bあります` : row.dataset.text;
     if (S.store('site-wait')) { status(...STATE.wait); follow(); } else if (!$('#state p').textContent) status('今のサイトは最新です。', '');
   };
   addEventListener('hashchange', route); addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });

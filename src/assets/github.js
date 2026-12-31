@@ -64,7 +64,7 @@ window.Site = (() => {
   };
 
   /* ---------- What to say when something does not work ---------- */
-  const why = e => e.status === 401 ? 'この端末の鍵が使えなくなりました。「サイトの編集」のページで、もう一度サインインしてください。' : [403, 404].includes(e.status) ? 'GitHubが変更を受け付けませんでした。Joelに知らせてください。' : e.status ? `うまくいきませんでした（${e.status}）。少し待って、もう一度押してください。` : 'つながりません。電波のよい所で、もう一度押してください。変えた内容は消えていません。';
+  const why = e => e.status === 401 ? 'この端末の鍵が使えなくなりました。「サイトの編集」のページで、もう一度サインインしてください。' : [403, 404].includes(e.status) ? 'サイトが変更を受け付けませんでした。Joelに知らせてください。' : e.status ? `うまくいきませんでした（${e.status}）。少し待って、もう一度押してください。` : 'つながりません。電波のよい所で、もう一度押してください。変えた内容は消えていません。';
 
   /* ---------- Corrections of texts: [the text that is there now, the new text] for every language ---------- */
   const merge = (list, [was, now]) => {
