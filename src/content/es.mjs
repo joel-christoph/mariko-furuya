@@ -432,7 +432,7 @@ export default {
     save: 'Guardar como imagen',
     rule: 'Esta forma sale del sonido del nombre en español. Escríbeme y te la confirmo.',
     none: 'Este nombre no está en la lista. Escríbeme y te digo cómo se escribe.',
-    ask: 'Preguntar por WhatsApp',
+    ask: 'Preguntar por WhatsApp', askMail: 'Preguntar por correo',
     hello: 'Hola, Mariko. ¿Cómo se escribe mi nombre en japonés? Me llamo {x}.',
     next: 'En la primera clase te presentas con tu nombre. Dura {firstLessonMinutes} minutos y es gratis.',
     how: 'Cómo funciona',

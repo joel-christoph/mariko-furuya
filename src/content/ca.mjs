@@ -433,7 +433,7 @@ export default {
     save: 'Guarda-ho com a imatge',
     rule: 'Esta forma ix del so del nom. Escriu-me i te la confirmaré.',
     none: 'Este nom no és a la llista. Escriu-me i et diré com s’escriu.',
-    ask: 'Pregunta per WhatsApp',
+    ask: 'Pregunta per WhatsApp', askMail: 'Pregunta per correu',
     hello: 'Hola, Mariko. Com s’escriu el meu nom en japonès? Em dic {x}.',
     next: 'En la primera classe et presentes amb el teu nom. Dura {firstLessonMinutes} minuts i és gratuïta.',
     how: 'Com funciona',

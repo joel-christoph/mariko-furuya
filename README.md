@@ -36,7 +36,7 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 | `siteUrl` | Web address of the site for a build on a computer. On GitHub, the build takes the address from the settings of GitHub Pages. |
 | `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
 | `googleVerification` | Code from Google Search Console that proves the ownership of the site, see "Let Google list the site". |
-| `contact.whatsapp` | Number of the WhatsApp buttons, with the country code, or Mariko's user name in WhatsApp, for example `"mariko.furuya"`. A number is visible to everybody who presses the button. A [user name](https://faq.whatsapp.com/2535820043482794) keeps it private. Try the button on another phone after the change. Empty: no WhatsApp buttons. |
+| `contact.whatsapp` | Number of the WhatsApp buttons, with the country code, or Mariko's user name in WhatsApp, for example `"mariko.furuya"`. A number is visible to everybody who presses the button. A [user name](https://faq.whatsapp.com/2535820043482794) keeps it private. Try the button on another phone after the change. Empty: an email button takes the place of each WhatsApp button. |
 | `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
 | `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
 | `contact.bookingUrl` | Address of an outside calendar. The red buttons then open it in place of the calendar on the site. |
@@ -85,7 +85,7 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it.
 
-The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. A visitor asks for them by WhatsApp or email. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
+The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. The same number belongs to her WhatsApp, so `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
 
 The other ways appear as soon as they are set:
 
@@ -145,7 +145,7 @@ A waiting list or a workshop appears at the top of the form, with its price. In 
 
 The three steps next to the form change with the request. Their texts are in `src/content` under `contact.next`.
 
-The WhatsApp link without a form says what the visitor wants too: a gift with its price, lessons for a company or for children, a waiting list. The sentences are under `contact.hello`, `contact.hellos` and `contact.waits`.
+The WhatsApp or email link without a form says what the visitor wants too: a gift with its price, lessons for a company or for children, a waiting list. The sentences are under `contact.hello`, `contact.hellos` and `contact.waits`.
 
 ## Lessons in Spanish, French and German
 

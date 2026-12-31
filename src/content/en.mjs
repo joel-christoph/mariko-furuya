@@ -418,7 +418,7 @@ export default {
     save: 'Save as a picture',
     rule: '',
     none: 'This name is not on the list yet. Write to me and I will tell you how to write it.',
-    ask: 'Ask me on WhatsApp',
+    ask: 'Ask me on WhatsApp', askMail: 'Ask me by email',
     hello: 'Hello Mariko, how do I write my name in Japanese? My name is {x}.',
     next: 'In the first lesson you introduce yourself with your name. It lasts {firstLessonMinutes} minutes and is free.',
     how: 'How it works',

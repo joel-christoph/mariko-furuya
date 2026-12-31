@@ -427,7 +427,7 @@ export default {
     save: 'Enregistrer l’image',
     rule: '',
     none: 'Ce prénom n’est pas encore dans la liste. Écrivez-moi et je vous dirai comment il s’écrit.',
-    ask: 'Demander par WhatsApp',
+    ask: 'Demander par WhatsApp', askMail: 'Demander par e-mail',
     hello: 'Bonjour Mariko, comment s’écrit mon prénom en japonais ? Je m’appelle {x}.',
     next: 'Au premier cours, vous vous présentez avec votre prénom. Il dure {firstLessonMinutes} minutes et il est gratuit.',
     how: 'Comment ça marche',

@@ -191,14 +191,16 @@
   const typed = k => (f[k]?.value || '').trim();
   const shown = k => !typed(k) ? '' : f[k].selectedOptions ? f[k].selectedOptions[0].textContent : $$('span,strong', $(`[name=${k}]:checked`, form).parentElement).map(n => n.textContent.trim()).join(J ? ', ' : '、');
   /* The links to the other languages keep the offer in their address: goal, gift, level, number of people. Names and texts never go into an address.
-     The direct way to WhatsApp says what it is about: a gift, a company, children, a waiting list. */
-  const others = $$('a[hreflang]'), direct = $('.direct a[href*="text="]'), offerOf = () => {
+     The direct way, by WhatsApp or email, says what it is about: a gift, a company, children, a waiting list. */
+  const subjectOf = () => { const kind = isGift() ? 'subjectGift' : isWorkshop() ? 'subjectWorkshop' : isCompany() ? 'subjectCompany' : waits() ? 'subjectWait' : isOther() ? 'subjectOther' : 'subject'; return [(kind === 'subjectWait' ? `${c.wait}: ${queue}` : kind === 'subjectWorkshop' ? c.workshop : c[kind]) + (J ? `（${J[kind]}）` : ''), kind]; };
+  const others = $$('a[hreflang]'), direct = $('.direct a'), offerOf = () => {
     const p = new URLSearchParams();
     for (const k of ['goal', ...(isGift() ? ['gift'] : isCompany() ? [] : isOther() ? ['language', 'step', 'people'] : ['level', 'people'])]) if (f[k].value) p.set(k, f[k].value);
     if (queue) p.set('wait', wait); if (what) p.set('what', 'workshop');
     others.forEach(a => { a.search = p; a.dataset.offer = 1; });
     const end = J ? '.' : '。', more = waits() ? c.waits[wait] : isWorkshop() ? c.workshop + end : isGift() && typed('gift') ? shown('gift') + end : '';
-    if (direct) direct.href = direct.href.replace(/text=.*$/, `text=${encodeURIComponent((c.hello[f.goal.value] || c.hello['']) + (more && (J ? ' ' : '') + more))}`);
+    const hello = encodeURIComponent((c.hello[f.goal.value] || c.hello['']) + (more && (J ? ' ' : '') + more));
+    if (direct) direct.href = direct.href.replace(/\?.*$/, c.wa ? `?text=${hello}` : `?subject=${encodeURIComponent(subjectOf()[0])}&body=${hello}`);
     return p;
   };
   offerOf();
@@ -295,7 +297,7 @@
     if (ok.includes(false)) { need[ok.indexOf(false)].focus(); return; }
     if (f.website.value) return;
     if (book) return reserve(e.submitter || $('[value=go]', form));
-    const kind = isGift() ? 'subjectGift' : isWorkshop() ? 'subjectWorkshop' : isCompany() ? 'subjectCompany' : waits() ? 'subjectWait' : isOther() ? 'subjectOther' : 'subject', subject = (kind === 'subjectWait' ? `${c.wait}: ${queue}` : kind === 'subjectWorkshop' ? c.workshop : c[kind]) + (J ? `（${J[kind]}）` : '');
+    const [subject, kind] = subjectOf();
     if (c.endpoint) {
       const b = e.submitter || $('[type=submit]', form), script = c.endpoint.includes('script.google.com'); b.disabled = true;
       try {

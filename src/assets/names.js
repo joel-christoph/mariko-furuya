@@ -50,9 +50,10 @@
   };
 
   let now = { name: t.sample, kana: t.kana };
+  const ask = $('#name-ask');   // WhatsApp or email, with a finished question
   const show = (name, hit) => {
     out.classList.toggle('no', !hit); $('#name-none').hidden = !!hit; $('#name-yes').hidden = !hit;
-    $('#name-ask').href = t.wa + encodeURIComponent(t.hello.replace('{x}', name));
+    if (ask) ask.href = ask.href.replace(/\b(text|body)=[^&]*$/, (m, k) => `${k}=${encodeURIComponent(t.hello.replace('{x}', name))}`);
     if (!hit) return;
     now = { name, kana: hit.kana }; const r = readings(hit.kana);
     $('#name-signs').replaceChildren(...signs(hit.kana).map((m, i) => {

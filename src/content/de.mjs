@@ -426,7 +426,7 @@ export default {
     save: 'Als Bild speichern',
     rule: '',
     none: 'Dieser Name steht noch nicht auf der Liste. Schreiben Sie mir, dann sage ich Ihnen, wie man ihn schreibt.',
-    ask: 'Per WhatsApp fragen',
+    ask: 'Per WhatsApp fragen', askMail: 'Per E-Mail fragen',
     hello: 'Guten Tag, Mariko. Wie schreibt man meinen Namen auf Japanisch? Ich heiße {x}.',
     next: 'In der Probestunde stellen Sie sich mit Ihrem Namen vor. Sie dauert {firstLessonMinutes} Minuten und ist kostenlos.',
     how: 'So funktioniert es',

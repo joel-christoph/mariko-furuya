@@ -424,7 +424,7 @@ export default {
     save: 'Bewaar als afbeelding',
     rule: '',
     none: 'Deze naam staat nog niet op de lijst. Schrijf me en ik vertel je hoe je hem schrijft.',
-    ask: 'Vraag het via WhatsApp',
+    ask: 'Vraag het via WhatsApp', askMail: 'Vraag het per e-mail',
     hello: 'Hallo Mariko, hoe schrijf je mijn naam in het Japans? Ik heet {x}.',
     next: 'In de eerste les stel je je voor met je naam. De les duurt {firstLessonMinutes} minuten en is gratis.',
     how: 'Zo werkt het',
