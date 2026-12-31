@@ -55,8 +55,8 @@
     return { bar: el('div', { className: 'save' }, say, b), changed: () => { dirty = true; b.disabled = false; say.textContent = ''; }, say };
   };
   const settings = () => S.json('settings.json', {});
-  /* Writes only what this panel is about into the newest settings. The address of the site follows the place of this page. */
-  const saveSettings = (title, note, change, more = {}) => S.save(title, note, async f => { const s = await f.json('settings.json', {}); change(s); if (location.protocol === 'https:') s.siteUrl = S.up; return { ...(typeof more === 'function' ? await more(f, s) : more), 'settings.json': S.write(s) }; });
+  /* Writes only what this panel is about into the newest settings. */
+  const saveSettings = (title, note, change, more = {}) => S.save(title, note, async f => { const s = await f.json('settings.json', {}); change(s); return { ...(typeof more === 'function' ? await more(f, s) : more), 'settings.json': S.write(s) }; });
 
   /* ---------- Texts ---------- */
   const texts = async () => {

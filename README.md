@@ -126,7 +126,7 @@ marikofuruya.com is registered at Spaceship since 30 December 2026, with automat
 | https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io`. Three TXT records: the proof for Google (`@`), the proof for GitHub (`_github-pages-challenge-joel-christoph`) and `_dmarc` with `v=DMARC1; p=reject` |
 | https://www.spaceship.com/application/domain-list-application/ | "Email Forwarding": every message to an address that ends in @marikofuruya.com goes to Mariko's Gmail |
 
-The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". Change `siteUrl` in `settings.json` as well, for builds on a computer.
+The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, write the new address as `siteUrl` in `settings.json`. As long as the site is at GitHub Pages, change the custom domain in its settings first.
 
 A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
 

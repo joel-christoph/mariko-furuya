@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -53,6 +53,13 @@ jobs:
           path: docs
       - id: deploy
         if: env.SITE_HOST == 'github'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # Sometimes GitHub says "Deployment failed, try again later". So the workflow tries once more.
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
       # While the site is at GitHub, this is a test copy at an address of its own, and only if the key exists. An error in it does not stop the site.
       - name: Publish at Cloudflare
