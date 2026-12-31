@@ -36,7 +36,7 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 | `siteUrl` | Web address of the site for a build on a computer. On GitHub, the build takes the address from the settings of GitHub Pages. |
 | `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
 | `googleVerification` | Code from Google Search Console that proves the ownership of the site, see "Let Google list the site". |
-| `contact.whatsapp` | Number of the WhatsApp buttons, with the country code. Empty: no WhatsApp buttons. |
+| `contact.whatsapp` | Number of the WhatsApp buttons, with the country code, or Mariko's user name in WhatsApp, for example `"mariko.furuya"`. A number is visible to everybody who presses the button. A [user name](https://faq.whatsapp.com/2535820043482794) keeps it private. Try the button on another phone after the change. Empty: no WhatsApp buttons. |
 | `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
 | `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
 | `contact.bookingUrl` | Address of an outside calendar. The red buttons then open it in place of the calendar on the site. |
@@ -85,12 +85,15 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it.
 
-Without an account, the page asks Mariko for the bank details by WhatsApp or email. She sends them herself, so no account number is on the site. The other ways appear as soon as they are set:
+The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. A visitor asks for them by WhatsApp or email. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
+
+The other ways appear as soon as they are set:
 
 | Setting in `payments` | Effect |
 |---|---|
-| `bizum` | Phone number for Bizum |
-| `paypal` | Name at PayPal.Me. For paypal.me/mariko it is `mariko`. |
+| `ways` | What the site says besides bank transfer: `["bizum", "paypal"]`. Mariko ticks both on her editing page. |
+| `bizum` | A phone number for Bizum that everybody may see. Leave it empty for a private number. |
+| `paypal` | Name at PayPal.Me, visible to everybody. For paypal.me/mariko it is `mariko`. |
 | `portal` | Address of the Stripe customer portal, where students stop a monthly plan |
 | `stripe` | Own payment links, only if you do not use the steps below. Example: `{"oneMonth": "https://buy.stripe.com/…"}` |
 
@@ -106,7 +109,7 @@ Cards, Apple Pay and Google Pay through Stripe:
 
 ## Mariko's own page
 
-https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card, invite to a group. In the languages that Mariko speaks, it also writes an offer for a company. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores nothing except the link for the video call, and only in Mariko's browser.
+https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card, invite to a group. In the languages that Mariko speaks, it also writes an offer for a company. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores the link for the video call and Mariko's payment details, and only in her own browser. A new price goes up in small steps: the page suggests one euro more.
 
 ## Correct the texts without the password
 

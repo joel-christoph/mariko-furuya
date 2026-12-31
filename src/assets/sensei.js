@@ -24,6 +24,15 @@
   const number = s => { const m = String(s).normalize('NFKC').trim().replace(/^€\s*|\s*(?:€|ユーロ)$/, '').match(/^(\d{1,3}(?:([.,'’\s])\d{3})(?:\2\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/); return !m || (m[3] && m[3] === m[2]) ? 0 : +`${m[1].replace(/\D/g, '')}.${m[4] || 0}`; };
   const money = (n, code) => n ? T.langs[code].money.replace('{x}', Number.isInteger(n) ? n : n.toFixed(2).replace('.', T.langs[code].comma ? ',' : '.')) : '';
 
+  /* ---------- How to pay Mariko: only on this device, never on the site ---------- */
+  const MINE = ['my-bizum', 'my-paypal', 'my-iban'], mineNow = k => f[k].value.trim();
+  /* The last two steps of the check of an account number (ISO 7064): one wrong digit is found at once. */
+  const iban = s => { const v = s.replace(/[^A-Za-z0-9]/g, '').toUpperCase(); if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v) || (v.startsWith('ES') && v.length !== 24)) return ''; let r = 0; for (const c of (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, x => x.charCodeAt(0) - 55)) r = (r * 10 + +c) % 97; return r === 1 ? v.replace(/(.{4})(?=.)/g, '$1 ') : ''; };
+  const payTo = code => {
+    const L = T.langs[code], colon = { fr: ' : ', ja: '：' }[code] || ': ', p = mineNow('my-paypal'), rows = [['Bizum', mineNow('my-bizum')], ['PayPal', /^(?:https?:\/\/)?(?:www\.)?paypal\.(?:me|com)\//i.test(p) ? `https://${p.replace(/^https?:\/\//i, '')}` : p], [L.bank, iban(mineNow('my-iban')) && `${iban(mineNow('my-iban'))} (Mariko Furuya)`]];
+    return rows.filter(([, v]) => v).map(([k, v]) => k + colon + v);
+  };
+
   /* ---------- One message in one language ---------- */
   const type = () => f.type.value;
   const values = code => {
@@ -39,10 +48,11 @@
       const i = f.what.value, it = T.items[i], sum = it ? T.prices[it[0]] : number(f.sum.value);
       v.what = it ? (code === 'ja' ? it[1] : L.what[i]) : ''; v.price = it && it[2] ? L.month.replace('{x}', money(sum, code)) : money(sum, code);
       v.url = `${T.site}${L.payUrl}#${it && !it[3] ? it[0] : sum || ''}`;
+      const own = payTo(code); v.ways = own.length ? [...own, ...(T.card ? [`${L.cardName}: ${v.url}`] : [])].join('\n') : '';
     }
     if (t === 'price') {
-      const a = f.from.value, b = f.from2.value, p1 = money(number(f.p1.value), code), step = p1 && a;
-      Object.assign(v, { old: money(number(f.old.value), code), d0: date(step ? a : b || a, code, 1), d1: step ? date(a, code) : '', p1: step ? p1 : '', d2: date(step ? b : b || a, code), p2: money(number(f.p2.value), code) });
+      const a = f.from.value;
+      Object.assign(v, { old: money(number(f.old.value), code), p1: money(number(f.p1.value), code), d0: date(a, code, 1), d1: date(a, code) });
     }
     if (t === 'review') { const r = T.reviews[f.site.value]; v.url = r ? r[code] || r.es : ''; }
     if (t === 'gift') Object.assign(v, { one: money(T.prices.one, code), oneMonth: money(T.prices.oneMonth, code), url: T.site + L.giftUrl });
@@ -55,7 +65,8 @@
     /* A line with an empty place is left out. */
     const full = s => s.split('\n').filter(l => ![...l.matchAll(/\{(\w+)\}/g)].some(([, k]) => v[k] === '' || v[k] === undefined && !['at', 'go'].includes(k))).join('\n');
     const at = v.when ? put(you(L.at)) + (v.x ? `\n${put(you(L.local))}` : '') : '', go = v.link ? put(L.link) : you(L.nolink);
-    let body = you(L[type()]);
+    /* The link to the payment page helps only when somebody can pay there. */
+    let body = you(L[type() === 'pay' && (v.ways || !T.online) ? 'payTo' : type()]);
     if (!v.what) body = body.replace(/\{what\}[,、]\s*/, '');
     body = full(body.replace('{at}', at || '{when}').replace('{go}', go));
     const hi = v.n ? put(you(L.hi)) : you(L.hi).replace(/,?\s*\{n\}/, '').replace(/^様$/, '');
@@ -79,20 +90,23 @@
     $('#mean-box').hidden = code === 'ja'; $('#mean').textContent = code === 'ja' ? '' : compose('ja');
     const ms = fromField(f.when.value), g = $('#gcal'), min = t === 'confirm' ? +f.min.value : 60, utc = x => new Date(x).toISOString().replace(/[-:]|\.\d+/g, '');
     $('#mine').textContent = mine(ms); $('#mine').hidden = !mine(ms);
+    $('#no-ways').textContent = t === 'pay' && !T.online && !payTo(code).length ? '支払い先がまだ入っていません。上の「自分の支払い先」に入れると、文章に入ります。' : '';
+    $('#e-iban').textContent = mineNow('my-iban') && !iban(mineNow('my-iban')) ? '番号が合いません。もう一度ご確認ください。合うまで、文章には入りません。' : '';
     g.hidden = !ms || !['confirm', 'plan'].includes(t);
     if (ms) g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `${T.names[h.get('x')] || '日本語'}レッスン ${f.name.value.trim()}`.trim(), dates: `${utc(ms)}/${utc(ms + min * MIN)}`, ctz: SPAIN, details: [T.names[code], f.link.value.trim()].filter(Boolean).join('\n'), ...(t === 'plan' ? { recur: 'RRULE:FREQ=WEEKLY' } : {}) })}`;
     $$('#asked-times button').forEach(b => b.setAttribute('aria-pressed', t !== 'other' && +b.dataset.at === ms));
     links();
   };
 
-  /* First values: a notice about prices leaves at least 45 days, and the second step comes in March or September. */
-  const soon = new Date(Date.now() + 45 * 86400000), start = new Date(Date.UTC(soon.getFullYear(), soon.getMonth() + 1, 1)), later = new Date(Date.UTC(start.getUTCFullYear() + (start.getUTCMonth() > 5 ? 1 : 0), start.getUTCMonth() > 5 ? 2 : 8, 1)), iso = d => d.toISOString().slice(0, 10), full = T.prices.oneMonth / 4;
+  /* First values: a notice about prices leaves at least 45 days. */
+  const soon = new Date(Date.now() + 45 * 86400000), start = new Date(Date.UTC(soon.getFullYear(), soon.getMonth() + 1, 1)), iso = d => d.toISOString().slice(0, 10);
   /* sensei/#price opens the page with that kind of message. */
   const kind = $(`[name=type][value="${CSS.escape(location.hash.slice(1))}"]`); if (kind) kind.checked = true;
-  f.from.value = iso(start); f.from2.value = iso(later); f.p2.value = full; f.link.value = keep('sensei-link');
+  f.from.value = iso(start); f.link.value = keep('sensei-link');
+  MINE.forEach(k => { f[k].value = keep(`sensei-${k}`); }); $('#pay-to').open = !MINE.some(k => f[k].value);
   let ownStep = false;
   f.p1.addEventListener('input', () => { ownStep = true; });
-  f.old.addEventListener('input', () => { const o = number(f.old.value); if (!ownStep) f.p1.value = o && o < full - 3 ? Math.round((o + full) / 2) : ''; });
+  f.old.addEventListener('input', () => { const o = number(f.old.value); if (!ownStep) f.p1.value = o ? String(o + 1).replace('.', ',') : ''; });
 
   /* From the link in a request */
   if (h.has('l') || h.has('n')) {
@@ -116,12 +130,18 @@
       $('#asked-who').textContent = `${who}からギフト券の申し込みです。${h.get('g') !== '' && present ? `${present[1].replace('ギフト券、', '')}、${T.prices[present[0]]}ユーロ。` : ''}${to ? `受け取る方は${to}さん。` : ''}${by}`;
       $('#asked-card').hidden = false; $('#asked-card a').href = `../card/#${new URLSearchParams({ l: code, w: h.get('g') || '0', to, by: f.name.value })}`;
     }
+    /* Somebody asks how to pay: "p" is the choice on the payment page, a key such as oneMonth or an amount. */
+    if (h.has('p')) {
+      const k = h.get('p'), i = T.items.findIndex(x => x[0] === k && !x[3]), sum = number(k);
+      f.type.value = 'pay'; f.what.value = i > -1 ? i : 'x'; if (i < 0 && sum) f.sum.value = String(sum).replace('.', ',');
+      $('#asked-who').textContent = `お客さま（${T.names[code]}）が、支払い先を聞いています。${i > -1 ? `${T.items[i][1]}、${T.items[i][2] ? '月' : ''}${T.prices[k]}ユーロです。` : sum ? `${f.sum.value}ユーロです。` : ''}`;
+    }
     /* She reads six languages. For the others, the page offers a translation. */
     $('#asked-read').hidden = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja'].includes(code);
-    if (at.length) f.when.value = toField(at[0]); else if (!h.has('g') && !(h.has('c') && next && T.langs[code].quote)) document.documentElement.classList.add('more');
+    if (at.length) f.when.value = toField(at[0]); else if (!h.has('g') && !h.has('p') && !(h.has('c') && next && T.langs[code].quote)) document.documentElement.classList.add('more');
     $('#more').addEventListener('click', () => { document.documentElement.classList.add('more'); f.name.focus(); });
   }
-  $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); update(); });
+  $('#write').addEventListener('input', e => { if (e.target === out) return links(); if (e.target === f.link) keep('sensei-link', f.link.value.trim()); if (MINE.includes(e.target.id)) keep(`sensei-${e.target.id}`, e.target.value.trim()); update(); });
   $('#copy').addEventListener('click', async e => {
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText(out.value); } catch { out.select(); document.execCommand('copy'); }

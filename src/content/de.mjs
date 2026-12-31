@@ -65,7 +65,7 @@ export default {
       ['workshop', 'Workshop in Valencia.', 'Ein halber Tag für Unternehmen, Schulen und Vereine.', 'ab {workshopFrom}', 'Angebot anfragen', 'contact?goal=6'],
       ['gift', 'Gutschein.', 'Eine Stunde, ein Monat oder ein Kurs. Drei Jahre gültig.', 'ab {one}', 'Unterricht verschenken', 'gift']],
     next: 'Nächste Gruppe: {level}, {date}, {time} (Zeit in Spanien). Plätze: {places}.',
-    note: 'Preise für {year}. Einen Termin können Sie bis 24 Stunden vorher kostenlos absagen. Den Plan können Sie zu jedem Monatsende beenden.',
+    note: 'Preise {year} für neue Schülerinnen und Schüler. Einen Termin können Sie bis 24 Stunden vorher kostenlos absagen. Den Plan können Sie zu jedem Monatsende beenden.',
     fx: 'Bezahlt wird in Euro. Der Betrag in Ihrer Währung ist ein Richtwert.'
   },
   terms: { fifthTwo: 'Zu zweit kostet er {x}.', makeUp: 'Sagen Sie rechtzeitig ab, holen wir den Termin innerhalb von {x} Tagen nach.' },
@@ -75,6 +75,7 @@ export default {
       ['Kann ich anfangen, ohne Japanisch zu lesen?', 'Ja. Wir beginnen mit einer einfachen Vorstellung. Die ersten Zeichen kommen mit den Wörtern, die Sie schon benutzen.'],
       ['In welcher Sprache erklären Sie?', 'Wir üben auf Japanisch. Erklären kann ich auf Deutsch, Englisch, Französisch, Spanisch oder Niederländisch.'],
       ['Kann ich aus einem anderen Land teilnehmen?', 'Ja, aus jedem Land. Das Formular zeigt mir Ihre Zeiten in spanischer Zeit. Der Preis ist überall gleich.'],
+      ['Wie bezahle ich?', 'Per {by}. Den Plan zahlen Sie zu Beginn des Monats. Die Probestunde ist kostenlos.'],
       ['Und wenn der Monat fünf Wochen hat?', 'Der Plan enthält vier Termine. In der fünften Woche machen Sie Pause oder nehmen einen Termin für {perLesson} dazu.{fifthTwo}'],
       ['Was brauche ich für den Online-Unterricht?', 'Einen Computer oder ein Tablet mit Kamera, eine Internetverbindung und ein Heft.'],
       ['Gibt es eine Altersgrenze?', 'Nein. Meine Schülerinnen und Schüler waren zwischen 12 und 93 Jahre alt.'],
@@ -451,8 +452,9 @@ export default {
     what: 'Was Sie bezahlen', other: 'Anderer Betrag', amount: 'Betrag in Euro', badAmount: 'Bitte schreiben Sie den Betrag so: 85 oder 85,50.', month: '{x} im Monat', total: 'Summe',
     card: 'Mit Karte bezahlen', cardP: 'Es öffnet sich die sichere Seite von Stripe. Je nach Land können Sie auch mit Apple Pay, Google Pay oder Bizum bezahlen. Ihre Kartendaten sehe ich nicht.',
     renew: 'Der Plan wird jeden Monat abgebucht, bis Sie ihn beenden.', paypal: 'Mit PayPal bezahlen', bizum: 'Bizum (Spanien): {x}',
-    askP: 'Für eine Überweisung fragen Sie mich nach den Bankdaten. Ich schicke sie Ihnen per Nachricht.', askWa: 'Bankdaten per WhatsApp anfragen', askMail: 'Bankdaten per E-Mail anfragen',
-    hello: 'Hallo Mariko, ich möchte bezahlen: {x}. Können Sie mir die Bankdaten schicken?',
+    plan: 'Wochenplan', by: { card: 'Karte', transfer: 'Überweisung', paypal: 'PayPal', bizum: 'Bizum (Spanien)' },
+    askP: 'Sie können per {byMessage} bezahlen. Fragen Sie mich nach den Zahlungsdaten. Ich schicke sie Ihnen in einer Nachricht.', askWa: 'Zahlungsdaten per WhatsApp anfragen', askMail: 'Zahlungsdaten per E-Mail anfragen',
+    hello: 'Hallo Mariko, ich möchte bezahlen: {x}. Können Sie mir die Zahlungsdaten schicken?',
     stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen. Dann bezahlen Sie für jede Stunde, die stattgefunden hat, ein Viertel des Monatspreises. Nach einer Stunde im Plan für {oneMonth} sind das {perLesson}. Die übrigen {refund} zahle ich Ihnen zurück.',
     stopWhat: 'Ich möchte', stops: ['den Plan zum Monatsende beenden', 'den Vertrag widerrufen'], stopHello: 'Hallo Mariko, hier ist {n}. Ich möchte {x}.',
     stopWa: 'Per WhatsApp bestätigen', stopMail: 'Per E-Mail bestätigen', portal: 'Monatliche Zahlung ansehen oder kündigen'

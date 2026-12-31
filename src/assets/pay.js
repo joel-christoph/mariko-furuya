@@ -42,7 +42,9 @@
     }
     if (paypal) { paypal.hidden = false; paypal.href = `https://www.paypal.com/paypalme/${encodeURIComponent(c.paypal)}/${s.sum}EUR`; }
     const what = [s.key && s.title, s.pair && c.people[1], s.total].filter(Boolean).join(c.code === 'ja' ? '、' : ', ');
-    const text = c.hello.replace('{x}', what) + (c.code === 'ja' ? '' : `\n\n【日本語】\n振込先を聞いています。\n内容：${[s.key && s.ja, s.pair && c.ja[1], `${s.sum}ユーロ${s.month ? '（毎月）' : ''}`].filter(Boolean).join('、')}`);
+    /* The link opens Mariko's page with the finished reply. Her payment details come from her own device. */
+    const reply = `${c.site}sensei/#${new URLSearchParams({ l: c.code, p: end(s) })}`;
+    const text = c.hello.replace('{x}', what) + (c.code === 'ja' ? `\n\n${c.forTeacher}：${reply}` : `\n\n【日本語】\n支払い先を聞いています。\n内容：${[s.key && s.ja, s.pair && c.ja[1], `${s.sum}ユーロ${s.month ? '（毎月）' : ''}`].filter(Boolean).join('、')}\n${c.answer}：${reply}`);
     if (wa) wa.href = whatsapp(text);
     if (to) { email.href = mail(c.subject + (c.code === 'ja' ? '' : '（お支払い）'), text); email.hidden = false; }
     /* Without a clear amount, no button leads anywhere. */

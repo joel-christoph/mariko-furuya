@@ -65,7 +65,7 @@ export default {
       ['workshop', 'Workshop in Valencia.', 'Een halve dag voor bedrijven, scholen en verenigingen.', 'vanaf {workshopFrom}', 'Vraag een offerte aan', 'contact?goal=6'],
       ['gift', 'Cadeaubon.', 'Eén les, een maand of een cursus. Drie jaar geldig.', 'vanaf {one}', 'Les cadeau geven', 'gift']],
     next: 'Volgende groep: {level}, {date}, {time} (tijd in Spanje). Plaatsen: {places}.',
-    note: 'Prijzen voor {year}. Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
+    note: 'Prijzen in {year} voor nieuwe leerlingen. Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
     fx: 'Je betaalt in euro’s. Het bedrag in jouw valuta is een benadering.'
   },
   terms: { fifthTwo: 'Met z’n tweeën kost die {x}.', makeUp: 'Zeg je op tijd af, dan halen we de les binnen {x} dagen in.' },
@@ -75,6 +75,7 @@ export default {
       ['Kan ik beginnen als ik geen Japans kan lezen?', 'Ja. We beginnen met jezelf voorstellen. De eerste tekens komen met de woorden die je al gebruikt.'],
       ['In welke taal leg je uit?', 'We oefenen in het Japans. Uitleg geef ik in het Nederlands, Engels, Duits, Frans of Spaans.'],
       ['Kan ik vanuit een ander land les volgen?', 'Ja, vanuit elk land. Het formulier toont mij jouw uren in Spaanse tijd. De prijs is overal gelijk.'],
+      ['Hoe betaal ik?', 'Met {by}. Het maandplan betaal je aan het begin van de maand. De proefles is gratis.'],
       ['En als de maand vijf weken heeft?', 'Het plan bevat vier lessen. In de vijfde week neem je pauze of een extra les voor {perLesson}.{fifthTwo}'],
       ['Wat heb ik nodig voor een online les?', 'Een computer of tablet met camera, een internetverbinding en een schrift.'],
       ['Is er een leeftijdsgrens?', 'Nee. Mijn leerlingen waren tussen de 12 en 93 jaar oud.'],
@@ -449,8 +450,9 @@ export default {
     what: 'Wat je betaalt', other: 'Ander bedrag', amount: 'Bedrag in euro', badAmount: 'Schrijf het bedrag zo: 85 of 85,50.', month: '{x} per maand', total: 'Totaal',
     card: 'Betalen met kaart', cardP: 'De beveiligde pagina van Stripe gaat open. Afhankelijk van je land kun je ook betalen met iDEAL, Apple Pay, Google Pay of Bizum. Ik zie je kaartgegevens niet.',
     renew: 'Het maandplan wordt elke maand afgeschreven tot je het stopt.', paypal: 'Betalen met PayPal', bizum: 'Bizum (Spanje): {x}',
-    askP: 'Wil je het bedrag overmaken? Vraag me om de bankgegevens. Ik stuur ze in een bericht.', askWa: 'Bankgegevens vragen via WhatsApp', askMail: 'Bankgegevens vragen per e-mail',
-    hello: 'Hallo Mariko, ik wil betalen: {x}. Kun je me de bankgegevens sturen?',
+    plan: 'Maandplan', by: { card: 'een betaalkaart', transfer: 'een overschrijving', paypal: 'PayPal', bizum: 'Bizum (Spanje)' },
+    askP: 'Je kunt betalen met {byMessage}. Vraag me om de betaalgegevens. Ik stuur ze in een bericht.', askWa: 'Betaalgegevens vragen via WhatsApp', askMail: 'Betaalgegevens vragen per e-mail',
+    hello: 'Hallo Mariko, ik wil betalen: {x}. Kun je me de betaalgegevens sturen?',
     stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan voor elke les die we hebben gehad een kwart van de maandprijs. Na één les van het plan van {oneMonth} is dat {perLesson}. De andere {refund} betaal ik terug.',
     stopWhat: 'Ik wil', stops: ['het maandplan aan het eind van de maand stoppen', 'de overeenkomst herroepen'], stopHello: 'Hallo Mariko, met {n}. Ik wil {x}.',
     stopWa: 'Bevestigen via WhatsApp', stopMail: 'Bevestigen per e-mail', portal: 'De maandelijkse betaling bekijken of stoppen'

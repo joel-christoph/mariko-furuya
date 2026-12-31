@@ -32,7 +32,15 @@ const quarter = Math.round(S.prices.oneMonth * 25) / 100, values = { ...S.prices
 /* Two rules that Mariko decides on her editing page: the price of a fifth lesson for two people (a quarter of the month, or the price of a single lesson), and the days for a lesson that somebody cancels in time. Until then, the site does not mention them. */
 const fifthTwo = { month: Math.round(S.prices.twoMonth * 25) / 100, single: S.prices.two }[S.rules.fifthLessonForTwo], RULES = L => ({ fifthTwo: fifthTwo ? money(L, fifthTwo) : '', makeUp: S.rules.makeUpDays || '' });
 const rules = L => Object.fromEntries(Object.entries(RULES(L)).map(([k, x]) => [k, x && `${L.code === 'ja' ? '' : ' '}${L.terms[k].replace('{x}', x)}`]));
-const fill = (L, s) => s.replace(/\{(fifthTwo|makeUp)\}/g, (m, k) => rules(L)[k]).replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 'year'].includes(k) ? values[k] : values[k] === undefined ? m : money(L, values[k]))
+/* How students pay. The site writes only the names of the ways. Mariko's number, her PayPal address and her bank account go to a student in a message, because this repository is public.
+   by: every way. byMessage: the ways without a button or a number of their own on the payment page. */
+const payBy = L => {
+  const P = S.payments, on = ['transfer', ...(P.ways || []), ...['paypal', 'bizum'].filter(k => P[k]), ...(Object.keys(S.links).length ? ['card'] : [])];
+  const join = keys => { const t = Object.keys(L.pay.by).filter(k => keys.includes(k)).map(k => L.pay.by[k]); return L.code === 'ja' ? t.join('、') : new Intl.ListFormat(L.tag || L.code, { type: 'disjunction' }).format(t); };
+  return { by: join(on), byMessage: join(on.filter(k => k !== 'card' && !P[k])) };
+};
+const paid = Object.fromEntries(langs.map(L => [L.code, payBy(L)]));
+const fill = (L, s) => s.replace(/\{(fifthTwo|makeUp)\}/g, (m, k) => rules(L)[k]).replace(/\{(by|byMessage)\}/g, (m, k) => paid[L.code][k]).replace(/\{(\w+)\}/g, (m, k) => ['firstLessonMinutes', 'year'].includes(k) ? values[k] : values[k] === undefined ? m : money(L, values[k]))
   .replace(/ ([:;?!»])/g, (m, c) => (L.code === 'fr' ? `\u00A0${c}` : m)).replace(/« /g, '«\u00A0');
 
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
@@ -59,7 +67,7 @@ if (langs.some(L => L.gift)) { const html = cardPage(); write('card/index.html',
 write('sensei/index.html', sensei({ langs, S, money }));
 /* Mariko's editing page. Its lists hold every sentence of the site, so that a pressed sentence can be found. */
 write('edit/index.html', editor({ langs, S, media }));
-for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ values: Object.fromEntries([...Object.keys(values).map(k => [k, ['firstLessonMinutes', 'year'].includes(k) ? String(values[k]) : money(L, values[k])]), ...Object.entries(rules(L)), ...rating(L)]), texts: texts(L) }));
+for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ values: Object.fromEntries([...Object.keys(values).map(k => [k, ['firstLessonMinutes', 'year'].includes(k) ? String(values[k]) : money(L, values[k])]), ...Object.entries(rules(L)), ...Object.entries(paid[L.code]), ...rating(L)]), texts: texts(L) }));
 write('edit/version.json', JSON.stringify({ commit: process.env.GITHUB_SHA || '', time: Date.now() }));
 if (fs.existsSync('key.json')) { fs.mkdirSync(`${OUT}/edit`, { recursive: true }); fs.copyFileSync('key.json', `${OUT}/edit/key.json`); }
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }

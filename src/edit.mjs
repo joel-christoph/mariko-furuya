@@ -41,6 +41,7 @@ input[type=range]{width:100%;height:2.6rem;accent-color:var(--cta)}
 .tick{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--grid);cursor:pointer;line-height:1.5}.tick input{flex:none;width:1.6rem;height:1.6rem;margin:.1em 0 0;accent-color:var(--cta)}
 .edit-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:10px;margin-top:1em}
 .old{color:inherit;opacity:.75}.setup ol{list-style:decimal;padding-left:1.4em}.setup ol>li{padding:.5em 0}.setup{font-family:Schola,Georgia,serif}
+details.public{border:2px solid var(--ink);padding:14px 16px}details.public>summary{cursor:pointer;font-weight:700;line-height:1.5}details.public[open]>summary{margin-bottom:.4em}details.public .field{margin-top:16px}
 input[type=password]{width:100%;font:400 1.125rem/1.4 var(--serif);color:var(--ink);background:var(--field);border:2px solid var(--ink);border-radius:0;padding:.68em .8em}
 </style></head><body><div class="all"><main class="wrap">
 <header class="top-s" id="top">${hanamaru('', 11)}<h1>サイトの編集</h1></header>

@@ -62,7 +62,7 @@ export default {
       ['workshop', 'Warsztaty w Walencji.', 'Pół dnia dla firm, szkół i stowarzyszeń.', 'od {workshopFrom}', 'Poproś o wycenę', 'contact?goal=6'],
       ['gift', 'Karta podarunkowa.', 'Jedna lekcja, miesiąc albo kurs. Ważna trzy lata.', 'od {one}', 'Zamów kartę', 'contact?goal=9']],
     next: 'Następna grupa: {level}, {date}, {time} (czas hiszpański). Miejsca: {places}.',
-    note: 'Ceny na {year} rok. Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.',
+    note: 'Ceny na {year} rok dla nowych uczniów. Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.',
     fx: 'Płatność odbywa się w euro. Kwota w twojej walucie jest przybliżona.'
   },
   terms: { fifthTwo: 'Dla dwóch osób kosztuje {x}.', makeUp: 'Jeśli odwołasz lekcję na czas, przeniesiemy ją na inny dzień w ciągu {x} dni.' },
@@ -72,6 +72,7 @@ export default {
       ['Czy mogę zacząć, jeśli nie umiem czytać po japońsku?', 'Tak. Zaczynamy od prostego przedstawienia się. Pierwsze znaki pojawiają się razem ze słowami, których już używasz.'],
       ['W jakim języku są lekcje?', 'Ćwiczymy po japońsku. Objaśniam po angielsku, hiszpańsku, francusku, niemiecku lub niderlandzku. Nie mówię po polsku, ale możesz napisać do mnie po polsku.'],
       ['Czy mogę uczyć się z innego kraju?', 'Tak, z każdego kraju. Formularz pokazuje mi twoje godziny w czasie hiszpańskim. Cena jest wszędzie taka sama.'],
+      ['Jak mogę zapłacić?', 'Możesz zapłacić {by}. Za plan płacisz na początku miesiąca. Pierwsza lekcja jest bezpłatna.'],
       ['A jeśli miesiąc ma pięć tygodni?', 'Plan obejmuje cztery lekcje. W piątym tygodniu robisz przerwę albo dodajesz lekcję za {perLesson}.{fifthTwo}'],
       ['Czego potrzebuję do lekcji online?', 'Komputera lub tabletu z kamerą, internetu i zeszytu.'],
       ['Czy jest granica wieku?', 'Nie. Moi uczniowie mieli od 12 do 93 lat.'],
@@ -173,8 +174,9 @@ export default {
     what: 'Za co płacisz', other: 'Inna kwota', amount: 'Kwota w euro', badAmount: 'Wpisz kwotę w ten sposób: 85 lub 85,50.', month: '{x} miesięcznie', total: 'Razem',
     card: 'Zapłać kartą', cardP: 'Otworzy się bezpieczna strona Stripe. Zależnie od kraju możesz też użyć Apple Pay lub Google Pay. Nie widzę danych twojej karty.',
     renew: 'Opłata za plan jest pobierana co miesiąc, dopóki z niego nie zrezygnujesz.', paypal: 'Zapłać przez PayPal', bizum: 'Bizum (Hiszpania): {x}',
-    askP: 'Jeśli wolisz przelew, poproś mnie o dane. Wyślę je w wiadomości.', askWa: 'Poproś o dane przez WhatsApp', askMail: 'Poproś o dane e-mailem',
-    hello: 'Dzień dobry, Mariko. Chcę zapłacić: {x}. Czy możesz mi wysłać dane do przelewu?',
+    plan: 'Plan tygodniowy', by: { card: 'kartą', transfer: 'przelewem', paypal: 'przez PayPal', bizum: 'przez Bizum (Hiszpania)' },
+    askP: 'Możesz zapłacić {byMessage}. Poproś mnie o dane. Wyślę je w wiadomości.', askWa: 'Poproś o dane przez WhatsApp', askMail: 'Poproś o dane e-mailem',
+    hello: 'Dzień dobry, Mariko. Chcę zapłacić: {x}. Czy możesz mi wysłać dane do płatności?',
     stopH2: 'Rezygnacja z planu lub odstąpienie od umowy', stopP: 'Z planu możesz zrezygnować na koniec każdego miesiąca. W ciągu pierwszych 14 dni możesz odstąpić od umowy. Za każdą lekcję, która się odbyła, płacisz wtedy jedną czwartą ceny miesięcznej. Po jednej lekcji z planu za {oneMonth} jest to {perLesson}. Pozostałe {refund} zwracam.',
     stopWhat: 'Chcę', stops: ['zrezygnować z planu na koniec miesiąca', 'odstąpić od umowy'], stopHello: 'Dzień dobry, Mariko. Tu {n}. Chcę {x}.',
     stopWa: 'Potwierdź przez WhatsApp', stopMail: 'Potwierdź e-mailem', portal: 'Zobacz lub anuluj płatność miesięczną'
