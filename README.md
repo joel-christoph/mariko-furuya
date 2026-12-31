@@ -143,9 +143,9 @@ The settings are in the folder `cloudflare`: `site.jsonc` for the site, `www.jso
 
 The way to Cloudflare, free of charge. The site stays online all the time.
 
-1. Make an account: https://dash.cloudflare.com/sign-up. Switch on the second step for the sign-in: https://dash.cloudflare.com/profile/authentication
+1. Make an account: https://dash.cloudflare.com/sign-up. Then open https://dash.cloudflare.com/profile, choose "Authentication" and switch on the second step for the sign-in.
 2. Open https://dash.cloudflare.com/?to=/:account/workers-and-pages once. If Cloudflare asks for a name for the test addresses, choose any.
-3. Open https://dash.cloudflare.com/profile/api-tokens and click "Create Token". Next to "Edit Cloudflare Workers", click "Use template". Choose the account and "All zones", create the token and copy it.
+3. Open https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens and click "Create token". Choose the template "Edit Cloudflare Workers" for all domains and no expiration. Click "Continue to summary", then "Create token", and copy it. Cloudflare shows it only once.
 4. Paste it at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `CLOUDFLARE_API_TOKEN`. Run the workflow: https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml. The step "Publish at Cloudflare" shows the address of the test copy.
 5. Open https://www.spaceship.com/application/advanced-dns-application/, choose the domain and switch DNSSEC off. Wait at least one day. Without this step, many visitors could not open the site after step 8. https://dns.google/resolve?name=marikofuruya.com&type=DS shows no "Answer" any more when it is done.
 6. Open https://dash.cloudflare.com/?to=/:account/domains, click "Onboard a domain" and choose the free plan. All records of the table under "The domain" have to be in the list, all with "DNS only". Allow the crawlers of search engines and AI assistants.
@@ -154,7 +154,7 @@ The way to Cloudflare, free of charge. The site stays online all the time.
 9. As soon as Cloudflare calls the domain "Active", switch on "Email Routing" with a rule that sends every address to Mariko. Send a test email.
 10. When the certificate of the domain is active at Cloudflare ("SSL/TLS", "Edge Certificates"), switch on "Always Use HTTPS" there. Switch off "Email Address Obfuscation" and "Web Analytics": the site hides the address by itself and does not count its visitors.
 11. Write `"cloudflare"` as `host` in `settings.json`. The workflow puts the site on the domain and takes the old records away.
-12. Switch DNSSEC on at Cloudflare ("DNS", "Settings") and copy the DS record to Spaceship.
+12. Switch DNSSEC on at Cloudflare ("DNS", "Settings") and add the DS record at Spaceship, on the page of step 5.
 
 The way back: write `"github"` as `host`, enter the four A records and the CNAME record of the table under "The domain" at Cloudflare again, and keep the repository public.
 
