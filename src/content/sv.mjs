@@ -143,6 +143,7 @@ export default {
     h1: 'Integritet', service: 'Formuläret går via en tjänst från Google som översätter det till japanska åt mig.',
     cal: 'Bokningar går via Cal.com, som skriver in tiden i min kalender och skickar bekräftelsen till dig.',
     pay: 'Om du betalar med kort eller PayPal går betalningen via Stripe eller PayPal. Jag ser inte dina kortuppgifter.',
+    cloudflare: 'Webbplatsen ligger på Cloudflares servrar. Företaget kan av säkerhetsskäl spara besökarnas IP-adress. Cloudflare och Google kan också behandla uppgifter i USA.',
     items: [['Ansvarig', 'Mariko Furuya, lärare i japanska, Spanien.'],
       ['Vilka uppgifter', 'Bara det du skriver i formuläret. Jag använder det för att svara dig och planera lektionerna. Väljer du WhatsApp eller Gmail går meddelandet via den tjänsten. För att läsa det på japanska använder jag Google Översätt. Jag ger inte dina uppgifter till någon annan.'],
       ['Rättslig grund', 'Din förfrågan och, om vi börjar, avtalet om lektionerna (artikel 6.1 b i GDPR).'],

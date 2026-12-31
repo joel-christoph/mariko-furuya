@@ -278,6 +278,7 @@ export default {
     h1: 'Privacy', service: 'Het formulier loopt via een dienst van Google die het voor mij in het Japans vertaalt.',
     cal: 'Boekingen lopen via Cal.com. Die dienst zet de tijd in mijn agenda en stuurt je de bevestiging.',
     pay: 'Betaal je met kaart of PayPal, dan loopt de betaling via Stripe of PayPal. Ik zie je kaartgegevens niet.',
+    cloudflare: 'De site staat op de servers van Cloudflare. Dit bedrijf kan het IP-adres van bezoekers bewaren voor de veiligheid. Cloudflare en Google kunnen gegevens ook in de Verenigde Staten verwerken.',
     items: [['Verantwoordelijk', 'Mariko Furuya, docent Japans, Spanje.'],
       ['Welke gegevens', 'Alleen wat je in het formulier schrijft. Ik gebruik het om je te antwoorden en de lessen te plannen. Kies je WhatsApp of Gmail, dan loopt het bericht via die dienst. Om het in het Japans te lezen gebruik ik soms Google Translate. Verder geef ik je gegevens aan niemand door.'],
       ['Grondslag', 'Je vraag en, als we beginnen, de overeenkomst voor de lessen (artikel 6, lid 1, onder b, van de AVG).'],

@@ -11,6 +11,8 @@ S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0)
 // Mariko's page writes settings.json, and sometimes somebody changes it by hand. A value of the wrong form could break a page or become code in it, so the site leaves it out.
 const fits = (ok, name) => { if (!ok) console.warn(`settings.json: "${name}" has the wrong form. The site leaves it out.`); return ok; };
 if (S.contact.whatsapp && !fits(/^[\w.+@:/\s()-]{3,60}$/.test(S.contact.whatsapp), 'contact.whatsapp')) S.contact.whatsapp = '';
+if (S.contact.formEndpoint && !fits(/^https:\/\/[\w.-]+(?:\/[\w.~-]+)*\/?$/.test(S.contact.formEndpoint), 'contact.formEndpoint')) S.contact.formEndpoint = '';
+if (!fits(['github', 'cloudflare'].includes(S.host ??= 'github'), 'host')) S.host = 'github';
 if (S.googleVerification && !fits(/^[\w-]+$/.test(S.googleVerification), 'googleVerification')) S.googleVerification = '';
 if (S.designer.name && !fits(/^[^<>"&]+$/.test(S.designer.name) && /^https:\/\/[^\s<>"]+$/.test(S.designer.url), 'designer')) S.designer = {};
 // A group whose first day is over leaves the site.
@@ -94,6 +96,7 @@ write('sensei/index.html', sensei({ langs, S, money }));
 write('edit/index.html', editor({ langs, S, media }));
 for (const L of langs) write(`edit/texts/${L.code}.json`, JSON.stringify({ values: Object.fromEntries([...Object.keys(values).map(k => [k, ['firstLessonMinutes', 'year'].includes(k) ? String(values[k]) : money(L, values[k])]), ...Object.entries(rules(L)), ...Object.entries(paid[L.code]), ...rating(L)]), texts: texts(L) }));
 write('edit/version.json', JSON.stringify({ commit: process.env.GITHUB_SHA || '', time: Date.now() }));
+fs.copyFileSync('service/form.gs', `${OUT}/edit/form.txt`);   // Mariko copies it from her editing page
 if (fs.existsSync('key.json')) { fs.mkdirSync(`${OUT}/edit`, { recursive: true }); fs.copyFileSync('key.json', `${OUT}/edit/key.json`); }
 for (const L of langs) if (L.poster) { const html = poster(L); write(`${L.code}/poster/index.html`, html); all.rest += html; }
 const firms = langs.filter(L => L.companies && L.slugs.companies);

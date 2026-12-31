@@ -1,0 +1,14 @@
+// The website at Cloudflare: the finished files of the folder docs. .github/workflows/site.yml publishes them.
+{
+  "name": "mariko-furuya",
+  "compatibility_date": "2026-12-17",
+  "preview_urls": false,
+  "assets": {
+    "directory": "../docs",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/assets/media/*"]
+  },
+  // Only for recordings and films
+  "main": "media.js"
+}

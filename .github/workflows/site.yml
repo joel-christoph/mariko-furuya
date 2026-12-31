@@ -31,10 +31,15 @@ jobs:
       - name: Exchange rates for visitors outside the euro area
         continue-on-error: true
         run: node rates.mjs
+      # "host" in settings.json decides where the site goes, see "Where the site is published" in README.md
+      - run: |
+          node -p 'const s = require("./settings.json"); `SITE_HOST=${s.host === "cloudflare" ? s.host : "github"}\nSITE_URL=${new URL(s.siteUrl)}`' >> "$GITHUB_ENV"
       # The address of the site as set in the settings of GitHub Pages. After a change of the domain, every page uses the new one.
       - id: pages
+        if: env.SITE_HOST == 'github'
         uses: actions/configure-pages@v6
-      - run: echo "SITE_URL=${{ steps.pages.outputs.base_url }}" >> "$GITHUB_ENV"
+      - if: env.SITE_HOST == 'github'
+        run: echo "SITE_URL=${{ steps.pages.outputs.base_url }}" >> "$GITHUB_ENV"
       # The marks and days of the pages that are online now, to find out which pages change
       - run: curl -fsSL --max-time 20 "${SITE_URL%/}/pages.json" -o before.json || echo '{}' > before.json
       - run: node build.mjs
@@ -42,11 +47,30 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: node render.mjs
-      - uses: actions/upload-pages-artifact@v5
+      - if: env.SITE_HOST == 'github'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
       - id: deploy
+        if: env.SITE_HOST == 'github'
         uses: actions/deploy-pages@v5
+      # While the site is at GitHub, this is a test copy at an address of its own, and only if the key exists. An error in it does not stop the site.
+      - name: Publish at Cloudflare
+        continue-on-error: ${{ env.SITE_HOST == 'github' }}
+        working-directory: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          WRANGLER_HIDE_BANNER: 'true'
+        run: |
+          if [ "$SITE_HOST" = github ] && [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo 'There is no key for Cloudflare yet.'; exit; fi
+          cp _headers .assetsignore ../docs/
+          npm ci --ignore-scripts --no-audit --no-fund
+          if [ "$SITE_HOST" = github ]; then npx wrangler deploy --config site.jsonc; exit; fi
+          domain=$(node -p 'new URL(process.env.SITE_URL).hostname')
+          npx wrangler deploy --config site.jsonc --domain "$domain"
+          npx wrangler deploy --config www.jsonc --domain "www.$domain"
       - name: Tell search engines which pages have changed
         continue-on-error: true
         run: sleep 20 && node notify.mjs

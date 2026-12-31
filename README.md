@@ -4,7 +4,7 @@ Japanese teacher, 古屋まり子. Twenty languages, 192 pages. No cookies, no p
 
 Address: https://marikofuruya.com/
 
-This repository is public. Anyone can read what is written here.
+As long as this repository is public, anyone can read what is written here, also in its older versions.
 
 日本語の説明は[下](#日本語の説明)にあります。
 
@@ -14,7 +14,7 @@ https://marikofuruya.com/edit/ is in Japanese and made for a phone. Mariko signs
 
 Set it up once:
 
-1. Open https://marikofuruya.com/edit/#setup. The first link there opens GitHub with a form for a new token. Name, expiry and permission are filled in. Under "Repository access", choose "Only select repositories" and then `mariko-furuya`. Click "Generate token" and copy it.
+1. Open https://marikofuruya.com/edit/#setup. The first link there opens GitHub with a form for a new token. Name, expiry and permissions are filled in. Under "Repository access", choose "Only select repositories" and then `mariko-furuya`. Click "Generate token" and copy it.
 2. Go back, paste the token and click "Create the link for Mariko". Send her the message that appears.
 
 The page encrypts the token with the password and stores only the encrypted form (`key.json`). Whoever has the password can change this website and nothing else in the account. To lock everyone out, delete the token: https://github.com/settings/personal-access-tokens. To make a new password, repeat both steps. GitHub deletes a token that nobody has used for a year.
@@ -33,12 +33,13 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 |---|---|
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
 | `searchLanguages` | Languages that search engines may list. All twenty are in the list. Take out a code such as `"it"` to hide that language from them. |
-| `siteUrl` | Web address of the site for a build on a computer. On GitHub, the build takes the address from the settings of GitHub Pages. |
+| `siteUrl` | Web address of the site. As long as the site is at GitHub Pages, the build there takes the address from the settings of GitHub Pages. |
+| `host` | Where the site goes: `"github"` or `"cloudflare"`, see "Where the site is published". |
 | `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
 | `googleVerification` | Code from Google Search Console that proves the ownership of the site, see "Let Google list the site". |
 | `contact.whatsapp` | Number of the WhatsApp buttons, with the country code, or Mariko's user name in WhatsApp, for example `"mariko.furuya"`. A number is visible to everybody who presses the button. A [user name](https://faq.whatsapp.com/2535820043482794) keeps it private. Try the button on another phone after the change. Empty: an email button takes the place of each WhatsApp button. |
 | `contact.email` | The form writes a finished email to this address. You can write the address as usual. The stored one is encoded, because this repository is public. |
-| `contact.formEndpoint` | Address of the free translation service, see the next section. The form then sends the message by itself. |
+| `contact.formEndpoint` | Address of the free translation service, see "Receive every message in Japanese". The form then sends the message by itself. |
 | `contact.bookingUrl` | Address of an outside calendar. The red buttons then open it in place of the calendar on the site. |
 | `booking` | The calendar on the site, see "Bookings". |
 | `payments` | Ways to pay, see "Take payments". |
@@ -125,16 +126,46 @@ marikofuruya.com is registered at Spaceship since 30 December 2026, with automat
 | https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io`. Three TXT records: the proof for Google (`@`), the proof for GitHub (`_github-pages-challenge-joel-christoph`) and `_dmarc` with `v=DMARC1; p=reject` |
 | https://www.spaceship.com/application/domain-list-application/ | "Email Forwarding": every message to an address that ends in @marikofuruya.com goes to Mariko's Gmail |
 
-The build reads the address from the settings of GitHub Pages and writes it on all pages, in the QR codes and in the PDFs. After another change of the domain, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". Change `siteUrl` in `settings.json` as well, for builds on a computer.
+The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". Change `siteUrl` in `settings.json` as well, for builds on a computer.
 
 A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
+
+## Where the site is published
+
+`host` in `settings.json` decides it. The workflow "Site" does the rest after each change.
+
+| `host` | Effect |
+|---|---|
+| `"github"` | The site goes to GitHub Pages. As soon as the secret `CLOUDFLARE_API_TOKEN` exists, a test copy also goes to Cloudflare, at an address that ends in `workers.dev`. Search engines leave the copy out. |
+| `"cloudflare"` | The site goes to Cloudflare, to the domain itself. `www` leads there too. GitHub Pages gets no new version any more, so the repository can be private. The page about privacy says that the site is at Cloudflare. |
+
+The settings are in the folder `cloudflare`: `site.jsonc` for the site, `www.jsonc` for the address with www, `_headers` for what the server sends with each file, `media.js` for recordings in Safari. `package-lock.json` fixes the version and the mark of every program, so a changed copy is refused.
+
+The way to Cloudflare, free of charge. The site stays online all the time.
+
+1. Make an account: https://dash.cloudflare.com/sign-up. Switch on the second step for the sign-in: https://dash.cloudflare.com/profile/authentication
+2. Open https://dash.cloudflare.com/?to=/:account/workers-and-pages once. If Cloudflare asks for a name for the test addresses, choose any.
+3. Open https://dash.cloudflare.com/profile/api-tokens and click "Create Token". Next to "Edit Cloudflare Workers", click "Use template". Choose the account and "All zones", create the token and copy it.
+4. Paste it at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `CLOUDFLARE_API_TOKEN`. Run the workflow: https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml. The step "Publish at Cloudflare" shows the address of the test copy.
+5. Open https://www.spaceship.com/application/advanced-dns-application/, choose the domain and switch DNSSEC off. Wait at least one day. Without this step, many visitors could not open the site after step 8. https://dns.google/resolve?name=marikofuruya.com&type=DS shows no "Answer" any more when it is done.
+6. Open https://dash.cloudflare.com/?to=/:account/domains, click "Onboard a domain" and choose the free plan. All records of the table under "The domain" have to be in the list, all with "DNS only". Allow the crawlers of search engines and AI assistants.
+7. Open "Email Service", "Email Routing", "Destination Addresses" and add Mariko's address. She presses the button in the email from Cloudflare.
+8. At Spaceship, on the page of step 5, click "Change" under "Nameservers", choose "Custom nameservers" and enter the two names that Cloudflare shows. The forwarding of emails at Spaceship ends with this step.
+9. As soon as Cloudflare calls the domain "Active", switch on "Email Routing" with a rule that sends every address to Mariko. Send a test email.
+10. When the certificate of the domain is active at Cloudflare ("SSL/TLS", "Edge Certificates"), switch on "Always Use HTTPS" there. Switch off "Email Address Obfuscation" and "Web Analytics": the site hides the address by itself and does not count its visitors.
+11. Write `"cloudflare"` as `host` in `settings.json`. The workflow puts the site on the domain and takes the old records away.
+12. Switch DNSSEC on at Cloudflare ("DNS", "Settings") and copy the DS record to Spaceship.
+
+The way back: write `"github"` as `host`, enter the four A records and the CNAME record of the table under "The domain" at Cloudflare again, and keep the repository public.
+
+In a private repository, the key of the editing page needs one more right to see whether a publication has failed. Open https://github.com/settings/personal-access-tokens, choose the token, click "Edit" and add "Actions: Read-only".
 
 ## What protects the site
 
 - Every page begins with rules for the browser. It runs only scripts from this site and the ones that the build has written into the page. Foreign code cannot run, so it cannot read the key of the editing page or change an amount. `guard` in `build.mjs` writes the rules. The addresses of Cal.com and of the form service go in by themselves when they are switched on in `settings.json`. Any other outside service needs its address there, or the browser blocks it.
 - The editing page does not use its key inside a frame of another site.
 - The key of the editing page can change files in this repository only. It cannot change the workflows or the settings of GitHub.
-- The rule "Keep main" stops everyone from deleting the branch `main` or overwriting its history, so every change can be undone: https://github.com/joel-christoph/mariko-furuya/settings/rules
+- The rule "Keep main" stops everyone from deleting the branch `main` or overwriting its history, so every change can be undone: https://github.com/joel-christoph/mariko-furuya/settings/rules. In a private repository, GitHub applies such rules only with a paid plan.
 - The build checks the settings. It leaves out a value that could become code on a page, and its log says which one.
 - The record `_dmarc` tells mail programs to reject emails that only pretend to come from the domain. A service that sends emails from @marikofuruya.com, for example a mailbox at Spaceship, needs its own SPF and DKIM records first. Without them, its emails are rejected as well.
 - The publication installs two programs for the fonts. `fonts/requirements.txt` fixes their versions and marks, so a changed copy is refused.
@@ -180,11 +211,7 @@ The form already adds a summary in Japanese to every message: goal, level, numbe
 
 One free step makes this automatic. A small script in Mariko's Google account then translates each message and sends it to her Gmail, Japanese first. Visitors no longer need an email program.
 
-1. Sign in to Mariko's Google account and open https://script.new
-2. Delete the sample text. Paste the text of this file: https://raw.githubusercontent.com/joel-christoph/mariko-furuya/main/service/form.gs
-3. Save. Choose the function `test` at the top and click "Run". Google asks for permission. It also warns that the app is not verified, because the script is your own. Continue with "Advanced". A sample message arrives in Gmail.
-4. Click "Deploy", "New deployment", type "Web app". Execute as "Me". Access: "Anyone". Click "Deploy" and copy the web address that ends in `/exec`.
-5. Open https://github.com/joel-christoph/mariko-furuya/edit/main/settings.json and paste the address between the quotation marks of `formEndpoint`. Click "Commit changes".
+Mariko does it herself on her editing page, on a computer: https://marikofuruya.com/edit/#contact. The part お問い合わせを日本語で受け取る has the five steps, a button that copies the script (`service/form.gs`) and the field for its address. An address that stands by hand under `formEndpoint` in `settings.json` has the same effect.
 
 Google allows 100 emails a day and 5,000 translations a day in a free account: https://developers.google.com/apps-script/guides/services/quotas
 
@@ -312,13 +339,7 @@ https://marikofuruya.com/sensei/ の下に手順があります。身分証、NI
 
 どの言語で書かれたメッセージにも、日本語のまとめ（ご用件、レベル、人数、スペイン時間での希望の日時）が付きます。最後のリンクを開いて本文を貼り付けると、日本語で読めます。
 
-次の設定を一度だけ行うと、日本語訳が先に書かれたメールが Gmail に自動で届きます。無料です。
-
-1. ご自分の Google アカウントで https://script.new を開きます。
-2. 初めから入っている文字を消し、https://raw.githubusercontent.com/joel-christoph/mariko-furuya/main/service/form.gs の内容を貼り付けて保存します。
-3. 上の関数の欄で「test」を選び、「実行」を押します。許可の画面では「詳細」から進みます。自作のスクリプトなので「確認されていません」と表示されます。見本のメールが届けば成功です。
-4. 「デプロイ」、「新しいデプロイ」、「ウェブアプリ」の順に選びます。実行するユーザーは「自分」、アクセスできるユーザーは「全員」にして「デプロイ」を押し、`/exec` で終わるアドレスをコピーします。
-5. `settings.json` の `formEndpoint` の引用符の中にそのアドレスを貼り付け、「Commit changes」を押します。招待がないときは、アドレスを Joel に送ります。
+日本語訳が先に書かれたメールを Gmail に自動で届けることもできます。無料です。パソコンで https://marikofuruya.com/edit/#contact を開き、「お問い合わせを日本語で受け取る」の手順に沿って、一度だけ設定してください。
 
 Gmail に直接届くメールについては、表示言語を日本語にしておくと、外国語のメールの上に翻訳の案内が出ます。設定は https://mail.google.com/mail/u/0/#settings/general です。
 

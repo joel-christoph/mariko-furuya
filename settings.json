@@ -2,6 +2,7 @@
   "public": true,
   "searchLanguages": ["es", "ca", "en", "de", "fr", "nl", "ja", "it", "pt", "pl", "ro", "cs", "hu", "sv", "da", "nb", "fi", "el", "uk", "ru"],
   "siteUrl": "https://marikofuruya.com/",
+  "host": "github",
   "indexNowKey": "b66974d188c67da94a81ec86546bf961",
   "googleVerification": "",
   "contact": {

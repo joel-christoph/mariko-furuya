@@ -143,6 +143,7 @@ export default {
     h1: 'Adatvédelem', service: 'Az űrlap egy Google-szolgáltatáson megy át, amely japánra fordítja nekem.',
     cal: 'A foglalások a Cal.com szolgáltatáson mennek át. Ez beírja az időpontot a naptáramba, és elküldi neked a visszaigazolást.',
     pay: 'Ha kártyával vagy PayPallal fizetsz, a fizetés a Stripe vagy a PayPal rendszerén megy át. A kártyád adatait nem látom.',
+    cloudflare: 'Az oldal a Cloudflare szerverein van. A cég biztonsági okból rögzítheti a látogatók IP-címét. A Cloudflare és a Google az Egyesült Államokban is kezelhet adatokat.',
     items: [['Adatkezelő', 'Mariko Furuya, japántanár, Spanyolország.'],
       ['Milyen adatok', 'Csak az, amit az űrlapba írsz. Arra használom, hogy válaszoljak, és megszervezzem az órákat. Ha a WhatsAppot vagy a Gmailt választod, az üzenet azon a szolgáltatáson megy át. Hogy japánul olvassam, a Google Fordítót használom. Másnak nem adom át az adataidat.'],
       ['Jogalap', 'A kérésed és, ha elkezdjük, az órákról szóló szerződés (GDPR 6. cikk (1) bekezdés b) pont).'],

@@ -143,6 +143,7 @@ export default {
     h1: 'Prywatność', service: 'Formularz przechodzi przez usługę Google, która tłumaczy go dla mnie na japoński.',
     cal: 'Rezerwacje przechodzą przez Cal.com. Ten serwis wpisuje termin do mojego kalendarza i wysyła ci potwierdzenie.',
     pay: 'Jeśli płacisz kartą lub przez PayPal, płatność przechodzi przez Stripe lub PayPal. Nie widzę danych twojej karty.',
+    cloudflare: 'Strona działa na serwerach firmy Cloudflare. Firma ta może zapisywać adres IP odwiedzających ze względów bezpieczeństwa. Cloudflare i Google mogą przetwarzać dane także w Stanach Zjednoczonych.',
     items: [['Administratorka danych', 'Mariko Furuya, nauczycielka japońskiego, Hiszpania.'],
       ['Jakie dane', 'Tylko to, co wpiszesz w formularzu. Używam tego, by ci odpowiedzieć i zaplanować lekcje. Jeśli wybierzesz WhatsApp lub Gmail, wiadomość przechodzi przez tę usługę. Aby przeczytać ją po japońsku, korzystam z Tłumacza Google. Nikomu innemu nie przekazuję twoich danych.'],
       ['Podstawa prawna', 'Twoja prośba, a jeśli zaczniemy, umowa o lekcje (art. 6 ust. 1 lit. b RODO).'],

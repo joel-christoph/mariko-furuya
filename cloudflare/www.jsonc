@@ -1,0 +1,8 @@
+// Sends www.marikofuruya.com to marikofuruya.com
+{
+  "name": "mariko-furuya-www",
+  "compatibility_date": "2026-12-17",
+  "preview_urls": false,
+  "workers_dev": false,
+  "main": "www.js"
+}

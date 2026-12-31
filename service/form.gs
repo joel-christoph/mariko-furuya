@@ -3,7 +3,7 @@
  * 相手が何語で書いても、日本語訳が先、原文が後に並びます。返信すると相手に届きます。
  *
  * Google Apps Script. Free. It receives the contact form of the website, translates the message
- * into Japanese and mails it to the Google account that owns this script. Set-up: see README.md.
+ * into Japanese and mails it to the Google account that owns this script. Set-up: https://marikofuruya.com/edit/#contact
  */
 const MAX_PER_DAY = 60; // 迷惑メール対策。1日の上限。
 

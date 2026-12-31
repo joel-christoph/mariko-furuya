@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "The program that publishes the site at Cloudflare, in one fixed version. publish.mjs uses it.",
+  "dependencies": {
+    "wrangler": "4.177.0"
+  }
+}

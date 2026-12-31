@@ -281,6 +281,7 @@ export default {
     h1: 'Confidentialité', service: 'Le formulaire passe par un service de Google qui me le traduit en japonais.',
     cal: 'Les réservations passent par Cal.com, qui inscrit l’heure dans mon agenda et vous envoie la confirmation.',
     pay: 'Si vous payez par carte ou PayPal, le paiement passe par Stripe ou PayPal. Je ne vois pas les données de votre carte.',
+    cloudflare: 'Le site est hébergé par Cloudflare. Cette entreprise peut enregistrer l’adresse IP des visiteurs pour des raisons de sécurité. Cloudflare et Google peuvent aussi traiter des données aux États-Unis.',
     items: [['Responsable', 'Mariko Furuya, professeure de japonais, Espagne.'],
       ['Données utilisées', 'Seulement ce que vous écrivez dans le formulaire. Je m’en sers pour vous répondre et organiser les cours. Si vous choisissez WhatsApp ou Gmail, le message passe par ce service. Pour le lire en japonais, je peux utiliser Google Traduction. Je ne transmets vos données à personne d’autre.'],
       ['Base légale', 'Votre demande et, si nous commençons, le contrat pour les cours (article 6.1.b du RGPD).'],

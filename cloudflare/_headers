@@ -1,0 +1,18 @@
+# What the server sends with each file. GitHub Pages cannot do this.
+# Pictures, fonts and recordings may stay in the browser for ten minutes. All the rest is asked for each time, so a change is visible at once.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: frame-ancestors 'none'
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/assets/pictures/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/assets/media/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+# The test address stays out of search engines
+https://:project.:account.workers.dev/*
+  X-Robots-Tag: noindex
