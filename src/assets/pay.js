@@ -61,9 +61,11 @@
     a.addEventListener('keydown', e => { if (e.key === 'Enter' && !a.href) a.click(); });
   });
   f.amount.addEventListener('blur', () => { if (f.amount.value.trim() && !now().sum) complain(); });
-  form.addEventListener('submit', e => e.preventDefault());
+  /* The key for "done" on a phone closes the keyboard, so the total and the ways to pay are visible. */
+  form.addEventListener('submit', e => { e.preventDefault(); f.amount.blur(); if (now().sum) window.bring?.($('.total', form)); });
   form.addEventListener('input', follow);
-  form.addEventListener('change', follow);
+  /* On a phone, the field for the amount could be below the screen. */
+  form.addEventListener('change', e => { follow(); if (e.target.name === 'what' && !now().key) window.bring?.($('#pay-amount')); });
 
   const fromAddress = () => {
     const h = decodeURIComponent(location.hash.slice(1)), i = c.items.findIndex(x => h && (x[1] === h || x[2] === h));

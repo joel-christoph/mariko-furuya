@@ -131,7 +131,7 @@
     const move = () => {
       const y = Math.max(0, scrollY), open = $$('details[open]', top).length;
       if (y < 160 || open || top.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) top.classList.remove('up');
-      else if (y > last + 6) top.classList.add('up');
+      else if (y > last + 6 || performance.now() < window.guided) top.classList.add('up');   // it also stays away while the page itself scrolls to a question or a list
       else if (y < last - 6) top.classList.remove('up');
       last = y; busy = false;
     };
@@ -147,6 +147,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(m => { if (m.open) { m.open = false; $('summary', m).focus(); } }); });
   addEventListener('click', e => menus.forEach(m => { if (m.open && !m.contains(e.target)) m.open = false; }));
 
+  /* What a tap brings has to be on the screen. The page moves only if it is not. If there is too much for the screen, it shows the beginning. */
+  const bring = window.bring = n => { window.guided = performance.now() + 900; n.scrollIntoView({ block: n.offsetHeight > innerHeight * .65 ? 'start' : 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); };
+
   /* Level test. Five bands. The test stops at the first band that is not passed. */
   const quiz = $('#quiz');
   if (quiz) {
@@ -160,7 +163,7 @@
     ];
     const total = bands.flat().length;
     let band = 0, i = 0, right = 0, asked = 0;
-    const show = (node, focus) => { quiz.replaceChildren(node); if (focus) $(focus, quiz)?.focus({ preventScroll: true }); };
+    const show = (node, focus) => { quiz.replaceChildren(node); if (focus) $(focus, quiz)?.focus({ preventScroll: true }); bring(quiz); };
     const result = () => {
       const [title, text, href] = t.results[band];
       const flower = $('#flower').content.firstElementChild.cloneNode(true);
@@ -222,12 +225,12 @@
       const [, stem, tail, roman, tip] = t.say[+b.dataset.pick];
       picks.forEach(o => o.setAttribute('aria-pressed', o === b));
       $('#stem').textContent = stem; $('#tail').textContent = tail; $('#roma').textContent = roman; $('#tip').innerHTML = tip;
-      const v = $('#s2 .say'); v.dataset.say = `ラーメンは${stem}${tail}です。`; const own = t.sounds[+b.dataset.pick]; if (own) v.dataset.audio = own; else delete v.dataset.audio; v.hidden = !(own || (window.speechSynthesis?.getVoices() || []).some(x => /^ja/i.test(x.lang)));
+      const v = $('#s2 .say'); v.dataset.say = `ラーメンは${stem}${tail}です。`; const own = t.sounds[+b.dataset.pick]; if (own) v.dataset.audio = own; else delete v.dataset.audio; v.hidden = !(own || (window.speechSynthesis?.getVoices() || []).some(x => /^ja/i.test(x.lang))); bring($('#tip'));
     }));
     $$('[data-board]').forEach(b => b.addEventListener('click', () => {
       const right = b.dataset.board === '1';
       $$('[data-board]').forEach(o => o.setAttribute('aria-pressed', o === b));
-      $('#board-tip').innerHTML = right ? t.right : t.wrong;
+      $('#board-tip').innerHTML = right ? t.right : t.wrong; bring($('#board-tip'));
     }));
     /* The questions. A missed one comes back at the end, with a link to the step that explains it. */
     const box = $('#check');
@@ -244,16 +247,17 @@
           const text = el('p', {}, good ? t.ok : t.no + ' ');
           if (!good) { missed.add(i); queue.push(i); text.append(el('b', { lang: japanese ? 'ja' : root.lang }, options[0]), ' ', el('a', { href: '#s' + step }, t.back.replace('{n}', step))); }
           const go = el('button', { type: 'button', className: 'btn', onclick: next }, t.next);
-          reply.append(text, go); go.focus({ preventScroll: true }); n++;
+          reply.append(text, go); go.focus({ preventScroll: true }); bring(reply); n++;
         };
         box.replaceChildren(el('div', { className: 'quiz-q' }, el('div', {}, el('h3', { tabIndex: -1, className: word ? '' : 'ask' }, title), word ? el('p', { className: 'ask', lang: 'ja' }, word) : ''), el('div', {}, opts, reply)));
         if (n) $('h3', box).focus({ preventScroll: true });
+        bring(box);
       };
       const finish = () => {
         const flower = $('#flower').content.firstElementChild.cloneNode(true);
         const list = [...missed].map(i => el('li', {}, el('span', {}, t.check[i][0] + (t.check[i][1] ? ' ' + t.check[i][1] : '')), el('a', { href: '#s' + t.check[i][3] }, t.back.replace('{n}', t.check[i][3]))));
         box.replaceChildren(el('div', { className: 'res' }, flower, el('h3', { tabIndex: -1, style: 'font-size:1.7rem;font-weight:400' }, t.done), el('p', {}, t.doneP), ...(list.length ? [el('ul', { className: 'found' }, ...list)] : []), el('div', { className: 'btns' }, el('a', { className: 'btn', href: t.contact }, t.cta)), el('button', { type: 'button', className: 'quiet', onclick: run }, t.again)));
-        $('h3', box).focus({ preventScroll: true }); draw($('.res', box));
+        $('h3', box).focus({ preventScroll: true }); bring(box); draw($('.res', box));
       };
       next();
     };

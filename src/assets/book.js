@@ -169,7 +169,9 @@
     $$('.only-live').forEach(n => { n.hidden = !(live && on); });
     if (head) { const h = heads[f.goal.value] || (queue && heads.wait); if (h) head.textContent = h; else head.innerHTML = plainHead; }
   };
-  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); if (B.cal && !asked && needsTime()) fill(); });
+  /* Gifts and companies have no calendar. It is above the list of goals, and when it comes or goes, the list has to stay where it is. Safari does not see to that itself. */
+  const steady = act => { const at = () => f.goal.getBoundingClientRect().top, y = at(); window.guided = performance.now() + 900; root.style.overflowAnchor = 'none'; act(); scrollBy({ top: at() - y, behavior: 'instant' }); root.style.overflowAnchor = ''; };
+  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; steady(() => { fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); }); if (B.cal && !asked && needsTime()) fill(); });
 
   f.tz.value = shownZone(zone);
   f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: c.cities[z.split('/').pop().replace(/_/g, ' ')] || z.replace(/_/g, ' ') }))); f.tz.select(); });

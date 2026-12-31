@@ -66,7 +66,8 @@
     $('#name-rule').hidden = !hit.rule;
   };
   const tidy = s => (s === s.toUpperCase() ? s.toLowerCase() : s).trim().replace(/\s+/g, ' ').slice(0, 40).replace(/(^|[\s-])\p{L}/gu, c => c.toUpperCase());
-  form.addEventListener('submit', e => { e.preventDefault(); const name = tidy($('#who').value); if (!name) return $('#who').focus(); show(name, find(name)); });
+  /* The keyboard of a phone would cover the result, so it closes. */
+  form.addEventListener('submit', e => { e.preventDefault(); const name = tidy($('#who').value); if (!name) return $('#who').focus(); show(name, find(name)); if (matchMedia('(hover:none)').matches) $('#who').blur(); window.bring?.($('#name-out')); });
   const asked = tidy(new URLSearchParams(location.search).get('n') || ''); if (asked) { $('#who').value = asked; show(asked, find(asked)); }
 
   /* Picture for a chat or a profile: the coast, the name in both scripts and the address of this site */
