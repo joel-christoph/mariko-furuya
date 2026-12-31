@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - run: pip install --require-hashes --only-binary :all: -r fonts/requirements.txt
+      - run: 'pip install --require-hashes --only-binary=:all: -r fonts/requirements.txt'
       - name: Exchange rates for visitors outside the euro area
         continue-on-error: true
         run: node rates.mjs
