@@ -145,10 +145,11 @@ export default {
     pay: 'Ha kártyával vagy PayPallal fizetsz, a fizetés a Stripe vagy a PayPal rendszerén megy át. A kártyád adatait nem látom.',
     items: [['Adatkezelő', 'Mariko Furuya, japántanár, Spanyolország.'],
       ['Milyen adatok', 'Csak az, amit az űrlapba írsz. Arra használom, hogy válaszoljak, és megszervezzem az órákat. Ha a WhatsAppot vagy a Gmailt választod, az üzenet azon a szolgáltatáson megy át. Hogy japánul olvassam, a Google Fordítót használom. Másnak nem adom át az adataidat.'],
+      ['Jogalap', 'A kérésed és, ha elkezdjük, az órákról szóló szerződés (GDPR 6. cikk (1) bekezdés b) pont).'],
       ['Meddig', 'Amíg a beszélgetés vagy a tanfolyam tart. Utána törlöm, kivéve azt, amit a törvény szerint meg kell őriznem.'],
       ['Sütik', 'Ez az oldal nem használ sütiket, és nem méri a látogatásaidat. Ha megváltoztatod a nyelvet, a betűméretet vagy a sötét módot, a böngésződ megjegyzi. A betűk és a képek magáról az oldalról töltődnek be.'],
-      ['Tárhely', 'Az oldal a GitHub Pagesen van. A GitHub biztonsági okból rögzítheti a látogatók IP-címét.'],
-      ['A jogaid', 'Kérheted tőlem az adataid megtekintését, javítását vagy törlését. Panaszt is tehetsz a spanyol adatvédelmi hatóságnál (AEPD).']]
+      ['Tárhely', 'Az oldal a GitHub Pagesen van. A GitHub biztonsági okból rögzítheti a látogatók IP-címét. A GitHub és a Google az Egyesült Államokban is kezelhet adatokat.'],
+      ['A jogaid', 'Kérheted tőlem az adataid megtekintését, javítását vagy törlését, egy másolatot, vagy a használatuk korlátozását. Tiltakozhatsz is a használatuk ellen, és panaszt tehetsz a spanyol adatvédelmi hatóságnál (AEPD).']]
   },
   kana: {
     title: 'Nyomtatható hiragana- és katakanatáblázat | Mariko Furuya',

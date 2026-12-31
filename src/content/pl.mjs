@@ -145,10 +145,11 @@ export default {
     pay: 'Jeśli płacisz kartą lub przez PayPal, płatność przechodzi przez Stripe lub PayPal. Nie widzę danych twojej karty.',
     items: [['Administratorka danych', 'Mariko Furuya, nauczycielka japońskiego, Hiszpania.'],
       ['Jakie dane', 'Tylko to, co wpiszesz w formularzu. Używam tego, by ci odpowiedzieć i zaplanować lekcje. Jeśli wybierzesz WhatsApp lub Gmail, wiadomość przechodzi przez tę usługę. Aby przeczytać ją po japońsku, korzystam z Tłumacza Google. Nikomu innemu nie przekazuję twoich danych.'],
+      ['Podstawa prawna', 'Twoja prośba, a jeśli zaczniemy, umowa o lekcje (art. 6 ust. 1 lit. b RODO).'],
       ['Jak długo', 'Dopóki trwa rozmowa lub kurs. Potem je usuwam, z wyjątkiem tych, które muszę zachować zgodnie z prawem.'],
       ['Pliki cookie', 'Ta strona nie używa plików cookie i nie mierzy twoich wizyt. Jeśli zmienisz język, wielkość tekstu lub tryb ciemny, przeglądarka to zapamięta. Czcionki i obrazy pochodzą z tej samej strony.'],
-      ['Hosting', 'Strona działa na GitHub Pages. GitHub może zapisywać adres IP odwiedzających ze względów bezpieczeństwa.'],
-      ['Twoje prawa', 'Możesz poprosić mnie o wgląd w swoje dane, ich poprawienie lub usunięcie. Możesz też złożyć skargę do hiszpańskiego organu ochrony danych (AEPD).']]
+      ['Hosting', 'Strona działa na GitHub Pages. GitHub może zapisywać adres IP odwiedzających ze względów bezpieczeństwa. GitHub i Google mogą przetwarzać dane także w Stanach Zjednoczonych.'],
+      ['Twoje prawa', 'Możesz poprosić mnie o wgląd w swoje dane, ich poprawienie lub usunięcie, o kopię albo o ograniczenie ich użycia. Możesz też sprzeciwić się ich użyciu lub złożyć skargę do hiszpańskiego organu ochrony danych (AEPD).']]
   },
   kana: {
     title: 'Tabela hiragany i katakany do druku | Mariko Furuya',

@@ -100,7 +100,7 @@ export default {
         ['Lire', 'Passer d’un dialogue court à une nouvelle japonaise. J’ai étudié la littérature et enseigné le japonais classique à l’université.', '', ''],
         ['Voyager', 'Commander, vous renseigner sur votre train et lire les panneaux les plus courants.', 'Le japonais pour votre voyage', 'trip'],
         ['Vivre au Japon', 'Logement, mairie, médecin et travail.', 'Douze cours avant le départ', 'live'],
-        ['Réussir le JLPT', 'Arriver à l’examen avec un calendrier et sans surprise.', 'Préparer l’examen', 'exam'],
+        ['Réussir le JLPT', 'S’entraîner aux trois parties avec des questions comme à l’examen.', 'Préparer l’examen', 'exam'],
         ['Garder le japonais en famille', 'Vos enfants parlent, lisent et écrivent la langue de la maison.', 'Cours pour enfants', 'kids']
       ]
     },
@@ -283,10 +283,11 @@ export default {
     pay: 'Si vous payez par carte ou PayPal, le paiement passe par Stripe ou PayPal. Je ne vois pas les données de votre carte.',
     items: [['Responsable', 'Mariko Furuya, professeure de japonais, Espagne.'],
       ['Données utilisées', 'Seulement ce que vous écrivez dans le formulaire. Je m’en sers pour vous répondre et organiser les cours. Si vous choisissez WhatsApp ou Gmail, le message passe par ce service. Pour le lire en japonais, je peux utiliser Google Traduction. Je ne transmets vos données à personne d’autre.'],
+      ['Base légale', 'Votre demande et, si nous commençons, le contrat pour les cours (article 6.1.b du RGPD).'],
       ['Durée', 'Le temps de l’échange ou des cours. Je les supprime ensuite, sauf ce que la loi impose de garder.'],
       ['Cookies', 'Ce site n’utilise pas de cookies et ne mesure pas vos visites. Si vous changez la langue, la taille du texte ou le mode sombre, votre navigateur s’en souvient. Les polices et les images viennent du site lui-même.'],
-      ['Hébergement', 'Le site est hébergé par GitHub Pages. GitHub peut enregistrer l’adresse IP des visiteurs pour des raisons de sécurité.'],
-      ['Vos droits', 'Vous pouvez me demander de consulter, corriger ou supprimer vos données. Vous pouvez aussi saisir l’autorité espagnole de protection des données (AEPD).']]
+      ['Hébergement', 'Le site est hébergé par GitHub Pages. GitHub peut enregistrer l’adresse IP des visiteurs pour des raisons de sécurité. GitHub et Google peuvent aussi traiter des données aux États-Unis.'],
+      ['Vos droits', 'Vous pouvez me demander de consulter, corriger ou supprimer vos données, d’en recevoir une copie ou d’en limiter l’usage. Vous pouvez aussi vous opposer à cet usage ou saisir l’autorité espagnole de protection des données (AEPD).']]
   },
   kana: {
     title: 'Tableau des hiragana et katakana à imprimer | Mariko Furuya',
@@ -348,7 +349,7 @@ export default {
       items: [
         [
           'Familles aux racines japonaises',
-          'Pour parler avec les grands-parents, lire des histoires et écrire les premiers kanji. La langue de la maison continue de grandir.'
+          'Pour parler avec les grands-parents, lire des histoires et écrire les premiers kanji.'
         ],
         ['Fans d’anime et de manga', 'Nous partons d’une case ou d’une phrase qu’ils connaissent déjà. La grammaire vient de là.'],
         ['Familles qui partent vivre au Japon', 'Nous répétons le premier jour d’école : se présenter, demander de l’aide et se faire des amis.']

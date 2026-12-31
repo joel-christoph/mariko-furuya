@@ -145,10 +145,11 @@ export default {
     pay: 'Hvis du betaler med kort eller PayPal, går betalingen gennem Stripe eller PayPal. Jeg ser ikke dine kortoplysninger.',
     items: [['Ansvarlig', 'Mariko Furuya, japansklærer, Spanien.'],
       ['Hvilke oplysninger', 'Kun det, du skriver i formularen. Jeg bruger det til at svare dig og planlægge timerne. Vælger du WhatsApp eller Gmail, går beskeden gennem den tjeneste. For at læse den på japansk bruger jeg Google Oversæt. Jeg giver ikke dine oplysninger til andre.'],
+      ['Retsgrundlag', 'Din henvendelse og, hvis vi går i gang, aftalen om timerne (artikel 6, stk. 1, litra b, i GDPR).'],
       ['Hvor længe', 'Så længe samtalen eller forløbet varer. Derefter sletter jeg dem, undtagen det, jeg efter loven skal gemme.'],
       ['Cookies', 'Siden bruger ingen cookies og måler ikke dine besøg. Ændrer du sproget, tekststørrelsen eller den mørke tilstand, husker din browser det. Skrifttyper og billeder kommer fra selve siden.'],
-      ['Hosting', 'Siden ligger på GitHub Pages. GitHub kan af sikkerhedsgrunde gemme besøgendes IP-adresse.'],
-      ['Dine rettigheder', 'Du kan bede mig om at vise, rette eller slette dine oplysninger. Du kan også klage til den spanske databeskyttelsesmyndighed (AEPD).']]
+      ['Hosting', 'Siden ligger på GitHub Pages. GitHub kan af sikkerhedsgrunde gemme besøgendes IP-adresse. GitHub og Google kan også behandle oplysninger i USA.'],
+      ['Dine rettigheder', 'Du kan bede mig om at vise, rette eller slette dine oplysninger, sende dig en kopi eller begrænse brugen af dem. Du kan også gøre indsigelse mod brugen eller klage til den spanske databeskyttelsesmyndighed (AEPD).']]
   },
   kana: {
     title: 'Tabel med hiragana og katakana til print | Mariko Furuya',

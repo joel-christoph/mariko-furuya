@@ -85,7 +85,7 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it. A code that the page does not know, such as `#twomonth`, shows a sentence and no total. The buttons work as soon as the visitor chooses a lesson. The sentence is in `src/content` under `pay.badLink`.
 
-The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. The same number belongs to her WhatsApp, so `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
+The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
 
 The other ways appear as soon as they are set:
 
@@ -100,7 +100,7 @@ The other ways appear as soon as they are set:
 Cards, Apple Pay and Google Pay through Stripe:
 
 1. Mariko opens an account herself: https://dashboard.stripe.com/register. Stripe asks for her identity document, tax number, address and bank account. Nobody else types these.
-2. She writes her tax number and address under `legal` in `settings.json`, or sends them to Joel. Spanish law asks for both on a site that sells.
+2. She writes her tax number and address under `legal` in `settings.json`, or sends them to Joel.
 3. She invites Joel as a developer: https://dashboard.stripe.com/settings/team
 4. Make a key at https://dashboard.stripe.com/apikeys. Allow "Write" for Products, Prices and Payment Links, and "None" for all the rest.
 5. Paste the key at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `STRIPE_KEY`. GitHub hides it from everyone. Never write it into a file.
@@ -109,7 +109,7 @@ Cards, Apple Pay and Google Pay through Stripe:
 
 ## Mariko's own page
 
-https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, announce a new price, ask for a review, offer a gift card, invite to a group. In the languages that Mariko speaks, it also writes an offer for a company. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores the link for the video call and Mariko's payment details, and only in her own browser. A new price goes up in small steps: the page suggests one euro more.
+https://marikofuruya.com/sensei/ is in Japanese. It writes messages to students in all twenty languages: confirm a lesson, offer another time, propose the plan, ask for a payment, remind, ask for a review, offer a gift card, invite to a group. In the languages that Mariko speaks, it also writes an offer for a company. The texts are in https://github.com/joel-christoph/mariko-furuya/edit/main/src/replies.mjs. The page stores the link for the video call and Mariko's payment details, and only in her own browser.
 
 ## Correct the texts without the password
 
@@ -294,7 +294,7 @@ https://marikofuruya.com/edit/ を開きます。初めての端末では、Joel
 
 ### 生徒さんへの文章を作る
 
-https://marikofuruya.com/sensei/ を開くと、予約の返事、お支払いのお願い、値上げのお知らせなどを20の言葉で作れます。サイトから届くメッセージの最後のリンクからも開きます。
+https://marikofuruya.com/sensei/ を開くと、予約の返事、お支払いのお願い、グループへのお誘いなどを20の言葉で作れます。サイトから届くメッセージの最後のリンクからも開きます。
 
 ### カード払いと自動の予約
 

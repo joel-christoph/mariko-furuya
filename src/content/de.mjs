@@ -100,7 +100,7 @@ export default {
         ['Lesen', 'Vom kurzen Dialog zur japanischen Erzählung. Ich habe Literatur studiert und an der LMU klassisches Japanisch unterrichtet. Das hilft auch im Japanologiestudium.', '', ''],
         ['Reisen', 'Bestellen, nach dem Zug fragen und die häufigsten Schilder lesen.', 'Japanisch für Ihre Reise', 'trip'],
         ['In Japan leben', 'Wohnung, Rathaus, Arzt und Arbeit.', 'Zwölf Termine vor dem Umzug', 'live'],
-        ['Den JLPT bestehen', 'Mit einem Zeitplan in die Prüfung gehen, ohne Überraschungen.', 'Auf die Prüfung vorbereiten', 'exam'],
+        ['Den JLPT bestehen', 'Alle drei Teile mit Aufgaben wie in der Prüfung üben.', 'Auf die Prüfung vorbereiten', 'exam'],
         ['Japanisch in der Familie erhalten', 'Ihre Kinder sprechen, lesen und schreiben die Sprache von zu Hause.', 'Unterricht für Kinder', 'kids']
       ]
     },
@@ -280,10 +280,11 @@ export default {
     pay: 'Wenn Sie mit Karte oder PayPal bezahlen, läuft die Zahlung über Stripe oder PayPal. Ihre Kartendaten sehe ich nicht.',
     items: [['Verantwortlich', 'Mariko Furuya, Japanischlehrerin, Spanien.'],
       ['Welche Daten', 'Nur das, was Sie in das Formular schreiben. Ich nutze es, um Ihnen zu antworten und den Unterricht zu planen. Wenn Sie WhatsApp oder Gmail wählen, läuft die Nachricht über diesen Dienst. Um sie auf Japanisch zu lesen, nutze ich manchmal Google Übersetzer. An andere gebe ich Ihre Daten nicht weiter.'],
+      ['Rechtsgrundlage', 'Ihre Anfrage und, wenn wir beginnen, der Vertrag über den Unterricht (Artikel 6 Absatz 1 Buchstabe b der DSGVO).'],
       ['Wie lange', 'Solange das Gespräch oder der Kurs dauert. Danach lösche ich die Daten, außer das Gesetz verlangt eine Aufbewahrung.'],
       ['Cookies', 'Diese Website verwendet keine Cookies und misst Ihre Besuche nicht. Wenn Sie die Sprache, die Schriftgröße oder den dunklen Modus ändern, merkt sich das Ihr Browser. Schriften und Bilder kommen von der Website selbst.'],
-      ['Hosting', 'Die Website liegt bei GitHub Pages. GitHub kann aus Sicherheitsgründen die IP-Adresse der Besucher speichern.'],
-      ['Ihre Rechte', 'Sie können bei mir Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen. Sie können sich auch bei der spanischen Datenschutzbehörde (AEPD) beschweren.']]
+      ['Hosting', 'Die Website liegt bei GitHub Pages. GitHub kann aus Sicherheitsgründen die IP-Adresse der Besucher speichern. GitHub und Google können Daten auch in den USA verarbeiten.'],
+      ['Ihre Rechte', 'Sie können bei mir Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, eine Kopie erhalten oder die Nutzung einschränken lassen. Sie können der Nutzung auch widersprechen oder sich bei der spanischen Datenschutzbehörde (AEPD) beschweren.']]
   },
   kana: {
     title: 'Hiragana- und Katakana-Tabelle zum Ausdrucken | Mariko Furuya',
@@ -350,7 +351,7 @@ export default {
       items: [
         [
           'Familien mit japanischen Wurzeln',
-          'Um mit den Großeltern zu sprechen, Geschichten zu lesen und die ersten Kanji zu schreiben. So wächst die Familiensprache weiter.'
+          'Um mit den Großeltern zu sprechen, Geschichten zu lesen und die ersten Kanji zu schreiben.'
         ],
         ['Fans von Anime und Manga', 'Wir beginnen mit einem Bild oder einem Satz, den sie schon kennen. Daraus entsteht die Grammatik.'],
         ['Familien vor dem Umzug nach Japan', 'Wir üben den ersten Schultag: sich vorstellen, um Hilfe bitten und Freunde finden.']

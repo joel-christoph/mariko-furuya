@@ -101,7 +101,7 @@ export default {
         ['Llegir', 'Passar d’un diàleg curt a un conte japonès. Vaig estudiar literatura i he ensenyat japonès clàssic a la universitat.', '', ''],
         ['Viatjar', 'Demanar, preguntar pel tren i llegir els cartells que més es repeteixen.', 'Japonès per al viatge', 'trip'],
         ['Viure al Japó', 'Pis, ajuntament, metge i treball.', 'Dotze classes abans de mudar-te', 'live'],
-        ['Aprovar el Noken (JLPT)', 'Arribar a l’examen amb un calendari i sense sorpreses.', 'Prepara l’examen', 'exam'],
+        ['Aprovar el Noken (JLPT)', 'Practicar les tres parts amb preguntes com les de l’examen.', 'Prepara l’examen', 'exam'],
         ['Mantenir el japonès en família', 'Que els teus fills parlen, lligen i escriguen la llengua de casa.', 'Classes per a infants', 'kids']
       ]
     },
@@ -281,10 +281,11 @@ export default {
     pay: 'Si pagues amb targeta o PayPal, el pagament passa per Stripe o PayPal. Jo no veig les dades de la targeta.',
     items: [['Qui n’és responsable', 'Mariko Furuya, professora de japonès, Espanya.'],
       ['Quines dades', 'Només les que escrius al formulari. Serveixen per a respondre’t i organitzar les classes. Si tries WhatsApp o Gmail, el missatge passa per aquest servei. Per a llegir-lo en japonès puc fer servir Google Translate. No es donen a ningú més.'],
+      ['Base legal', 'La teua petició i, si comencem, el contracte de les classes (article 6.1.b del RGPD).'],
       ['Quant de temps es guarden', 'Mentre dure la conversa o el curs. Després s’esborren, llevat del que la llei obligue a guardar.'],
       ['Galetes', 'Aquesta web no fa servir galetes ni mesura les visites. Si canvies l’idioma, la mida de la lletra o el mode fosc, el teu navegador ho recorda. Les lletres i les imatges venen de la mateixa web.'],
-      ['Allotjament', 'La web és a GitHub Pages. GitHub pot registrar l’adreça IP de qui entra, per seguretat.'],
-      ['Els teus drets', 'Em pots demanar veure, corregir o esborrar les teues dades. També pots reclamar davant de l’Agència Espanyola de Protecció de Dades.']]
+      ['Allotjament', 'La web és a GitHub Pages. GitHub pot registrar l’adreça IP de qui entra, per seguretat. GitHub i Google poden tractar dades també als Estats Units.'],
+      ['Els teus drets', 'Em pots demanar veure, corregir o esborrar les teues dades, rebre’n una còpia o limitar-ne l’ús. També pots oposar-te a este ús o reclamar davant de l’Agència Espanyola de Protecció de Dades.']]
   },
   poster: { h: ['Classes de japonès', 'amb Mariko Furuya'], p: ['Professora nativa des de fa més de 15 anys', 'Classes en línia, també des de zero', 'Per a viatjar, conversar o aprovar el Noken'], c: 'Primera classe gratuïta', d: '30 minuts en línia', size: 28 },
   local: {
@@ -358,7 +359,7 @@ export default {
     who: {
       h2: 'Per a qui és',
       items: [
-        ['Famílies amb arrels japoneses', 'Per a parlar amb els iaios, llegir contes i escriure els primers kanji. La llengua de casa continua creixent.'],
+        ['Famílies amb arrels japoneses', 'Per a parlar amb els iaios, llegir contes i escriure els primers kanji.'],
         ['Fans de l’anime i del manga', 'Comencem per una vinyeta o una frase que ja coneixen. D’ací ix la gramàtica.'],
         ['Famílies que es muden al Japó', 'Assagem el primer dia d’escola: presentar-se, demanar ajuda i fer amics.']
       ]

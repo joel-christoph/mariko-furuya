@@ -28,3 +28,4 @@ Checked on 29 and 30 December 2026.
 | Names of cities in 20 languages, `src/cities.json` | [Unicode CLDR 49.1](https://github.com/unicode-org/cldr-json), licence in `src/cities-LICENSE.txt` |
 | Amounts in other currencies | [European Central Bank, euro reference rates](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml) |
 | The Noken (JLPT) is also held in Valencia, first in July 2019 | [Japan Foundation, country report on Spain, 2025](https://www.jpf.go.jp/j/project/japanese/survey/area/country/2025/spain_2.pdf) |
+| What the privacy page has to say: responsible person, purpose, legal basis, receivers, time, rights | [Regulation (EU) 2016/679, Article 13](https://eur-lex.europa.eu/eli/reg/2016/679/oj) |

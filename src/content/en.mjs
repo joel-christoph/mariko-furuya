@@ -100,7 +100,7 @@ export default {
         ['Read', 'Go from a short dialogue to a Japanese short story. I studied literature and taught classical Japanese at university.', '', ''],
         ['Travel', 'Order food, ask about your train and read the signs you will see most.', 'Japanese for your trip', 'trip'],
         ['Live in Japan', 'Housing, city hall, doctor and work.', 'Twelve lessons before you move', 'live'],
-        ['Pass the JLPT', 'Go into the exam with a plan and without surprises.', 'Prepare for the exam', 'exam'],
+        ['Pass the JLPT', 'Practise all three parts with questions like those in the exam.', 'Prepare for the exam', 'exam'],
         ['Keep Japanese in the family', 'Your children speak, read and write the language of home.', 'Lessons for children', 'kids']
       ]
     },
@@ -280,10 +280,11 @@ export default {
     pay: 'If you pay by card or PayPal, the payment goes through Stripe or PayPal. I never see your card details.',
     items: [['Who is responsible', 'Mariko Furuya, Japanese teacher, Spain.'],
       ['What data is used', 'Only what you write in the form. I use it to reply to you and to organise lessons. If you choose WhatsApp or Gmail, the message goes through that service. To read it in Japanese, I may use Google Translate. I give your data to no one else.'],
+      ['Legal basis', 'Your request and, if we start, the contract for the lessons (Article 6(1)(b) of the GDPR).'],
       ['How long it is kept', 'For as long as the conversation or the course lasts. After that I delete it, except what the law requires me to keep.'],
       ['Cookies', 'This site uses no cookies and does not measure your visits. If you change the language, the text size or the dark mode, your browser remembers it. Fonts and images come from the site itself.'],
-      ['Hosting', 'The site is on GitHub Pages. GitHub may record the IP address of visitors for security.'],
-      ['Your rights', 'You can ask me to show, correct or delete your data. You can also complain to the Spanish data protection authority (AEPD).']]
+      ['Hosting', 'The site is on GitHub Pages. GitHub may record the IP address of visitors for security. GitHub and Google may also process data in the United States.'],
+      ['Your rights', 'You can ask me to show, correct or delete your data, to send you a copy or to limit its use. You can also object to its use or complain to the Spanish data protection authority (AEPD).']]
   },
   kana: {
     title: 'Hiragana and katakana chart to print | Mariko Furuya',
@@ -343,7 +344,7 @@ export default {
     who: {
       h2: 'Who it is for',
       items: [
-        ['Families with Japanese roots', 'To talk with grandparents, read stories and write the first kanji. The language of home keeps growing.'],
+        ['Families with Japanese roots', 'To talk with grandparents, read stories and write the first kanji.'],
         ['Fans of anime and manga', 'We start with a panel or a line they already know. The grammar comes from there.'],
         ['Families moving to Japan', 'We rehearse the first day at school: introducing yourself, asking for help and making friends.']
       ]

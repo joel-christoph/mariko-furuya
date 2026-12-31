@@ -100,7 +100,7 @@ export default {
         ['Lezen', 'Van een korte dialoog naar een Japans verhaal. Ik studeerde literatuur en gaf klassiek Japans aan de universiteit.', '', ''],
         ['Reizen', 'Bestellen, naar je trein vragen en de meest voorkomende borden lezen.', 'Japans voor je reis', 'trip'],
         ['In Japan wonen', 'Woning, gemeente, dokter en werk.', 'Twaalf lessen voor je verhuizing', 'live'],
-        ['Slagen voor de JLPT', 'Met een planning naar het examen gaan, zonder verrassingen.', 'Voorbereiden op het examen', 'exam'],
+        ['Slagen voor de JLPT', 'De drie onderdelen oefenen met vragen zoals in het examen.', 'Voorbereiden op het examen', 'exam'],
         ['Japans in het gezin houden', 'Je kinderen spreken, lezen en schrijven de taal van thuis.', 'Les voor kinderen', 'kids']
       ]
     },
@@ -280,10 +280,11 @@ export default {
     pay: 'Betaal je met kaart of PayPal, dan loopt de betaling via Stripe of PayPal. Ik zie je kaartgegevens niet.',
     items: [['Verantwoordelijk', 'Mariko Furuya, docent Japans, Spanje.'],
       ['Welke gegevens', 'Alleen wat je in het formulier schrijft. Ik gebruik het om je te antwoorden en de lessen te plannen. Kies je WhatsApp of Gmail, dan loopt het bericht via die dienst. Om het in het Japans te lezen gebruik ik soms Google Translate. Verder geef ik je gegevens aan niemand door.'],
+      ['Grondslag', 'Je vraag en, als we beginnen, de overeenkomst voor de lessen (artikel 6, lid 1, onder b, van de AVG).'],
       ['Hoe lang', 'Zolang het gesprek of de cursus duurt. Daarna wis ik ze, behalve wat ik van de wet moet bewaren.'],
       ['Cookies', 'Deze site gebruikt geen cookies en meet je bezoek niet. Verander je de taal, de lettergrootte of de donkere modus, dan onthoudt je browser dat. Letters en beelden komen van de site zelf.'],
-      ['Hosting', 'De site staat op GitHub Pages. GitHub kan het IP-adres van bezoekers bewaren voor de veiligheid.'],
-      ['Je rechten', 'Je kunt me vragen je gegevens te laten zien, te verbeteren of te wissen. Je kunt ook een klacht indienen bij de Spaanse toezichthouder (AEPD).']]
+      ['Hosting', 'De site staat op GitHub Pages. GitHub kan het IP-adres van bezoekers bewaren voor de veiligheid. GitHub en Google kunnen gegevens ook in de Verenigde Staten verwerken.'],
+      ['Je rechten', 'Je kunt me vragen je gegevens te laten zien, te verbeteren of te wissen, je een kopie te sturen of het gebruik te beperken. Je kunt ook bezwaar maken tegen het gebruik of een klacht indienen bij de Spaanse toezichthouder (AEPD).']]
   },
   kana: {
     title: 'Hiragana- en katakanatabel om te printen | Mariko Furuya',
@@ -345,7 +346,7 @@ export default {
       items: [
         [
           'Gezinnen met Japanse wortels',
-          'Om met opa en oma te praten, verhalen te lezen en de eerste kanji te schrijven. Zo blijft de taal van thuis groeien.'
+          'Om met opa en oma te praten, verhalen te lezen en de eerste kanji te schrijven.'
         ],
         ['Fans van anime en manga', 'We beginnen met een plaatje of een zin die ze al kennen. Daar komt de grammatica uit.'],
         ['Gezinnen die naar Japan verhuizen', 'We oefenen de eerste schooldag: jezelf voorstellen, hulp vragen en vrienden maken.']

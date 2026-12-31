@@ -100,7 +100,7 @@ export default {
         ['Leer', 'Pasar de un diálogo corto a un cuento japonés. Estudié literatura y enseñé japonés clásico en la universidad.', '', ''],
         ['Viajar', 'Pedir, preguntar por tu tren y leer los carteles que más se repiten.', 'Japonés para tu viaje', 'trip'],
         ['Vivir en Japón', 'Piso, ayuntamiento, médico y trabajo.', 'Doce clases antes de mudarte', 'live'],
-        ['Aprobar el Noken (JLPT)', 'Llegar al examen con un calendario y sin sorpresas.', 'Preparar el examen', 'exam'],
+        ['Aprobar el Noken (JLPT)', 'Practicar las tres partes con preguntas como las del examen.', 'Preparar el examen', 'exam'],
         ['Mantener el japonés en familia', 'Que tus hijos hablen, lean y escriban la lengua de casa.', 'Clases para niños', 'kids']
       ]
     },
@@ -280,10 +280,11 @@ export default {
     pay: 'Si pagas con tarjeta o PayPal, el pago pasa por Stripe o PayPal. Yo no veo los datos de tu tarjeta.',
     items: [['Quién es responsable', 'Mariko Furuya, profesora de japonés, España.'],
       ['Qué datos se usan', 'Solo los que escribes en el formulario. Sirven para contestarte y organizar las clases. Si eliges WhatsApp o Gmail, el mensaje pasa por ese servicio. Para leerlo en japonés puedo usar Google Translate. No doy tus datos a nadie más.'],
+      ['Base legal', 'Tu petición y, si empezamos, el contrato de las clases (artículo 6.1.b del RGPD).'],
       ['Cuánto tiempo se guardan', 'Mientras dure la conversación o el curso. Después los borro, salvo lo que la ley obligue a guardar.'],
       ['Cookies', 'Esta web no usa cookies ni mide tus visitas. Si cambias el idioma, el tamaño de la letra o el modo oscuro, tu navegador lo recuerda. Las letras y las imágenes se cargan desde la propia web.'],
-      ['Alojamiento', 'La web está en GitHub Pages. GitHub puede registrar la dirección IP de quien entra, por seguridad.'],
-      ['Tus derechos', 'Puedes pedirme ver, corregir o borrar tus datos. También puedes reclamar ante la Agencia Española de Protección de Datos.']]
+      ['Alojamiento', 'La web está en GitHub Pages. GitHub puede registrar la dirección IP de quien entra, por seguridad. GitHub y Google pueden tratar datos también en Estados Unidos.'],
+      ['Tus derechos', 'Puedes pedirme ver, corregir o borrar tus datos, recibir una copia o limitar su uso. También puedes oponerte a ese uso o reclamar ante la Agencia Española de Protección de Datos.']]
   },
   poster: { h: ['Clases de japonés', 'con Mariko Furuya'], p: ['Profesora nativa desde hace más de 15 años', 'Clases online, también desde cero', 'Para viajar, conversar o aprobar el Noken'], c: 'Primera clase gratis', d: '30 minutos online', size: 33 },
   local: {
@@ -357,7 +358,7 @@ export default {
     who: {
       h2: 'Para quién es',
       items: [
-        ['Familias con raíces japonesas', 'Para hablar con los abuelos, leer cuentos y escribir los primeros kanji. La lengua de casa sigue creciendo.'],
+        ['Familias con raíces japonesas', 'Para hablar con los abuelos, leer cuentos y escribir los primeros kanji.'],
         ['Fans del anime y del manga', 'Empezamos por una viñeta o una frase que ya conocen. De ahí sale la gramática.'],
         ['Familias que se mudan a Japón', 'Ensayamos el primer día de colegio: presentarse, pedir ayuda y hacer amigos.']
       ]

@@ -145,10 +145,11 @@ export default {
     pay: 'Dacă plătești cu cardul sau cu PayPal, plata trece prin Stripe sau PayPal. Eu nu văd datele cardului tău.',
     items: [['Responsabil', 'Mariko Furuya, profesoară de japoneză, Spania.'],
       ['Ce date', 'Doar ce scrii în formular. Le folosesc ca să îți răspund și să organizez lecțiile. Dacă alegi WhatsApp sau Gmail, mesajul trece prin acel serviciu. Ca să îl citesc în japoneză, folosesc Google Traducere. Nu dau datele tale nimănui altcuiva.'],
+      ['Temei legal', 'Cererea ta și, dacă începem, contractul pentru lecții (articolul 6 alineatul (1) litera (b) din RGPD).'],
       ['Cât timp', 'Cât durează conversația sau cursul. Apoi le șterg, în afară de ce îmi cere legea să păstrez.'],
       ['Cookie-uri', 'Acest site nu folosește cookie-uri și nu îți măsoară vizitele. Dacă schimbi limba, mărimea textului sau modul întunecat, browserul tău ține minte. Fonturile și imaginile vin chiar de pe site.'],
-      ['Găzduire', 'Site-ul este pe GitHub Pages. GitHub poate înregistra adresa IP a vizitatorilor din motive de securitate.'],
-      ['Drepturile tale', 'Îmi poți cere să vezi, să corectezi sau să ștergi datele tale. Poți face și o plângere la autoritatea spaniolă pentru protecția datelor (AEPD).']]
+      ['Găzduire', 'Site-ul este pe GitHub Pages. GitHub poate înregistra adresa IP a vizitatorilor din motive de securitate. GitHub și Google pot prelucra date și în Statele Unite.'],
+      ['Drepturile tale', 'Îmi poți cere să vezi, să corectezi sau să ștergi datele tale, să primești o copie sau să limitez folosirea lor. Te poți opune folosirii lor sau poți face o plângere la autoritatea spaniolă pentru protecția datelor (AEPD).']]
   },
   kana: {
     title: 'Tabel hiragana și katakana de tipărit | Mariko Furuya',

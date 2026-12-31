@@ -145,10 +145,11 @@ export default {
     pay: 'Pokud platíte kartou nebo přes PayPal, platba jde přes Stripe nebo PayPal. Údaje o vaší kartě nevidím.',
     items: [['Správkyně údajů', 'Mariko Furuya, učitelka japonštiny, Španělsko.'],
       ['Jaké údaje', 'Jen to, co napíšete do formuláře. Slouží k tomu, abych vám odpověděla a naplánovala lekce. Když zvolíte WhatsApp nebo Gmail, zpráva jde přes tuto službu. Abych si ji přečetla japonsky, používám Překladač Google. Nikomu dalšímu vaše údaje nedávám.'],
+      ['Právní základ', 'Vaše žádost a, pokud začneme, smlouva o lekcích (čl. 6 odst. 1 písm. b) GDPR).'],
       ['Jak dlouho', 'Dokud trvá komunikace nebo kurz. Potom je smažu, kromě toho, co musím uchovat podle zákona.'],
       ['Cookies', 'Tento web nepoužívá cookies a neměří vaše návštěvy. Když změníte jazyk, velikost písma nebo tmavý režim, váš prohlížeč si to zapamatuje. Písma a obrázky jsou přímo z tohoto webu.'],
-      ['Hosting', 'Web běží na GitHub Pages. GitHub může z bezpečnostních důvodů zaznamenat IP adresu návštěvníků.'],
-      ['Vaše práva', 'Můžete mě požádat o náhled, opravu nebo smazání svých údajů. Můžete se také obrátit na španělský úřad pro ochranu údajů (AEPD).']]
+      ['Hosting', 'Web běží na GitHub Pages. GitHub může z bezpečnostních důvodů zaznamenat IP adresu návštěvníků. GitHub a Google mohou údaje zpracovávat i ve Spojených státech.'],
+      ['Vaše práva', 'Můžete mě požádat o náhled, opravu nebo smazání svých údajů, o jejich kopii nebo o omezení jejich používání. Můžete také vznést námitku proti jejich používání nebo se obrátit na španělský úřad pro ochranu údajů (AEPD).']]
   },
   kana: {
     title: 'Tabulka hiragany a katakany k tisku | Mariko Furuya',
