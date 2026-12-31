@@ -122,7 +122,7 @@ marikofuruya.com is registered at Spaceship since 30 December 2026, with automat
 | Where | What is set |
 |---|---|
 | https://github.com/joel-christoph/mariko-furuya/settings/pages | Custom domain `marikofuruya.com`, "Enforce HTTPS" |
-| https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io` |
+| https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io`. Three TXT records: the proof for Google (`@`), the proof for GitHub (`_github-pages-challenge-joel-christoph`) and `_dmarc` with `v=DMARC1; p=reject` |
 | https://www.spaceship.com/application/domain-list-application/ | "Email Forwarding": every message to an address that ends in @marikofuruya.com goes to Mariko's Gmail |
 
 The build reads the address from the settings of GitHub Pages and writes it on all pages, in the QR codes and in the PDFs. After another change of the domain, open https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml and click "Run workflow". Change `siteUrl` in `settings.json` as well, for builds on a computer.
@@ -133,6 +133,7 @@ A browser keeps the key of the editing page for each address separately. So Mari
 
 - Every page begins with rules for the browser. It runs only scripts from this site and the ones that the build has written into the page. Foreign code cannot run, so it cannot read the key of the editing page or change an amount. `guard` in `build.mjs` writes the rules. The addresses of Cal.com and of the form service go in by themselves when they are switched on in `settings.json`. Any other outside service needs its address there, or the browser blocks it.
 - The editing page does not use its key inside a frame of another site.
+- The record `_dmarc` tells mail programs to reject emails that only pretend to come from the domain. A service that sends emails from @marikofuruya.com, for example a mailbox at Spaceship, needs its own SPF and DKIM records first. Without them, its emails are rejected as well.
 - The publication installs two programs for the fonts. `fonts/requirements.txt` fixes their versions and marks, so a changed copy is refused.
 - The site has no server and no database. A message goes from the visitor's own email or WhatsApp to Mariko.
 
