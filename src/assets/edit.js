@@ -107,15 +107,27 @@
       return el('div', { className: 'span' }, a, '〜', b, el('button', { type: 'button', className: 'x', 'aria-label': 'この時間を消す', onclick: () => { week[k].splice(i, 1); save.changed(); draw(); } }, '×'));
     }), week[k].length ? null : el('p', { style: 'padding-top:.75em' }, 'レッスンなし'), week[k].length < 4 ? button('＋ 時間を足す', () => { const last = week[k].at(-1)?.[1]; week[k].push(last && last < '21:00' ? [last, '21:00'] : week[k].length ? ['08:00', '09:00'] : ['10:00', '13:00']); save.changed(); draw(); }, 'quiet') : null))));
     draw();
-    const copy = button('月曜の時間を、火曜から金曜にも使う', () => { for (const k of ['tue', 'wed', 'thu', 'fri']) week[k] = week.mon.map(r => [...r]); save.changed(); draw(); });
-    /* Days off, shown as stretches of days */
+    const copy = button('月曜の時間を、火曜から金曜にも使う', () => { for (const k of ['tue', 'wed', 'thu', 'fri']) week[k] = week.mon.map(r => [...r]); save.changed(); draw(); drawMonth(); });
+    box.addEventListener('click', e => { if (e.target.closest('button')) drawMonth(); });
+    /* Days off: a month to press on. The list below it shows the same days as stretches. */
+    const YEARLY = ['01-01', '01-06', '12-25'], yearly = el('input', { type: 'checkbox', checked: (B.yearly || []).length > 0 }); yearly.addEventListener('change', () => { save.changed(); drawMonth(); });
+    let month = today.slice(0, 7); const step = n => { const [y, m] = month.split('-').map(Number), d = new Date(y, m - 1 + n, 1); month = `${d.getFullYear()}-${two(d.getMonth() + 1)}`; drawMonth(); };
+    const grid = el('div', { className: 'month' }), title = el('b', { role: 'status' }), before = button('前の月', () => step(-1)), after = button('次の月', () => step(1));
+    const press = d => { const is = closed.includes(d); closed = is ? closed.filter(x => x !== d) : [...closed, d].sort(); save.changed(); drawOff(); save.say.textContent = `${day(d).replace(/^\d+年/, '')}を${is ? '元に戻しました' : '休みにしました'}。「公開する」を押してください。`; };
+    const drawMonth = () => {
+      const [y, m] = month.split('-').map(Number), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, at = document.activeElement?.dataset.d; title.textContent = `${y}年${m}月`; before.disabled = month <= today.slice(0, 7);
+      grid.replaceChildren(...DAYS.map(([, t]) => el('span', {}, t)), ...Array.from({ length: lead }, () => el('i')), ...Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => {
+        const d = `${month}-${two(i + 1)}`, none = !week[DAYS[(lead + i) % 7][0]].length, always = yearly.checked && YEARLY.includes(d.slice(5)), is = always || closed.includes(d);
+        return el('button', { type: 'button', 'data-d': d, disabled: d < today || always || (none && !is), 'aria-pressed': is, 'aria-label': `${day(d)}${is ? '、休み' : none ? '、レッスンなし' : ''}`, onclick: () => press(d) }, String(i + 1));
+      }));
+      if (at) $(`[data-d="${at}"]`, grid)?.focus({ preventScroll: true });
+    };
     const off = el('ul', { className: 'list-e' }), next = d => { const x = noon(d); x.setDate(x.getDate() + 1); return iso(x); };
-    const drawOff = () => { const runs = []; for (const d of closed) { const r = runs.at(-1); if (r && next(r[1]) === d) r[1] = d; else runs.push([d, d]); } off.replaceChildren(...runs.map(([a, b]) => el('li', {}, el('span', {}, a === b ? day(a) : `${day(a)} 〜 ${day(b)}`), el('button', { type: 'button', className: 'x', 'aria-label': 'この休みを消す', onclick: () => { closed = closed.filter(d => d < a || d > b); save.changed(); drawOff(); } }, '×')))); };
+    const drawOff = () => { const runs = []; for (const d of closed) { const r = runs.at(-1); if (r && next(r[1]) === d) r[1] = d; else runs.push([d, d]); } off.replaceChildren(...runs.map(([a, b]) => el('li', {}, el('span', {}, a === b ? day(a) : `${day(a)} 〜 ${day(b)}`), el('button', { type: 'button', className: 'x', 'aria-label': 'この休みを消す', onclick: () => { closed = closed.filter(d => d < a || d > b); save.changed(); drawOff(); } }, '×')))); drawMonth(); };
     drawOff();
     const from = el('input', { type: 'date', min: today }), to = el('input', { type: 'date', min: today });
     from.addEventListener('change', () => { to.min = from.value; if (!to.value || to.value < from.value) to.value = from.value; });
     const addOff = () => { if (!from.value) { from.focus(); return; } const end = to.value && to.value >= from.value ? to.value : from.value; for (let d = from.value, i = 0; d <= end && i < 180; d = next(d), i++) if (!closed.includes(d)) closed.push(d); closed.sort(); from.value = to.value = ''; save.changed(); drawOff(); }, add = button('休みに入れる', addOff); from.addEventListener('change', () => { if (from.value) save.changed(); });
-    const YEARLY = ['01-01', '01-06', '12-25'], yearly = el('input', { type: 'checkbox', checked: (B.yearly || []).length > 0 }); yearly.addEventListener('change', save.changed);
     /* Stays in Japan: a period and hours in Japanese time. Two entries for the same days are two stretches of hours.
        The file is public, so it says only "other hours on these days", in minutes after midnight UTC. Japan is always nine hours ahead. */
     const toUtc = t => { const [h, m] = t.split(':'); return h * 60 + +m - 540; }, inJapan = u => { const m = u + 540; return `${two(Math.floor(m / 60))}:${two(m % 60)}`; };
@@ -135,8 +147,10 @@
     const notice = select([6, 12, 20, 24, 48, 72].concat([6, 12, 20, 24, 48, 72].includes(B.noticeHours) ? [] : B.noticeHours).map(h => [h, `${h}時間前`]), B.noticeHours), ahead = select([14, 21, 28, 42, 56].concat([14, 21, 28, 42, 56].includes(B.days) ? [] : B.days).map(d => [d, d % 7 ? `${d}日先` : `${d / 7}週間先`]), B.days);
     const calName = v => v.trim().replace(/^.*cal\.com\//, '').replace(/[/?#].*$/, ''), cal = text(B.cal, { placeholder: 'cal.com/…' }); [notice, ahead, cal].forEach(x => x.addEventListener('input', save.changed));
     const usual = el('div', {}, el('h3', {}, 'ふだんの時間'), el('p', {}, 'スペインの時刻で入れてください。'), box, el('div', { className: 'btns' }, copy));
-    page('教える時間と休みの日', '予約カレンダーに出る時間です。生徒さんには、その人の国の時刻で出ます。', ...(there ? [japan, usual] : [usual, japan]),
-      el('h3', {}, '休みの日'), off, el('label', { className: 'tick' }, yearly, el('span', {}, '1月1日、1月6日、12月25日は、毎年休みにする')), el('div', { className: 'pair', style: 'margin-top:16px' }, field('休みの最初の日', from), field('休みの最後の日', to)), el('div', { className: 'btns', style: 'margin-top:12px' }, add),
+    page('教える時間と休みの日', '', el('h3', { style: 'margin-top:.6em' }, '休みの日'), el('p', {}, '休みたい日を押すと、その日は予約できなくなります。もう一度押すと、元に戻ります。'),
+      el('div', { className: 'month-h' }, before, title, after), grid, off, el('label', { className: 'tick' }, yearly, el('span', {}, '1月1日、1月6日、12月25日は、毎年休みにする')),
+      el('h3', {}, '長い休み'), el('p', {}, '最初の日と最後の日を入れると、その間がすべて休みになります。'), el('div', { className: 'pair', style: 'margin-top:12px' }, field('休みの最初の日', from), field('休みの最後の日', to)), el('div', { className: 'btns', style: 'margin-top:12px' }, add),
+      el('p', { style: 'margin-top:2.4em;border-top:2px solid var(--ink);padding-top:1.2em' }, '次は、予約カレンダーに出る時間です。生徒さんには、その人の国の時刻で出ます。'), ...(there ? [japan, usual] : [usual, japan]),
       el('h3', {}, '予約できる期間'), el('div', { className: 'pair' }, field('何時間前まで', notice), field('どのくらい先まで', ahead)),
       el('h3', {}, '自動の予約（Cal.com）'), field('自分のページのアドレス', cal, ['空欄のときは、希望の時間がメッセージで届きます。入れると、', link('https://cal.com/signup', 'Cal.com'), 'のカレンダーに直接予約が入ります。']), save.bar);
   };

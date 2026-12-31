@@ -8,10 +8,16 @@ const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf
 const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, rules: {}, designer: {}, ...read('settings.json') };
 // "Prices for 2027": the year follows the calendar. From December on, it is the next year.
 S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
+// Mariko's page writes settings.json, and sometimes somebody changes it by hand. A value of the wrong form could break a page or become code in it, so the site leaves it out.
+const fits = (ok, name) => { if (!ok) console.warn(`settings.json: "${name}" has the wrong form. The site leaves it out.`); return ok; };
+if (S.contact.whatsapp && !fits(/^[\w.+@:/\s()-]{3,60}$/.test(S.contact.whatsapp), 'contact.whatsapp')) S.contact.whatsapp = '';
+if (S.googleVerification && !fits(/^[\w-]+$/.test(S.googleVerification), 'googleVerification')) S.googleVerification = '';
+if (S.designer.name && !fits(/^[^<>"&]+$/.test(S.designer.name) && /^https:\/\/[^\s<>"]+$/.test(S.designer.url), 'designer')) S.designer = {};
 // A group whose first day is over leaves the site.
-S.groups = S.groups.filter(g => g.places > 0 && g.start >= new Date().toISOString().slice(0, 10));
+S.groups = S.groups.filter(g => fits(/^(?:zero|N[1-5])$/.test(g.level) && /^\d{4}-\d\d-\d\d$/.test(g.start) && /^\d\d?:\d\d$/.test(g.time), 'groups') && g.places > 0 && g.start >= new Date().toISOString().slice(0, 10));
 // On GitHub, the address comes from the settings of GitHub Pages. After a change of the domain, the next build uses the new one.
 if (process.env.SITE_URL) S.siteUrl = process.env.SITE_URL.replace(/^http:/, 'https:').replace(/\/?$/, '/');
+if (!/^https?:\/\/[\w.:-]+\/(?:[\w.~-]+\/)*$/.test(S.siteUrl)) throw new Error('"siteUrl" in settings.json needs the form https://example.com/');
 // Payment links: payments.json is written by stripe.mjs. A link in settings.json comes first.
 // After a change of a price, the old link is left out until the workflow "Payment links" has made a new one. So nobody pays the old price.
 S.links = { ...Object.fromEntries(Object.entries(read('payments.json', {})).filter(([k, v]) => k === 'other' || v.amount === S.prices[k]).map(([k, v]) => [k, v.url])), ...Object.fromEntries(Object.entries(S.payments.stripe).filter(([, v]) => v)) };

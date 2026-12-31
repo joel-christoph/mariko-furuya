@@ -10,7 +10,7 @@ This repository is public. Anyone can read what is written here.
 
 ## Mariko's editing page
 
-https://marikofuruya.com/edit/ is in Japanese and made for a phone. Mariko signs in with a link or with a password of six words. There she changes texts, prices, teaching hours, days off, group dates, photos, reviews, contact details and ways to pay. She records her voice, switches offers off and on, and goes back to an earlier state. A change is online after about a minute.
+https://marikofuruya.com/edit/ is in Japanese and made for a phone. Mariko signs in with a link or with a password of six words. There she changes texts, prices, teaching hours, days off, group dates, photos, reviews, contact details and ways to pay. A press on a day in the month makes it a day off. She records her voice, switches offers off and on, and goes back to an earlier state. A change is online after about a minute.
 
 Set it up once:
 
@@ -133,6 +133,8 @@ A browser keeps the key of the editing page for each address separately. So Mari
 
 - Every page begins with rules for the browser. It runs only scripts from this site and the ones that the build has written into the page. Foreign code cannot run, so it cannot read the key of the editing page or change an amount. `guard` in `build.mjs` writes the rules. The addresses of Cal.com and of the form service go in by themselves when they are switched on in `settings.json`. Any other outside service needs its address there, or the browser blocks it.
 - The editing page does not use its key inside a frame of another site.
+- The key of the editing page can change files in this repository only. It cannot change the workflows or the settings of GitHub.
+- The build checks the settings. It leaves out a value that could become code on a page, and its log says which one.
 - The record `_dmarc` tells mail programs to reject emails that only pretend to come from the domain. A service that sends emails from @marikofuruya.com, for example a mailbox at Spaceship, needs its own SPF and DKIM records first. Without them, its emails are rejected as well.
 - The publication installs two programs for the fonts. `fonts/requirements.txt` fixes their versions and marks, so a changed copy is refused.
 - The site has no server and no database. A message goes from the visitor's own email or WhatsApp to Mariko.
