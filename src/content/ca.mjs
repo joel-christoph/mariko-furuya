@@ -14,7 +14,7 @@ export default {
   foot: { lessons: 'Classes i preus', trip: 'Japonès per a viatjar', exam: 'Examen Noken (JLPT)', companies: 'Empreses i centres', local: 'Classes a València', kana: 'Taula de hiragana i katakana', mini: 'Miniclasse', test: 'Prova de nivell', about: 'Sobre mi', contact: 'Contacte', privacy: 'Privacitat', languages: 'Francès i alemany', gift: 'Regalar classes', kids: 'Infants i adolescents', live: 'Viure al Japó', names: 'El teu nom en japonès', pay: 'Pagar' },
   home: {
     title: 'Classes de japonès en línia amb professora nativa | Mariko Furuya',
-    desc: 'Classes de japonès amb professora nativa, coautora de Marugoto Gramática B1-2. Per a una o dues persones, per a viatjar i per al Noken. Primera classe gratuïta.',
+    desc: 'Classes de japonès amb professora nativa, coautora de Marugoto Gramática B1-2. Per a una o dues persones, viatges i Noken. Primera classe gratuïta.',
     h1: 'Parla japonès des de la primera classe',
     lead: 'Soc Mariko, professora nativa de japonès amb més de 15 anys d’experiència. Digues-me alguna cosa que t’agradaria dir i la practiquem a classe.',
     after: 'Una classe individual costa {one}. Quatre classes al mes, {oneMonth}.', afterLink: 'Preus per a dos i per a grups',
@@ -182,7 +182,7 @@ export default {
   },
   companies: {
     title: 'Japonès per a empreses i centres: formació en línia | Mariko Furuya',
-    desc: 'Classes de japonès per a empreses, universitats i escoles. Grups de fins a 6 persones en línia i tallers a València. Amb experiència a l’Oficina Europea de Patents.',
+    desc: 'Japonès per a empreses, universitats i escoles. Grups en línia de fins a 6 persones i tallers a València. Experiència a l’Oficina Europea de Patents.',
     h1: 'Japonès per a empreses',
     lead: 'Faig classe a equips que treballen amb el Japó. Les classes són en línia, per a un màxim de sis persones. A València faig tallers de mitja jornada.',
     price: 'Des de {companyFrom} per classe en línia de 60 minuts, fins a 6 persones', alt: 'Taller de mitja jornada a València, des de {workshopFrom}.', cta: 'Demana un pressupost', sheet: 'Una pàgina per a reenviar (PDF)',
@@ -289,7 +289,7 @@ export default {
   poster: { h: ['Classes de japonès', 'amb Mariko Furuya'], p: ['Professora nativa des de fa més de 15 anys', 'Classes en línia, també des de zero', 'Per a viatjar, conversar o aprovar el Noken'], c: 'Primera classe gratuïta', d: '30 minuts en línia', size: 28 },
   local: {
     title: 'Classes de japonès a València, amb professora nativa | Mariko Furuya',
-    desc: 'Classes i tallers de japonès a València per a empreses, escoles i grups. Classes particulars en línia amb la mateixa professora nativa. Primera classe gratuïta.',
+    desc: 'Classes i tallers de japonès a València per a empreses, escoles i grups. Classes en línia amb la mateixa professora nativa. Primera classe gratuïta.',
     h1: 'Classes de japonès a València',
     lead: 'Faig tallers i cursos a València per a empreses, centres i grups. Les classes particulars són en línia.',
     h2: 'Què pots triar',

@@ -12,7 +12,7 @@ export default {
   foot: { kana: 'Tabella di hiragana e katakana', mini: 'Mini lezione', contact: 'Contatti', privacy: 'Privacy', pay: 'Pagare le lezioni' },
   home: {
     title: 'Lezioni di giapponese online con insegnante madrelingua | Mariko Furuya',
-    desc: 'Lezioni di giapponese online con un’insegnante madrelingua, coautrice di una grammatica della Japan Foundation di Madrid. Da soli o in due. Prima lezione gratuita.',
+    desc: 'Lezioni di giapponese online con un’insegnante madrelingua, coautrice di una grammatica della Japan Foundation. Da soli o in due. Prima lezione gratuita.',
     h1: 'Parla giapponese dalla prima lezione',
     lead: 'Sono Mariko, insegnante giapponese con oltre 15 anni di esperienza. Dimmi una cosa che vorresti dire e la proviamo insieme. Spiego in inglese, spagnolo, francese, tedesco o olandese.',
     after: 'Una lezione singola costa {one}. Quattro lezioni al mese costano {oneMonth}.', afterLink: 'Prezzi per due persone e per gruppi',

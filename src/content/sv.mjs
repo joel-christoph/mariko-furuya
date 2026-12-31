@@ -12,7 +12,7 @@ export default {
   foot: { kana: 'Tabell med hiragana och katakana', mini: 'Minilektion', contact: 'Kontakt', privacy: 'Integritet', pay: 'Betala lektioner' },
   home: {
     title: 'Lektioner i japanska online med infödd lärare | Mariko Furuya',
-    desc: 'Lektioner i japanska online med en infödd lärare, medförfattare till en grammatik från Japan Foundation i Madrid. För en eller två. Första lektionen är gratis.',
+    desc: 'Lektioner i japanska online med en infödd lärare, medförfattare till en grammatik från Japan Foundation. För en eller två. Första lektionen är gratis.',
     h1: 'Tala japanska från första lektionen',
     lead: 'Jag heter Mariko och är lärare från Japan med mer än 15 års erfarenhet. Berätta vad du skulle vilja säga på japanska, så övar vi på det tillsammans. Jag förklarar på engelska, spanska, franska, tyska eller nederländska.',
     after: 'En enstaka lektion kostar {one}. Fyra lektioner i månaden kostar {oneMonth}.', afterLink: 'Priser för två och för grupper',

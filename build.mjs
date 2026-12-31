@@ -47,20 +47,36 @@ const fill = (L, s) => s.replace(/\{(fifthTwo|makeUp)\}/g, (m, k) => rules(L)[k]
 const media = fs.existsSync('media') ? fs.readdirSync('media').filter(f => /\.(mp3|m4a|wav|mp4|webm)$/i.test(f)) : [];
 const handouts = fs.existsSync('handouts') ? fs.readdirSync('handouts').filter(f => /^[a-z]{2}-[a-z]+\.pdf$/.test(f)) : [];
 const sheets = fs.readdirSync('pictures').filter(f => f.startsWith('kana-'));
-const { pages, doc, abs, site, poster, company, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets, phrase });
+const { pages, doc, abs, site, siteData, poster, company, cardPage, rating } = make({ langs, S, fill, money, media, handouts, sheets, phrase });
 fs.rmSync(OUT, { recursive: true, force: true });
-const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), s); };
+/* Rules for the browser at the top of every page. It runs only scripts that come from this site or that the build has written into the page. A foreign script cannot run here, so it cannot read the key of the editing page or change what a student pays.
+   GitHub Pages cannot send such rules with a page. A new outside service, such as a form service, needs its address in "to". */
+const sum = s => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
+const FORM = S.contact.formEndpoint ? new URL(S.contact.formEndpoint).origin : '';
+const to = ["'self'", 'https://api.github.com', S.booking.cal && 'https://api.cal.com', FORM, FORM === 'https://script.google.com' && 'https://script.googleusercontent.com'].filter(Boolean).join(' ');
+const guard = html => {
+  const inside = [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/type="application\//.test(m[1])).map(m => sum(m[2]));
+  const handlers = [...html.replace(/<script[\s\S]*?<\/script>/g, m => m.slice(0, m.indexOf('>') + 1)).matchAll(/<[a-z][^>]*?\son[a-z]+="([^"]*)"/g)].map(m => sum(m[1]));
+  const rules = `default-src 'self'; script-src ${["'self'", ...new Set(inside), ...(handlers.length ? ["'unsafe-hashes'", ...new Set(handlers)] : [])].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src ${to}; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'`;
+  if (html.split('<meta charset="utf-8">').length !== 2) throw new Error('A page needs exactly one <meta charset="utf-8"> for the rules');
+  return html.replace('<meta charset="utf-8">', m => `${m}<meta http-equiv="Content-Security-Policy" content="${rules}">`);
+};
+const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.writeFileSync(path.join(OUT, f), f.endsWith('.html') ? guard(s) : s); };
 /* The Japanese pages: headings, buttons, questions, labels and the line at the top end a line only between two phrases. */
 const phrased = (L, h) => L.code !== 'ja' ? h : h.replace(/<(h1|h2|h3|summary|legend|label)\b[^>]*>[\s\S]*?<\/\1>|<(a|button)\b[^>]*class="btn[^"]*"[^>]*>[\s\S]*?<\/\2>|<div class="wrap bar-in"><p>[\s\S]*?<\/p>/g, m => m.includes('<option') ? m : m.split(/(<[^>]+>)/).map(x => x[0] === '<' ? x : phrase(x)).join(''));
 const fixFr = (L, h) => L.code === 'fr' ? h.replace(/(\S) ([:;?!»])(?=[\s<"&]|$)/g, '$1\u00A0$2').replace(/« /g, '«\u00A0') : h;
 
+/* The day on which the text of a page changed for the last time. before.json is the list of the site that is online. */
+const online = (() => { try { return JSON.parse(fs.readFileSync('before.json', 'utf8')); } catch { return {}; } })(), today = new Date().toISOString().slice(0, 10);
+const words = html => createHash('sha1').update(html.replace(/<script[\s\S]*?<\/script>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/g, '').replace(/^[\s\S]*?<title>/, '').replace(/<(?!meta name="description")[^>]*>/g, ' ').replace(/\s+/g, ' ')).digest('hex').slice(0, 10);
+const mark = (u, html) => { const m = words(html), [was, day] = String(online[u] || '').split(' '); return `${m} ${was === m && day || today}`; };
 const all = { ja: '', rest: '' }, list = [], marks = {};
 for (const L of langs) for (const key of Object.keys(L.slugs)) {
   const slug = L.slugs[key], from = { up: slug ? '../../' : '../' };
   const html = phrased(L, fixFr(L, doc(L, key, from, pages[key](from, L), L[key])));
   write(`${L.code}/${slug ? slug + '/' : ''}index.html`, html);
   list.push([L, key]);
-  if (S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)) marks[abs(L, key)] = createHash('sha1').update(html).digest('hex').slice(0, 10);
+  if (S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)) marks[abs(L, key)] = mark(abs(L, key), html);
   const text = html.replace(/<script(?! type="application\/json")[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, ' ');
   L.code === 'ja' ? all.ja += text : all.rest += text;
 }
@@ -86,6 +102,7 @@ write('index.html', `<!doctype html>
 ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.googleVerification ? `<meta name="google-site-verification" content="${S.googleVerification}">\n` : ''}<link rel="canonical" href="${site}">${langs.filter(L => S.searchLanguages.includes(L.code)).map(L => `<link rel="alternate" hreflang="${L.code}" href="${abs(L, 'home')}">`).join('')}<link rel="alternate" hreflang="x-default" href="${site}">
 <meta property="og:title" content="Mariko Furuya | 古屋まり子"><meta property="og:image" content="${site}assets/share-es.jpg"><meta property="og:url" content="${site}">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
+<script type="application/ld+json">${siteData}</script>
 <script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];try{var k=localStorage.getItem('lang');if(k)w=[k].concat(w)}catch(e){}for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
 <body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul>${S.designer.name ? `<p style="margin-top:2em">${langs[0].ui.designed.replace('{x}', `<a href="${S.designer.url}">${S.designer.name}</a>`)}</p>` : ''}</main></div></body></html>
 `);
@@ -94,10 +111,10 @@ ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.google
 const base = new URL(site).pathname, L0 = langs[0];
 write('404.html', doc(L0, 'missing', { up: base }, pages.missing({ up: base }, L0), { title: L0.notFound.title, desc: '' }));
 
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.filter(([L, key]) => S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)).map(([L, key]) => `<url><loc>${abs(L, key)}</loc>${langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n`.replace('http://www.w3.org/2000/svg', 'http://www.sitemaps.org/schemas/sitemap/0.9') + list.filter(([L, key]) => S.searchLanguages.includes(L.code) && !UNLISTED.includes(key)).map(([L, key]) => `<url><loc>${abs(L, key)}</loc><lastmod>${marks[abs(L, key)].split(' ')[1]}</lastmod>${langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<xhtml:link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}"/>`).join('')}</url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n${S.public ? `Sitemap: ${site}sitemap.xml\n` : ''}`);
 write('.nojekyll', '');
-// For notify.mjs: the key that proves the ownership, and one mark per page that changes with its text
+// For notify.mjs: the key that proves the ownership, and for every page a mark that changes with its text and the day of the last change
 if (S.public && S.indexNowKey) { write(`${S.indexNowKey}.txt`, S.indexNowKey); write('pages.json', JSON.stringify(marks)); }
 
 // Files

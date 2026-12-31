@@ -129,6 +129,13 @@ The build reads the address from the settings of GitHub Pages and writes it on a
 
 A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
 
+## What protects the site
+
+- Every page begins with rules for the browser. It runs only scripts from this site and the ones that the build has written into the page. Foreign code cannot run, so it cannot read the key of the editing page or change an amount. `guard` in `build.mjs` writes the rules. The addresses of Cal.com and of the form service go in by themselves when they are switched on in `settings.json`. Any other outside service needs its address there, or the browser blocks it.
+- The editing page does not use its key inside a frame of another site.
+- The publication installs two programs for the fonts. `fonts/requirements.txt` fixes their versions and marks, so a changed copy is refused.
+- The site has no server and no database. A message goes from the visitor's own email or WhatsApp to Mariko.
+
 ## What the form asks
 
 The form asks for what the request needs. The end of the address chooses it, and the links to the other languages keep that choice. When the visitor chooses something else on the contact page, the address changes with it. So a reload and a copied link keep the choice. Names and texts never go into an address.
@@ -190,6 +197,8 @@ Search Console is faster. It also shows which pages Google lists and which searc
 3. Open https://www.spaceship.com/application/advanced-dns-application/ and choose the domain. Click "Add record", choose TXT, write `@` as the host and paste the text as the value. Save.
 4. Go back to Google and click "Verify". If Google does not find the record yet, try again after half an hour.
 5. Open "Sitemaps" on the left, type `https://marikofuruya.com/sitemap.xml` and click "Submit".
+
+The build writes the day of the last change of every page into `sitemap.xml`. It compares the texts with the site that is online. So Google reads changed pages first.
 
 ## Make a gift card
 

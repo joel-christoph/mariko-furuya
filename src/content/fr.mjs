@@ -338,7 +338,7 @@ export default {
   },
   kids: {
     title: 'Cours de japonais pour enfants et adolescents, en ligne | Mariko Furuya',
-    desc: 'Cours de japonais en ligne pour enfants et adolescents avec une professeure native : 45 minutes par semaine, {kidsMonth} par mois. Aussi pour les familles franco-japonaises.',
+    desc: 'Cours de japonais en ligne pour enfants et ados, avec une professeure native : 45 minutes par semaine, {kidsMonth} par mois. Aussi pour familles franco-japonaises.',
     h1: 'Le japonais pour enfants et adolescents',
     lead: 'Un cours de 45 minutes chaque semaine, à la maison et toujours avec la même professeure. J’ai enseigné à l’International School of Amsterdam et à la British School de La Haye.',
     price: 'Quatre cours par mois : {kidsMonth}. Deux enfants de la même famille ensemble : {kidsTwo}.',

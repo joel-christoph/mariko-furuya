@@ -10,7 +10,8 @@ window.Site = (() => {
   const base64 = b => { let s = ''; const a = new Uint8Array(b); for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s); };
 
   /* ---------- GitHub ---------- */
-  const key = () => store('site-key') || '';
+  /* Another site could show this page in a frame and lead a press to the wrong button. Inside a frame there is no key. */
+  const key = () => window.top === window.self && store('site-key') || '';
   const call = async (path, body, method = body ? 'POST' : 'GET') => {
     const r = await fetch(API + path, { method, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', ...(key() ? { Authorization: `Bearer ${key()}` } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
     const j = await r.json().catch(() => ({}));

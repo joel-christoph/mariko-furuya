@@ -13,7 +13,7 @@ export default {
   foot: { lessons: 'Clases y precios', trip: 'Japonés para viajar', exam: 'Examen Noken (JLPT)', companies: 'Empresas y centros', local: 'Clases en Valencia', kana: 'Tabla de hiragana y katakana', mini: 'Miniclase', test: 'Prueba de nivel', about: 'Sobre mí', contact: 'Contacto', privacy: 'Privacidad', languages: 'Francés y alemán', gift: 'Regalar clases', kids: 'Niños y adolescentes', live: 'Vivir en Japón', names: 'Tu nombre en japonés', pay: 'Pagar' },
   home: {
     title: 'Clases de japonés online con profesora nativa | Mariko Furuya',
-    desc: 'Clases de japonés con profesora nativa, coautora de Marugoto Gramática B1-2. Para una persona o para dos, para viajar y para el Noken. Primera clase gratis.',
+    desc: 'Clases de japonés con profesora nativa, coautora de Marugoto Gramática B1-2. Para una o dos personas, para viajar y para el Noken. Primera clase gratis.',
     h1: 'Habla japonés desde la primera clase',
     lead: 'Soy Mariko, profesora nativa de japonés con más de 15 años de experiencia. Dime algo que te gustaría decir y lo practicamos en la clase.',
     after: 'Una clase individual cuesta {one}. Cuatro clases al mes, {oneMonth}.', afterLink: 'Precios para dos y para grupos',
@@ -181,7 +181,7 @@ export default {
   },
   companies: {
     title: 'Japonés para empresas y centros: formación online | Mariko Furuya',
-    desc: 'Clases de japonés para empresas, universidades y colegios. Grupos de hasta 6 personas online y talleres en Valencia. Con experiencia en la Oficina Europea de Patentes.',
+    desc: 'Japonés para empresas, universidades y colegios. Grupos online de hasta 6 personas y talleres en Valencia. Experiencia en la Oficina Europea de Patentes.',
     h1: 'Japonés para empresas',
     lead: 'Doy clase a equipos que trabajan con Japón. Las clases son online, para un máximo de seis personas. En Valencia doy talleres de media jornada.',
     price: 'Desde {companyFrom} por clase online de 60 minutos, hasta 6 personas', alt: 'Taller de media jornada en Valencia, desde {workshopFrom}.', cta: 'Pedir un presupuesto', sheet: 'Una página para reenviar (PDF)',

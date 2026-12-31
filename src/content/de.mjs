@@ -13,7 +13,7 @@ export default {
   foot: { lessons: 'Unterricht und Preise', trip: 'Japanisch für die Reise', exam: 'JLPT-Prüfung', companies: 'Unternehmen und Schulen', kana: 'Hiragana- und Katakana-Tabelle', mini: 'Minilektion', test: 'Einstufungstest', about: 'Über mich', contact: 'Kontakt', privacy: 'Datenschutz', languages: 'Spanisch und Französisch', gift: 'Unterricht verschenken', kids: 'Kinder und Jugendliche', live: 'Leben in Japan', names: 'Ihr Name auf Japanisch', pay: 'Bezahlen' },
   home: {
     title: 'Japanischunterricht online mit Muttersprachlerin | Mariko Furuya',
-    desc: 'Japanischunterricht online. Ich habe neun Jahre an Münchner Universitäten unterrichtet und eine Grammatik der Japan Foundation mitverfasst. Kostenlose Probestunde.',
+    desc: 'Japanischunterricht online mit kostenloser Probestunde. Neun Jahre an Münchner Universitäten, Mitautorin einer Grammatik der Japan Foundation.',
     h1: 'Sprechen Sie Japanisch ab der ersten Stunde',
     lead: 'Ich bin Mariko, Japanerin und Lehrerin mit mehr als 15 Jahren Erfahrung. Schreiben Sie mir einen Satz, den Sie sagen möchten, und wir üben ihn zusammen.',
     after: 'Ein einzelner Termin kostet {one}. Vier Termine im Monat kosten {oneMonth}.', afterLink: 'Preise für zwei und für Gruppen',
@@ -300,7 +300,7 @@ export default {
   notFound: { title: 'Seite nicht gefunden', h1: 'Diese Seite gibt es nicht', kana: 'ありません', romaji: 'arimasen', meaning: 'gibt es nicht', link: 'Startseite öffnen' },
   gift: {
     title: 'Japanischunterricht verschenken: Gutschein ab {one} | Mariko Furuya',
-    desc: 'Verschenken Sie Japanischunterricht online: eine Stunde, einen Monat oder sechs Termine vor einer Japanreise. Der Gutschein kommt als PDF mit dem Namen auf Japanisch.',
+    desc: 'Japanischunterricht online verschenken: eine Stunde, ein Monat oder sechs Termine vor der Japanreise. Gutschein als PDF mit dem Namen auf Japanisch.',
     h1: 'Japanisch verschenken',
     lead: 'Für alle, die nach Japan reisen, Manga lesen oder schon immer Japanisch lernen wollten. Sie bekommen einen Gutschein als PDF, mit dem Namen auf Japanisch.',
     cta: 'Gutschein anfragen',
@@ -417,7 +417,7 @@ export default {
   },
   names: {
     title: 'Ihr Name auf Japanisch, in Katakana | Mariko Furuya',
-    desc: 'Geben Sie Ihren Namen ein und sehen Sie ihn in Katakana, mit der Lesung jedes Zeichens. Mit einer Liste häufiger Namen und einem Bild zum Speichern. Kostenlos.',
+    desc: 'Geben Sie Ihren Namen ein und sehen Sie ihn in Katakana, mit der Lesung jedes Zeichens. Mit Namensliste und Bild zum Speichern. Kostenlos.',
     h1: 'Ihr Name auf Japanisch',
     lead: 'Geben Sie Ihren Vornamen ein. Sie sehen ihn in Katakana, der Schrift für Namen aus anderen Sprachen.',
     label: 'Ihr Vorname',

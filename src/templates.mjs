@@ -494,9 +494,13 @@ ${split(p.stopH2, `<p>${M(L, p.stopP)}</p>${W.portal ? `<p><a class="more" href=
   const site = S.siteUrl.replace(/\/?$/, '/');
   const abs = (L, key) => `${site}${L.code}/${L.slugs[key] ? L.slugs[key] + '/' : ''}`;
   const person = { '@type': 'Person', '@id': site + '#mariko', name: 'Mariko Furuya', alternateName: '古屋まり子', jobTitle: 'Japanese teacher', url: site, knowsLanguage: ['ja', 'es', 'en', 'fr', 'de', 'nl', 'zh'], alumniOf: { '@type': 'CollegeOrUniversity', name: 'Meiji University' }, sameAs: [...(S.reviews.linkPlatforms ? [LINKS.superprof.es, LINKS.tusclases.es] : []), LINKS.apje], ...(S.photo ? { image: site + 'assets/' + S.photo } : {}) };
+  /* Google shows this title above the address in its results. It reads it from the first page of the domain, which leads to the page in the visitor's language. */
+  const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': site + '#site', name: 'Mariko Furuya', alternateName: ['古屋まり子', new URL(site).host], url: site, publisher: { '@id': site + '#mariko' } };
   const ld = (L, key) => {
     const P = S.prices, offer = (name, price) => ({ '@type': 'Offer', name: plain(name), price, priceCurrency: 'EUR' });
-    if (key === 'home' || key === 'about') return { '@context': 'https://schema.org', ...person, workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'ES' } } };
+    const she = { ...person, workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'ES' } } };
+    if (key === 'home') return { '@context': 'https://schema.org', ...she };
+    if (key === 'about') return { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs(L, 'about'), mainEntity: she };
     const service = (name, description, offers) => ({ '@context': 'https://schema.org', '@type': 'Service', name: plain(name), description: plain(fill(L, description)), serviceType: 'Japanese lessons', areaServed: { '@type': 'Place', name: 'Worldwide' }, availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs(L, 'contact') }, provider: person, offers });
     const r = L.prices.rows;
     if (key === 'lessons') return service(L.lessons.h1, L.lessons.lead, [offer(r[0][0], P.oneMonth), offer(r[1][0], P.one), offer(r[2][0], P.oneTrip)]);
@@ -513,7 +517,7 @@ ${split(p.stopH2, `<p>${M(L, p.stopP)}</p>${W.portal ? `<p><a class="more" href=
 
   const doc = (L, key, from, body, meta) => {
     const alts = key === 'missing' || UNLISTED.includes(key) || !S.searchLanguages.includes(L.code) ? '' : langs.filter(X => X.slugs[key] !== undefined && S.searchLanguages.includes(X.code)).map(X => `<link rel="alternate" hreflang="${X.code}" href="${abs(X, key)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${key === 'home' ? site : abs(langs[0], key)}">`;
-    const data = key === 'missing' || UNLISTED.includes(key) ? [] : [ld(L, key), key === 'home' ? null : crumbs(L, key)].filter(Boolean);
+    const data = key === 'missing' || UNLISTED.includes(key) ? [] : [key === 'home' ? website : null, ld(L, key), key === 'home' ? null : crumbs(L, key)].filter(Boolean);
     return `<!doctype html>
 <html lang="${L.tag || L.code}">
 <head>
@@ -540,5 +544,5 @@ ${dock(from, L, key)}</body>
 </html>
 `;
   };
-  return { pages, doc, abs, site, poster, company, cardPage, rating: ratings };
+  return { pages, doc, abs, site, siteData: json(website), poster, company, cardPage, rating: ratings };
 }

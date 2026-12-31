@@ -12,7 +12,7 @@ export default {
   foot: { kana: 'Tabell med hiragana og katakana', mini: 'Minitime', contact: 'Kontakt', privacy: 'Personvern', pay: 'Betal for timer' },
   home: {
     title: 'Japanskundervisning på nett med japansk lærer | Mariko Furuya',
-    desc: 'Japanskundervisning på nett med en japansk lærer som er medforfatter av en grammatikk fra Japan Foundation i Madrid. For én eller to. Første time er gratis.',
+    desc: 'Japanskundervisning på nett med en japansk lærer, medforfatter av en grammatikk fra Japan Foundation i Madrid. For én eller to. Første time er gratis.',
     h1: 'Snakk japansk fra første time',
     lead: 'Jeg heter Mariko og er lærer fra Japan med mer enn 15 års erfaring. Fortell meg hva du gjerne vil si på japansk, så øver vi på det sammen. Jeg forklarer på engelsk, spansk, fransk, tysk eller nederlandsk.',
     after: 'Én enkelt time koster {one}. Fire timer i måneden koster {oneMonth}.', afterLink: 'Priser for to og for grupper',

@@ -13,7 +13,7 @@ export default {
   foot: { lessons: 'Lessons and prices', trip: 'Japanese for travel', exam: 'JLPT exam', companies: 'Companies and schools', kana: 'Hiragana and katakana chart', mini: 'Mini lesson', test: 'Level test', about: 'About me', contact: 'Contact', privacy: 'Privacy', languages: 'Spanish, French and German', gift: 'Give lessons as a gift', kids: 'Children and teenagers', live: 'Living in Japan', names: 'Your name in Japanese', pay: 'Pay for lessons' },
   home: {
     title: 'Japanese lessons online with a native teacher | Mariko Furuya',
-    desc: 'Japanese lessons with a native teacher who co-wrote a grammar for the Japan Foundation, Madrid. For one or two people, for travel and for the JLPT. Free first lesson.',
+    desc: 'Japanese lessons with a native teacher, co-author of a grammar by the Japan Foundation. For one or two people, for travel and the JLPT. Free first lesson.',
     h1: 'Speak Japanese from your first lesson',
     lead: 'I am Mariko, a native Japanese teacher with over 15 years of experience. Tell me one thing you would like to say and we will practise it together.',
     after: 'A single lesson costs {one}. Four lessons a month cost {oneMonth}.', afterLink: 'Prices for two and for groups',

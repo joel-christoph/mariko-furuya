@@ -12,7 +12,7 @@ export default {
   foot: { kana: 'Tabel hiragana și katakana', mini: 'Mini-lecție', contact: 'Contact', privacy: 'Confidențialitate', pay: 'Plata lecțiilor' },
   home: {
     title: 'Lecții de japoneză online cu profesoară nativă | Mariko Furuya',
-    desc: 'Lecții de japoneză online cu o profesoară nativă, coautoare a unei gramatici a Fundației Japonia din Madrid. Pentru una sau două persoane. Prima lecție e gratuită.',
+    desc: 'Lecții de japoneză online cu o profesoară nativă, coautoare a unei gramatici a Fundației Japonia. Pentru una sau două persoane. Prima lecție e gratuită.',
     h1: 'Vorbește japoneză de la prima lecție',
     lead: 'Sunt Mariko, profesoară din Japonia cu peste 15 ani de experiență. Spune-mi ce ai vrea să spui în japoneză și exersăm împreună. Explic în engleză, spaniolă, franceză, germană sau neerlandeză.',
     after: 'O singură lecție costă {one}. Patru lecții pe lună costă {oneMonth}.', afterLink: 'Prețuri pentru doi și pentru grupuri',

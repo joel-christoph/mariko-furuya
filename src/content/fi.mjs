@@ -12,7 +12,7 @@ export default {
   foot: { kana: 'Hiragana- ja katakanataulukko', mini: 'Minitunti', contact: 'Yhteys', privacy: 'Tietosuoja', pay: 'Tuntien maksaminen' },
   home: {
     title: 'Japanin tunnit verkossa japanilaisen opettajan kanssa | Mariko Furuya',
-    desc: 'Japanin kielen tunteja verkossa. Olen japanilainen opettaja ja yksi Japan Foundationin espanjankielisen kieliopin kirjoittajista. Ensimmäinen tunti on ilmainen.',
+    desc: 'Japanin kielen tunteja verkossa. Olen japanilainen opettaja ja yksi Japan Foundationin kieliopin kirjoittajista. Ensimmäinen tunti on ilmainen.',
     h1: 'Puhu japania ensimmäisestä tunnista alkaen',
     lead: 'Olen Mariko, japanilainen opettaja, ja olen opettanut kieltäni yli 15 vuotta. Kerro, mitä haluaisit sanoa japaniksi, niin harjoittelemme sitä yhdessä. Selitän englanniksi, espanjaksi, ranskaksi, saksaksi tai hollanniksi.',
     after: 'Yksittäinen tunti maksaa {one}. Neljä tuntia kuussa maksaa {oneMonth}.', afterLink: 'Hinnat kahdelle ja ryhmille',
