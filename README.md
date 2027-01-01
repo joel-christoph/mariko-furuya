@@ -169,6 +169,7 @@ In a private repository, the key of the editing page needs one more right to see
 - The workflow builds the site in a job that sees no secret and may not change anything. The publication runs in a job of its own. There, the key of Cloudflare meets only files whose marks stand in the workflow. So nobody can take that key with a changed file.
 - Every building block of GitHub in the workflow has its exact mark. An update happens only when somebody writes a new mark.
 - No key of a payment account is stored here. Mariko's account at Stripe or PayPal stays hers alone.
+- When a payment link, the PayPal name or a contact detail in `settings.json` changes, the workflow "Payment details" opens an issue that mentions Joel, and GitHub sends it to him. So nobody can lead payments to another account unnoticed.
 - The rule "Keep main" stops everyone from deleting the branch `main` or overwriting its history, so every change can be undone: https://github.com/joel-christoph/mariko-furuya/settings/rules. In a private repository, GitHub applies such rules only with a paid plan.
 - The build checks the settings. It leaves out a value that could become code on a page, and its log says which one.
 - The record `_dmarc` tells mail programs to reject emails that only pretend to come from the domain. A service that sends emails from @marikofuruya.com, for example a mailbox at Spaceship, needs its own SPF and DKIM records first. Without them, its emails are rejected as well.

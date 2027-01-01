@@ -1,0 +1,46 @@
+name: Payment details
+# Writes a message to Joel when the way to Mariko's money or to her mail changes. Somebody who has her password could otherwise send payments to another account unnoticed.
+# Her key can change the files of the site, but not this one.
+on:
+  push:
+    branches: [main]
+    paths: [settings.json]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Compare with the state before
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          details() {
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/settings.json?ref=$1" | jq -r '[
+              ["Stripe link", .payments.card], ["Stripe links for single prices", (.payments.stripe // {} | tojson)], ["Stripe customer page", .payments.portal],
+              ["PayPal", .payments.paypal], ["Bizum number", .payments.bizum], ["email address", .contact.email], ["WhatsApp", .contact.whatsapp],
+              ["form service", .contact.formEndpoint], ["booking page", .contact.bookingUrl], ["Cal.com", .booking.cal]
+            ][] | "\(.[0])\t\(.[1] // "")"'
+          }
+          details "$BEFORE" > before.txt
+          details "$COMMIT" > after.txt
+          changed=$(diff before.txt after.txt | sed -n 's/^> \([^\t]*\)\t.*/- \1/p' || true)
+          if [ -z "$changed" ]; then echo 'The payment and contact details are the same as before.'; exit; fi
+          cat > message.md <<END
+          @joel-christoph These details of marikofuruya.com have changed:
+
+          $changed
+
+          The change: https://github.com/$GITHUB_REPOSITORY/commit/$COMMIT
+
+          If Mariko or you made it, close this message. If not:
+
+          1. Delete the key "Mariko edits her site": https://github.com/settings/personal-access-tokens
+          2. Put the old values back: https://github.com/$GITHUB_REPOSITORY/edit/main/settings.json
+          END
+          gh issue create --repo "$GITHUB_REPOSITORY" --title 'Did you or Mariko change the payment or contact details?' --body-file message.md
