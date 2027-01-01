@@ -122,11 +122,11 @@ marikofuruya.com is registered at Spaceship since 30 December 2026, with automat
 
 | Where | What is set |
 |---|---|
-| https://github.com/joel-christoph/mariko-furuya/settings/pages | Custom domain `marikofuruya.com`, "Enforce HTTPS" |
-| https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io`. Three TXT records: the proof for Google (`@`), the proof for GitHub (`_github-pages-challenge-joel-christoph`) and `_dmarc` with `v=DMARC1; p=reject` |
+| https://console.firebase.google.com/project/hanamaru-web/hosting/sites | The site `hanamaru-web` with the addresses `marikofuruya.com` and `www.marikofuruya.com`. The second one leads to the first |
+| https://www.spaceship.com/application/advanced-dns-application/ | One A record for `@`: 199.36.158.100. One CNAME record for `www`: `hanamaru-web.web.app`. TXT records: the proof for Firebase (`@`, `hosting-site=hanamaru-web`), the proof for Google Search (`@`) and `_dmarc` with `v=DMARC1; p=reject` |
 | https://www.spaceship.com/application/domain-list-application/ | "Email Forwarding": every message to an address that ends in @marikofuruya.com goes to Mariko's Gmail |
 
-The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, write the new address as `siteUrl` in `settings.json` and as `DOMAIN` in `.github/workflows/site.yml`. As long as the site is at GitHub Pages, change the custom domain in its settings first.
+The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, write the new address as `siteUrl` in `settings.json` and as `DOMAIN` in `.github/workflows/site.yml`. Then connect it as in steps 6, 7 and 9 of the next section.
 
 A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
 
@@ -143,7 +143,7 @@ The program is `firebase/publish.mjs`. Its first lines hold the rules for the se
 
 Why Firebase: GitHub Pages is [not meant for a business](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), and without a paid plan it needs a public repository. Cloudflare is free too, but internet providers in Spain [block many of its addresses during football matches](https://ooni.org/post/2026-laliga-collateral/).
 
-The way to Firebase, free of charge. The site stays online during all steps.
+The way to Firebase, free of charge. The site went it on 1 January 2027 and stayed online during all steps.
 
 1. Open https://console.firebase.google.com/ and create a project. It needs no Google Analytics, no Gemini and no payment card.
 2. Open https://console.firebase.google.com/project/_/hosting, choose the project, click "Get started" and go through to the end. Nobody has to run the commands that Google shows there.
@@ -158,7 +158,7 @@ The way to Firebase, free of charge. The site stays online during all steps.
 
 Google deletes a connected domain that does not lead to Firebase within 30 days. Step 6 connects it again.
 
-The way back: keep the repository public, enter the domain at https://github.com/joel-christoph/mariko-furuya/settings/pages again, write `"github"` as `host`, and enter the records of the table under "The domain".
+The way back: keep the repository public, enter the domain at https://github.com/joel-christoph/mariko-furuya/settings/pages again and write `"github"` as `host`. Then replace the A record of `@` with four: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. The CNAME record of `www` becomes `joel-christoph.github.io`.
 
 In a private repository, the key of the editing page needs one more right to see whether a publication has failed. Open https://github.com/settings/personal-access-tokens, choose the token, click "Edit" and add "Actions: Read-only".
 
