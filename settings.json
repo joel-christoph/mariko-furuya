@@ -75,7 +75,7 @@
   },
   "groups": [],
   "reviews": {
-    "linkPlatforms": false,
+    "linkPlatforms": true,
     "superprof": { "rating": 5.0, "count": 6 },
     "tusclases": { "rating": 5.0, "count": 11 }
   },

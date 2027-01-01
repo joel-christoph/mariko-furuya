@@ -53,7 +53,7 @@ export default {
   },
   prices: {
     h2: 'Preus',
-    head: ['Classe', '1 persona', '2 persones'], each: '{x} per classe', pp: '{x} per persona',
+    head: ['Classe', '1 persona', '2 persones'], each: '{x} per classe', pp: '{x} per persona', both: '{x} per persona i classe',
     rows: [['Cada setmana, a la teua hora', '4 classes de 60 minuts al mes', '{oneMonth}', '{twoMonth}'],
       ['Una classe solta', '60 minuts', '{one}', '{two}'],
       ['El Japó en sis classes', '6 classes de 60 minuts abans del viatge', '{oneTrip}', '{twoTrip}'],
@@ -88,7 +88,7 @@ export default {
   steps: [['一', 'ichi', 'M’escrius', 'Digues-me què vols aconseguir i quines hores et van bé.'],
     ['二', 'ni', 'Fem la primera classe', 'És en línia, dura {firstLessonMinutes} minuts i és gratuïta.'],
     ['三', 'san', 'Reps un pla', 'Et proposaré què treballar i a quina hora. Tu decideixes.']],
-  talk: { h2: 'Què t’agradaria dir en japonès?', p: 'Digues-me el teu objectiu. Et respondré jo mateixa, en castellà.', fast: 'A Superprof contesto de mitjana en una hora.' },
+  talk: { h2: 'Què t’agradaria dir en japonès?', p: 'Digues-me el teu objectiu. Et respondré jo mateixa, en castellà.' },
   lessons: {
     title: 'Classes de japonès en línia: preus i formats | Mariko Furuya',
     desc: 'Preus de les classes de japonès, des de {perLesson} per classe. Per a una o dues persones, viatge al Japó, Noken, infants i empreses. Primera classe gratuïta.',
@@ -229,7 +229,7 @@ export default {
     desc: 'Prova de nivell de japonès en línia i gratuïta: fins a 12 preguntes, de kana a N2. Sense registre.',
     h1: 'Quin nivell de japonès tens?',
     lead: 'Fins a dotze preguntes, tres minuts. Sense registre. La prova s’atura sola quan troba el teu nivell.',
-    start: 'Comença', q: 'Pregunta {n}', read: 'Com es llegeix?', gap: 'Què falta?', dunno: 'No ho sé', again: 'Repeteix la prova', send: 'Envia’m el resultat', nojs: 'Aquesta part necessita JavaScript. També la pots fer amb mi a la primera classe.',
+    start: 'Comença', q: 'Pregunta {n}', read: 'Com es llegeix?', gap: 'Què falta?', dunno: 'No ho sé', again: 'Repeteix la prova', send: 'Usa el meu resultat per a demanar una classe', nojs: 'Aquesta part necessita JavaScript. També la pots fer amb mi a la primera classe.',
     results: [['Comences de zero', 'Bon moment per a començar amb els sons i els dos sil·labaris.', 'lessons'], ['Ja llegeixes kana', 'El pas següent és formar frases. El nivell N5 és a prop.', 'lessons'], ['Ets al voltant de l’N5', 'Amb una classe per setmana pots preparar l’N5 o l’N4.', 'exam'], ['Ets al voltant de l’N4', 'Pots preparar l’N4 o començar amb l’N3.', 'exam'], ['Ets al voltant de l’N3', 'Ja et mous en la vida diària. El pas següent és l’N2.', 'exam'], ['Podries estar a l’N2 o més amunt', 'La prova no mesura més enllà. El que més t’ajudarà és parlar, llegir i escriure amb correccions.', 'lessons']],
     see: 'Mira les classes', note: 'És una orientació. No mesura com parles. Ho veiem a la primera classe.'
   },
@@ -245,7 +245,7 @@ export default {
     name: 'Nom', email: 'Correu electrònic', message: 'Missatge', optional: 'opcional', hint: 'Per exemple: vaig al Japó a l’abril amb ma germana.',
     any: 'Escriu en l’idioma que vulgues. El missatge porta també un resum en japonès per a mi.',
     consent: 'Aquestes dades són només per a respondre’t.', privacy: 'Privacitat',
-    submit: 'Envia', byWa: 'Envia per WhatsApp', byMail: 'Envia per correu', required: 'Omple aquest camp.', badEmail: 'Escriu un correu complet, per exemple anna@correu.cat.',
+    submit: 'Envia', byWa: 'Envia per WhatsApp', byMail: 'Obri l’esborrany del correu', mailNote: ['Prem «Envia» en el teu programa de correu.', 'L’hora te la confirme jo mateixa.'], required: 'Omple aquest camp.', badEmail: 'Escriu un correu complet, per exemple anna@correu.cat.',
     ready: 'El missatge està preparat', readyP: 'Si no s’ha obert res, tria aquí com enviar-lo.', mail: 'Correu', copy: 'Copia el missatge', copied: 'Copiat', edit: 'Canvia alguna cosa',
     sent: 'Missatge enviat', sentP: 'Et respondré per correu.', failed: 'El missatge no ha eixit. Tria aquí una altra manera d’enviar-lo.',
     direct: 'Prefereixes escriure sense formulari?', nojs: 'El formulari no funciona en este navegador. Escriu-me per ací:',
@@ -263,7 +263,8 @@ export default {
     companyLead: 'Digues-me quantes persones són, què necessiten fer en japonès i per a quan. Et respondré amb un format i un preu total.',
     hellos: { gift: 'Hola, Mariko. Vull regalar classes de japonès.', companies: 'Hola, Mariko. M’interessen les classes de japonès per a una empresa.', kids: 'Hola, Mariko. M’interessen les classes de japonès per a infants.' },
     waits: { group: 'Vull entrar en la llista d’espera per a un grup.', club: 'Vull entrar en la llista d’espera del club de lectura.' },
-    subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa'
+    subject: 'Primera classe de japonès', subjectCompany: 'Japonès per a empresa', subjectCourse: 'Curs en línia per a una empresa o un centre',
+    ask: ['Demana un curs en línia', 'Demana un taller a València'], alone: 'Preferisc reservar una classe particular'
   },
   privacy: {
     title: 'Privacitat | Mariko Furuya', desc: 'Quines dades fa servir aquesta web i per a què.',
@@ -275,7 +276,7 @@ export default {
       ['Quines dades', 'Només les que escrius al formulari. Serveixen per a respondre’t i organitzar les classes. Si tries WhatsApp o Gmail, el missatge passa per aquest servei. Per a llegir-lo en japonès puc fer servir Google Translate. No es donen a ningú més.'],
       ['Base legal', 'La teua petició i, si comencem, el contracte de les classes (article 6.1.b del RGPD).'],
       ['Quant de temps es guarden', 'Mentre dure la conversa o el curs. Després s’esborren, llevat del que la llei obligue a guardar.'],
-      ['Galetes', 'Aquesta web no fa servir galetes ni mesura les visites. Si canvies l’idioma, la mida de la lletra o el mode fosc, el teu navegador ho recorda. Les lletres i les imatges venen de la mateixa web.'],
+      ['Galetes', 'Aquesta web no fa servir galetes ni mesura les visites. Si canvies l’idioma, la mida de la lletra o el mode fosc, el teu navegador ho recorda. Si canvies d’idioma mentre escrius, el teu navegador guarda el teu text i les hores triades en aquesta pestanya i omple el formulari una vegada. Després de deu minuts, ja no els fa servir. Les lletres i les imatges venen de la mateixa web.'],
       ['Allotjament', 'La web és a GitHub Pages. GitHub pot registrar l’adreça IP de qui entra, per seguretat. GitHub i Google poden tractar dades també als Estats Units.'],
       ['Els teus drets', 'Em pots demanar veure, corregir o esborrar les teues dades, rebre’n una còpia o limitar-ne l’ús. També pots oposar-te a este ús o reclamar davant de l’Agència Espanyola de Protecció de Dades.']]
   },
@@ -399,9 +400,9 @@ export default {
       h2: 'Les dotze classes',
       items: [
         'Presentar-te als veïns i als companys',
-        'L’ajuntament i la teua adreça',
         'Buscar pis i parlar amb la immobiliària',
         'Llum, aigua, internet i telèfon',
+        'L’ajuntament i la teua adreça',
         'El compte al banc',
         'Compres, residus i reciclatge',
         'Metge, símptomes i farmàcia',
@@ -456,7 +457,7 @@ export default {
     plan: 'Pla setmanal', by: { card: 'targeta', bizum: 'Bizum', transfer: 'transferència', paypal: 'PayPal' },
     askP: 'Pots pagar per {byMessage}. Demana’m les dades i te les envie per missatge.', askWa: 'Demana les dades per WhatsApp', askMail: 'Demana les dades per correu',
     hello: 'Hola, Mariko. Vull pagar: {x}. M’envies les dades?',
-    stopH2: 'Deixar el pla o desistir', stopP: 'Pots deixar el pla al final de cada mes. En els primers 14 dies pots desistir del contracte. Aleshores pagues una quarta part del preu mensual per cada classe que hem fet. Després d’una classe del pla de {oneMonth} són {perLesson}. Et torne els altres {refund}.',
+    stopH2: 'Deixar el pla o desistir', stopP: 'Pots deixar el pla al final de cada mes. En els primers 14 dies pots desistir del contracte. Aleshores pagues una quarta part del preu mensual per cada classe que hem fet.', stopEx: 'Després d’una classe del teu pla de {oneMonth}, pagues {perLesson}. Et torne els altres {refund}.',
     stopWhat: 'Vull', stops: ['deixar el pla al final del mes', 'desistir del contracte'], stopHello: 'Hola, Mariko. Soc {n}. Vull {x}.',
     stopWa: 'Confirma per WhatsApp', stopMail: 'Confirma per correu', portal: 'Mira o cancel·la el cobrament mensual'
   }

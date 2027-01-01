@@ -52,7 +52,7 @@ export default {
   },
   prices: {
     h2: 'Precios',
-    head: ['Clase', '1 persona', '2 personas'], each: '{x} por clase', pp: '{x} por persona',
+    head: ['Clase', '1 persona', '2 personas'], each: '{x} por clase', pp: '{x} por persona', both: '{x} por persona y clase',
     rows: [['Cada semana, a tu hora', '4 clases de 60 minutos al mes', '{oneMonth}', '{twoMonth}'],
       ['Una clase suelta', '60 minutos', '{one}', '{two}'],
       ['Japón en seis clases', '6 clases de 60 minutos antes del viaje', '{oneTrip}', '{twoTrip}'],
@@ -87,7 +87,7 @@ export default {
   steps: [['一', 'ichi', 'Me escribes', 'Cuéntame qué quieres conseguir y qué horas te van bien.'],
     ['二', 'ni', 'Hacemos la primera clase', 'Es online, dura {firstLessonMinutes} minutos y es gratis.'],
     ['三', 'san', 'Recibes un plan', 'Te propongo qué trabajar y a qué hora. Tú decides.']],
-  talk: { h2: '¿Qué te gustaría decir en japonés?', p: 'Cuéntame tu objetivo. Te contesto yo misma, en español.', fast: 'En Superprof contesto de media en una hora.' },
+  talk: { h2: '¿Qué te gustaría decir en japonés?', p: 'Cuéntame tu objetivo. Te contesto yo misma, en español.' },
   lessons: {
     title: 'Clases de japonés online: precios y formatos | Mariko Furuya',
     desc: 'Precios de mis clases de japonés, desde {perLesson} por clase. Para una persona o para dos, viaje a Japón, Noken, niños y empresas. Primera clase gratis.',
@@ -228,7 +228,7 @@ export default {
     desc: 'Prueba de nivel de japonés online y gratis: hasta 12 preguntas, de kana a N2. Sin registro.',
     h1: '¿Qué nivel de japonés tienes?',
     lead: 'Hasta doce preguntas, tres minutos. Sin registro. La prueba se para sola cuando encuentra tu nivel.',
-    start: 'Empezar', q: 'Pregunta {n}', read: '¿Cómo se lee?', gap: '¿Qué falta?', dunno: 'No lo sé', again: 'Repetir la prueba', send: 'Enviarme el resultado', nojs: 'Esta parte necesita JavaScript. También puedes hacerla conmigo en la primera clase.',
+    start: 'Empezar', q: 'Pregunta {n}', read: '¿Cómo se lee?', gap: '¿Qué falta?', dunno: 'No lo sé', again: 'Repetir la prueba', send: 'Usar mi resultado para pedir una clase', nojs: 'Esta parte necesita JavaScript. También puedes hacerla conmigo en la primera clase.',
     results: [['Empiezas desde cero', 'Buen momento para empezar con los sonidos y los dos silabarios.', 'lessons'], ['Ya lees kana', 'Lo siguiente es formar frases. El nivel N5 está cerca.', 'lessons'], ['Estás en torno al N5', 'Con una clase por semana puedes preparar el N5 o el N4.', 'exam'], ['Estás en torno al N4', 'Puedes preparar el N4 o empezar con el N3.', 'exam'], ['Estás en torno al N3', 'Ya te mueves en la vida diaria. El siguiente paso es el N2.', 'exam'], ['Podrías estar en el N2 o más arriba', 'La prueba no mide más allá. Lo que más te ayudará es hablar, leer y escribir con correcciones.', 'lessons']],
     see: 'Ver las clases', note: 'Es una orientación. No mide cómo hablas. Lo vemos en la primera clase.'
   },
@@ -244,7 +244,7 @@ export default {
     name: 'Nombre', email: 'Correo electrónico', message: 'Mensaje', optional: 'opcional', hint: 'Por ejemplo: viajo en abril con mi hermana.',
     any: 'Escribe en el idioma que quieras. El mensaje lleva también un resumen en japonés para mí.',
     consent: 'Usaré estos datos solo para contestarte.', privacy: 'Privacidad',
-    submit: 'Enviar', byWa: 'Enviar por WhatsApp', byMail: 'Enviar por correo', required: 'Rellena este campo.', badEmail: 'Escribe un correo completo, por ejemplo ana@correo.es.',
+    submit: 'Enviar', byWa: 'Enviar por WhatsApp', byMail: 'Abrir el borrador del correo', mailNote: ['Pulsa «Enviar» en tu programa de correo.', 'La hora te la confirmo yo misma.'], required: 'Rellena este campo.', badEmail: 'Escribe un correo completo, por ejemplo ana@correo.es.',
     ready: 'Tu mensaje está listo', readyP: 'Si no se ha abierto nada, elige aquí cómo enviarlo.', mail: 'Correo', copy: 'Copiar el mensaje', copied: 'Copiado', edit: 'Cambiar algo',
     sent: 'Mensaje enviado', sentP: 'Te contestaré por correo.', failed: 'El mensaje no ha salido. Elige aquí otra forma de enviarlo.',
     direct: '¿Prefieres escribir sin formulario?', nojs: 'El formulario no funciona en este navegador. Escríbeme por aquí:',
@@ -262,7 +262,8 @@ export default {
     companyLead: 'Dime cuántas personas son, qué necesitan hacer en japonés y para cuándo. Te contesto con un formato y un precio total.',
     hellos: { gift: 'Hola, Mariko. Quiero regalar clases de japonés.', companies: 'Hola, Mariko. Me interesan las clases de japonés para una empresa.', kids: 'Hola, Mariko. Me interesan las clases de japonés para niños.' },
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
-    subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa'
+    subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa', subjectCourse: 'Curso online para una empresa o un centro',
+    ask: ['Pedir un curso online', 'Pedir un taller en Valencia'], alone: 'Prefiero reservar una clase particular'
   },
   privacy: {
     title: 'Privacidad | Mariko Furuya', desc: 'Qué datos usa esta web y para qué.',
@@ -274,7 +275,7 @@ export default {
       ['Qué datos se usan', 'Solo los que escribes en el formulario. Sirven para contestarte y organizar las clases. Si eliges WhatsApp o Gmail, el mensaje pasa por ese servicio. Para leerlo en japonés puedo usar Google Translate. No doy tus datos a nadie más.'],
       ['Base legal', 'Tu petición y, si empezamos, el contrato de las clases (artículo 6.1.b del RGPD).'],
       ['Cuánto tiempo se guardan', 'Mientras dure la conversación o el curso. Después los borro, salvo lo que la ley obligue a guardar.'],
-      ['Cookies', 'Esta web no usa cookies ni mide tus visitas. Si cambias el idioma, el tamaño de la letra o el modo oscuro, tu navegador lo recuerda. Las letras y las imágenes se cargan desde la propia web.'],
+      ['Cookies', 'Esta web no usa cookies ni mide tus visitas. Si cambias el idioma, el tamaño de la letra o el modo oscuro, tu navegador lo recuerda. Si cambias de idioma mientras escribes, tu navegador guarda tu texto y las horas elegidas en esta pestaña y rellena el formulario una vez. Después de diez minutos, ya no los usa. Las letras y las imágenes se cargan desde la propia web.'],
       ['Alojamiento', 'La web está en GitHub Pages. GitHub puede registrar la dirección IP de quien entra, por seguridad. GitHub y Google pueden tratar datos también en Estados Unidos.'],
       ['Tus derechos', 'Puedes pedirme ver, corregir o borrar tus datos, recibir una copia o limitar su uso. También puedes oponerte a ese uso o reclamar ante la Agencia Española de Protección de Datos.']]
   },
@@ -398,9 +399,9 @@ export default {
       h2: 'Las doce clases',
       items: [
         'Presentarte a los vecinos y a los compañeros',
-        'El ayuntamiento y tu dirección',
         'Buscar piso y hablar con la inmobiliaria',
         'Luz, agua, internet y teléfono',
+        'El ayuntamiento y tu dirección',
         'La cuenta en el banco',
         'Compras, basura y reciclaje',
         'Médico, síntomas y farmacia',
@@ -455,7 +456,7 @@ export default {
     plan: 'Plan semanal', by: { card: 'tarjeta', bizum: 'Bizum', transfer: 'transferencia', paypal: 'PayPal' },
     askP: 'Puedes pagar por {byMessage}. Pídeme los datos y te los mando por mensaje.', askWa: 'Pedir los datos por WhatsApp', askMail: 'Pedir los datos por correo',
     hello: 'Hola, Mariko. Quiero pagar: {x}. ¿Me mandas los datos?',
-    stopH2: 'Dejar el plan o desistir', stopP: 'Puedes dejar el plan al final de cada mes. En los primeros 14 días puedes desistir del contrato. Entonces pagas una cuarta parte del precio mensual por cada clase que hemos hecho. Después de una clase del plan de {oneMonth} son {perLesson}. Te devuelvo los otros {refund}.',
+    stopH2: 'Dejar el plan o desistir', stopP: 'Puedes dejar el plan al final de cada mes. En los primeros 14 días puedes desistir del contrato. Entonces pagas una cuarta parte del precio mensual por cada clase que hemos hecho.', stopEx: 'Después de una clase de tu plan de {oneMonth}, pagas {perLesson}. Te devuelvo los otros {refund}.',
     stopWhat: 'Quiero', stops: ['dejar el plan al final del mes', 'desistir del contrato'], stopHello: 'Hola, Mariko. Soy {n}. Quiero {x}.',
     stopWa: 'Confirmar por WhatsApp', stopMail: 'Confirmar por correo', portal: 'Ver o cancelar el cobro mensual'
   }

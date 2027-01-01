@@ -172,7 +172,6 @@
         el('div', { className: 'btns' },
           el('a', { className: 'btn', href: `${t.contact}?level=${band}` }, t.send),
           el('a', { className: 'btn btn-line', href }, t.see)),
-        el('p', {}, t.note),
         el('button', { className: 'quiet', type: 'button', onclick: () => { band = i = right = asked = 0; ask(); } }, t.again)), '#res');
       draw(flower.parentElement);
     };

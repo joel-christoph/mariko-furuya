@@ -52,7 +52,7 @@ export default {
   },
   prices: {
     h2: 'Preise',
-    head: ['Unterricht', '1 Person', '2 Personen'], each: '{x} pro Termin', pp: '{x} pro Person',
+    head: ['Unterricht', '1 Person', '2 Personen'], each: '{x} pro Termin', pp: '{x} pro Person', both: '{x} pro Person und Termin',
     rows: [['Jede Woche, zu Ihrer festen Zeit', '4 Termine mit je 60 Minuten im Monat', '{oneMonth}', '{twoMonth}'],
       ['Ein einzelner Termin', '60 Minuten', '{one}', '{two}'],
       ['Japan in sechs Terminen', '6 Termine mit je 60 Minuten vor der Reise', '{oneTrip}', '{twoTrip}'],
@@ -87,7 +87,7 @@ export default {
   steps: [['一', 'ichi', 'Sie schreiben mir', 'Nennen Sie mir Ihr Ziel und Ihre freien Zeiten.'],
     ['二', 'ni', 'Wir machen die Probestunde', 'Sie ist online, dauert {firstLessonMinutes} Minuten und ist kostenlos.'],
     ['三', 'san', 'Sie bekommen einen Plan', 'Ich schlage vor, woran wir arbeiten und wann. Sie entscheiden.']],
-  talk: { h2: 'Was möchten Sie auf Japanisch sagen?', p: 'Schreiben Sie mir Ihr Ziel. Ich antworte selbst, auf Deutsch.', fast: 'Auf Superprof antworte ich im Schnitt innerhalb einer Stunde.' },
+  talk: { h2: 'Was möchten Sie auf Japanisch sagen?', p: 'Schreiben Sie mir Ihr Ziel. Ich antworte selbst, auf Deutsch.' },
   lessons: {
     title: 'Japanischunterricht online: Preise und Formate | Mariko Furuya',
     desc: 'Preise für meinen Japanischunterricht, ab {perLesson} pro Termin. Für eine oder zwei Personen, für Reise, JLPT, Kinder und Unternehmen. Kostenlose Probestunde.',
@@ -228,7 +228,7 @@ export default {
     desc: 'Kostenloser Japanisch-Einstufungstest online: bis zu 12 Fragen, von Kana bis N2. Ohne Anmeldung.',
     h1: 'Wie gut ist Ihr Japanisch?',
     lead: 'Bis zu zwölf Fragen, drei Minuten. Ohne Anmeldung. Der Test hört auf, sobald er Ihr Niveau gefunden hat.',
-    start: 'Anfangen', q: 'Frage {n}', read: 'Wie liest man das?', gap: 'Was fehlt?', dunno: 'Weiß ich nicht', again: 'Test wiederholen', send: 'Ergebnis an mich senden', nojs: 'Dieser Teil braucht JavaScript. Sie können ihn auch mit mir in der Probestunde machen.',
+    start: 'Anfangen', q: 'Frage {n}', read: 'Wie liest man das?', gap: 'Was fehlt?', dunno: 'Weiß ich nicht', again: 'Test wiederholen', send: 'Mit meinem Ergebnis eine Stunde anfragen', nojs: 'Dieser Teil braucht JavaScript. Sie können ihn auch mit mir in der Probestunde machen.',
     results: [['Sie fangen bei null an', 'Ein guter Moment für die Laute und die beiden Silbenschriften.', 'lessons'], ['Sie können Kana lesen', 'Als Nächstes kommen Sätze. Die Stufe N5 ist nah.', 'lessons'], ['Sie sind etwa auf N5', 'Mit einem Termin pro Woche können Sie sich auf N5 oder N4 vorbereiten.', 'exam'], ['Sie sind etwa auf N4', 'Sie können sich auf N4 vorbereiten oder mit N3 beginnen.', 'exam'], ['Sie sind etwa auf N3', 'Im Alltag kommen Sie zurecht. Der nächste Schritt ist N2.', 'exam'], ['Sie sind vielleicht auf N2 oder höher', 'Weiter misst der Test nicht. Am meisten helfen Ihnen Gespräche, Lektüre und korrigierte Texte.', 'lessons']],
     see: 'Unterricht ansehen', note: 'Das ist eine erste Einschätzung. Das Sprechen misst der Test nicht. Das sehen wir in der Probestunde.'
   },
@@ -244,7 +244,7 @@ export default {
     name: 'Name', email: 'E-Mail', message: 'Nachricht', optional: 'freiwillig', hint: 'Zum Beispiel: Ich reise im April mit meiner Schwester.',
     any: 'Schreiben Sie in jeder Sprache, die Sie möchten. Die Nachricht enthält auch eine Zusammenfassung auf Japanisch für mich.',
     consent: 'Ich verwende diese Angaben nur, um Ihnen zu antworten.', privacy: 'Datenschutz',
-    submit: 'Senden', byWa: 'Per WhatsApp senden', byMail: 'Per E-Mail senden', required: 'Bitte füllen Sie dieses Feld aus.', badEmail: 'Bitte geben Sie eine vollständige Adresse ein, etwa ana@mail.de.',
+    submit: 'Senden', byWa: 'Per WhatsApp senden', byMail: 'E-Mail-Entwurf öffnen', mailNote: ['Drücken Sie in Ihrem E-Mail-Programm auf „Senden“.', 'Den Termin bestätige ich selbst.'], required: 'Bitte füllen Sie dieses Feld aus.', badEmail: 'Bitte geben Sie eine vollständige Adresse ein, etwa ana@mail.de.',
     ready: 'Ihre Nachricht ist fertig', readyP: 'Falls sich nichts geöffnet hat, wählen Sie hier, wie Sie sie senden.', mail: 'E-Mail', copy: 'Nachricht kopieren', copied: 'Kopiert', edit: 'Etwas ändern',
     sent: 'Nachricht gesendet', sentP: 'Ich antworte Ihnen per E-Mail.', failed: 'Die Nachricht wurde nicht gesendet. Wählen Sie hier einen anderen Weg.',
     direct: 'Möchten Sie lieber ohne Formular schreiben?', nojs: 'Das Formular funktioniert in diesem Browser nicht. Schreiben Sie mir hier:',
@@ -262,7 +262,8 @@ export default {
     companyLead: 'Schreiben Sie mir, wie viele Personen es sind, was sie auf Japanisch können sollen und bis wann. Ich antworte mit einem Vorschlag und einem Gesamtpreis.',
     hellos: { gift: 'Hallo Mariko, ich möchte Japanischstunden verschenken.', companies: 'Hallo Mariko, ich interessiere mich für Japanisch für ein Unternehmen.', kids: 'Hallo Mariko, ich interessiere mich für Japanisch für Kinder.' },
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
-    subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen'
+    subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen', subjectCourse: 'Online-Kurs für ein Unternehmen oder eine Schule',
+    ask: ['Online-Kurs anfragen', 'Workshop in Valencia anfragen'], alone: 'Stattdessen eine Privatstunde buchen'
   },
   privacy: {
     title: 'Datenschutz | Mariko Furuya', desc: 'Welche Daten diese Website verwendet und wofür.',
@@ -274,7 +275,7 @@ export default {
       ['Welche Daten', 'Nur das, was Sie in das Formular schreiben. Ich nutze es, um Ihnen zu antworten und den Unterricht zu planen. Wenn Sie WhatsApp oder Gmail wählen, läuft die Nachricht über diesen Dienst. Um sie auf Japanisch zu lesen, nutze ich manchmal Google Übersetzer. An andere gebe ich Ihre Daten nicht weiter.'],
       ['Rechtsgrundlage', 'Ihre Anfrage und, wenn wir beginnen, der Vertrag über den Unterricht (Artikel 6 Absatz 1 Buchstabe b der DSGVO).'],
       ['Wie lange', 'Solange das Gespräch oder der Kurs dauert. Danach lösche ich die Daten, außer das Gesetz verlangt eine Aufbewahrung.'],
-      ['Cookies', 'Diese Website verwendet keine Cookies und misst Ihre Besuche nicht. Wenn Sie die Sprache, die Schriftgröße oder den dunklen Modus ändern, merkt sich das Ihr Browser. Schriften und Bilder kommen von der Website selbst.'],
+      ['Cookies', 'Diese Website verwendet keine Cookies und misst Ihre Besuche nicht. Wenn Sie die Sprache, die Schriftgröße oder den dunklen Modus ändern, merkt sich das Ihr Browser. Wenn Sie beim Schreiben die Sprache wechseln, behält Ihr Browser Ihren Text und die gewählten Zeiten in diesem Tab und füllt das Formular einmal damit aus. Nach zehn Minuten verwendet er sie nicht mehr. Schriften und Bilder kommen von der Website selbst.'],
       ['Hosting', 'Die Website liegt bei GitHub Pages. GitHub kann aus Sicherheitsgründen die IP-Adresse der Besucher speichern. GitHub und Google können Daten auch in den USA verarbeiten.'],
       ['Ihre Rechte', 'Sie können bei mir Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, eine Kopie erhalten oder die Nutzung einschränken lassen. Sie können der Nutzung auch widersprechen oder sich bei der spanischen Datenschutzbehörde (AEPD) beschweren.']]
   },
@@ -392,9 +393,9 @@ export default {
       h2: 'Die zwölf Termine',
       items: [
         'Sich bei Nachbarn und Kollegen vorstellen',
-        'Das Rathaus und Ihre Adresse',
         'Wohnungssuche und Gespräch mit der Agentur',
         'Strom, Wasser, Internet und Telefon',
+        'Das Rathaus und Ihre Adresse',
         'Das Bankkonto',
         'Einkaufen, Müll und Recycling',
         'Arzt, Symptome und Apotheke',
@@ -449,7 +450,7 @@ export default {
     plan: 'Wochenplan', by: { card: 'Karte', transfer: 'Überweisung', paypal: 'PayPal', bizum: 'Bizum (Spanien)' },
     askP: 'Sie können per {byMessage} bezahlen. Fragen Sie mich nach den Zahlungsdaten. Ich schicke sie Ihnen in einer Nachricht.', askWa: 'Zahlungsdaten per WhatsApp anfragen', askMail: 'Zahlungsdaten per E-Mail anfragen',
     hello: 'Hallo Mariko, ich möchte bezahlen: {x}. Können Sie mir die Zahlungsdaten schicken?',
-    stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen. Dann bezahlen Sie für jede Stunde, die stattgefunden hat, ein Viertel des Monatspreises. Nach einer Stunde im Plan für {oneMonth} sind das {perLesson}. Die übrigen {refund} zahle ich Ihnen zurück.',
+    stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen. Dann bezahlen Sie für jede Stunde, die stattgefunden hat, ein Viertel des Monatspreises.', stopEx: 'Nach einer Stunde in Ihrem Plan für {oneMonth} bezahlen Sie {perLesson}. Die übrigen {refund} zahle ich Ihnen zurück.',
     stopWhat: 'Ich möchte', stops: ['den Plan zum Monatsende beenden', 'den Vertrag widerrufen'], stopHello: 'Hallo Mariko, hier ist {n}. Ich möchte {x}.',
     stopWa: 'Per WhatsApp bestätigen', stopMail: 'Per E-Mail bestätigen', portal: 'Monatliche Zahlung ansehen oder kündigen'
   }

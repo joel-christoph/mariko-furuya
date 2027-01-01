@@ -49,7 +49,7 @@ export default {
   },
   prices: {
     h2: 'Priser',
-    head: ['Time', '1 person', '2 personer'], each: '{x} per time', pp: '{x} per person',
+    head: ['Time', '1 person', '2 personer'], each: '{x} per time', pp: '{x} per person', both: '{x} per person per time',
     rows: [['Hver uke, på tidspunktet du velger', '4 timer på 60 minutter i måneden', '{oneMonth}', '{twoMonth}'],
       ['Én enkelt time', '60 minutter', '{one}', '{two}'],
       ['Japan på seks undervisningstimer', '6 timer på 60 minutter før reisen', '{oneTrip}', '{twoTrip}'],
@@ -58,8 +58,8 @@ export default {
       ['club', 'Leseklubb på japansk, fra N2.', 'Én gang i måneden, 90 minutter, 4 til 8 personer. Pris per person.', '{readingClub}', 'Til ventelisten', 'contact?wait=club'],
       ['kids', 'Barn og ungdom.', '4 timer på 45 minutter i måneden.', '{kidsMonth}', '', ''],
       ['languages', 'Spansk, fransk og tysk.', '4 timer på 60 minutter i måneden.', '{oneMonth}', 'Gratis første time', 'contact?goal=10'],
-      ['company', 'Bedrifter og skoler.', '60 minutter på nett, opptil 6 personer.', 'fra {companyFrom}', 'Be om et tilbud', 'contact?goal=6'],
-      ['workshop', 'Workshop i Valencia.', 'En halv dag for bedrifter, skoler og foreninger.', 'fra {workshopFrom}', 'Be om et tilbud', 'contact?goal=6'],
+      ['company', 'Bedrifter og skoler.', '60 minutter på nett, opptil 6 personer.', 'fra {companyFrom}', 'Be om et nettkurs', 'contact?goal=6'],
+      ['workshop', 'Workshop i Valencia.', 'En halv dag for bedrifter, skoler og foreninger.', 'fra {workshopFrom}', 'Be om en workshop i Valencia', 'contact?goal=6'],
       ['gift', 'Gavekort.', 'Én time, én måned eller et kurs. Gjelder i tre år.', 'fra {one}', 'Bestill et gavekort', 'contact?goal=9']],
     next: 'Neste gruppe: {level}, {date}, {time} (spansk tid). Plasser: {places}.',
     note: 'Priser i {year} for nye elever. Du kan avlyse en time gratis inntil 24 timer før og avslutte planen ved slutten av hver måned.',
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Du skriver til meg', 'Fortell meg hva du vil oppnå, og hvilke tider som passer.'],
     ['二', 'ni', 'Vi har den første timen', 'Den er på nett, varer i {firstLessonMinutes} minutter og er gratis.'],
     ['三', 'san', 'Du får en plan', 'Jeg foreslår hva vi skal jobbe med og når. Du bestemmer.']],
-  talk: { h2: 'Hva vil du gjerne si på japansk?', p: 'Fortell meg om målet ditt, gjerne på norsk. Jeg svarer selv.', fast: 'På Superprof svarer jeg i gjennomsnitt innen en time.' },
+  talk: { h2: 'Hva vil du gjerne si på japansk?', p: 'Fortell meg om målet ditt, gjerne på norsk. Jeg svarer selv.' },
   mini: {
     title: 'Gratis minitime i japansk på 5 minutter | Mariko Furuya',
     desc: 'Litt japansk på fem minutter: les et ord, si hvordan ramenen var, og ta riktig tog. Gratis og uten registrering.',
@@ -104,7 +104,7 @@ export default {
   },
   test: { nojs: 'Denne delen trenger JavaScript. Du kan også gjøre den med meg i den første timen.' },
   contact: {
-    heads: { gift: 'Gi japansktimer i gave', wait: 'Sett deg på ventelisten' },
+    heads: { company: 'Be om et tilbud', gift: 'Gi japansktimer i gave', wait: 'Sett deg på ventelisten' },
     title: 'Bestill gratis første time i japansk | Mariko Furuya',
     desc: 'Bestill den første japansktimen med Mariko Furuya: {firstLessonMinutes} minutter på nett, gratis. Fortell meg om målet, nivået og tidene dine.',
     goal: 'Jeg vil lære japansk', goals: ['fra null', 'til en reise', 'til JLPT', 'for å samtale eller ta det opp igjen', 'for å lese litteratur', 'for barna mine', 'for bedriften eller skolen min', 'av en annen grunn', 'for å bo i Japan', 'som gave til noen', 'et annet språk: spansk, fransk eller tysk'],
@@ -115,7 +115,7 @@ export default {
     name: 'Navn', email: 'E-post', message: 'Melding', optional: 'valgfritt', hint: 'For eksempel: jeg reiser i april med søsteren min.',
     any: 'Skriv på det språket du vil. Meldingen inneholder også et sammendrag på japansk til meg.',
     consent: 'Jeg bruker opplysningene bare til å svare deg.', privacy: 'Personvern',
-    submit: 'Send', byWa: 'Send med WhatsApp', byMail: 'Send med e-post', required: 'Fyll ut dette feltet.', badEmail: 'Skriv en fullstendig adresse, for eksempel anna@mail.no.',
+    submit: 'Send', byWa: 'Send med WhatsApp', byMail: 'Åpne e-postutkastet', mailNote: ['Trykk på «Send» i e-postprogrammet ditt.', 'Jeg bekrefter tidspunktet selv.'], required: 'Fyll ut dette feltet.', badEmail: 'Skriv en fullstendig adresse, for eksempel anna@mail.no.',
     ready: 'Meldingen din er klar', readyP: 'Hvis ingenting har åpnet seg, velger du her hvordan du sender den.', mail: 'E-post', copy: 'Kopier meldingen', copied: 'Kopiert', edit: 'Endre noe',
     sent: 'Meldingen er sendt', sentP: 'Jeg svarer på e-post.', failed: 'Meldingen ble ikke sendt. Velg en annen måte her.',
     direct: 'Vil du heller skrive uten skjema?', nojs: 'Skjemaet virker ikke i denne nettleseren. Skriv til meg her:',
@@ -136,7 +136,8 @@ export default {
     giftLead: 'Skriv navnet og hvilken dag du trenger gavekortet. Jeg svarer selv.',
     hellos: { gift: 'Hei, Mariko. Jeg vil gjerne gi japansktimer i gave.', companies: 'Hei, Mariko. Jeg er interessert i japansk for en bedrift.', kids: 'Hei, Mariko. Jeg er interessert i japansk for barn.' },
     waits: { group: 'Jeg vil gjerne stå på ventelisten til en gruppe.', club: 'Jeg vil gjerne stå på ventelisten til leseklubben.' },
-    subject: 'Første japansktime', subjectCompany: 'Japansk for en bedrift'
+    subject: 'Første japansktime', subjectCompany: 'Japansk for en bedrift', subjectCourse: 'Nettkurs for en bedrift eller skole',
+    ask: ['Be om et nettkurs', 'Be om en workshop i Valencia'], alone: 'Bestill en privattime i stedet'
   },
   privacy: {
     title: 'Personvern | Mariko Furuya', desc: 'Hvilke opplysninger nettstedet bruker, og hvorfor.',
@@ -148,7 +149,7 @@ export default {
       ['Hvilke opplysninger', 'Bare det du skriver i skjemaet. Jeg bruker det til å svare deg og planlegge timene. Velger du WhatsApp eller Gmail, går meldingen gjennom den tjenesten. For å lese den på japansk bruker jeg Google Oversetter. Jeg gir ikke opplysningene dine til andre.'],
       ['Rettslig grunnlag', 'Forespørselen din og, hvis vi begynner, avtalen om timene (artikkel 6 nr. 1 bokstav b i GDPR).'],
       ['Hvor lenge', 'Så lenge samtalen eller kurset varer. Deretter sletter jeg dem, bortsett fra det loven krever at jeg tar vare på.'],
-      ['Informasjonskapsler', 'Nettstedet bruker ingen informasjonskapsler og måler ikke besøkene dine. Endrer du språket, tekststørrelsen eller mørk modus, husker nettleseren din det. Skrifter og bilder kommer fra selve nettstedet.'],
+      ['Informasjonskapsler', 'Nettstedet bruker ingen informasjonskapsler og måler ikke besøkene dine. Endrer du språket, tekststørrelsen eller mørk modus, husker nettleseren din det. Bytter du språk mens du skriver, beholder nettleseren din teksten og de valgte tidspunktene i denne fanen og fyller ut skjemaet én gang. Etter ti minutter bruker den dem ikke lenger. Skrifter og bilder kommer fra selve nettstedet.'],
       ['Drift', 'Nettstedet ligger på GitHub Pages. GitHub kan av sikkerhetsgrunner lagre IP-adressen til besøkende. GitHub og Google kan også behandle opplysninger i USA.'],
       ['Rettighetene dine', 'Du kan be meg om å vise, rette eller slette opplysningene dine, sende deg en kopi eller begrense bruken av dem. Du kan også protestere mot bruken eller klage til det spanske datatilsynet (AEPD).']]
   },
@@ -180,7 +181,7 @@ export default {
     plan: 'Ukeplan', by: { card: 'kort', transfer: 'bankoverføring', paypal: 'PayPal', bizum: 'Bizum (Spania)' },
     askP: 'Du kan betale med {byMessage}. Be meg om opplysningene, så sender jeg dem i en melding.', askWa: 'Be om opplysningene på WhatsApp', askMail: 'Be om opplysningene på e-post',
     hello: 'Hei, Mariko. Jeg vil betale: {x}. Kan du sende meg opplysningene?',
-    stopH2: 'Avslutt planen eller angre avtalen', stopP: 'Du kan avslutte planen ved slutten av hver måned. De første 14 dagene kan du angre avtalen. Da betaler du en fjerdedel av månedsprisen for hver time vi har hatt. Etter én time i planen til {oneMonth} blir det {perLesson}. De andre {refund} betaler jeg tilbake.',
+    stopH2: 'Avslutt planen eller angre avtalen', stopP: 'Du kan avslutte planen ved slutten av hver måned. De første 14 dagene kan du angre avtalen. Da betaler du en fjerdedel av månedsprisen for hver time vi har hatt.', stopEx: 'Etter én time i planen din til {oneMonth} betaler du {perLesson}. De andre {refund} betaler jeg tilbake.',
     stopWhat: 'Jeg vil', stops: ['avslutte planen ved slutten av måneden', 'angre avtalen'], stopHello: 'Hei, Mariko. Dette er {n}. Jeg vil {x}.',
     stopWa: 'Bekreft på WhatsApp', stopMail: 'Bekreft på e-post', portal: 'Se eller avslutt den månedlige betalingen'
   }

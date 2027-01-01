@@ -248,7 +248,7 @@ html:not(.js) .under{display:block}
 .prices tbody th span{display:block;margin-top:.2em;line-height:1.4}
 .prices tbody td{text-align:right;white-space:nowrap;font-weight:700;font-size:clamp(1.3rem,2.2cqi,1.9rem);line-height:1.2;padding:20px 0 20px 16px;border-bottom:1px solid var(--grid);vertical-align:baseline}
 .prices tbody th{vertical-align:baseline}
-.prices td small{display:block;font-size:1rem;font-weight:400;line-height:1.4;margin-top:.15em;white-space:normal}
+.prices td small{display:block;font-size:1rem;font-weight:400;line-height:1.4;margin-top:.15em}.prices td small+small{white-space:normal;text-wrap:balance}
 .also li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid var(--grid);line-height:1.42}
 .also strong{white-space:nowrap;font-size:1.25rem}
 .also li:target{background:var(--tint)}
@@ -262,7 +262,7 @@ html:not(.js) .under{display:block}
   .prices tr:first-child{border-top:2px solid var(--ink)}
   .prices tbody th{grid-column:1/-1;padding:0;border:0}
   .prices tbody td{padding:0;border:0;text-align:left;font-size:1.5rem}
-  .prices td::before{content:attr(data-h);display:block;font-weight:400;font-size:1rem;line-height:1.4}
+  .prices td::before{content:attr(data-h);display:block;font-weight:400;font-size:1rem;line-height:1.4}.prices td small{white-space:normal}
 }
 .price-line{border-block:2px solid var(--ink);padding:22px 0;font-size:clamp(1.3rem,2.1cqi,1.75rem);line-height:1.3;max-width:none}
 .price-two{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}.price-two p{margin:0;flex:0 1 auto;max-width:none}
@@ -395,10 +395,10 @@ ol.next li :is(h2,h3),.talk ol.next li :is(h2,h3){align-self:end;margin:0;font-s
 /* On a phone the form uses the full width, so that a day in the calendar is wide enough for a thumb. */
 @container page (max-width:44rem){.talk-in>.talk-box,.pay-in>.talk-box{margin-inline:calc(-1*var(--pad));border-inline:0;padding:26px var(--pad) 30px}.form .btns .btn,.out .btns .btn,.wide{flex:1 1 100%;width:100%}}
 .form,.learn,.gift-fields,.company-fields,.other-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-/* What the form is about, if the visitor comes from a waiting list or a workshop */
-.form .for{margin:0}.for{display:none;justify-content:space-between;align-items:baseline;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--grid);line-height:1.5}.for strong{flex:none;max-width:40%;text-align:right}.on-group .for-group,.on-club .for-club,.on-workshop .for-workshop{display:flex}
+/* What the form is about: a waiting list, an online course for a company or a workshop. The link in this line leads to the other way. */
+.form .for{margin:0}.for{display:none;justify-content:space-between;align-items:baseline;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--grid);line-height:1.5}.for strong{flex:none;max-width:40%;text-align:right}.for a{display:block;width:fit-content;margin-top:.3em}.on-group .for-group,.on-club .for-club,.on-workshop .for-workshop,.is-company:not(.on-workshop) .for-company{display:flex}
 /* The form asks only for what the request needs. A gift: the person and the day. A company: the number of people, the aim and the day. A waiting list: no time. Another language: which one, and a level from A1 to B2. */
-.gift-fields,.company-fields,.other-fields,.date-field,.is-gift :is(.learn,.explain,#when),.is-company .learn,.is-other .own-level,.no-time #when,:is(.from-gift,.from-other) .goal{display:none}
+.gift-fields,.company-fields,.other-fields,.date-field,.is-gift :is(.learn,.explain,#when),.is-company .learn,.is-other .own-level,.no-time :is(#when,.timed),:is(.from-gift,.from-other) .goal{display:none}
 .is-gift .gift-fields,.is-company .company-fields,.is-other .other-fields{display:grid}
 :is(.is-gift,.is-company) .date-field{display:block}
 .gift-lead,.company-lead,:is(.is-gift,.is-company) .goal-lead,.gift-name,.company-name,.is-company .own-name,.is-gift .own-name:not(.gift-too){display:none}
@@ -477,7 +477,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:20px;max-width:none;border-top:2px solid var(--ink);padding-top:14px;font-size:1.25rem}
 .total strong{font-size:clamp(1.7rem,3cqi,2.3rem);line-height:1.1;font-weight:700}
 .wide{display:block;width:100%}
-.wide+.small,.wide+.wide{margin-top:12px}
+.wide+.small,.wide+.wide,.after-send{margin-top:12px}
 .bizum{font-weight:700}
 .form .ask-bank .btns{margin-top:.9em}
 .stop{margin-top:1.4em;max-width:34rem}
@@ -655,7 +655,7 @@ html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}
   .bar-in,.tools{flex-wrap:wrap}.lang{margin-left:0}.lang ul{right:auto;left:0}.top{flex-wrap:wrap}.brand .hana{display:none}
   .btn,.study-tools .btn{min-width:0;max-width:100%;padding-inline:.8em;overflow-wrap:anywhere}
   .prices tr{grid-template-columns:minmax(0,1fr)}
-  .also li{flex-wrap:wrap}.cal{gap:2px}.cal button,.cal .off{font-size:1rem;height:2.4rem}.cal small{font-size:.6rem}.cal .wd{font-size:.75rem;overflow:hidden}.options label{padding-left:40px}.options strong{white-space:normal}.total{flex-wrap:wrap}.chips span{overflow-wrap:anywhere}.foot{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+  .also li{flex-wrap:wrap}.form .for{flex-wrap:wrap;gap:6px 14px}.for>span{min-width:0;overflow-wrap:anywhere}.cal{gap:2px}.cal button,.cal .off{font-size:1rem;height:2.4rem}.cal small{font-size:.6rem}.cal .wd{font-size:.75rem;overflow:hidden}.options label{padding-left:40px}.options strong{white-space:normal}.total{flex-wrap:wrap}.chips span{overflow-wrap:anywhere}.foot{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
   h1{font-size:1.75rem;overflow-wrap:anywhere;hyphens:auto}h2,.talk h1,.talk h2,.end h2{font-size:1.5rem;overflow-wrap:anywhere;hyphens:auto}h3,.quote p{font-size:1.25rem;overflow-wrap:anywhere}
   .levels tbody th{font-size:1.4rem;padding-right:14px}.levels td{overflow-wrap:anywhere;hyphens:auto}
   .next li{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.next .sq{--s:56px;grid-row:1}ol.next li :is(h2,h3),.talk ol.next li :is(h2,h3){align-self:center}.next p{grid-column:1/-1}.next li :is(h2,h3,p){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:9 3 3}

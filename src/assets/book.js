@@ -31,10 +31,10 @@
   const moment = (y, m, d, minutes, zone) => { const guess = Date.UTC(y, m - 1, d, 0, minutes), t = guess - ahead(guess, zone) * MIN; return guess - ahead(t, zone) * MIN; };
   const zones = () => { try { return Intl.supportedValuesOf('timeZone'); } catch { return []; } };
   const city = (z, names = c.cities) => { const s = z.split('/').pop().replace(/_/g, ' '); return names[s] || s; };
-  /* A city is enough, in English or in the language of the page, with or without accents: "Lima" and "Bruselas" find their zones. */
+  /* The calendar names only the city. Its distance to UTC changes during the year: New York has UTC−5 in January and UTC−4 from 14 March 2027.
+     A city is enough, in English or in the language of the page, with or without accents: "Lima" and "Bruselas" find their zones. */
   const bare = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const zoneOf = s => { const t = bare(s.replace(/\s*\(.*$/, '').trim()), u = t.replace(/ /g, '_'), z = zones().find(x => bare(city(x)) === t || x.toLowerCase() === u || x.toLowerCase().endsWith('/' + u)) || u; try { clock(z); return z; } catch { return ''; } };
-  const shownZone = (z, names) => { const m = ahead(Date.now(), z), a = Math.abs(m); return `${city(z, names)} (UTC${m < 0 ? '−' : '+'}${Math.floor(a / 60)}${a % 60 ? ':' + String(a % 60).padStart(2, '0') : ''})`; };
   let zone = SPAIN;
   try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; clock(z); zone = z || SPAIN; } catch { /* old browser: Spanish time, and the visitor can change it */ }
   /* A visitor from Mexico or the United States reads times as usual there. */
@@ -47,14 +47,22 @@
   const has = (k, v) => v !== null && $$(`[name="${k}"][value="${CSS.escape(v)}"],[name="${k}"] option[value="${CSS.escape(v)}"]`, form).length;
   const pick = (k, v) => { if (has(k, v)) f[k].value = v; };
   for (const k of ['goal', 'level', 'people', 'language', 'step']) pick(k, q.get(k));
-  /* A waiting list or a workshop comes from the address. The form shows it, the visitor cannot delete it by mistake, and the message has it as a line of its own. */
-  const wait = q.get('wait'), queue = ['group', 'club'].includes(wait) && c.lists[wait] || '', what = q.get('what') === 'workshop' && !!c.workshop;
-  if (queue) pick('people', '0');
+  const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex), isOther = () => f.goal.value === String(c.otherIndex);   // another language than Japanese
+  /* A waiting list or a workshop comes from the address. The form shows it, the visitor cannot delete it by mistake, and the message has it as a line of its own.
+     A waiting list is for one person. This choice is not in the address, and it goes away with the list, unless the visitor has made it. */
+  const wait = q.get('wait'), persons = $$('[name=people]', form);
+  let queue = ['group', 'club'].includes(wait) && c.lists[wait] || '', what = q.get('what') === 'workshop' && !!c.workshop, preset = !!queue && !q.has('people');
+  if (preset) pick('people', '0');
+  persons.forEach(n => n.addEventListener('change', () => { preset = false; }));
   /* A link from the page about gifts brings the chosen gift. */
   pick('gift', q.get('gift'));
   /* A change of language keeps what is already written. The next page takes it over once and deletes it. */
   let kept = null; try { const k = JSON.parse(sessionStorage.getItem('form')); sessionStorage.removeItem('form'); if (k && Date.now() - k.at < 600000) kept = k; } catch { /* nothing kept */ }
   if (kept) for (const [k, v] of Object.entries(kept.fields)) { if (!f[k]) continue; if (f[k].tagName === 'INPUT' || f[k].tagName === 'TEXTAREA') f[k].value = v; else pick(k, v); }
+  /* The lists are for Japanese. With another language, or with a private lesson in its place, the list ends, and the address, the calendar and the message follow. */
+  let left = false;
+  const leave = () => { queue = ''; left = true; if (preset) persons.forEach(n => { n.checked = false; }); preset = false; };
+  if (queue && isOther()) leave();
   const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
   f.date.min = today();
 
@@ -72,7 +80,6 @@
   };
   const most = () => live ? 1 : 3;
   /* Gifts, companies and waiting lists need no time. */
-  const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex), isOther = () => f.goal.value === String(c.otherIndex);   // another language than Japanese
   const needsTime = () => !queue && !isGift() && !isCompany(), waits = () => !!queue && !isGift() && !isCompany(), isWorkshop = () => what && isCompany();
 
   /* Without a calendar: the hours of settings.json, in Spanish time. A period can have other hours. They are minutes after midnight in UTC. */
@@ -151,7 +158,7 @@
       cells.push(here ? el('button', { type: 'button', 'data-day': k, 'aria-pressed': 'false', onclick: e => { showDay(k); follow(e.currentTarget); } }, el('span', { className: 'vh' }, say(here.ms, DAY)), ...m, el('b', { 'aria-hidden': 'true' }, String(n))) : el('span', { className: 'off', 'aria-hidden': 'true' }, ...m, String(n)));
     }
     cal.replaceChildren(...cells);
-    $('#zone-name').textContent = B.zone.replace('{x}', shownZone(zone));
+    $('#zone-name').textContent = B.zone.replace('{x}', city(zone));
     showDay(byDay.has(day) ? day : [...byDay.keys()][0] || '');
   };
   const fill = async () => {
@@ -179,38 +186,44 @@
     window.headFor?.(f.goal.value, queue && wait);
   };
   /* Gifts and companies have no calendar. It is above the list of goals, and when it comes or goes, the list has to stay where it is. Safari does not see to that itself. */
+  const clean = () => { fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); $('#e-when').textContent = ''; };
   const steady = act => { const at = () => f.goal.getBoundingClientRect().top, y = at(); window.guided = performance.now() + 900; root.style.overflowAnchor = 'none'; act(); scrollBy({ top: at() - y, behavior: 'instant' }); root.style.overflowAnchor = ''; };
-  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; steady(() => { fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); goal(); }); if (B.cal && !asked && needsTime()) fill(); });
+  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; steady(() => { clean(); if (queue && isOther()) leave(); goal(); }); if (B.cal && !asked && needsTime()) fill(); });
 
-  f.tz.value = shownZone(zone);
+  f.tz.value = city(zone);
   f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: c.cities[z.split('/').pop().replace(/_/g, ' ')] || z.replace(/_/g, ' ') }))); f.tz.select(); });
-  f.tz.addEventListener('change', () => { const z = zoneOf(f.tz.value); if (z && z !== zone) { zone = z; showCal(); } f.tz.value = shownZone(zone); });
+  f.tz.addEventListener('change', () => { const z = zoneOf(f.tz.value); if (z && z !== zone) { zone = z; showCal(); } f.tz.value = city(zone); });
   $('#zone-edit').addEventListener('click', e => { const z = $('#zone-box'); z.hidden = !z.hidden; e.currentTarget.setAttribute('aria-expanded', !z.hidden); if (!z.hidden) f.tz.focus(); });
   slots = usual();
-  if (kept) { try { clock(kept.zone); zone = kept.zone; f.tz.value = shownZone(zone); } catch { /* unknown zone */ } chosen = kept.times.filter(ms => B.cal || slots.includes(ms)).slice(0, 3); }
+  if (kept) { try { clock(kept.zone); zone = kept.zone; f.tz.value = city(zone); } catch { /* unknown zone */ } chosen = kept.times.filter(ms => B.cal || slots.includes(ms)).slice(0, 3); }
   showCal(); if (chosen.length) showDay(key(wall(chosen[0], zone))); goal();
   if (B.cal && needsTime()) fill();
   const typed = k => (f[k]?.value || '').trim();
   const shown = k => !typed(k) ? '' : f[k].selectedOptions ? f[k].selectedOptions[0].textContent : $$('span,strong', $(`[name=${k}]:checked`, form).parentElement).map(n => n.textContent.trim()).join(J ? ', ' : '、');
   /* The links to the other languages keep the offer in their address: goal, gift, level, number of people. Names and texts never go into an address.
      The direct way, by WhatsApp or email, says what it is about: a gift, a company, children, a waiting list. */
-  const subjectOf = () => { const kind = isGift() ? 'subjectGift' : isWorkshop() ? 'subjectWorkshop' : isCompany() ? 'subjectCompany' : waits() ? 'subjectWait' : isOther() ? 'subjectOther' : 'subject'; return [(kind === 'subjectWait' ? `${c.wait}: ${queue}` : kind === 'subjectWorkshop' ? c.workshop : c[kind]) + (J ? `（${J[kind]}）` : ''), kind]; };
-  const others = $$('a[hreflang]'), direct = $('.direct a'), offerOf = () => {
+  const subjectOf = () => { const kind = isGift() ? 'subjectGift' : isWorkshop() ? 'subjectWorkshop' : isCompany() ? 'subjectCourse' : waits() ? 'subjectWait' : isOther() ? 'subjectOther' : 'subject'; return [(kind === 'subjectWait' ? `${c.wait}: ${queue}` : kind === 'subjectWorkshop' ? c.workshop : c[kind]) + (J ? `（${J[kind]}）` : ''), kind]; };
+  const others = $$('a[hreflang]'), direct = $('.direct a'), alone = $$('.alone'), offerOf = () => {
     const p = new URLSearchParams();
-    for (const k of ['goal', ...(isGift() ? ['gift'] : isCompany() ? [] : isOther() ? ['language', 'step', 'people'] : ['level', 'people'])]) if (f[k].value) p.set(k, f[k].value);
-    if (queue) p.set('wait', wait); if (what) p.set('what', 'workshop');
+    for (const k of ['goal', ...(isGift() ? ['gift'] : isCompany() ? [] : isOther() ? ['language', 'step', 'people'] : ['level', 'people'])]) if (f[k].value && !(k === 'people' && preset)) p.set(k, f[k].value);
+    alone.forEach(a => { a.search = p; });   // the same wishes without the waiting list
+    if (queue) p.set('wait', wait); if (isWorkshop()) p.set('what', 'workshop');
     others.forEach(a => { a.search = p; a.dataset.offer = 1; });
     const end = J ? '.' : '。', more = waits() ? c.waits[wait] : isWorkshop() ? c.workshop + end : isGift() && typed('gift') ? shown('gift') + end : '';
     const hello = encodeURIComponent((c.hello[f.goal.value] || c.hello['']) + (more && (J ? ' ' : '') + more));
     if (direct) direct.href = direct.href.replace(/\?.*$/, c.wa ? `?text=${hello}` : `?subject=${encodeURIComponent(subjectOf()[0])}&body=${hello}`);
     return p;
   };
-  offerOf();
   /* On the contact page the address follows the choice, so a reload and a copied link keep it. The question about the goal stays visible if the visitor chose the goal here. */
-  form.addEventListener('change', () => {
-    const p = offerOf().toString(); if (!head) return;
+  const write = () => {
+    const p = offerOf().toString(); if (!head && !left) return;
     try { history.replaceState({ chosen: !root.matches('.from-gift,.from-other') }, '', location.pathname + (p && '?' + p) + location.hash); } catch { /* Safari allows 100 changes in 30 seconds */ }
-  });
+  };
+  form.addEventListener('change', write); if (left) write(); else offerOf();
+  /* A private lesson in the place of a waiting list, a workshop in the place of an online course, and back. What is already written stays. A new tab opens the address of the link. */
+  const turn = (links, act) => links.forEach(a => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); clean(); act(); }));
+  turn(alone, () => { leave(); goal(); write(); if (B.cal && !asked) fill(); const h = $('#talk-h'); h.tabIndex = -1; h.focus({ preventScroll: true }); window.bring?.(h); });
+  turn($$('.swap'), () => { what = !what; goal(); write(); $(`.for-${what ? 'workshop' : 'company'} a`).focus({ preventScroll: true }); });
   others.forEach(a => a.addEventListener('click', () => {
     const fields = {}; for (const n of $$('input,select,textarea', form)) if (n.name && !['tz', 'website'].includes(n.name) && n.value.trim() && (n.type !== 'radio' || n.checked)) fields[n.name] = n.value;
     const r = form.closest('.talk').getBoundingClientRect();
@@ -236,22 +249,24 @@
   const sent = () => needsTime() ? chosen : [];
   /* The day of a gift or of a company, always with the year */
   const until = (t, options) => f.date.value ? new Intl.DateTimeFormat(t, { year: 'numeric', ...options, timeZone: 'UTC' }).format(Date.parse(f.date.value + 'T12:00Z')) : '', size = () => typed('size').normalize('NFKC');
-  const visitorPart = () => [['wait', waits() ? queue : ''], ['goal', isGift() && typed('gift') || isOther() ? '' : shown('goal')], ['', isWorkshop() ? c.workshop : ''], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftBy', typed('name')], ['giftDate', until(tag, DAY)]] : isCompany() ? [['size', size()], ['companyDate', until(tag, DAY)], ['explain', f.explain ? shown('explain') : ''], ['companyBy', typed('name')]] : [...(isOther() ? [['language', shown('language')], ['level', shown('step')]] : [['level', shown('level')]]), ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? shownZone(zone) : ''], ['name', isGift() || isCompany() ? '' : typed('name')], ['email', typed('email')]]
+  const visitorPart = () => [['wait', waits() ? queue : ''], ['goal', isGift() && typed('gift') || isOther() || isCompany() && !what ? '' : shown('goal')], ['', isWorkshop() ? c.workshop : isCompany() ? c.subjectCourse : ''], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftBy', typed('name')], ['giftDate', until(tag, DAY)]] : isCompany() ? [['size', size()], ['companyDate', until(tag, DAY)], ['explain', f.explain ? shown('explain') : ''], ['companyBy', typed('name')]] : [...(isOther() ? [['language', shown('language')], ['level', shown('step')]] : [['level', shown('level')]]), ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? city(zone) : ''], ['name', isGift() || isCompany() ? '' : typed('name')], ['email', typed('email')]]
     .filter(([, v]) => v).map(([k, v]) => k ? `${c[k]}: ${v}` : v).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
+  /* How many hours the visitor's clock is ahead of the Spanish one at the chosen times. Summer time does not begin everywhere on the same day, so there can be two answers. */
+  const gaps = () => [...new Set((sent().length ? sent() : [Date.now()]).map(ms => (ahead(ms, zone) - ahead(ms, SPAIN)) / 60))];
   /* This page writes the answer to the visitor. The facts stand after the #, so no server ever sees them. */
-  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(ahead(Date.now(), zone) === ahead(Date.now(), SPAIN) ? {} : { z: zone }), n: typed('name'), ...(isGift() ? { g: f.gift.value, to: typed('giftTo') } : isCompany() ? { c: size(), ...(isWorkshop() ? { k: 1 } : {}) } : { ...(isOther() ? { x: f.language.value } : {}), ...(waits() ? { w: wait } : {}) }), ...((isGift() || isCompany()) && f.date.value ? { d: f.date.value } : {}) })}`;
+  const answer = () => `${c.site}sensei/#${new URLSearchParams({ l: c.code, ...(sent().length ? { t: sent().map(ms => (ms / MIN).toString(36)).join('-') } : {}), ...(gaps().some(h => h) ? { z: zone } : {}), n: typed('name'), ...(isGift() ? { g: f.gift.value, to: typed('giftTo') } : isCompany() ? { c: size(), ...(isWorkshop() ? { k: 1 } : {}) } : { ...(isOther() ? { x: f.language.value } : {}), ...(waits() ? { w: wait } : {}) }), ...((isGift() || isCompany()) && f.date.value ? { d: f.date.value } : {}) })}`;
   const japanesePart = brief => {
     if (!J) return `\n\n${c.forTeacher}：${answer()}`;
-    const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', h = (ahead(Date.now(), zone) - ahead(Date.now(), SPAIN)) / 60;
-    const far = h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)));
+    const at = (names, k) => f[k]?.value ? names[+f[k].value] : '', [h, two] = gaps();
+    const far = two !== undefined ? '' : `（${h === 0 ? J.same : (h > 0 ? J.later : J.earlier).replace('{n}', String(Math.abs(h)))}）`;
     /* On days with other hours, Mariko reads both clocks. */
     const D = { month: 'numeric', day: 'numeric', weekday: 'short', ...HOUR }, away = sent().some(ms => other(dateIn(ms, JAPAN)).length);
     const time = sent().map(ms => !away ? say(ms, D, SPAIN, 'ja') : other(dateIn(ms, JAPAN)).length ? `${say(ms, D, JAPAN, 'ja')}（${J.japan}、${J.spain}は${say(ms, HOUR, SPAIN, 'ja')}）` : `${say(ms, D, SPAIN, 'ja')}（${J.spain}）`).join('、') + (away || !sent().length ? '' : `（${J.spain}）`);
     const date = [J.date, until('ja', { month: 'numeric', day: 'numeric', weekday: 'short' })], explain = [J.explain, f.explain ? J.langs[f.explain.value] || '日本語' : ''];
     const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], date] : isCompany() ? [[J.people, /^\d+$/.test(size()) ? `${size()}名` : size()], date, explain, [J.company, typed('name')]] : [...(isOther() ? [[J.language, J.langs[f.language.value]], [J.level, at(J.steps, 'step')]] : [[J.level, at(J.levels, 'level')]]), [J.people, at(J.peoples, 'people')], explain];
-    const facts = [waits() ? `${J.waits[wait]}の${J.wait}` : '', at(J.goals, 'goal'), isWorkshop() ? J.workshop : '', ...present.slice(0, 2).map(x => x[1]), time];
+    const facts = [waits() ? `${J.waits[wait]}の${J.wait}` : '', at(J.goals, 'goal'), isWorkshop() ? J.workshop : isCompany() ? J.course : '', ...present.slice(0, 2).map(x => x[1]), time];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const rows = [[J.site, J.langs[c.code]], [J.wait, waits() ? J.waits[wait] : ''], [J.goal, at(J.goals, 'goal')], [J.what, isWorkshop() ? J.workshop : ''], ...present, [J.when, time], [J.tz, needsTime() ? `${shownZone(zone, J.cities)}（${far}）` : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.wait, waits() ? J.waits[wait] : ''], [J.goal, at(J.goals, 'goal')], [J.what, isWorkshop() ? J.workshop : isCompany() ? J.course : ''], ...present, [J.when, time], [J.tz, needsTime() ? city(zone, J.cities) + far : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
   const compose = brief => visitorPart() + japanesePart(brief);

@@ -49,7 +49,7 @@ export default {
   },
   prices: {
     h2: 'Árak',
-    head: ['Óra', '1 fő', '2 fő'], each: '{x} óránként', pp: '{x} fejenként',
+    head: ['Óra', '1 fő', '2 fő'], each: '{x} óránként', pp: '{x} fejenként', both: '{x} fejenként és óránként',
     rows: [['Minden héten, az általad választott időben', 'Havi 4 óra, egyenként 60 perc', '{oneMonth}', '{twoMonth}'],
       ['Egyetlen óra', '60 perc', '{one}', '{two}'],
       ['Japán hat órában', '6 darab 60 perces óra az utazás előtt', '{oneTrip}', '{twoTrip}'],
@@ -58,8 +58,8 @@ export default {
       ['club', 'Japán nyelvű olvasókör, N2 szinttől.', 'Havonta egyszer, 90 perc, 4–8 fő. Az ár fejenként értendő.', '{readingClub}', 'Várólista', 'contact?wait=club'],
       ['kids', 'Gyerekek és kamaszok.', 'Havi 4 óra, egyenként 45 perc.', '{kidsMonth}', '', ''],
       ['languages', 'Spanyol, francia és német.', 'Havi 4 óra, egyenként 60 perc.', '{oneMonth}', 'Ingyenes első óra', 'contact?goal=10'],
-      ['company', 'Cégek és iskolák.', '60 perc online, legfeljebb 6 fő.', '{companyFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
-      ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj ajánlatot', 'contact?goal=6'],
+      ['company', 'Cégek és iskolák.', '60 perc online, legfeljebb 6 fő.', '{companyFrom}-tól', 'Kérj online tanfolyamot', 'contact?goal=6'],
+      ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj valenciai workshopot', 'contact?goal=6'],
       ['gift', 'Ajándékkártya.', 'Egy óra, egy hónap vagy egy tanfolyam. Három évig érvényes.', '{one}-tól', 'Kérj kártyát', 'contact?goal=9']],
     next: 'Következő csoport: {level}, {date}, {time} (spanyolországi idő). Helyek: {places}.',
     note: 'A {year}. évi árak új tanulóknak szólnak. Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.',
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Írsz nekem', 'Írd meg, mit szeretnél elérni, és melyik időpontok jók neked.'],
     ['二', 'ni', 'Megtartjuk az első órát', 'Online van, {firstLessonMinutes} perces és ingyenes.'],
     ['三', 'san', 'Kapsz egy tervet', 'Javaslom, min dolgozzunk és mikor. Te döntesz.']],
-  talk: { h2: 'Mit szeretnél japánul mondani?', p: 'Írd meg a célodat, akár magyarul is. Én magam válaszolok.', fast: 'A Superprofon átlagosan egy órán belül válaszolok.' },
+  talk: { h2: 'Mit szeretnél japánul mondani?', p: 'Írd meg a célodat, akár magyarul is. Én magam válaszolok.' },
   mini: {
     title: 'Ingyenes japán minilecke 5 percben | Mariko Furuya',
     desc: 'Egy kis japán öt percben: olvass el egy szót, mondd el, milyen volt a rámen, és szállj fel a jó vonatra. Ingyenes, regisztráció nélkül.',
@@ -104,7 +104,7 @@ export default {
   },
   test: { nojs: 'Ehhez a részhez JavaScript kell. Az első órán velem is megcsinálhatod.' },
   contact: {
-    heads: { gift: 'Ajándékozz japánórákat', wait: 'Iratkozz fel a várólistára' },
+    heads: { company: 'Kérj ajánlatot', gift: 'Ajándékozz japánórákat', wait: 'Iratkozz fel a várólistára' },
     title: 'Foglald le az ingyenes első japánórát | Mariko Furuya',
     desc: 'Foglald le az első japánórádat Mariko Furuyával: {firstLessonMinutes} perc online, ingyen. Írd meg a célodat, a szintedet és a jó időpontokat.',
     goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek', 'másik nyelv: spanyol, francia vagy német'],
@@ -115,7 +115,7 @@ export default {
     name: 'Név', email: 'E-mail', message: 'Üzenet', optional: 'nem kötelező', hint: 'Például: áprilisban utazom a nővéremmel.',
     any: 'Írj bármilyen nyelven. Az üzenetben van egy japán összefoglaló is nekem.',
     consent: 'Ezeket az adatokat csak arra használom, hogy válaszoljak neked.', privacy: 'Adatvédelem',
-    submit: 'Küldés', byWa: 'Küldés WhatsAppon', byMail: 'Küldés e-mailben', required: 'Töltsd ki ezt a mezőt.', badEmail: 'Írj be egy teljes címet, például anna@mail.hu.',
+    submit: 'Küldés', byWa: 'Küldés WhatsAppon', byMail: 'E-mail-piszkozat megnyitása', mailNote: ['Nyomd meg a „Küldés” gombot a levelezőprogramodban.', 'Az időpontot én magam erősítem meg.'], required: 'Töltsd ki ezt a mezőt.', badEmail: 'Írj be egy teljes címet, például anna@mail.hu.',
     ready: 'Az üzeneted elkészült', readyP: 'Ha semmi sem nyílt meg, itt válaszd ki, hogyan küldöd el.', mail: 'E-mail', copy: 'Üzenet másolása', copied: 'Másolva', edit: 'Módosítok valamit',
     sent: 'Üzenet elküldve', sentP: 'E-mailben válaszolok.', failed: 'Az üzenet nem ment el. Válassz itt másik módot.',
     direct: 'Inkább űrlap nélkül írnál?', nojs: 'Az űrlap ebben a böngészőben nem működik. Írj nekem itt:',
@@ -136,7 +136,8 @@ export default {
     giftLead: 'Írd meg a nevet, és hogy mikorra kell a kártya. Én magam válaszolok.',
     hellos: { gift: 'Szia, Mariko! Japánórákat szeretnék ajándékozni.', companies: 'Szia, Mariko! Céges japánórák érdekelnek.', kids: 'Szia, Mariko! Gyerekeknek szóló japánórák érdekelnek.' },
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
-    subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek'
+    subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek', subjectCourse: 'Online tanfolyam egy cégnek vagy iskolának',
+    ask: ['Kérj online tanfolyamot', 'Kérj valenciai workshopot'], alone: 'Inkább magánórát foglalok'
   },
   privacy: {
     title: 'Adatvédelem | Mariko Furuya', desc: 'Milyen adatokat használ ez az oldal, és miért.',
@@ -148,7 +149,7 @@ export default {
       ['Milyen adatok', 'Csak az, amit az űrlapba írsz. Arra használom, hogy válaszoljak, és megszervezzem az órákat. Ha a WhatsAppot vagy a Gmailt választod, az üzenet azon a szolgáltatáson megy át. Hogy japánul olvassam, a Google Fordítót használom. Másnak nem adom át az adataidat.'],
       ['Jogalap', 'A kérésed és, ha elkezdjük, az órákról szóló szerződés (GDPR 6. cikk (1) bekezdés b) pont).'],
       ['Meddig', 'Amíg a beszélgetés vagy a tanfolyam tart. Utána törlöm, kivéve azt, amit a törvény szerint meg kell őriznem.'],
-      ['Sütik', 'Ez az oldal nem használ sütiket, és nem méri a látogatásaidat. Ha megváltoztatod a nyelvet, a betűméretet vagy a sötét módot, a böngésződ megjegyzi. A betűk és a képek magáról az oldalról töltődnek be.'],
+      ['Sütik', 'Ez az oldal nem használ sütiket, és nem méri a látogatásaidat. Ha megváltoztatod a nyelvet, a betűméretet vagy a sötét módot, a böngésződ megjegyzi. Ha írás közben nyelvet váltasz, a böngésződ ezen a böngészőlapon megőrzi a szövegedet és a kiválasztott időpontokat, és egyszer kitölti velük az űrlapot. Tíz perc után már nem használja őket. A betűk és a képek magáról az oldalról töltődnek be.'],
       ['Tárhely', 'Az oldal a GitHub Pagesen van. A GitHub biztonsági okból rögzítheti a látogatók IP-címét. A GitHub és a Google az Egyesült Államokban is kezelhet adatokat.'],
       ['A jogaid', 'Kérheted tőlem az adataid megtekintését, javítását vagy törlését, egy másolatot, vagy a használatuk korlátozását. Tiltakozhatsz is a használatuk ellen, és panaszt tehetsz a spanyol adatvédelmi hatóságnál (AEPD).']]
   },
@@ -180,7 +181,7 @@ export default {
     plan: 'Heti csomag', by: { card: 'kártyával', transfer: 'átutalással', paypal: 'PayPallal', bizum: 'Bizummal (Spanyolország)' },
     askP: 'Fizethetsz {byMessage}. Kérd el az adatokat. Üzenetben elküldöm őket.', askWa: 'Adatok kérése WhatsAppon', askMail: 'Adatok kérése e-mailben',
     hello: 'Szia, Mariko! Szeretném kifizetni: {x}. Elküldöd az adatokat?',
-    stopH2: 'Kilépés a csomagból vagy elállás', stopP: 'A csomagból minden hónap végén kiléphetsz. Az első 14 napban elállhatsz a szerződéstől. Ilyenkor minden megtartott óráért a havi ár negyedét fizeted. A {oneMonth}-s csomag egy órája után ez {perLesson}. A többi {refund}-t visszafizetem.',
+    stopH2: 'Kilépés a csomagból vagy elállás', stopP: 'A csomagból minden hónap végén kiléphetsz. Az első 14 napban elállhatsz a szerződéstől. Ilyenkor minden megtartott óráért a havi ár negyedét fizeted.', stopEx: 'A {oneMonth}-s csomagod egy órája után {perLesson}-t fizetsz. A többi {refund}-t visszafizetem.',
     stopWhat: 'Szeretnék', stops: ['kilépni a csomagból a hónap végén', 'elállni a szerződéstől'], stopHello: 'Szia, Mariko! {n} vagyok. Szeretnék {x}.',
     stopWa: 'Megerősítés WhatsAppon', stopMail: 'Megerősítés e-mailben', portal: 'A havi fizetés megtekintése vagy lemondása'
   }

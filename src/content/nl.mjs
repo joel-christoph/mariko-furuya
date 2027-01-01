@@ -52,7 +52,7 @@ export default {
   },
   prices: {
     h2: 'Prijzen',
-    head: ['Les', '1 persoon', '2 personen'], each: '{x} per les', pp: '{x} per persoon',
+    head: ['Les', '1 persoon', '2 personen'], each: '{x} per les', pp: '{x} per persoon', both: '{x} per persoon en per les',
     rows: [['Elke week, op een vast tijdstip', '4 lessen van 60 minuten per maand', '{oneMonth}', '{twoMonth}'],
       ['Eén losse les', '60 minuten', '{one}', '{two}'],
       ['Japan in zes lessen', '6 lessen van 60 minuten voor je reis', '{oneTrip}', '{twoTrip}'],
@@ -87,7 +87,7 @@ export default {
   steps: [['一', 'ichi', 'Je schrijft me', 'Vertel me wat je wilt bereiken en welke tijden je goed uitkomen.'],
     ['二', 'ni', 'We doen de proefles', 'Die is online, duurt {firstLessonMinutes} minuten en is gratis.'],
     ['三', 'san', 'Je krijgt een plan', 'Ik stel voor waaraan we werken en wanneer. Jij beslist.']],
-  talk: { h2: 'Wat zou je in het Japans willen zeggen?', p: 'Vertel me je doel. Ik antwoord zelf, in het Nederlands.', fast: 'Op Superprof antwoord ik gemiddeld binnen een uur.' },
+  talk: { h2: 'Wat zou je in het Japans willen zeggen?', p: 'Vertel me je doel. Ik antwoord zelf, in het Nederlands.' },
   lessons: {
     title: 'Japanse les online: prijzen en lesvormen | Mariko Furuya',
     desc: 'Prijzen van mijn Japanse lessen, vanaf {perLesson} per les. Voor één of twee personen, op reis, JLPT, kinderen en bedrijven. Gratis proefles.',
@@ -228,7 +228,7 @@ export default {
     desc: 'Gratis online niveautest Japans: tot 12 vragen, van kana tot N2. Zonder registratie.',
     h1: 'Wat is jouw niveau Japans?',
     lead: 'Hoogstens twaalf vragen, drie minuten. Zonder registratie. De test stopt zodra je niveau gevonden is.',
-    start: 'Begin', q: 'Vraag {n}', read: 'Hoe lees je dit?', gap: 'Wat ontbreekt?', dunno: 'Ik weet het niet', again: 'Doe de test opnieuw', send: 'Stuur me het resultaat', nojs: 'Dit deel heeft JavaScript nodig. Je kunt het ook met mij doen in de proefles.',
+    start: 'Begin', q: 'Vraag {n}', read: 'Hoe lees je dit?', gap: 'Wat ontbreekt?', dunno: 'Ik weet het niet', again: 'Doe de test opnieuw', send: 'Gebruik mijn resultaat om een les aan te vragen', nojs: 'Dit deel heeft JavaScript nodig. Je kunt het ook met mij doen in de proefles.',
     results: [['Je begint bij nul', 'Een goed moment voor de klanken en de twee lettergreepschriften.', 'lessons'], ['Je kunt kana lezen', 'Nu komen de zinnen. Niveau N5 is dichtbij.', 'lessons'], ['Je zit rond N5', 'Met één les per week kun je je voorbereiden op N5 of N4.', 'exam'], ['Je zit rond N4', 'Je kunt je voorbereiden op N4 of beginnen met N3.', 'exam'], ['Je zit rond N3', 'In het dagelijks leven red je je. De volgende stap is N2.', 'exam'], ['Je zit misschien op N2 of hoger', 'Verder meet de test niet. Spreken, lezen en verbeterde teksten helpen je het meest.', 'lessons']],
     see: 'Bekijk de lessen', note: 'Dit is een eerste schatting. De test meet niet hoe je spreekt. Dat bekijken we in de proefles.'
   },
@@ -244,7 +244,7 @@ export default {
     name: 'Naam', email: 'E-mail', message: 'Bericht', optional: 'niet verplicht', hint: 'Bijvoorbeeld: ik ga in april met mijn zus.',
     any: 'Schrijf in elke taal die je wilt. Het bericht bevat ook een samenvatting in het Japans voor mij.',
     consent: 'Ik gebruik deze gegevens alleen om je te antwoorden.', privacy: 'Privacy',
-    submit: 'Versturen', byWa: 'Verstuur via WhatsApp', byMail: 'Verstuur per e-mail', required: 'Vul dit veld in.', badEmail: 'Schrijf een volledig adres, bijvoorbeeld ana@mail.nl.',
+    submit: 'Versturen', byWa: 'Verstuur via WhatsApp', byMail: 'Open de concept-e-mail', mailNote: ['Druk in je e-mailprogramma op ‘Verzenden’.', 'De tijd bevestig ik zelf.'], required: 'Vul dit veld in.', badEmail: 'Schrijf een volledig adres, bijvoorbeeld ana@mail.nl.',
     ready: 'Je bericht is klaar', readyP: 'Is er niets geopend, kies dan hier hoe je het verstuurt.', mail: 'E-mail', copy: 'Kopieer het bericht', copied: 'Gekopieerd', edit: 'Iets wijzigen',
     sent: 'Bericht verzonden', sentP: 'Ik antwoord je per e-mail.', failed: 'Het bericht is niet verzonden. Kies hier een andere manier.',
     direct: 'Schrijf je liever zonder formulier?', nojs: 'Het formulier werkt niet in deze browser. Schrijf me hier:',
@@ -262,7 +262,8 @@ export default {
     companyLead: 'Vertel me om hoeveel mensen het gaat, wat ze in het Japans moeten kunnen en wanneer. Ik antwoord met een voorstel en een totaalprijs.',
     hellos: { gift: 'Hallo Mariko, ik wil graag lessen Japans cadeau geven.', companies: 'Hallo Mariko, ik heb interesse in lessen Japans voor een bedrijf.', kids: 'Hallo Mariko, ik heb interesse in lessen Japans voor kinderen.' },
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
-    subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf'
+    subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf', subjectCourse: 'Online cursus voor een bedrijf of school',
+    ask: ['Vraag een online cursus aan', 'Vraag een workshop in Valencia aan'], alone: 'Liever een privéles boeken'
   },
   privacy: {
     title: 'Privacy | Mariko Furuya', desc: 'Welke gegevens deze site gebruikt en waarvoor.',
@@ -274,7 +275,7 @@ export default {
       ['Welke gegevens', 'Alleen wat je in het formulier schrijft. Ik gebruik het om je te antwoorden en de lessen te plannen. Kies je WhatsApp of Gmail, dan loopt het bericht via die dienst. Om het in het Japans te lezen gebruik ik soms Google Translate. Verder geef ik je gegevens aan niemand door.'],
       ['Grondslag', 'Je vraag en, als we beginnen, de overeenkomst voor de lessen (artikel 6, lid 1, onder b, van de AVG).'],
       ['Hoe lang', 'Zolang het gesprek of de cursus duurt. Daarna wis ik ze, behalve wat ik van de wet moet bewaren.'],
-      ['Cookies', 'Deze site gebruikt geen cookies en meet je bezoek niet. Verander je de taal, de lettergrootte of de donkere modus, dan onthoudt je browser dat. Letters en beelden komen van de site zelf.'],
+      ['Cookies', 'Deze site gebruikt geen cookies en meet je bezoek niet. Verander je de taal, de lettergrootte of de donkere modus, dan onthoudt je browser dat. Wissel je van taal terwijl je schrijft, dan bewaart je browser je tekst en de gekozen tijden in dit tabblad en vult hij het formulier één keer in. Na tien minuten gebruikt hij ze niet meer. Letters en beelden komen van de site zelf.'],
       ['Hosting', 'De site staat op GitHub Pages. GitHub kan het IP-adres van bezoekers bewaren voor de veiligheid. GitHub en Google kunnen gegevens ook in de Verenigde Staten verwerken.'],
       ['Je rechten', 'Je kunt me vragen je gegevens te laten zien, te verbeteren of te wissen, je een kopie te sturen of het gebruik te beperken. Je kunt ook bezwaar maken tegen het gebruik of een klacht indienen bij de Spaanse toezichthouder (AEPD).']]
   },
@@ -390,9 +391,9 @@ export default {
       h2: 'De twaalf lessen',
       items: [
         'Jezelf voorstellen aan buren en collega’s',
-        'De gemeente en je adres',
         'Een woning zoeken en praten met de makelaar',
         'Stroom, water, internet en telefoon',
+        'De gemeente en je adres',
         'De bankrekening',
         'Boodschappen, afval en recycling',
         'Dokter, klachten en apotheek',
@@ -447,7 +448,7 @@ export default {
     plan: 'Maandplan', by: { card: 'een betaalkaart', transfer: 'een overschrijving', paypal: 'PayPal', bizum: 'Bizum (Spanje)' },
     askP: 'Je kunt betalen met {byMessage}. Vraag me om de betaalgegevens. Ik stuur ze in een bericht.', askWa: 'Betaalgegevens vragen via WhatsApp', askMail: 'Betaalgegevens vragen per e-mail',
     hello: 'Hallo Mariko, ik wil betalen: {x}. Kun je me de betaalgegevens sturen?',
-    stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan voor elke les die we hebben gehad een kwart van de maandprijs. Na één les van het plan van {oneMonth} is dat {perLesson}. De andere {refund} betaal ik terug.',
+    stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan voor elke les die we hebben gehad een kwart van de maandprijs.', stopEx: 'Na één les van je plan van {oneMonth} betaal je {perLesson}. De andere {refund} betaal ik terug.',
     stopWhat: 'Ik wil', stops: ['het maandplan aan het eind van de maand stoppen', 'de overeenkomst herroepen'], stopHello: 'Hallo Mariko, met {n}. Ik wil {x}.',
     stopWa: 'Bevestigen via WhatsApp', stopMail: 'Bevestigen per e-mail', portal: 'De maandelijkse betaling bekijken of stoppen'
   }

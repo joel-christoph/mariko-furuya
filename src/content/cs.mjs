@@ -49,7 +49,7 @@ export default {
   },
   prices: {
     h2: 'Ceny',
-    head: ['Lekce', '1 osoba', '2 osoby'], each: '{x} za lekci', pp: '{x} na osobu',
+    head: ['Lekce', '1 osoba', '2 osoby'], each: '{x} za lekci', pp: '{x} na osobu', both: '{x} na osobu za lekci',
     rows: [['Každý týden, v čase podle vás', '4 lekce po 60 minutách měsíčně', '{oneMonth}', '{twoMonth}'],
       ['Jedna samostatná lekce', '60 minut', '{one}', '{two}'],
       ['Japonsko v šesti lekcích', '6 lekcí po 60 minutách před cestou', '{oneTrip}', '{twoTrip}'],
@@ -58,8 +58,8 @@ export default {
       ['club', 'Čtenářský klub v japonštině, od N2.', 'Jednou za měsíc, 90 minut, 4 až 8 lidí. Cena za osobu.', '{readingClub}', 'Čekací listina', 'contact?wait=club'],
       ['kids', 'Děti a dospívající.', '4 lekce po 45 minutách měsíčně.', '{kidsMonth}', '', ''],
       ['languages', 'Španělština, francouzština a němčina.', '4 lekce po 60 minutách měsíčně.', '{oneMonth}', 'První lekce zdarma', 'contact?goal=10'],
-      ['company', 'Firmy a školy.', '60 minut online, nejvýše 6 osob.', 'od {companyFrom}', 'Požádat o nabídku', 'contact?goal=6'],
-      ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o nabídku', 'contact?goal=6'],
+      ['company', 'Firmy a školy.', '60 minut online, nejvýše 6 osob.', 'od {companyFrom}', 'Požádat o online kurz', 'contact?goal=6'],
+      ['workshop', 'Workshop ve Valencii.', 'Půl dne pro firmy, školy a spolky.', 'od {workshopFrom}', 'Požádat o workshop ve Valencii', 'contact?goal=6'],
       ['gift', 'Dárkový poukaz.', 'Jedna lekce, měsíc nebo kurz. Platí tři roky.', 'od {one}', 'Objednat poukaz', 'contact?goal=9']],
     next: 'Další skupina: {level}, {date}, {time} (španělský čas). Volná místa: {places}.',
     note: 'Ceny pro nové studenty v roce {year}. Lekci můžete zdarma zrušit nejpozději 24 hodin předem a plán ukončit na konci každého měsíce.',
@@ -84,7 +84,7 @@ export default {
   steps: [['一', 'ichi', 'Napíšete mi', 'Řekněte mi, čeho chcete dosáhnout a které časy vám vyhovují.'],
     ['二', 'ni', 'Máme první lekci', 'Je online, trvá {firstLessonMinutes} minut a je zdarma.'],
     ['三', 'san', 'Dostanete plán', 'Navrhnu, na čem pracovat a kdy. Rozhodnutí je na vás.']],
-  talk: { h2: 'Co byste chtěli říct japonsky?', p: 'Napište mi svůj cíl, klidně česky. Odpovídám osobně.', fast: 'Na Superprofu odpovídám v průměru do hodiny.' },
+  talk: { h2: 'Co byste chtěli říct japonsky?', p: 'Napište mi svůj cíl, klidně česky. Odpovídám osobně.' },
   mini: {
     title: 'Minilekce japonštiny zdarma za 5 minut | Mariko Furuya',
     desc: 'Trocha japonštiny za pět minut: přečtěte slovo, řekněte, jaký byl ramen, a nastupte do správného vlaku. Zdarma a bez registrace.',
@@ -115,7 +115,7 @@ export default {
     name: 'Jméno', email: 'E-mail', message: 'Zpráva', optional: 'nepovinné', hint: 'Například: v dubnu jedu se sestrou.',
     any: 'Pište v kterémkoli jazyce. Zpráva obsahuje také shrnutí v japonštině pro mě.',
     consent: 'Tyto údaje použiji jen k tomu, abych vám odpověděla.', privacy: 'Soukromí',
-    submit: 'Odeslat', byWa: 'Poslat přes WhatsApp', byMail: 'Poslat e-mailem', required: 'Vyplňte toto pole.', badEmail: 'Napište celou adresu, například anna@mail.cz.',
+    submit: 'Odeslat', byWa: 'Poslat přes WhatsApp', byMail: 'Otevřít koncept e-mailu', mailNote: ['Ve svém e-mailovém programu stiskněte „Odeslat“.', 'Čas vám potvrdím osobně.'], required: 'Vyplňte toto pole.', badEmail: 'Napište celou adresu, například anna@mail.cz.',
     ready: 'Vaše zpráva je připravená', readyP: 'Pokud se nic neotevřelo, vyberte tady, jak ji poslat.', mail: 'E-mail', copy: 'Kopírovat zprávu', copied: 'Zkopírováno', edit: 'Něco změnit',
     sent: 'Zpráva odeslána', sentP: 'Odpovím vám e-mailem.', failed: 'Zpráva neodešla. Vyberte tady jiný způsob.',
     direct: 'Chcete raději napsat bez formuláře?', nojs: 'Formulář v tomto prohlížeči nefunguje. Napište mi zde:',
@@ -136,7 +136,8 @@ export default {
     giftLead: 'Napište mi jméno a den, kdy poukaz potřebujete. Odpovídám osobně.',
     hellos: { gift: 'Dobrý den, Mariko. Chci darovat lekce japonštiny.', companies: 'Dobrý den, Mariko. Mám zájem o lekce japonštiny pro firmu.', kids: 'Dobrý den, Mariko. Mám zájem o lekce japonštiny pro děti.' },
     waits: { group: 'Chci se zapsat na čekací listinu do skupiny.', club: 'Chci se zapsat na čekací listinu do čtenářského klubu.' },
-    subject: 'První lekce japonštiny', subjectCompany: 'Japonština pro firmu'
+    subject: 'První lekce japonštiny', subjectCompany: 'Japonština pro firmu', subjectCourse: 'Online kurz pro firmu nebo školu',
+    ask: ['Požádat o online kurz', 'Požádat o workshop ve Valencii'], alone: 'Raději si rezervovat soukromou lekci'
   },
   privacy: {
     title: 'Soukromí | Mariko Furuya', desc: 'Jaké údaje tento web používá a proč.',
@@ -148,7 +149,7 @@ export default {
       ['Jaké údaje', 'Jen to, co napíšete do formuláře. Slouží k tomu, abych vám odpověděla a naplánovala lekce. Když zvolíte WhatsApp nebo Gmail, zpráva jde přes tuto službu. Abych si ji přečetla japonsky, používám Překladač Google. Nikomu dalšímu vaše údaje nedávám.'],
       ['Právní základ', 'Vaše žádost a, pokud začneme, smlouva o lekcích (čl. 6 odst. 1 písm. b) GDPR).'],
       ['Jak dlouho', 'Dokud trvá komunikace nebo kurz. Potom je smažu, kromě toho, co musím uchovat podle zákona.'],
-      ['Cookies', 'Tento web nepoužívá cookies a neměří vaše návštěvy. Když změníte jazyk, velikost písma nebo tmavý režim, váš prohlížeč si to zapamatuje. Písma a obrázky jsou přímo z tohoto webu.'],
+      ['Cookies', 'Tento web nepoužívá cookies a neměří vaše návštěvy. Když změníte jazyk, velikost písma nebo tmavý režim, váš prohlížeč si to zapamatuje. Když během psaní změníte jazyk, prohlížeč uchová váš text a vybrané časy v této kartě a jednou jimi vyplní formulář. Po deseti minutách už je nepoužije. Písma a obrázky jsou přímo z tohoto webu.'],
       ['Hosting', 'Web běží na GitHub Pages. GitHub může z bezpečnostních důvodů zaznamenat IP adresu návštěvníků. GitHub a Google mohou údaje zpracovávat i ve Spojených státech.'],
       ['Vaše práva', 'Můžete mě požádat o náhled, opravu nebo smazání svých údajů, o jejich kopii nebo o omezení jejich používání. Můžete také vznést námitku proti jejich používání nebo se obrátit na španělský úřad pro ochranu údajů (AEPD).']]
   },
@@ -180,7 +181,7 @@ export default {
     plan: 'Týdenní plán', by: { card: 'kartou', transfer: 'převodem', paypal: 'přes PayPal', bizum: 'přes Bizum (Španělsko)' },
     askP: 'Zaplatit můžete {byMessage}. Napište si o údaje. Pošlu vám je ve zprávě.', askWa: 'Požádat o údaje přes WhatsApp', askMail: 'Požádat o údaje e-mailem',
     hello: 'Dobrý den, Mariko. Chci zaplatit: {x}. Můžete mi poslat údaje?',
-    stopH2: 'Ukončení plánu nebo odstoupení od smlouvy', stopP: 'Plán můžete ukončit na konci každého měsíce. Během prvních 14 dnů můžete od smlouvy odstoupit. Za každou lekci, která proběhla, pak zaplatíte čtvrtinu měsíční ceny. Po jedné lekci z plánu za {oneMonth} je to {perLesson}. Zbývajících {refund} vám vrátím.',
+    stopH2: 'Ukončení plánu nebo odstoupení od smlouvy', stopP: 'Plán můžete ukončit na konci každého měsíce. Během prvních 14 dnů můžete od smlouvy odstoupit. Za každou lekci, která proběhla, pak zaplatíte čtvrtinu měsíční ceny.', stopEx: 'Po jedné lekci ze svého plánu za {oneMonth} zaplatíte {perLesson}. Zbývajících {refund} vám vrátím.',
     stopWhat: 'Chci', stops: ['ukončit plán na konci měsíce', 'odstoupit od smlouvy'], stopHello: 'Dobrý den, Mariko. Tady {n}. Chci {x}.',
     stopWa: 'Potvrdit přes WhatsApp', stopMail: 'Potvrdit e-mailem', portal: 'Zobrazit nebo zrušit měsíční platbu'
   }

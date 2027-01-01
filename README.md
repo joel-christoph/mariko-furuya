@@ -49,7 +49,7 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 | `prices` | All prices on all pages, in euros. `oneTrip` and `twoTrip` are the six travel lessons, `oneLive` and `twoLive` the twelve lessons before a move to Japan, `kidsTwo` two siblings, `textHour` the correction of texts. |
 | `rules` | Two rules of the weekly plan. Mariko sets both on her price page. `fifthLessonForTwo`: `"month"` writes on all pages that a fifth lesson costs two people a quarter of the month, `"single"` the price of a single lesson. `makeUpDays`: `30` writes that a lesson cancelled in time takes place on another day within 30 days. As long as they are empty and `0`, the site does not mention them. |
 | `groups` | Groups with a date. After the first day, a group leaves the site by itself. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
-| `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
+| `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links both names to her profiles, in every language. The addresses are in `LINKS` at the top of `src/templates.mjs`. Prices and facts in the profiles should match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "…", "en": "…"}}]`. A page in another language shows the first one. |
 | `legal` | Tax number and address for the privacy page. The name and the email address are always there. |
 
@@ -182,12 +182,16 @@ The form asks for what the request needs. The end of the address chooses it, and
 | Request | Address | Questions |
 |---|---|---|
 | Lesson | `contact/?goal=1` | Times, level, number of people |
-| Company or school | `contact/?goal=6`, workshop `contact/?goal=6&what=workshop` | Number of people, name and company, day, purpose |
+| Company or school | online course `contact/?goal=6`, workshop `contact/?goal=6&what=workshop` | Number of people, name and company, day, purpose |
 | Gift | `contact/?goal=9&gift=1` | Gift, for whom, from whom, day |
 | Waiting list | `contact/?wait=group` or `contact/?wait=club` | Level, number of people |
 | Another language | `contact/?goal=10`, with a choice `contact/?goal=10&language=fr` | Times, language, level from A1 to B2, number of people |
 
-A waiting list or a workshop appears at the top of the form, with its price. In the message it is a line of its own, in the visitor's language and in Japanese: `Waiting list: Group of 3 to 6` and `順番待ち：グループ`. The note belongs to the visitor alone. So a deleted or changed note takes nothing away from the request.
+A waiting list, an online course or a workshop appears at the top of the form, with its price. In the message it is a line of its own, in the visitor's language and in Japanese: `Waiting list: Group of 3 to 6` and `順番待ち：グループ`. The note belongs to the visitor alone. So a deleted or changed note takes nothing away from the request.
+
+Next to this line stands a link to the other way: a private lesson in the place of a waiting list, a workshop in the place of an online course, and back. The waiting lists are for Japanese. When a visitor chooses another language there, the list ends: the address, the heading, the calendar, the subject and the text change with it.
+
+The subject of an email from a company says `Online course for a company or school（法人オンライン講座の問い合わせ）` or `Workshop in Valencia（ワークショップの問い合わせ）`. The words are under `contact.ask` (the two buttons) and `contact.subjectCourse`.
 
 The heading, the browser title and the three steps change with the request. The texts of the steps are in `src/content` under `contact.next`, the headings under `contact.heads`. If `company` is missing there, the heading takes the words of the button in the price list.
 

@@ -52,6 +52,9 @@
     const text = c.hello.replace('{x}', what) + (c.code === 'ja' ? `\n\n${c.forTeacher}：${reply}` : `\n\n【日本語】\n支払い先を聞いています。\n内容：${[s.key && s.ja, s.pair && c.ja[1], `${s.sum}ユーロ${s.month ? '（毎月）' : ''}`].filter(Boolean).join('、')}\n${c.answer}：${reply}`);
     if (wa) wa.href = whatsapp(text);
     if (to) { email.href = mail(c.subject + (c.code === 'ja' ? '' : '（お支払い）'), text); email.hidden = false; }
+    /* The example about the first 14 days counts with the plan that is chosen. A lesson is a quarter of the month. Without a monthly plan there is no example. */
+    const ex = $('#stop-ex'), one = Math.round(s.sum * 25) / 100;
+    ex.hidden = !s.month; if (s.month) ex.textContent = c.stopEx.replace('{oneMonth}', money(s.sum)).replace('{perLesson}', money(one)).replace('{refund}', money(Math.round((s.sum - one) * 100) / 100));
     /* Without a clear amount, no button leads anywhere. */
     ways.forEach(a => { if (s.sum) a.removeAttribute('aria-disabled'); else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); a.tabIndex = 0; } });
     /* The links to the other languages keep the choice. */
