@@ -5,7 +5,7 @@ import { phrase } from './src/phrase.mjs';
 import { correct, prune, texts } from './src/edits.mjs'; import { share } from './src/share.mjs'; import { hanamaru } from './src/art.mjs';
 
 const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty;
-const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, rules: {}, designer: {}, ...read('settings.json') };
+const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, rules: {}, ...read('settings.json') };
 S.payments = { ways: [], stripe: {}, ...S.payments };
 // "Prices for 2027": the year follows the calendar. From December on, it is the next year.
 S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
@@ -15,7 +15,6 @@ if (S.contact.whatsapp && !fits(/^[\w.+@:/\s()-]{3,60}$/.test(S.contact.whatsapp
 if (S.contact.formEndpoint && !fits(/^https:\/\/[\w.-]+(?:\/[\w.~-]+)*\/?$/.test(S.contact.formEndpoint), 'contact.formEndpoint')) S.contact.formEndpoint = '';
 if (!fits(['github', 'cloudflare'].includes(S.host ??= 'github'), 'host')) S.host = 'github';
 if (S.googleVerification && !fits(/^[\w-]+$/.test(S.googleVerification), 'googleVerification')) S.googleVerification = '';
-if (S.designer.name && !fits(/^[^<>"&]+$/.test(S.designer.name) && /^https:\/\/[^\s<>"]+$/.test(S.designer.url), 'designer')) S.designer = {};
 // A group whose first day is over leaves the site.
 S.groups = S.groups.filter(g => fits(/^(?:zero|N[1-5])$/.test(g.level) && /^\d{4}-\d\d-\d\d$/.test(g.start) && /^\d\d?:\d\d$/.test(g.time), 'groups') && g.places > 0 && g.start >= new Date().toISOString().slice(0, 10));
 // On GitHub, the address comes from the settings of GitHub Pages. After a change of the domain, the next build uses the new one.
@@ -117,7 +116,7 @@ ${S.public ? '' : '<meta name="robots" content="noindex,nofollow">\n'}${S.google
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><meta name="color-scheme" content="light dark">
 <script type="application/ld+json">${siteData}</script>
 <script>(function(){var h=${JSON.stringify(CODES)},w=navigator.languages||[navigator.language||'es'];try{var k=localStorage.getItem('lang');if(k)w=[k].concat(w)}catch(e){}for(var i=0;i<w.length;i++){var c=String(w[i]).slice(0,2).toLowerCase();if(c==='gl'||c==='eu')c='es';if(c==='no'||c==='nn')c='nb';if(c==='sk')c='cs';if(c==='be')c='ru';if(h.indexOf(c)>-1){location.replace(c+'/');return}}location.replace('en/')})()</script></head>
-<body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul>${S.designer.name ? `<p style="margin-top:2em">${langs[0].ui.designed.replace('{x}', `<a href="${S.designer.url}">${S.designer.name}</a>`)}</p>` : ''}</main></div></body></html>
+<body><div class="all"><main class="wrap" style="padding-block:12vh"><a class="brand">${hanamaru('', 11)}<span>Mariko Furuya <span lang="ja">古屋まり子</span></span></a><ul class="plain" style="margin-top:2em">${links}</ul></main></div></body></html>
 `);
 
 // Page not found. GitHub shows it at any depth, so its addresses start from the site address.
@@ -134,7 +133,7 @@ if (S.public && S.indexNowKey) { write(`${S.indexNowKey}.txt`, S.indexNowKey); w
 let css = fs.readFileSync('src/assets/site.css', 'utf8');
 const js = fs.readFileSync('src/assets/site.js', 'utf8').replace('/*RATES*/{}', JSON.stringify(JSON.parse(fs.readFileSync('rates.json', 'utf8')).rates));
 write('assets/site.js', js);
-write('assets/github.js', fs.readFileSync('src/assets/github.js', 'utf8').replace('/*REPO*/', process.env.GITHUB_REPOSITORY || 'joel-christoph/mariko-furuya'));
+write('assets/github.js', fs.readFileSync('src/assets/github.js', 'utf8').replace('/*REPO*/', Buffer.from(process.env.GITHUB_REPOSITORY || 'joel-christoph/mariko-furuya').toString('base64')));   // encoded, like the e-mail address
 for (const f of ['names.js', 'book.js', 'pay.js', 'sensei.js', 'fix.js', 'edit.js']) fs.copyFileSync(`src/assets/${f}`, `${OUT}/assets/${f}`);
 fs.copyFileSync('src/assets/favicon.ico', `${OUT}/favicon.ico`);   // for Safari, and for programs that look only at this address
 write('assets/icon.svg', hanamaru('', 13).replaceAll('var(--red)', '#E5492A').replace('<svg class="hana "', '<svg xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true" focusable="false"', ''));

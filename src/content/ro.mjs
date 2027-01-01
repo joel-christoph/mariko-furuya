@@ -2,7 +2,7 @@ export default {
   code: 'ro', name: 'Română', og: 'ro_RO', compact: true,
   slugs: { home: '', mini: 'mini-lectie', kana: 'tabel-hiragana-katakana', contact: 'contact', privacy: 'confidentialitate', pay: 'plata' },
   ui: {
-    skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', designed: 'Design: {x}', more: 'Alte pagini', source: 'Sursă',
+    skip: 'Salt la conținut', menu: 'Meniu', language: 'Limbă', newTab: 'se deschide într-o filă nouă', more: 'Alte pagini', source: 'Sursă',
     place: 'Online în toată lumea, față în față la cerere', here: 'Acest site în română', size: 'Mărimea textului', smaller: 'Text mai mic', larger: 'Text mai mare', dark: 'Mod întunecat', light: 'Mod luminos',
     nav: { 'home#prices': 'Prețuri', mini: 'Mini-lecție', 'home#me': 'Despre mine', kana: 'Hiragana' },
     cta: 'Prima lecție gratuită', ctaLong: 'Rezervă {firstLessonMinutes} de minute gratuite', tryMini: 'Încearcă o lecție de 5 minute', speaks: 'Predau în engleză, spaniolă, franceză, germană, neerlandeză și japoneză.',

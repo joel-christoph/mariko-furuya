@@ -2,7 +2,7 @@ export default {
   code: 'da', name: 'Dansk', og: 'da_DK', compact: true,
   slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabel', contact: 'kontakt', privacy: 'privatliv', pay: 'betal' },
   ui: {
-    skip: 'Gå til indholdet', menu: 'Menu', language: 'Sprog', newTab: 'åbner i en ny fane', designed: 'Design af {x}', more: 'Flere sider', source: 'Kilde',
+    skip: 'Gå til indholdet', menu: 'Menu', language: 'Sprog', newTab: 'åbner i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'Online i hele verden, ved fremmøde efter aftale', here: 'Hjemmesiden på dansk', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk tilstand', light: 'Lys tilstand',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
     cta: 'Gratis første lektion', ctaLong: 'Book {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en 5-minutters lektion', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',

@@ -3,7 +3,7 @@ export default {
   code: 'ca', name: 'Valencià / Català', og: 'ca_ES',
   slugs: { home: '', lessons: 'classes', trip: 'japones-per-a-viatjar', exam: 'examen-noken-jlpt', companies: 'empreses', mini: 'miniclasse', test: 'prova-de-nivell', about: 'sobre-mariko', contact: 'contacte', privacy: 'privacitat', languages: 'classes-de-frances-i-alemany', local: 'classes-de-japones-valencia', kana: 'taula-hiragana-katakana', gift: 'regalar-classes-de-japones', kids: 'japones-per-a-infants', live: 'japones-per-a-viure-al-japo', names: 'el-teu-nom-en-japones', pay: 'pagar' },
   ui: {
-    skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', designed: 'Dissenyat per {x}', together: 'Proveu una classe junts', more: 'Més pàgines', source: 'Font',
+    skip: 'Ves al contingut', menu: 'Menú', language: 'Idioma', newTab: 'en una pestanya nova', together: 'Proveu una classe junts', more: 'Més pàgines', source: 'Font',
     place: 'En línia a tot el món, en persona a petició', here: 'Aquesta web en valencià / català',
     size: 'Mida de la lletra', smaller: 'Lletra més petita', larger: 'Lletra més gran', dark: 'Mode fosc', light: 'Mode clar',
     nav: { lessons: 'Classes i preus', mini: 'Miniclasse', about: 'Sobre mi', companies: 'Empreses' },

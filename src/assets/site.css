@@ -346,6 +346,9 @@ html:not(.js) .study-tools .btn{display:none}
 .list h3+p{margin-top:.2em}
 .list .more{margin-top:.5em}
 
+/* The list of languages on the first page, for browsers without scripts */
+.plain li{padding:.42em 0;font-size:1.25rem;line-height:1.35}
+
 /* Closing lines and footer */
 .end{display:grid;gap:22px clamp(32px,6cqi,96px);margin-top:var(--gap);padding-top:0}
 .end::before{content:"";grid-column:1/-1;border-top:2px solid var(--ink);margin-bottom:clamp(18px,3cqi,40px)}
@@ -363,7 +366,6 @@ html:not(.js) .study-tools .btn{display:none}
 .foot [aria-current]{text-decoration:none;font-weight:700}
 .foot .who b{display:block;font-size:1.25rem}
 .foot .who p{max-width:22em}
-.credit{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid var(--grid);max-width:none}
 
 /* Table of signs */
 .kana-2{display:grid;grid-template-columns:minmax(0,1fr);gap:36px clamp(28px,5cqi,72px);max-width:calc(var(--max) + 2*var(--pad));margin-inline:auto;padding:28px var(--pad) 32px}
@@ -674,7 +676,7 @@ html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .all{--pad:0px;--edge:0px;--gap:1.2rem}
   .site{position:static}
-  .bar,.sheet,.grip,.grip-label,.nav,.menu,.btn,.vig,.price-line,.alt,.end,.foot nav,.foot-wa,.credit,.dock,.pay-in,.stop,.head .lead,.study-tools p,.say,.print-row,.print-row~:not(.paper),.kana-s~:not(.paper),main:has(.paper)~.deep{display:none!important}
+  .bar,.sheet,.grip,.grip-label,.nav,.menu,.btn,.vig,.price-line,.alt,.end,.foot nav,.foot-wa,.dock,.pay-in,.stop,.head .lead,.study-tools p,.say,.print-row,.print-row~:not(.paper),.kana-s~:not(.paper),main:has(.paper)~.deep{display:none!important}
   .kana-2{grid-template-columns:1fr 1fr;gap:20px;padding:0 2px 0 0}.kana-t td{height:3.5rem;padding:2px 0 4px}.kana-t .ro{font-size:1.15rem}.head{display:block;padding-block:4px 8px}.study-tools{padding-bottom:6px}.rows .ro{white-space:nowrap}
   .who::after{content:attr(data-site)}
   .paper{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:14px;padding-top:14px;border-top:2px solid var(--ink);break-inside:avoid}.paper p{margin:0}.paper .paper-cta{font-weight:700;font-size:1.7rem;margin-bottom:.35em}.paper p+p{font-size:1.15rem}.qr{width:25mm;height:25mm;flex:none;fill:var(--ink)}

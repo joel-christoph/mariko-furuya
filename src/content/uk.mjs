@@ -2,7 +2,7 @@ export default {
   code: 'uk', name: 'Українська', og: 'uk_UA', compact: true,
   slugs: { home: '', mini: 'mini-urok', kana: 'tablytsia-hiragana-katakana', contact: 'kontakt', privacy: 'pryvatnist', pay: 'oplata' },
   ui: {
-    skip: 'Перейти до вмісту', menu: 'Меню', language: 'Мова', newTab: 'відкривається в новій вкладці', designed: 'Дизайн: {x}', more: 'Інші сторінки', source: 'Джерело',
+    skip: 'Перейти до вмісту', menu: 'Меню', language: 'Мова', newTab: 'відкривається в новій вкладці', more: 'Інші сторінки', source: 'Джерело',
     place: 'Онлайн у всьому світі, особисто за домовленістю', here: 'Цей сайт українською', size: 'Розмір тексту', smaller: 'Менший текст', larger: 'Більший текст', dark: 'Темний режим', light: 'Світлий режим',
     nav: { 'home#prices': 'Ціни', mini: 'Мініурок', 'home#me': 'Про мене', kana: 'Хірагана' },
     cta: 'Перший урок безкоштовно', ctaLong: 'Забронюйте {firstLessonMinutes} хвилин безкоштовно', tryMini: 'Спробуйте урок на 5 хвилин', speaks: 'Викладаю англійською, іспанською, французькою, німецькою, нідерландською та японською.',

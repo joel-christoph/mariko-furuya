@@ -2,7 +2,7 @@ export default {
   code: 'fi', name: 'Suomi', og: 'fi_FI', compact: true,
   slugs: { home: '', mini: 'minitunti', kana: 'hiragana-katakana-taulukko', contact: 'yhteys', privacy: 'tietosuoja', pay: 'maksaminen' },
   ui: {
-    skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', designed: 'Suunnittelu: {x}', more: 'Lisää sivuja', source: 'Lähde',
+    skip: 'Siirry sisältöön', menu: 'Valikko', language: 'Kieli', newTab: 'avautuu uuteen välilehteen', more: 'Lisää sivuja', source: 'Lähde',
     place: 'Verkossa kaikkialla maailmassa, paikan päällä sopimuksen mukaan', here: 'Sivusto suomeksi', size: 'Tekstin koko', smaller: 'Pienempi teksti', larger: 'Suurempi teksti', dark: 'Tumma tila', light: 'Vaalea tila',
     nav: { 'home#prices': 'Hinnat', mini: 'Minitunti', 'home#me': 'Minusta', kana: 'Hiragana' },
     cta: 'Ilmainen ensitunti', ctaLong: 'Varaa {firstLessonMinutes} ilmaista minuuttia', tryMini: 'Kokeile minituntia (5 min)', speaks: 'Opetan englanniksi, espanjaksi, ranskaksi, saksaksi, hollanniksi ja japaniksi.',

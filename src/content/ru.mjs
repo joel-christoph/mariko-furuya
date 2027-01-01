@@ -2,7 +2,7 @@ export default {
   code: 'ru', name: 'Русский', og: 'ru_RU', compact: true,
   slugs: { home: '', mini: 'mini-urok', kana: 'tablitsa-hiragana-katakana', contact: 'kontakt', privacy: 'konfidentsialnost', pay: 'oplata' },
   ui: {
-    skip: 'Перейти к содержанию', menu: 'Меню', language: 'Язык', newTab: 'откроется в новой вкладке', designed: 'Дизайн: {x}', more: 'Другие страницы', source: 'Источник',
+    skip: 'Перейти к содержанию', menu: 'Меню', language: 'Язык', newTab: 'откроется в новой вкладке', more: 'Другие страницы', source: 'Источник',
     place: 'Онлайн по всему миру, очно по договорённости', here: 'Этот сайт на русском', size: 'Размер текста', smaller: 'Текст меньше', larger: 'Текст больше', dark: 'Тёмный режим', light: 'Светлый режим',
     nav: { 'home#prices': 'Цены', mini: 'Мини-урок', 'home#me': 'Обо мне', kana: 'Хирагана' },
     cta: 'Первый урок бесплатно', ctaLong: 'Забронируйте {firstLessonMinutes} минут бесплатно', tryMini: 'Попробуйте урок на 5 минут', speaks: 'Преподаю на английском, испанском, французском, немецком, нидерландском и японском.',

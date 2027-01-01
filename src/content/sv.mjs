@@ -2,7 +2,7 @@ export default {
   code: 'sv', name: 'Svenska', og: 'sv_SE', compact: true,
   slugs: { home: '', mini: 'minilektion', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'integritet', pay: 'betala' },
   ui: {
-    skip: 'Hoppa till innehållet', menu: 'Meny', language: 'Språk', newTab: 'öppnas i en ny flik', designed: 'Design av {x}', more: 'Fler sidor', source: 'Källa',
+    skip: 'Hoppa till innehållet', menu: 'Meny', language: 'Språk', newTab: 'öppnas i en ny flik', more: 'Fler sidor', source: 'Källa',
     place: 'Online i hela världen, på plats enligt överenskommelse', here: 'Webbplatsen på svenska', size: 'Textstorlek', smaller: 'Mindre text', larger: 'Större text', dark: 'Mörkt läge', light: 'Ljust läge',
     nav: { 'home#prices': 'Priser', mini: 'Minilektion', 'home#me': 'Om mig', kana: 'Hiragana' },
     cta: 'Gratis första lektion', ctaLong: 'Boka {firstLessonMinutes} minuter gratis', tryMini: 'Prova en 5-minuterslektion', speaks: 'Jag undervisar på engelska, spanska, franska, tyska, nederländska och japanska.',

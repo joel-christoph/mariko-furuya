@@ -2,7 +2,7 @@ export default {
   code: 'de', name: 'Deutsch', og: 'de_DE',
   slugs: { home: '', lessons: 'unterricht', trip: 'japanisch-fuer-die-reise', exam: 'jlpt', companies: 'unternehmen', mini: 'minilektion', test: 'einstufungstest', about: 'ueber-mariko', contact: 'kontakt', privacy: 'datenschutz', languages: 'spanisch-franzoesisch-lernen', kana: 'hiragana-katakana-tabelle', gift: 'japanisch-verschenken', kids: 'japanisch-fuer-kinder', live: 'japanisch-fuer-das-leben-in-japan', names: 'name-auf-japanisch', pay: 'bezahlen' },
   ui: {
-    skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', designed: 'Gestaltet von {x}', together: 'Probestunde zu zweit', more: 'Weitere Seiten', source: 'Quelle',
+    skip: 'Direkt zum Inhalt', menu: 'Menü', language: 'Sprache', newTab: 'öffnet in einem neuen Tab', together: 'Probestunde zu zweit', more: 'Weitere Seiten', source: 'Quelle',
     place: 'Online weltweit, vor Ort auf Anfrage', here: 'Diese Website auf Deutsch',
     size: 'Schriftgröße', smaller: 'Kleinere Schrift', larger: 'Größere Schrift', dark: 'Dunkler Modus', light: 'Heller Modus',
     nav: { lessons: 'Unterricht und Preise', mini: 'Minilektion', about: 'Über mich', companies: 'Unternehmen' },

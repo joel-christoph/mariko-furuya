@@ -2,7 +2,7 @@ export default {
   code: 'nl', name: 'Nederlands', og: 'nl_NL',
   slugs: { home: '', lessons: 'lessen', trip: 'japans-voor-op-reis', exam: 'jlpt', companies: 'bedrijven', mini: 'minilesje', test: 'niveautest', about: 'over-mariko', contact: 'contact', privacy: 'privacy', languages: 'spaans-frans-duits-leren', kana: 'hiragana-katakana-tabel', gift: 'japanse-les-cadeau', kids: 'japans-voor-kinderen', live: 'japans-voor-wonen-in-japan', names: 'jouw-naam-in-het-japans', pay: 'betalen' },
   ui: {
-    skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', designed: 'Ontworpen door {x}', together: 'Samen een proefles', more: 'Meer pagina’s', source: 'Bron',
+    skip: 'Naar de inhoud', menu: 'Menu', language: 'Taal', newTab: 'opent in een nieuw tabblad', together: 'Samen een proefles', more: 'Meer pagina’s', source: 'Bron',
     place: 'Online wereldwijd, op locatie in overleg', here: 'Deze site in het Nederlands',
     size: 'Lettergrootte', smaller: 'Kleinere letters', larger: 'Grotere letters', dark: 'Donkere modus', light: 'Lichte modus',
     nav: { lessons: 'Lessen en prijzen', mini: 'Minilesje', about: 'Over mij', companies: 'Bedrijven' },

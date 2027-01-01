@@ -2,7 +2,7 @@ export default {
   code: 'fr', name: 'Français', og: 'fr_FR',
   slugs: { home: '', lessons: 'cours', trip: 'japonais-pour-voyager', exam: 'jlpt', companies: 'entreprises', mini: 'mini-lecon', test: 'test-de-niveau', about: 'a-propos', contact: 'contact', privacy: 'confidentialite', languages: 'cours-espagnol-allemand', kana: 'tableau-hiragana-katakana', gift: 'offrir-des-cours-de-japonais', kids: 'japonais-pour-enfants', live: 'japonais-pour-vivre-au-japon', names: 'prenom-en-japonais', pay: 'payer' },
   ui: {
-    skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', designed: 'Conçu par {x}', together: 'Essayer un cours à deux', more: 'Autres pages', source: 'Source',
+    skip: 'Aller au contenu', menu: 'Menu', language: 'Langue', newTab: 's’ouvre dans un nouvel onglet', together: 'Essayer un cours à deux', more: 'Autres pages', source: 'Source',
     place: 'En ligne partout dans le monde, en présentiel sur demande', here: 'Ce site en français',
     size: 'Taille du texte', smaller: 'Texte plus petit', larger: 'Texte plus grand', dark: 'Mode sombre', light: 'Mode clair',
     nav: { lessons: 'Cours et tarifs', mini: 'Mini-leçon', about: 'Qui je suis', companies: 'Entreprises' },

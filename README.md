@@ -48,7 +48,6 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 | `availability` | One line about free places, per language. Example: `{"es": "Quedan dos horas libres los martes."}` |
 | `prices` | All prices on all pages, in euros. `oneTrip` and `twoTrip` are the six travel lessons, `oneLive` and `twoLive` the twelve lessons before a move to Japan, `kidsTwo` two siblings, `textHour` the correction of texts. |
 | `rules` | Two rules of the weekly plan. Mariko sets both on her price page. `fifthLessonForTwo`: `"month"` writes on all pages that a fifth lesson costs two people a quarter of the month, `"single"` the price of a single lesson. `makeUpDays`: `30` writes that a lesson cancelled in time takes place on another day within 30 days. As long as they are empty and `0`, the site does not mention them. |
-| `designer` | Name and address in the last line of each page. An empty name takes the line away. |
 | `groups` | Groups with a date. After the first day, a group leaves the site by itself. Example: `[{"level": "zero", "start": "2027-02-02", "time": "19:00", "places": 4}]`. Empty: the site offers a waiting list. |
 | `reviews` | Rating and number of reviews on Superprof and Tusclasesparticulares. `linkPlatforms`: `true` links to both pages. Do this only when their prices match the site. |
 | `testimonials` | Quotes that students have allowed. Example: `[{"name": "Ana, Valencia", "text": {"es": "…", "en": "…"}}]`. A page in another language shows the first one. |
@@ -305,7 +304,7 @@ The result is in the folder `docs`. `render.mjs` needs Google Chrome. It makes t
 
 TeX Gyre Schola (GUST Font License), C059 for Greek and Cyrillic (AGPL with font exception), Klee One and Zen Kaku Gothic New (SIL Open Font License). The licence texts are in the folder `fonts`.
 
-Joel Christoph supplied the prints, the drawings and the portrait.
+Joel supplied the prints, the drawings and the portrait.
 
 ## 日本語の説明
 

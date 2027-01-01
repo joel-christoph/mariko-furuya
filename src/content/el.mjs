@@ -2,7 +2,7 @@ export default {
   code: 'el', name: 'Ελληνικά', og: 'el_GR', compact: true,
   slugs: { home: '', mini: 'mini-mathima', kana: 'pinakas-hiragana-katakana', contact: 'epikoinonia', privacy: 'aporrito', pay: 'pliromi' },
   ui: {
-    skip: 'Μετάβαση στο περιεχόμενο', menu: 'Μενού', language: 'Γλώσσα', newTab: 'ανοίγει σε νέα καρτέλα', designed: 'Σχεδιασμός: {x}', more: 'Περισσότερες σελίδες', source: 'Πηγή',
+    skip: 'Μετάβαση στο περιεχόμενο', menu: 'Μενού', language: 'Γλώσσα', newTab: 'ανοίγει σε νέα καρτέλα', more: 'Περισσότερες σελίδες', source: 'Πηγή',
     place: 'Online σε όλο τον κόσμο, διά ζώσης κατόπιν συνεννόησης', here: 'Ο ιστότοπος στα ελληνικά', size: 'Μέγεθος γραμμάτων', smaller: 'Μικρότερα γράμματα', larger: 'Μεγαλύτερα γράμματα', dark: 'Σκούρα λειτουργία', light: 'Φωτεινή λειτουργία',
     nav: { 'home#prices': 'Τιμές', mini: 'Μίνι μάθημα', 'home#me': 'Για μένα', kana: 'Hiragana' },
     cta: 'Δωρεάν πρώτο μάθημα', ctaLong: 'Κλείστε {firstLessonMinutes} λεπτά δωρεάν', tryMini: 'Δοκιμάστε 5 λεπτά μάθημα', speaks: 'Διδάσκω στα αγγλικά, ισπανικά, γαλλικά, γερμανικά, ολλανδικά και ιαπωνικά.',

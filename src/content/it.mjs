@@ -2,7 +2,7 @@ export default {
   code: 'it', name: 'Italiano', og: 'it_IT', compact: true,
   slugs: { home: '', mini: 'mini-lezione', kana: 'tabella-hiragana-katakana', contact: 'contatti', privacy: 'privacy', pay: 'pagare' },
   ui: {
-    skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', designed: 'Design di {x}', more: 'Altre pagine', source: 'Fonte',
+    skip: 'Vai al contenuto', menu: 'Menu', language: 'Lingua', newTab: 'si apre in una nuova scheda', more: 'Altre pagine', source: 'Fonte',
     place: 'Online in tutto il mondo, di persona su richiesta', here: 'Questo sito in italiano', size: 'Dimensione del testo', smaller: 'Testo più piccolo', larger: 'Testo più grande', dark: 'Modalità scura', light: 'Modalità chiara',
     nav: { 'home#prices': 'Prezzi', mini: 'Mini lezione', 'home#me': 'Chi sono', kana: 'Hiragana' },
     cta: 'Prima lezione gratuita', ctaLong: 'Prenota {firstLessonMinutes} minuti gratis', tryMini: 'Prova 5 minuti di lezione', speaks: 'Insegno in inglese, spagnolo, francese, tedesco, olandese e giapponese.',

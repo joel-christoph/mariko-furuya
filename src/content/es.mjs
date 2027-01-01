@@ -2,7 +2,7 @@ export default {
   code: 'es', name: 'Español', og: 'es_ES',
   slugs: { home: '', lessons: 'clases', trip: 'japones-para-viajar', exam: 'examen-noken-jlpt', companies: 'empresas', mini: 'miniclase', test: 'prueba-de-nivel', about: 'sobre-mariko', contact: 'contacto', privacy: 'privacidad', languages: 'clases-de-frances-y-aleman', local: 'clases-de-japones-valencia', kana: 'tabla-hiragana-katakana', gift: 'regalar-clases-de-japones', kids: 'japones-para-ninos', live: 'japones-para-vivir-en-japon', names: 'tu-nombre-en-japones', pay: 'pagar' },
   ui: {
-    skip: 'Ir al contenido', menu: 'Menú', language: 'Idioma', newTab: 'se abre en otra pestaña', designed: 'Diseñado por {x}', together: 'Probar una clase juntos', more: 'Más páginas', source: 'Fuente',
+    skip: 'Ir al contenido', menu: 'Menú', language: 'Idioma', newTab: 'se abre en otra pestaña', together: 'Probar una clase juntos', more: 'Más páginas', source: 'Fuente',
     place: 'Online en todo el mundo, en persona a petición', here: 'Esta web en español',
     size: 'Tamaño de la letra', smaller: 'Letra más pequeña', larger: 'Letra más grande', dark: 'Modo oscuro', light: 'Modo claro',
     nav: { lessons: 'Clases y precios', mini: 'Miniclase', about: 'Sobre mí', companies: 'Empresas' },

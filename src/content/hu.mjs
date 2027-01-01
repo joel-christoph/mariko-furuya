@@ -2,7 +2,7 @@ export default {
   code: 'hu', name: 'Magyar', og: 'hu_HU', compact: true,
   slugs: { home: '', mini: 'mini-lecke', kana: 'hiragana-katakana-tablazat', contact: 'kapcsolat', privacy: 'adatvedelem', pay: 'fizetes' },
   ui: {
-    skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', designed: 'Tervezte: {x}', more: 'További oldalak', source: 'Forrás',
+    skip: 'Ugrás a tartalomra', menu: 'Menü', language: 'Nyelv', newTab: 'új lapon nyílik meg', more: 'További oldalak', source: 'Forrás',
     place: 'Online a világ bármely pontjáról, személyesen egyeztetés alapján', here: 'Ez az oldal magyarul', size: 'Betűméret', smaller: 'Kisebb betűk', larger: 'Nagyobb betűk', dark: 'Sötét mód', light: 'Világos mód',
     nav: { 'home#prices': 'Árak', mini: 'Minilecke', 'home#me': 'Rólam', kana: 'Hiragana' },
     cta: 'Ingyenes első óra', ctaLong: 'Foglalj ingyenes órát, {firstLessonMinutes} perc', tryMini: 'Próbálj ki egy 5 perces órát', speaks: 'Angolul, spanyolul, franciául, németül, hollandul és japánul tanítok.',

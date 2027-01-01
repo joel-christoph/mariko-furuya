@@ -2,7 +2,7 @@ export default {
   code: 'cs', name: 'Čeština', og: 'cs_CZ', compact: true,
   slugs: { home: '', mini: 'mini-lekce', kana: 'tabulka-hiragana-katakana', contact: 'kontakt', privacy: 'soukromi', pay: 'platba' },
   ui: {
-    skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', designed: 'Design: {x}', more: 'Další stránky', source: 'Zdroj',
+    skip: 'Přejít na obsah', menu: 'Menu', language: 'Jazyk', newTab: 'otevře se na nové kartě', more: 'Další stránky', source: 'Zdroj',
     place: 'Online po celém světě, osobně po domluvě', here: 'Tento web česky', size: 'Velikost písma', smaller: 'Menší písmo', larger: 'Větší písmo', dark: 'Tmavý režim', light: 'Světlý režim',
     nav: { 'home#prices': 'Ceny', mini: 'Minilekce', 'home#me': 'O mně', kana: 'Hiragana' },
     cta: 'První lekce zdarma', ctaLong: 'Rezervujte si {firstLessonMinutes} minut zdarma', tryMini: 'Vyzkoušejte lekci na 5 minut', speaks: 'Učím anglicky, španělsky, francouzsky, německy, nizozemsky a japonsky.',

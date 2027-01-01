@@ -2,7 +2,7 @@ export default {
   code: 'pt', name: 'Português', og: 'pt_PT', compact: true,
   slugs: { home: '', mini: 'mini-aula', kana: 'tabela-hiragana-katakana', contact: 'contacto', privacy: 'privacidade', pay: 'pagar' },
   ui: {
-    skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', designed: 'Design de {x}', more: 'Mais páginas', source: 'Fonte',
+    skip: 'Ir para o conteúdo', menu: 'Menu', language: 'Idioma', newTab: 'abre num novo separador', more: 'Mais páginas', source: 'Fonte',
     place: 'Online em todo o mundo, presencial a pedido', here: 'Este site em português', size: 'Tamanho da letra', smaller: 'Letra mais pequena', larger: 'Letra maior', dark: 'Modo escuro', light: 'Modo claro',
     nav: { 'home#prices': 'Preços', mini: 'Miniaula', 'home#me': 'Sobre mim', kana: 'Hiragana' },
     cta: 'Primeira aula grátis', ctaLong: 'Marque {firstLessonMinutes} minutos grátis', tryMini: 'Faça uma aula de 5 minutos', speaks: 'Dou aulas em inglês, espanhol, francês, alemão, neerlandês e japonês.',

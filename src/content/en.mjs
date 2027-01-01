@@ -2,7 +2,7 @@ export default {
   code: 'en', tag: 'en-GB', name: 'English', og: 'en_GB',
   slugs: { home: '', lessons: 'lessons', trip: 'japanese-for-travel', exam: 'jlpt', companies: 'companies', mini: 'mini-lesson', test: 'level-test', about: 'about', contact: 'contact', privacy: 'privacy', languages: 'spanish-french-german-lessons', kana: 'hiragana-katakana-chart', gift: 'japanese-lesson-gift', kids: 'japanese-for-children', live: 'japanese-for-living-in-japan', names: 'your-name-in-japanese', pay: 'pay' },
   ui: {
-    skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', designed: 'Designed by {x}', together: 'Try a lesson together', more: 'More pages', source: 'Source',
+    skip: 'Skip to content', menu: 'Menu', language: 'Language', newTab: 'opens in a new tab', together: 'Try a lesson together', more: 'More pages', source: 'Source',
     place: 'Online worldwide, in person on request', here: 'This website in English',
     size: 'Text size', smaller: 'Smaller text', larger: 'Larger text', dark: 'Dark mode', light: 'Light mode',
     nav: { lessons: 'Lessons and prices', mini: 'Mini lesson', about: 'About me', companies: 'Companies' },

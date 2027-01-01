@@ -3,7 +3,7 @@
    The key is a GitHub token that Joel makes for this one repository. The repository holds it only in encrypted form (key.json).
    After the sign-in with the password it stays in this browser. */
 window.Site = (() => {
-  const REPO = '/*REPO*/', API = `https://api.github.com/repos/${REPO}/`, up = new URL(document.currentScript.dataset.up || '../', location.href).href;
+  const REPO = atob('/*REPO*/'), API = `https://api.github.com/repos/${REPO}/`, up = new URL(document.currentScript.dataset.up || '../', location.href).href;
   const store = (k, v) => { try { return v === undefined ? JSON.parse(localStorage.getItem(k)) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const bytes = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));

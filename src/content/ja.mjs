@@ -2,7 +2,7 @@ export default {
   code: 'ja', name: '日本語', og: 'ja_JP',
   slugs: { home: '', lessons: 'lessons', companies: 'companies', about: 'about', contact: 'contact', privacy: 'privacy', kids: 'heritage-japanese', languages: 'european-languages', gift: 'gift', pay: 'payment' },
   ui: {
-    skip: '本文へ', menu: 'メニュー', language: '言語', newTab: '新しいタブで開きます', designed: 'デザイン：{x}', more: 'その他のページ', source: '出典',
+    skip: '本文へ', menu: 'メニュー', language: '言語', newTab: '新しいタブで開きます', more: 'その他のページ', source: '出典',
     place: 'オンラインは世界中から、対面はご相談ください', here: 'このサイトを日本語で読む',
     size: '文字の大きさ', smaller: '文字を小さく', larger: '文字を大きく', dark: '暗い表示', light: '明るい表示',
     nav: { lessons: 'レッスンと料金', kids: '子どもの日本語', about: 'プロフィール', companies: '法人・教育機関' },

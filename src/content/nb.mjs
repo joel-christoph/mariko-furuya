@@ -2,7 +2,7 @@ export default {
   code: 'nb', name: 'Norsk', og: 'nb_NO', compact: true,
   slugs: { home: '', mini: 'minitime', kana: 'hiragana-katakana-tabell', contact: 'kontakt', privacy: 'personvern', pay: 'betal' },
   ui: {
-    skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', designed: 'Design av {x}', more: 'Flere sider', source: 'Kilde',
+    skip: 'Gå til innholdet', menu: 'Meny', language: 'Språk', newTab: 'åpnes i en ny fane', more: 'Flere sider', source: 'Kilde',
     place: 'På nett i hele verden, ved oppmøte etter avtale', here: 'Nettstedet på norsk', size: 'Tekststørrelse', smaller: 'Mindre tekst', larger: 'Større tekst', dark: 'Mørk modus', light: 'Lys modus',
     nav: { 'home#prices': 'Priser', mini: 'Minitime', 'home#me': 'Om meg', kana: 'Hiragana' },
     cta: 'Gratis første time', ctaLong: 'Bestill {firstLessonMinutes} minutter gratis', tryMini: 'Prøv en 5-minutters leksjon', speaks: 'Jeg underviser på engelsk, spansk, fransk, tysk, nederlandsk og japansk.',
