@@ -153,10 +153,10 @@ The way to Cloudflare, free of charge. The site stays online. Only step 5 can sh
 8. At Spaceship, on the page of step 5, click "Change" under "Nameservers", choose "Custom nameservers" and enter the two names that Cloudflare shows. The forwarding of emails at Spaceship ends with this step.
 9. As soon as Cloudflare calls the domain "Active", switch on "Email Routing" with a rule that sends every address to Mariko. Send a test email.
 10. When the certificate of the domain is active at Cloudflare ("SSL/TLS", "Edge Certificates"), switch on "Always Use HTTPS" there. Switch off "Email Address Obfuscation" and "Web Analytics": the site hides the address by itself and does not count its visitors.
-11. Write `"cloudflare"` as `host` in `settings.json`. The workflow puts the site on the domain and takes the old records away.
+11. Write `"cloudflare"` as `host` in `settings.json`. The workflow puts the site on the domain and takes the old records away. Then delete the TXT record that begins with `_github-pages-challenge`: nobody needs it any more.
 12. Switch DNSSEC on at Cloudflare ("DNS", "Settings") and add the DS record at Spaceship, on the page of step 5.
 
-The way back: write `"github"` as `host`, enter the four A records and the CNAME record of the table under "The domain" at Cloudflare again, and keep the repository public.
+The way back: write `"github"` as `host`, enter the four A records, the CNAME record and the proof for GitHub of the table under "The domain" at Cloudflare again, and keep the repository public.
 
 In a private repository, the key of the editing page needs one more right to see whether a publication has failed. Open https://github.com/settings/personal-access-tokens, choose the token, click "Edit" and add "Actions: Read-only".
 
