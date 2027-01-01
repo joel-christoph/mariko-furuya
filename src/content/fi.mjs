@@ -144,7 +144,7 @@ export default {
     h1: 'Tietosuoja', service: 'Lomake kulkee Googlen palvelun kautta, joka kääntää sen minulle japaniksi.',
     cal: 'Varaukset kulkevat Cal.com-palvelun kautta. Se merkitsee ajan kalenteriini ja lähettää sinulle vahvistuksen.',
     pay: 'Jos maksat kortilla tai PayPalilla, maksu kulkee Stripen tai PayPalin kautta. En näe korttisi tietoja.',
-    cloudflare: 'Sivusto on Cloudflaren palvelimilla. Yritys voi tallentaa kävijöiden IP-osoitteen turvallisuussyistä. Cloudflare ja Google voivat käsitellä tietoja myös Yhdysvalloissa.',
+    firebase: 'Sivusto on Googlen palvelimilla (Firebase Hosting). Väärinkäytösten havaitsemiseksi Google säilyttää kävijöiden IP-osoitteen muutaman kuukauden ajan. Google voi käsitellä tietoja myös Yhdysvalloissa.',
     items: [['Vastuuhenkilö', 'Mariko Furuya, japaninopettaja, Espanja.'],
       ['Mitä tietoja', 'Vain se, mitä kirjoitat lomakkeeseen. Käytän sitä vastatakseni sinulle ja järjestääkseni tunnit. Jos valitset WhatsAppin tai Gmailin, viesti kulkee sen palvelun kautta. Luen viestin japaniksi Google Kääntäjän avulla. En anna tietojasi kenellekään muulle.'],
       ['Oikeusperuste', 'Pyyntösi ja, jos aloitamme, tunteja koskeva sopimus (GDPR:n 6 artiklan 1 kohdan b alakohta).'],

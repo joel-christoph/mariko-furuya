@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '40 15 * * 1'
   workflow_dispatch:
+    inputs:
+      domain:
+        description: Connect the domain at Firebase and show the records that it needs
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: pages
@@ -39,7 +44,7 @@ jobs:
       # "host" in settings.json decides where the site goes, see "Where the site is published" in README.md
       - id: where
         run: |
-          node -p 'const s = require("./settings.json"); `host=${s.host === "cloudflare" ? s.host : "github"}`' >> "$GITHUB_OUTPUT"
+          node -p 'const s = require("./settings.json"); `host=${s.host === "firebase" ? s.host : "github"}`' >> "$GITHUB_OUTPUT"
           node -p '`SITE_URL=${new URL(require("./settings.json").siteUrl)}`' >> "$GITHUB_ENV"
       # The address of the site as set in the settings of GitHub Pages. After a change of the domain, every page uses the new one.
       - id: pages
@@ -93,7 +98,7 @@ jobs:
         env:
           NEWS: ${{ needs.build.outputs.news }}
   # While the site is at GitHub, this is a test copy at an address of its own, and only if the key exists. An error in it does not stop the site.
-  cloudflare:
+  firebase:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -107,14 +112,14 @@ jobs:
       - id: key
         run: |
           if [ "$THERE" = true ]; then echo 'there=yes' >> "$GITHUB_OUTPUT"; exit; fi
-          echo 'There is no key for Cloudflare yet.'; [ "$HOST" = github ]
+          echo 'There is no key for Firebase yet.'; [ "$HOST" = github ]
         env:
-          THERE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          THERE: ${{ secrets.FIREBASE_KEY != '' }}
       - if: steps.key.outputs.there
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: repo
-          sparse-checkout: cloudflare
+          sparse-checkout: firebase
           persist-credentials: false
       - if: steps.key.outputs.there
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -125,41 +130,20 @@ jobs:
         with:
           name: github-pages
           path: site
-      # The key of Cloudflare meets only the files of this list, unchanged. After a change in the folder "cloudflare", write the new marks here:  cd cloudflare && sha256sum $(git ls-files)
-      - name: Check the files and install the program
+      # The key of Firebase meets only this one program, unchanged. After a change in it, write the new mark here:  sha256sum firebase/publish.mjs
+      - name: Unpack the site and check the program
         if: steps.key.outputs.there
         run: |
-          cat > marks <<'END'
-          d53aae8e93962ac33679990a25ae88e2b001e44d3d8f9c9936c290fbe0209101  .assetsignore
-          4635cee930f6684b40ee8d2d701b08802d5035b4af38608d363a07c9ad88358f  _headers
-          af6d2e867186248885419fa8dabb5903a87ef79f7da3f73dcb067e52209e91e2  media.js
-          fccf0db2674865d04e044c6604f22658d37092e9bd6b9a0b5ce7003dfa32572d  package-lock.json
-          33912586d3d4bab445096ed0958abd7c26310a49789de35ae6544a2fe5b062ce  package.json
-          ca595c0dabcc2db1876f2620f6642bccf99bbbaae830a9716046177e135d5ecc  site.jsonc
-          78e9a46c4d17e51e41a49dca61f548bea592ecf832f76bfb98a1ed62c7db90a2  www.js
-          31c1039cba0e724d900cd1bc5843215bfc738a3f142bc0a97bb9f4223b466f4e  www.jsonc
-          END
-          (cd repo/cloudflare && sha256sum --check --strict ../../marks)
-          mkdir cloudflare docs
-          while read -r mark file; do cp "repo/cloudflare/$file" cloudflare/; done < marks
-          tar -xf site/artifact.tar -C docs
-          if [ -n "$(find docs ! -type f ! -type d)" ]; then echo 'The site holds something that is no file.'; exit 1; fi
-          cp cloudflare/_headers cloudflare/.assetsignore docs/
-          cd cloudflare && npm ci --ignore-scripts --no-audit --no-fund
-      - name: Publish at Cloudflare
+          mkdir docs && tar -xf site/artifact.tar -C docs
+          echo '9bce6f9bf4354ed8268285c7a81293ca1e3c588a1a83672c54fdd0644123ee84  repo/firebase/publish.mjs' | sha256sum --check --strict
+      - name: Publish at Firebase
         if: steps.key.outputs.there
-        working-directory: cloudflare
+        run: node repo/firebase/publish.mjs docs $CONNECT
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_SEND_METRICS: 'false'
-          WRANGLER_HIDE_BANNER: 'true'
-        run: |
-          if [ "$HOST" = github ]; then npx wrangler deploy --config site.jsonc; exit; fi
-          npx wrangler deploy --config site.jsonc --domain "$DOMAIN"
-          npx wrangler deploy --config www.jsonc --domain "www.$DOMAIN"
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+          CONNECT: ${{ inputs.domain && '--domain' || '' }}
       - name: Tell search engines which pages have changed
-        if: env.HOST == 'cloudflare' && needs.build.outputs.news != ''
+        if: env.HOST == 'firebase' && needs.build.outputs.news != ''
         continue-on-error: true
         run: |
           sleep 20

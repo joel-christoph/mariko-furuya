@@ -404,7 +404,7 @@ ${end(from, L, 'about')}</main>${footer(from, L, 'about')}`;
       /* Tax number and address follow the name when they are set. The script turns the encoded address into a link. The sixth point is about the host of the site. */
       const mail = S.contact.email ? `<dt>${L.contact.email}</dt><dd><a data-mail="${S.contact.email}"${CHAT ? ` href="https://wa.me/${CHAT}">WhatsApp` : '>'}</a><span class="no-js at"></span></dd>` : '';
       const legal = (S.legal.taxNumber ? `<dt>NIF</dt><dd>${esc(S.legal.taxNumber)}${S.legal.address ? `, ${esc(S.legal.address)}` : ''}</dd>` : '') + mail;
-      return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${i === 5 && S.host === 'cloudflare' ? p.cloudflare : d}${i === 1 ? [S.contact.formEndpoint && p.service, S.booking.cal && p.cal, (S.byCard || S.payments.paypal) && p.pay].filter(Boolean).map(t => ' ' + t).join('') : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
+      return `<main id="main"><div class="wrap head" style="display:block"><h1>${p.h1}</h1></div><div class="wrap"><dl class="qa">${p.items.map(([t, d], i) => `<dt>${t}</dt><dd>${i === 5 && S.host === 'firebase' ? p.firebase : d}${i === 1 ? [S.contact.formEndpoint && p.service, S.booking.cal && p.cal, (S.byCard || S.payments.paypal) && p.pay].filter(Boolean).map(t => ' ' + t).join('') : ''}</dd>${i === 0 ? legal : ''}`).join('')}</dl></div></main>${footer(from, L, 'privacy')}`;
     },
     local(from, L) {
       const p = L.local;

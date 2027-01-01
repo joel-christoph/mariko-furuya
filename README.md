@@ -32,7 +32,7 @@ A corrected text is stored next to the text it replaces. If somebody later chang
 | `public` | `false` asks search engines to stay away. `true` lets them list the site. |
 | `searchLanguages` | Languages that search engines may list. All twenty are in the list. Take out a code such as `"it"` to hide that language from them. |
 | `siteUrl` | Web address of the site. As long as the site is at GitHub Pages, the build there takes the address from the settings of GitHub Pages. |
-| `host` | Where the site goes: `"github"` or `"cloudflare"`, see "Where the site is published". |
+| `host` | Where the site goes: `"github"` or `"firebase"`, see "Where the site is published". |
 | `indexNowKey` | After each change, Bing and other search engines hear which pages are new (https://www.indexnow.org). This key proves that the message comes from the site. |
 | `googleVerification` | Code from Google Search Console that proves the ownership of the site, see "Let Google list the site". |
 | `contact.whatsapp` | Number of the WhatsApp buttons, with the country code, or Mariko's user name in WhatsApp, for example `"mariko.furuya"`. A number is visible to everybody who presses the button. A [user name](https://faq.whatsapp.com/2535820043482794) keeps it private. Try the button on another phone after the change. Empty: an email button takes the place of each WhatsApp button. |
@@ -136,27 +136,29 @@ A browser keeps the key of the editing page for each address separately. So Mari
 
 | `host` | Effect |
 |---|---|
-| `"github"` | The site goes to GitHub Pages. As soon as the secret `CLOUDFLARE_API_TOKEN` exists, a test copy also goes to Cloudflare, at an address that ends in `workers.dev`. Search engines leave the copy out. |
-| `"cloudflare"` | The site goes to Cloudflare, to the domain itself. `www` leads there too. GitHub Pages gets no new version any more, so the repository can be private. The page about privacy says that the site is at Cloudflare. |
+| `"github"` | The site goes to GitHub Pages. As soon as the secret `FIREBASE_KEY` exists, a test copy also goes to Firebase, at an address that ends in `web.app`. Search engines leave the copy out. |
+| `"firebase"` | The site goes to Firebase Hosting, a service of Google, and there to the domain itself. `www` leads there too. GitHub Pages gets no new version any more, so the repository can be private. The page about privacy says that the site is on Google's servers. |
 
-The settings are in the folder `cloudflare`: `site.jsonc` for the site, `www.jsonc` for the address with www, `_headers` for what the server sends with each file, `media.js` for recordings in Safari. `package-lock.json` fixes the version and the mark of every program, so a changed copy is refused. The workflow holds the marks of all files in this folder and stops if one is different. After a change there, write the new marks into the workflow.
+The program is `firebase/publish.mjs`. Its first lines hold the rules for the server: what it sends with each file, and how long a browser may keep the file. Google stores the last ten versions. The workflow knows the mark of the program and stops if it is different. After a change in the program, write the new mark into the workflow: `sha256sum firebase/publish.mjs`.
 
-The way to Cloudflare, free of charge. The site stays online. Only step 5 can show an error to some visitors for up to a day.
+Why Firebase: GitHub Pages is [not meant for a business](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), and without a paid plan it needs a public repository. Cloudflare is free too, but internet providers in Spain [block many of its addresses during football matches](https://ooni.org/post/2026-laliga-collateral/).
 
-1. Make an account: https://dash.cloudflare.com/sign-up. Then open https://dash.cloudflare.com/profile, choose "Authentication" and switch on the second step for the sign-in.
-2. Open https://dash.cloudflare.com/?to=/:account/workers-and-pages once. If Cloudflare asks for a name for the test addresses, choose any.
-3. Open [this form for a new token](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22workers_routes%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=*&zoneId=all&name=marikofuruya.com). Its four rights are chosen already: edit Workers scripts and routes, read the zone and the account settings. Click "Continue to summary", then "Create token", and copy it. Cloudflare shows it only once. If the form is empty, choose the template "Edit Cloudflare Workers" for all domains and no expiration.
-4. Paste it at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `CLOUDFLARE_API_TOKEN`. Run the workflow: https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml. The step "Publish at Cloudflare" shows the address of the test copy.
-5. Open https://www.spaceship.com/application/advanced-dns-application/, choose the domain and switch DNSSEC off. Right after that, clear the old record from the two big name servers: on https://dns.google/cache and https://one.one.one.one/purge-cache/, enter the domain with the type DS. Wait at least one day. Without this step, many visitors could not open the site after step 8. https://dns.google/resolve?name=marikofuruya.com&type=DS shows no "Answer" any more when it is done.
-6. Open https://dash.cloudflare.com/?to=/:account/domains, click "Onboard a domain" and choose the free plan. All records of the table under "The domain" have to be in the list, all with "DNS only". Allow the crawlers of search engines and AI assistants.
-7. Open "Email Service", "Email Routing", "Destination Addresses" and add Mariko's address. She presses the button in the email from Cloudflare.
-8. At Spaceship, on the page of step 5, click "Change" under "Nameservers", choose "Custom nameservers" and enter the two names that Cloudflare shows. The forwarding of emails at Spaceship ends with this step.
-9. As soon as Cloudflare calls the domain "Active", switch on "Email Routing" with a rule that sends every address to Mariko. Send a test email.
-10. When the certificate of the domain is active at Cloudflare ("SSL/TLS", "Edge Certificates"), switch on "Always Use HTTPS" there. Switch off "Email Address Obfuscation" and "Web Analytics": the site hides the address by itself and does not count its visitors.
-11. Write `"cloudflare"` as `host` in `settings.json`. The workflow puts the site on the domain and takes the old records away. Then delete the TXT record that begins with `_github-pages-challenge`: nobody needs it any more.
-12. Switch DNSSEC on at Cloudflare ("DNS", "Settings") and add the DS record at Spaceship, on the page of step 5.
+The way to Firebase, free of charge. The site stays online during all steps.
 
-The way back: write `"github"` as `host`, enter the four A records, the CNAME record and the proof for GitHub of the table under "The domain" at Cloudflare again, and keep the repository public.
+1. Open https://console.firebase.google.com/ and create a project. It needs no Google Analytics, no Gemini and no payment card.
+2. Open https://console.firebase.google.com/project/_/hosting, choose the project, click "Get started" and go through to the end. Nobody has to run the commands that Google shows there.
+3. Open https://console.firebase.google.com/project/_/settings/serviceaccounts/adminsdk and click "Generate new private key". The browser saves a file.
+4. Paste the whole text of this file at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `FIREBASE_KEY`. Then delete the file, because whoever has it can change the site.
+5. Run the workflow: https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml. The step "Publish at Firebase" shows the address of the test copy.
+6. Run it again with a tick at "Connect the domain at Firebase". The same step now lists the records that the domain needs.
+7. Add only the TXT records of the list at https://www.spaceship.com/application/advanced-dns-application/. They prove the ownership and prepare the certificate. Repeat step 6 until marikofuruya.com shows `OWNERSHIP_ACTIVE` and `CERT_ACTIVE`.
+8. Write `"firebase"` as `host` in `settings.json` and wait until the workflow is done. Visitors still see the site at GitHub.
+9. At Spaceship, replace the four A records and the CNAME record with the ones of the list. Now the visitors come to Firebase. Repeat step 6 after an hour: it shows `HOST_ACTIVE`.
+10. Take the custom domain out of https://github.com/joel-christoph/mariko-furuya/settings/pages, and delete the TXT record that begins with `_github-pages-challenge`. The one that begins with `hosting-site` stays for ever.
+
+Google deletes a connected domain that does not lead to Firebase within 30 days. Step 6 connects it again.
+
+The way back: keep the repository public, enter the domain at https://github.com/joel-christoph/mariko-furuya/settings/pages again, write `"github"` as `host`, and enter the records of the table under "The domain".
 
 In a private repository, the key of the editing page needs one more right to see whether a publication has failed. Open https://github.com/settings/personal-access-tokens, choose the token, click "Edit" and add "Actions: Read-only".
 
@@ -165,7 +167,7 @@ In a private repository, the key of the editing page needs one more right to see
 - Every page begins with rules for the browser. It runs only scripts from this site and the ones that the build has written into the page. Foreign code cannot run, so it cannot read the key of the editing page or change an amount. `guard` in `build.mjs` writes the rules. The addresses of Cal.com and of the form service go in by themselves when they are switched on in `settings.json`. Any other outside service needs its address there, or the browser blocks it.
 - The editing page does not use its key inside a frame of another site.
 - The key of the editing page can change files in this repository only. It cannot change the workflows or the settings of GitHub.
-- The workflow builds the site in a job that sees no secret and may not change anything. The publication runs in a job of its own. There, the key of Cloudflare meets only files whose marks stand in the workflow. So nobody can take that key with a changed file.
+- The workflow builds the site in a job that sees no secret and may not change anything. The publication runs in a job of its own. There, the key of Firebase meets only one program, and the workflow knows its mark. So nobody can take that key with a changed file.
 - Every building block of GitHub in the workflow has its exact mark. An update happens only when somebody writes a new mark.
 - No key of a payment account is stored here. Mariko's account at Stripe or PayPal stays hers alone.
 - When a payment link, the PayPal name or a contact detail in `settings.json` changes, the workflow "Payment details" opens an issue that mentions Joel, and GitHub sends it to him. So nobody can lead payments to another account unnoticed.

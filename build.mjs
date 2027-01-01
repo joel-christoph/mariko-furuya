@@ -13,7 +13,7 @@ S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0)
 const fits = (ok, name) => { if (!ok) console.warn(`settings.json: "${name}" has the wrong form. The site leaves it out.`); return ok; };
 if (S.contact.whatsapp && !fits(/^[\w.+@:/\s()-]{3,60}$/.test(S.contact.whatsapp), 'contact.whatsapp')) S.contact.whatsapp = '';
 if (S.contact.formEndpoint && !fits(/^https:\/\/[\w.-]+(?:\/[\w.~-]+)*\/?$/.test(S.contact.formEndpoint), 'contact.formEndpoint')) S.contact.formEndpoint = '';
-if (!fits(['github', 'cloudflare'].includes(S.host ??= 'github'), 'host')) S.host = 'github';
+if (!fits(['github', 'firebase'].includes(S.host ??= 'github'), 'host')) S.host = 'github';
 if (S.googleVerification && !fits(/^[\w-]+$/.test(S.googleVerification), 'googleVerification')) S.googleVerification = '';
 // A group whose first day is over leaves the site.
 S.groups = S.groups.filter(g => fits(/^(?:zero|N[1-5])$/.test(g.level) && /^\d{4}-\d\d-\d\d$/.test(g.start) && /^\d\d?:\d\d$/.test(g.time), 'groups') && g.places > 0 && g.start >= new Date().toISOString().slice(0, 10));

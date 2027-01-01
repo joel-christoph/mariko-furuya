@@ -144,7 +144,7 @@ export default {
     h1: 'Confidențialitate', service: 'Formularul trece printr-un serviciu Google care mi-l traduce în japoneză.',
     cal: 'Rezervările trec prin Cal.com, care notează ora în calendarul meu și îți trimite confirmarea.',
     pay: 'Dacă plătești cu cardul sau cu PayPal, plata trece prin Stripe sau PayPal. Eu nu văd datele cardului tău.',
-    cloudflare: 'Site-ul este pe serverele Cloudflare. Această companie poate înregistra adresa IP a vizitatorilor din motive de securitate. Cloudflare și Google pot prelucra date și în Statele Unite.',
+    firebase: 'Site-ul este pe serverele Google (Firebase Hosting). Pentru a depista abuzurile, Google păstrează câteva luni adresa IP a vizitatorilor. Google poate prelucra date și în Statele Unite.',
     items: [['Responsabil', 'Mariko Furuya, profesoară de japoneză, Spania.'],
       ['Ce date', 'Doar ce scrii în formular. Le folosesc ca să îți răspund și să organizez lecțiile. Dacă alegi WhatsApp sau Gmail, mesajul trece prin acel serviciu. Ca să îl citesc în japoneză, folosesc Google Traducere. Nu dau datele tale nimănui altcuiva.'],
       ['Temei legal', 'Cererea ta și, dacă începem, contractul pentru lecții (articolul 6 alineatul (1) litera (b) din RGPD).'],

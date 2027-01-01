@@ -144,7 +144,7 @@ export default {
     h1: 'Soukromí', service: 'Formulář prochází službou Google, která mi ho překládá do japonštiny.',
     cal: 'Rezervace jdou přes Cal.com. Služba zapíše termín do mého kalendáře a pošle vám potvrzení.',
     pay: 'Pokud platíte kartou nebo přes PayPal, platba jde přes Stripe nebo PayPal. Údaje o vaší kartě nevidím.',
-    cloudflare: 'Web běží na serverech společnosti Cloudflare. Ta může z bezpečnostních důvodů zaznamenat IP adresu návštěvníků. Cloudflare a Google mohou údaje zpracovávat i ve Spojených státech.',
+    firebase: 'Web běží na serverech společnosti Google (Firebase Hosting). Kvůli odhalování zneužití uchovává Google IP adresu návštěvníků několik měsíců. Google může údaje zpracovávat i ve Spojených státech.',
     items: [['Správkyně údajů', 'Mariko Furuya, učitelka japonštiny, Španělsko.'],
       ['Jaké údaje', 'Jen to, co napíšete do formuláře. Slouží k tomu, abych vám odpověděla a naplánovala lekce. Když zvolíte WhatsApp nebo Gmail, zpráva jde přes tuto službu. Abych si ji přečetla japonsky, používám Překladač Google. Nikomu dalšímu vaše údaje nedávám.'],
       ['Právní základ', 'Vaše žádost a, pokud začneme, smlouva o lekcích (čl. 6 odst. 1 písm. b) GDPR).'],

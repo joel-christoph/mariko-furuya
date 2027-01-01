@@ -144,7 +144,7 @@ export default {
     h1: 'Privatliv', service: 'Formularen går gennem en tjeneste fra Google, som oversætter den til japansk for mig.',
     cal: 'Bookinger går gennem Cal.com, som skriver tiden i min kalender og sender dig bekræftelsen.',
     pay: 'Hvis du betaler med kort eller PayPal, går betalingen gennem Stripe eller PayPal. Jeg ser ikke dine kortoplysninger.',
-    cloudflare: 'Siden ligger på Cloudflares servere. Firmaet kan af sikkerhedsgrunde gemme besøgendes IP-adresse. Cloudflare og Google kan også behandle oplysninger i USA.',
+    firebase: 'Siden ligger på Googles servere (Firebase Hosting). For at opdage misbrug gemmer Google besøgendes IP-adresse i nogle måneder. Google kan også behandle oplysninger i USA.',
     items: [['Ansvarlig', 'Mariko Furuya, japansklærer, Spanien.'],
       ['Hvilke oplysninger', 'Kun det, du skriver i formularen. Jeg bruger det til at svare dig og planlægge timerne. Vælger du WhatsApp eller Gmail, går beskeden gennem den tjeneste. For at læse den på japansk bruger jeg Google Oversæt. Jeg giver ikke dine oplysninger til andre.'],
       ['Retsgrundlag', 'Din henvendelse og, hvis vi går i gang, aftalen om timerne (artikel 6, stk. 1, litra b, i GDPR).'],
