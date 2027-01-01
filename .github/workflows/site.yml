@@ -135,7 +135,7 @@ jobs:
         if: steps.key.outputs.there
         run: |
           mkdir docs && tar -xf site/artifact.tar -C docs
-          echo '97a916bb1307a65df47de4440c78eb2085141eb44a91dc741c3326c03ad682aa  repo/firebase/publish.mjs' | sha256sum --check --strict
+          echo 'd0c6da64afc56c61669b30eaf600dd9f49836fa195bc37d9b9f646eba562f1c8  repo/firebase/publish.mjs' | sha256sum --check --strict
       - name: Publish at Firebase
         if: steps.key.outputs.there
         run: node repo/firebase/publish.mjs docs $CONNECT

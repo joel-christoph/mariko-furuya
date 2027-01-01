@@ -99,7 +99,7 @@ const publish = async site => {
 /* ---------- The domain ---------- */
 /* Asks Google's server directly, whatever the records of the domain say: does it answer for this address, with a valid certificate? So the records can change without a gap. */
 const probe = (name, ip) => new Promise(done => {
-  const q = https.request({ host: ip, servername: name, path: '/edit/version.json', headers: { Host: name }, timeout: 15000 }, r => { const until = r.socket.getPeerCertificate().valid_to; r.resume(); done(`${r.statusCode}${r.headers.location ? ` to ${r.headers.location}` : ''}, certificate until ${until}`); });
+  const q = https.request({ host: ip, servername: name, path: '/edit/version.json', headers: { Host: name }, timeout: 15000 }, r => { const until = r.socket.getPeerCertificate().valid_to; r.resume(); done(`${r.statusCode}${r.headers.location ? ` to ${r.headers.location}` : ''}${r.headers['x-robots-tag'] ? ', hidden from search engines' : ''}, certificate until ${until}`); });
   q.on('timeout', () => q.destroy(new Error('no answer'))); q.on('error', e => done(`not yet (${e.code || e.message})`)); q.end();
 });
 const domain = async site => {
