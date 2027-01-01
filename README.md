@@ -151,7 +151,7 @@ The way to Firebase, free of charge. The site stays online during all steps.
 4. Paste the whole text of this file at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `FIREBASE_KEY`. Then delete the file, because whoever has it can change the site.
 5. Run the workflow: https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml. The step "Publish at Firebase" shows the address of the test copy.
 6. Run it again with a tick at "Connect the domain at Firebase". The same step now lists the records that the domain needs.
-7. Add only the TXT records of the list at https://www.spaceship.com/application/advanced-dns-application/. They prove the ownership and prepare the certificate. Repeat step 6 until marikofuruya.com shows `OWNERSHIP_ACTIVE` and `CERT_ACTIVE`.
+7. Add only the TXT records of the list at https://www.spaceship.com/application/advanced-dns-application/. They prove the ownership and prepare the certificate. Repeat step 6 until it shows `OWNERSHIP_ACTIVE` and `CERT_ACTIVE` for marikofuruya.com, and until Google's server answers for it with 200.
 8. Write `"firebase"` as `host` in `settings.json` and wait until the workflow is done. Visitors still see the site at GitHub.
 9. At Spaceship, replace the four A records and the CNAME record with the ones of the list. Now the visitors come to Firebase. Repeat step 6 after an hour: it shows `HOST_ACTIVE`.
 10. Take the custom domain out of https://github.com/joel-christoph/mariko-furuya/settings/pages, and delete the TXT record that begins with `_github-pages-challenge`. The one that begins with `hosting-site` stays for ever.

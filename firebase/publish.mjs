@@ -6,7 +6,7 @@
    FIREBASE_KEY  the whole text of the file from Google ("Generate new private key")
    HOST          "firebase" when the domain leads here. Before that, this is a test copy, and search engines leave it out.
    DOMAIN        the domain, without www */
-import fs from 'node:fs'; import path from 'node:path'; import { createHash, createSign } from 'node:crypto'; import { gzipSync } from 'node:zlib';
+import fs from 'node:fs'; import path from 'node:path'; import https from 'node:https'; import { createHash, createSign } from 'node:crypto'; import { gzipSync } from 'node:zlib';
 
 const TOKEN = 'https://oauth2.googleapis.com/token', API = 'https://firebasehosting.googleapis.com/v1beta1/';
 const folder = process.argv[2] || 'docs', connect = process.argv.includes('--domain'), live = process.env.HOST === 'firebase', DOMAIN = process.env.DOMAIN || '';
@@ -97,9 +97,14 @@ const publish = async site => {
 };
 
 /* ---------- The domain ---------- */
+/* Asks Google's server directly, whatever the records of the domain say: does it answer for this address, with a valid certificate? So the records can change without a gap. */
+const probe = (name, ip) => new Promise(done => {
+  const q = https.request({ host: ip, servername: name, path: '/edit/version.json', headers: { Host: name }, timeout: 15000 }, r => { const until = r.socket.getPeerCertificate().valid_to; r.resume(); done(`${r.statusCode}${r.headers.location ? ` to ${r.headers.location}` : ''}, certificate until ${until}`); });
+  q.on('timeout', () => q.destroy(new Error('no answer'))); q.on('error', e => done(`not yet (${e.code || e.message})`)); q.end();
+});
 const domain = async site => {
   if (!/^[a-z0-9-]+\.[a-z]{2,}$/.test(DOMAIN)) stop('DOMAIN is missing.');
-  const at = `${API}projects/${project}/sites/${site}/customDomains`;
+  const at = `${API}projects/${project}/sites/${site}/customDomains`; let ip = '199.36.158.100';
   for (const [name, target] of [[DOMAIN, ''], [`www.${DOMAIN}`, DOMAIN]]) {
     const look = () => ask('GET', `${at}/${name}`).catch(e => { if (e.status === 404) return null; throw e; });
     let x = await look();
@@ -108,6 +113,7 @@ const domain = async site => {
     const rows = [x?.requiredDnsUpdates, x?.cert?.verification?.dns].flatMap(u => [...(u?.desired || []), ...(u?.discovered || [])]).flatMap(s => s.records || []).filter(r => ['ADD', 'REMOVE'].includes(r.requiredAction)).map(r => `  ${r.requiredAction}  ${r.type}  ${r.domainName}  ${r.rdata}`);
     for (const row of new Set(rows)) console.log(row);
     for (const i of x?.issues || []) console.log(`  ${i.message}`);
+    ip = (x?.requiredDnsUpdates?.desired || []).flatMap(s => s.records || []).find(r => r.type === 'A')?.rdata || ip; console.log(`  Google's server at ${ip} answers for ${name}: ${await probe(name, ip)}`);
   }
 };
 
