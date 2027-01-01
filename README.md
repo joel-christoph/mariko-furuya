@@ -137,7 +137,7 @@ A browser keeps the key of the editing page for each address separately. So Mari
 | `host` | Effect |
 |---|---|
 | `"github"` | The site goes to GitHub Pages. As soon as the secret `FIREBASE_KEY` exists, a test copy also goes to Firebase, at an address that ends in `web.app`. Search engines leave the copy out. |
-| `"firebase"` | The site goes to Firebase Hosting, a service of Google, and there to the domain itself. `www` leads there too. GitHub Pages gets no new version any more, so the repository can be private. The page about privacy says that the site is on Google's servers. |
+| `"firebase"` | The site goes to Firebase Hosting, a service of Google, and there to the domain itself. `www` leads there too. The page about privacy says that the site is on Google's servers. The repository can be private. As long as it is public, GitHub Pages still gets each version, for the way back. |
 
 The program is `firebase/publish.mjs`. Its first lines hold the rules for the server: what it sends with each file, and how long a browser may keep the file. Google stores the last ten versions. The workflow knows the mark of the program and stops if it is different. After a change in the program, write the new mark into the workflow: `sha256sum firebase/publish.mjs`.
 

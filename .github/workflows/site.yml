@@ -68,11 +68,13 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs
+  # When the site is at Firebase, GitHub Pages still gets each version, as long as the repository is public. So both places show the same, and the way back is open.
   github:
     needs: build
-    if: needs.build.outputs.host == 'github'
+    if: needs.build.outputs.host == 'github' || github.repository_visibility == 'public'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    continue-on-error: ${{ needs.build.outputs.host == 'firebase' }}
     permissions:
       pages: write
       id-token: write
@@ -90,7 +92,7 @@ jobs:
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Tell search engines which pages have changed
-        if: needs.build.outputs.news != ''
+        if: needs.build.outputs.host == 'github' && needs.build.outputs.news != ''
         continue-on-error: true
         run: |
           sleep 20
