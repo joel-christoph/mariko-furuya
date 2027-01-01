@@ -27,18 +27,18 @@ export default {
       h2: 'Perché vuoi imparare il giapponese?',
       items: [
         ['tea', 590, 435, 'Per parlare e leggere', 'Parti da zero o riprendi quello che sapevi. Mi racconti la tua settimana in giapponese e da lì nasce la grammatica. Più avanti leggiamo racconti.', 'Vedi i prezzi', 'home#prices'],
-        ['torii', 610, 450, 'Per viaggiare in Giappone', 'Vado in Giappone almeno una volta all’anno. Porta il tuo itinerario e proviamo come comprare un biglietto, prenotare un tavolo e capire la risposta.', 'Il Giappone in sei lezioni', 'contact?goal=1'],
+        ['torii', 610, 450, 'Per viaggiare in Giappone', 'Porta il tuo itinerario e proviamo come comprare un biglietto, prenotare un tavolo e capire la risposta.', 'Il Giappone in sei lezioni', 'contact?goal=1'],
         ['brush', 570, 452, 'Per superare il JLPT', 'Lavoriamo con domande come quelle dell’esame. Impari a vedere quale indizio esclude ogni risposta.', 'Prepara l’esame', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Ciao, sono Mariko',
-      p: ['Ho studiato letteratura giapponese all’Università Meiji di Tokyo. Vivo in Spagna e vado in Giappone almeno una volta all’anno.',
-        'A Monaco di Baviera ho insegnato per nove anni all’università. I miei studenti scrivevano in giapponese di ristoranti che conoscevano. Si ricorda meglio come si dice «era delizioso» quando si ha ancora in mente il piatto.',
+      p: ['Ho studiato letteratura giapponese all’Università Meiji di Tokyo. Oggi vivo in Spagna.',
+        'All’università, a Monaco di Baviera, i miei studenti scrivevano in giapponese di ristoranti che conoscevano. Si ricorda meglio come si dice «era delizioso» quando si ha ancora in mente il piatto.',
         'A lezione parliamo giapponese dal primo giorno. Se qualcosa non è chiaro, te lo spiego in inglese o in spagnolo.'],
       list: [['Sono coautrice di <cite>Marugoto Gramática B1-2</cite>, la grammatica in spagnolo della Japan Foundation', 'marugoto'],
-        ['Ho insegnato all’Ufficio europeo dei brevetti, all’Università tecnica di Monaco e all’International School of Amsterdam', null],
-        ['Ho curato con i colleghi tre volumi di atti degli insegnanti di giapponese in Spagna', 'apje5']]
+        ['Ho insegnato alla LMU e all’Università tecnica di Monaco di Baviera', null],
+        ['Ho completato una formazione di 420 ore per insegnare il giapponese agli stranieri', null]]
     },
     reviews: {
       h2: 'Che cosa dicono gli studenti',
@@ -176,7 +176,7 @@ export default {
     h1: 'Pagare le lezioni', lead: 'Scegli quello che abbiamo concordato.', first: ['Non ci siamo ancora parlati?', 'Prenota la lezione gratuita'],
     what: 'Che cosa paghi', other: 'Altro importo', amount: 'Importo in euro', badAmount: 'Scrivi l’importo così: 85 o 85,50.', badLink: 'Non ho riconosciuto questo link di pagamento. Scegli la tua lezione e controlla il totale.', month: '{x} al mese', total: 'Totale',
     card: 'Paga con carta', cardP: 'Si apre la pagina sicura di Stripe. A seconda del Paese puoi pagare anche con Apple Pay o Google Pay. Io non vedo i dati della tua carta.',
-    renew: 'Il piano viene addebitato ogni mese finché non lo interrompi.', paypal: 'Paga con PayPal', bizum: 'Bizum (Spagna): {x}',
+    renew: 'Il piano viene addebitato ogni mese finché non lo interrompi.', once: 'L’importo è già inserito. Nulla si rinnova da solo.', paypal: 'Paga con PayPal', bizum: 'Bizum (Spagna): {x}',
     plan: 'Piano settimanale', by: { card: 'carta', transfer: 'bonifico', paypal: 'PayPal', bizum: 'Bizum (Spagna)' },
     askP: 'Puoi pagare con {byMessage}. Chiedimi i dati e te li mando in un messaggio.', askWa: 'Chiedi i dati con WhatsApp', askMail: 'Chiedi i dati per e-mail',
     hello: 'Ciao Mariko, vorrei pagare: {x}. Mi mandi i dati?',

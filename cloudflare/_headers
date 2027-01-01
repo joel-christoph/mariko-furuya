@@ -1,9 +1,13 @@
 # What the server sends with each file. GitHub Pages cannot do this.
+# Only https, no frame on other sites, no camera and no place. The microphone is for the recordings on Mariko's editing page.
 # Pictures, fonts and recordings may stay in the browser for ten minutes. All the rest is asked for each time, so a change is visible at once.
 /*
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(self), payment=(), usb=(), display-capture=()
 /assets/fonts/*
   ! Cache-Control
   Cache-Control: public, max-age=600, stale-while-revalidate=86400

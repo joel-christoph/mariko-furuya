@@ -28,20 +28,20 @@ export default {
       h2: 'Why do you want to learn Japanese?',
       items: [
         ['tea', 590, 435, 'To speak and read', 'Start from zero or return to what you once learned. You tell me about your week in Japanese, and the grammar comes from there. Later we read short stories.', 'What lessons are like', 'lessons'],
-        ['torii', 610, 450, 'To travel to Japan', 'I go to Japan at least once a year. Bring your itinerary and we rehearse how to buy a ticket, book a table and understand the reply.', 'Japan in six lessons', 'trip'],
+        ['torii', 610, 450, 'To travel to Japan', 'Bring your itinerary and we rehearse how to buy a ticket, book a table and understand the reply.', 'Japan in six lessons', 'trip'],
         ['brush', 570, 452, 'To pass the JLPT', 'We work with questions like those in the exam. You learn to see which clue rules out each answer.', 'Prepare for the exam', 'exam']
       ],
       also: 'I also teach [couples and friends](lessons), [small groups](lessons#group), [children and teenagers](kids), people [moving to Japan](live) and [companies](companies). You can learn [Spanish, French and German](languages) with me too. Is it for someone else? [Give lessons](gift).'
     },
     me: {
       h2: 'Hello, I am Mariko',
-      p: ['I studied Japanese literature at Meiji University in Tokyo. I live in Spain and go to Japan at least once a year.',
-        'In Munich I taught at universities for nine years. My students wrote in Japanese about restaurants they knew. You remember how to say “it was delicious” when you can still picture the dish.',
+      p: ['I studied Japanese literature at Meiji University in Tokyo. Today I live in Spain.',
+        'At university in Munich, my students wrote in Japanese about restaurants they knew. You remember how to say “it was delicious” when you can still picture the dish.',
         'In class we speak Japanese from the first day. If something is unclear, I explain it in English.'],
       list: [['I co-wrote <cite>Marugoto Gramática B1-2</cite>, the Japanese grammar in Spanish by the Japan Foundation', 'marugoto'],
-        ['I have taught at the European Patent Office, the Technical University of Munich and the International School of Amsterdam', null],
-        ['I have co-edited three books of conference papers by teachers of Japanese in Spain', 'apje5']],
-      link: 'My career and publications'
+        ['I have taught at LMU Munich and the Technical University of Munich', null],
+        ['I completed 420 hours of training in teaching Japanese to foreigners', null]],
+      link: 'More about me'
     },
     reviews: {
       h2: 'What my students say',
@@ -116,7 +116,7 @@ export default {
     title: 'Japanese for travel: online course in 6 lessons | Mariko Furuya',
     desc: 'Online Japanese course for your trip to Japan: 6 lessons for one or two people with a native teacher. Learn to order, ask and read signs.',
     h1: 'Japanese for your trip',
-    lead: 'Six lessons before you leave. I go to Japan every year, and we practise what people say there today. By the end you can order in a restaurant, ask about your train and read the signs you will see most.',
+    lead: 'Six lessons before you leave. We practise what people in Japan say today. By the end you can order in a restaurant, ask about your train and read the signs you will see most.',
     price: 'Six lessons of 60 minutes: {oneTrip} for one person, {twoTrip} for two.', alt: 'Start whenever you like. If you travel with someone, you practise together.', print: 'Print the phrases',
     phrases: {
       h2: 'Twelve phrases you will use', p: 'Read them once. Then cover the red with the sheet and try to say them.',
@@ -181,7 +181,7 @@ export default {
   },
   companies: {
     title: 'Business Japanese for companies and schools, online | Mariko Furuya',
-    desc: 'Japanese lessons for companies, universities and schools. Online groups of up to 6 people, workshops in Valencia. Experience at the European Patent Office.',
+    desc: 'Japanese lessons for companies, universities and schools. Online groups of up to 6 people, workshops in Valencia. Over 15 years of experience.',
     h1: 'Japanese for companies',
     lead: 'I teach teams that work with Japan. Lessons are online, for up to six people. In Valencia I also give half-day workshops.',
     price: 'From {companyFrom} per 60-minute online lesson, up to 6 people', alt: 'Half-day workshop in Valencia, from {workshopFrom}.', cta: 'Ask for a quote', sheet: 'One page to forward (PDF)',
@@ -196,7 +196,7 @@ export default {
       h2: 'What teams use it for',
       items: [['Receiving visitors', 'Greetings, introductions and exchanging cards.'], ['Writing and calling', 'Set phrases for email and telephone.'], ['Going to Japan', 'Preparation for the person who goes and for the family.'], ['Checking texts', 'Emails, presentations and websites in Japanese. From {textHour} an hour. You know the total price before I start.']]
     },
-    proof: { h2: 'Experience', p: ['I have taught at the European Patent Office and at the Technical University of Munich. I explain in English, German, French or Spanish, as the team prefers.'] },
+    proof: { h2: 'Experience', p: ['I have taught at LMU and at the Technical University of Munich. I explain in English, German, French or Spanish, as the team prefers.'] },
     schools: { h2: 'Schools, libraries and associations', p: ['I also prepare single workshops on Japanese writing and language, online or in Valencia. Tell me the age of the group and the date.'] },
     end: 'How many are you, and what do you need to do in Japanese?', endP: 'With those two facts and a date, I prepare a quote.'
   },
@@ -207,30 +207,21 @@ export default {
     lead: 'I explain Spanish, French or German in English, from your first words to everyday conversation. Lessons are online.',
     price: '{oneMonth} a month for four lessons of 60 minutes. For two, {twoMonth}.', alt: 'The first lesson takes {firstLessonMinutes} minutes and is free.',
     who: { h2: 'Who these lessons are for', items: [['You live in Spain, or you are about to move there', 'We begin with what you need this week: the doctor, the town hall, a chat with the neighbours.'], ['You are going to work or study in France or Germany', 'We prepare the interview, the flat and the first day with your own cases.'], ['You learned it years ago', 'We find out what you remember and start speaking from there.']] },
-    how: { h2: 'Your teacher', p: ['I am Japanese. I learned Spanish, French and German from zero, as you are doing now. I know where beginners get stuck.', 'I live in Spain and teach French here too. In Munich I taught Japanese at universities for nine years.', 'For a high-level exam or a perfect accent, I recommend a native teacher.'] },
+    how: { h2: 'Your teacher', p: ['I am Japanese. I learned Spanish, French and German from zero, as you are doing now. I know where beginners get stuck.', 'I live in Spain and teach French here too. In Munich I taught Japanese at LMU and at the Technical University.', 'For a high-level exam or a perfect accent, I recommend a native teacher.'] },
     end: 'Which language would you like to speak?', endP: 'Tell me which one and what for. I reply myself, in English.',
     hello: 'Hello Mariko. I am interested in Spanish, French or German lessons.',
     faqH2: 'Common questions',
     items: [['Can I combine it with Japanese?', 'Yes. You can change the language from one lesson to the next within the same plan.'], ['Are there lessons for children?', 'Yes. They take 45 minutes, and four a month cost {kidsMonth}.'], ['Do I need a book?', 'Not at first. If you continue, I recommend one for your level.']]
   },
   about: {
-    title: 'Mariko Furuya, Japanese teacher: career and publications',
+    title: 'Mariko Furuya, native Japanese teacher: about me',
     desc: 'Mariko Furuya (古屋まり子): graduate of Meiji University, over 15 years of experience, co-author of Marugoto Gramática B1-2 for the Japan Foundation, Madrid.',
     h1: 'Hello, I am Mariko Furuya',
     p: ['I am Japanese and I teach my language. I have a degree in Japanese literature from Meiji University in Tokyo. After that I completed 420 hours of training in teaching Japanese to foreigners.',
-      'I have over 15 years of experience in the Netherlands, Germany and Spain. I go to Japan at least once a year. In Munich I taught for nine years at three universities, among them LMU (classical Japanese) and the Technical University (modern Japanese).',
+      'I have over 15 years of experience. In Munich I taught classical Japanese at LMU and modern Japanese at the Technical University.',
       'I speak Japanese, Spanish, English, French, German and Dutch, and some Mandarin Chinese. I know the path of my students, because I have also learned languages far from my own.',
       'I write my own materials and study how people learn through games.'],
-    works: {
-      h2: 'Publications and teacher training',
-      rows: [['2020', 'Co-editor of the proceedings of the 5th symposium of the Association of Teachers of Japanese in Spain (APJE).', 'apje5'],
-        ['2018', 'Co-author of <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid. It is in Spanish and free to download.', 'marugoto'],
-        ['2018', 'Co-editor of the proceedings of the 4th APJE symposium.', 'apje4'],
-        ['2017', 'Author of four reports on APJE teacher meetings, in Japanese.', 'apje'],
-        ['2016', 'Co-editor of the proceedings of the 3rd APJE symposium.', 'apje3'],
-        ['2014', 'Speaker at the Japan Foundation teacher seminar in Cologne: restaurant reviews with the learning platform Moodle.', 'koeln']]
-    },
-    taught: { h2: 'Where I have taught', items: ['LMU Munich', 'Technical University of Munich', 'Münchner Volkshochschule', 'European Patent Office', 'International School of Amsterdam', 'British School in The Hague'] }
+    works: { h2: 'Publication', p: ['Co-author of <cite>Marugoto Gramática B1-2</cite>, Japan Foundation, Madrid. It is in Spanish and free to download.'], link: 'Open the grammar (PDF)' }
   },
   test: {
     title: 'Free Japanese level test in 3 minutes | Mariko Furuya',
@@ -339,7 +330,7 @@ export default {
     title: 'Japanese lessons for children and teenagers, online | Mariko Furuya',
     desc: 'Online Japanese lessons for children and teenagers with a native teacher: 45 minutes a week, {kidsMonth} a month. Also for families with Japanese roots.',
     h1: 'Japanese for children and teenagers',
-    lead: 'One 45-minute lesson every week, at home and always with the same teacher. I have taught at the International School of Amsterdam and the British School in The Hague.',
+    lead: 'One 45-minute lesson every week, at home and always with the same teacher. I have also taught at international schools.',
     price: 'Four lessons a month: {kidsMonth}. Two siblings together: {kidsTwo}.',
     alt: 'The first lesson lasts {firstLessonMinutes} minutes and is free.',
     who: {
@@ -446,7 +437,7 @@ export default {
     h1: 'Pay for lessons', lead: 'Choose what we agreed.', first: ['Have we not spoken yet?', 'Book the free lesson'],
     what: 'What you are paying for', other: 'Another amount', amount: 'Amount in euros', badAmount: 'Write the amount like this: 85 or 85.50.', badLink: 'I couldn’t recognise this payment link. Choose your lesson and confirm the total.', month: '{x} a month', total: 'Total',
     card: 'Pay by card', cardP: 'This opens the secure page of Stripe. Depending on your country, you can also use Apple Pay, Google Pay or Bizum. I never see your card details.',
-    renew: 'The plan is charged every month until you stop it.', paypal: 'Pay with PayPal', bizum: 'Bizum (Spain): {x}',
+    renew: 'The plan is charged every month until you stop it.', once: 'The amount is already filled in. Nothing renews by itself.', paypal: 'Pay with PayPal', bizum: 'Bizum (Spain): {x}',
     plan: 'Weekly plan', by: { card: 'card', transfer: 'bank transfer', paypal: 'PayPal', bizum: 'Bizum (Spain)' },
     askP: 'You can pay by {byMessage}. Ask me for the details. I will send them in a message.', askWa: 'Ask for the details by WhatsApp', askMail: 'Ask for the details by email',
     hello: 'Hello Mariko. I would like to pay for: {x}. Could you send me the details?',

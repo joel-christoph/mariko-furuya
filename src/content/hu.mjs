@@ -27,18 +27,18 @@ export default {
       h2: 'Miért szeretnél japánul tanulni?',
       items: [
         ['tea', 590, 435, 'Hogy beszélj és olvass', 'Nulláról kezdesz, vagy felfrissíted, amit egykor tudtál. Japánul mesélsz a hetedről, és ebből jön a nyelvtan. Később novellákat olvasunk.', 'Nézd meg az árakat', 'home#prices'],
-        ['torii', 610, 450, 'Hogy Japánba utazz', 'Évente legalább egyszer Japánban vagyok. Hozd el az útitervedet, és elpróbáljuk, hogyan veszel jegyet, foglalsz asztalt és érted meg a választ.', 'Japán hat órában', 'contact?goal=1'],
+        ['torii', 610, 450, 'Hogy Japánba utazz', 'Hozd el az útitervedet, és elpróbáljuk, hogyan veszel jegyet, foglalsz asztalt és érted meg a választ.', 'Japán hat órában', 'contact?goal=1'],
         ['brush', 570, 452, 'Hogy letedd a JLPT-t', 'Olyan kérdésekkel dolgozunk, mint a vizsgán. Megtanulod észrevenni, melyik jel zárja ki az egyes válaszokat.', 'Felkészülés a vizsgára', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Szia, Mariko vagyok',
-      p: ['Japán irodalmat tanultam a tokiói Meidzsi Egyetemen. Spanyolországban élek, és évente legalább egyszer Japánba utazom.',
-        'Münchenben kilenc évig tanítottam egyetemen. A diákjaim japánul írtak olyan éttermekről, amelyeket ismertek. Könnyebb megjegyezni, hogyan mondják azt, hogy „finom volt”, ha még magad előtt látod az ételt.',
+      p: ['Japán irodalmat tanultam a tokiói Meidzsi Egyetemen. Ma Spanyolországban élek.',
+        'A müncheni egyetemen a diákjaim japánul írtak olyan éttermekről, amelyeket ismertek. Könnyebb megjegyezni, hogyan mondják azt, hogy „finom volt”, ha még magad előtt látod az ételt.',
         'Az órákon az első naptól japánul beszélünk. Ha valami nem világos, elmagyarázom angolul vagy spanyolul.'],
       list: [['Társszerzője vagyok a <cite>Marugoto Gramática B1-2</cite> című könyvnek, a Japán Alapítvány spanyol nyelvű nyelvtanának', 'marugoto'],
-        ['Tanítottam az Európai Szabadalmi Hivatalban, a Müncheni Műszaki Egyetemen és az International School of Amsterdam iskolában', null],
-        ['Társszerkesztője voltam a spanyolországi japántanárok három konferenciakötetének', 'apje5']]
+        ['Tanítottam Münchenben az LMU egyetemen és a Műszaki Egyetemen', null],
+        ['Elvégeztem egy 420 órás képzést a japán mint idegen nyelv tanításáról', null]]
     },
     reviews: {
       h2: 'Mit mondanak a tanulóim',
@@ -176,7 +176,7 @@ export default {
     h1: 'Órák kifizetése', lead: 'Válaszd ki, miben állapodtunk meg.', first: ['Még nem beszéltünk?', 'Foglald le az ingyenes órát'],
     what: 'Mit fizetsz ki', other: 'Más összeg', amount: 'Összeg euróban', badAmount: 'Így írd be az összeget: 85 vagy 85,50.', badLink: 'Nem ismertem fel ezt a fizetési linket. Válaszd ki az órádat, és ellenőrizd a végösszeget.', month: 'havi {x}', total: 'Összesen',
     card: 'Fizetés kártyával', cardP: 'Megnyílik a Stripe biztonságos oldala. Országtól függően Apple Pay vagy Google Pay is használható. A kártyád adatait nem látom.',
-    renew: 'A csomag díját minden hónapban levonják, amíg ki nem lépsz.', paypal: 'Fizetés PayPallal', bizum: 'Bizum (Spanyolország): {x}',
+    renew: 'A csomag díját minden hónapban levonják, amíg ki nem lépsz.', once: 'Az összeg már be van írva. Semmi sem újul meg magától.', paypal: 'Fizetés PayPallal', bizum: 'Bizum (Spanyolország): {x}',
     plan: 'Heti csomag', by: { card: 'kártyával', transfer: 'átutalással', paypal: 'PayPallal', bizum: 'Bizummal (Spanyolország)' },
     askP: 'Fizethetsz {byMessage}. Kérd el az adatokat. Üzenetben elküldöm őket.', askWa: 'Adatok kérése WhatsAppon', askMail: 'Adatok kérése e-mailben',
     hello: 'Szia, Mariko! Szeretném kifizetni: {x}. Elküldöd az adatokat?',

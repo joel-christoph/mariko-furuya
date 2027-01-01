@@ -345,12 +345,6 @@ html:not(.js) .study-tools .btn{display:none}
 .list li:last-child{border-bottom:1px solid var(--grid)}
 .list h3+p{margin-top:.2em}
 .list .more{margin-top:.5em}
-.works td,.works th{padding:20px 0;border-top:1px solid var(--grid);vertical-align:baseline;text-align:left;font-weight:400}
-.works{border-collapse:collapse;width:100%}
-.works .y{font-size:1.5rem;line-height:1.2;padding-right:clamp(24px,4cqi,56px)}
-.works .s{padding-left:24px;text-align:right;white-space:nowrap}
-@container page (max-width:40rem){.works tr{display:grid;grid-template-columns:auto 1fr;padding:18px 0;border-top:1px solid var(--grid)}.works td,.works th{padding:0;border:0}.works .y{padding-right:20px}.works .s{grid-column:2;text-align:left;padding:.4em 0 0}}
-.plain li{padding:.42em 0;font-size:1.25rem;line-height:1.35}
 
 /* Closing lines and footer */
 .end{display:grid;gap:22px clamp(32px,6cqi,96px);margin-top:var(--gap);padding-top:0}
@@ -636,7 +630,7 @@ html[lang=ja] .card p{line-height:1.35}
 
 /* Japanese pages: gothic for running text, textbook face for headings */
 html[lang=ja] body{font-family:Kaku,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.95;font-feature-settings:"palt" 0}
-html[lang=ja] :is(h1,h2,h3,.brand,.prices tbody th b,.q,.done,.price-line,.faq summary,.plain li,.btn,.nav,.levels tbody th,.sign,.quote p){font-family:var(--jp);font-weight:600;letter-spacing:.01em}
+html[lang=ja] :is(h1,h2,h3,.brand,.prices tbody th b,.q,.done,.price-line,.faq summary,.btn,.nav,.levels tbody th,.sign,.quote p){font-family:var(--jp);font-weight:600;letter-spacing:.01em}
 html[lang=ja] h1{font-size:clamp(2.1rem,5cqi,4.2rem);line-height:1.25}
 html[lang=ja] h2{line-height:1.4;font-size:clamp(1.6rem,2.7cqi,2.4rem)}
 html[lang=ja] :is(.talk h1,.talk h2,.end h2){font-size:clamp(1.8rem,3.4cqi,3rem);line-height:1.35}
@@ -661,7 +655,7 @@ html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}
   .prices tr{grid-template-columns:minmax(0,1fr)}
   .also li{flex-wrap:wrap}.cal{gap:2px}.cal button,.cal .off{font-size:1rem;height:2.4rem}.cal small{font-size:.6rem}.cal .wd{font-size:.75rem;overflow:hidden}.options label{padding-left:40px}.options strong{white-space:normal}.total{flex-wrap:wrap}.chips span{overflow-wrap:anywhere}.foot{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
   h1{font-size:1.75rem;overflow-wrap:anywhere;hyphens:auto}h2,.talk h1,.talk h2,.end h2{font-size:1.5rem;overflow-wrap:anywhere;hyphens:auto}h3,.quote p{font-size:1.25rem;overflow-wrap:anywhere}
-  .levels tbody th{font-size:1.4rem;padding-right:14px}.levels td,.works td{overflow-wrap:anywhere;hyphens:auto}.works .y{font-size:1.1rem;padding-right:12px}
+  .levels tbody th{font-size:1.4rem;padding-right:14px}.levels td{overflow-wrap:anywhere;hyphens:auto}
   .next li{grid-template-columns:auto minmax(0,1fr);gap:10px 14px}.next .sq{--s:56px;grid-row:1}ol.next li :is(h2,h3),.talk ol.next li :is(h2,h3){align-self:center}.next p{grid-column:1/-1}.next li :is(h2,h3,p){overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:9 3 3}
   .rev{display:block}.rev li{overflow-wrap:anywhere}.proof{flex-wrap:wrap}.ask.big{font-size:3.2rem}.ans{font-size:1.4rem}.cell-word .ans{font-size:1.8rem}.duo h3{padding-inline:20px;overflow-wrap:anywhere}
 }

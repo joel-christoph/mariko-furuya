@@ -27,18 +27,18 @@ export default {
       h2: 'De ce vrei să înveți japoneza?',
       items: [
         ['tea', 590, 435, 'Ca să vorbești și să citești', 'Începi de la zero sau reiei ce știai. Îmi povestești în japoneză cum ți-a fost săptămâna și de acolo vine gramatica. Mai târziu citim povestiri.', 'Vezi prețurile', 'home#prices'],
-        ['torii', 610, 450, 'Ca să călătorești în Japonia', 'Merg în Japonia cel puțin o dată pe an. Adu-ți itinerarul și exersăm cum cumperi un bilet, rezervi o masă și înțelegi răspunsul.', 'Japonia în șase lecții', 'contact?goal=1'],
+        ['torii', 610, 450, 'Ca să călătorești în Japonia', 'Adu-ți itinerarul și exersăm cum cumperi un bilet, rezervi o masă și înțelegi răspunsul.', 'Japonia în șase lecții', 'contact?goal=1'],
         ['brush', 570, 452, 'Ca să treci examenul JLPT', 'Lucrăm cu întrebări ca la examen. Înveți să vezi ce indiciu exclude fiecare răspuns.', 'Pregătește examenul', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Bună, sunt Mariko',
-      p: ['Am studiat literatura japoneză la Universitatea Meiji din Tokyo. Locuiesc în Spania și merg în Japonia cel puțin o dată pe an.',
-        'La München am predat nouă ani la universitate. Studenții mei scriau în japoneză despre restaurante pe care le cunoșteau. Ții minte mai bine cum se spune „a fost delicios” când îți amintești felul de mâncare.',
+      p: ['Am studiat literatura japoneză la Universitatea Meiji din Tokyo. Astăzi locuiesc în Spania.',
+        'La universitate, la München, studenții mei scriau în japoneză despre restaurante pe care le cunoșteau. Ții minte mai bine cum se spune „a fost delicios” când îți amintești felul de mâncare.',
         'La lecții vorbim japoneză din prima zi. Dacă ceva nu e clar, explic în engleză sau în spaniolă.'],
       list: [['Sunt coautoare a <cite>Marugoto Gramática B1-2</cite>, gramatica în spaniolă a Fundației Japonia', 'marugoto'],
-        ['Am predat la Oficiul European de Brevete, la Universitatea Tehnică din München și la International School of Amsterdam', null],
-        ['Am coeditat trei volume ale profesorilor de japoneză din Spania', 'apje5']]
+        ['Am predat la LMU și la Universitatea Tehnică din München', null],
+        ['Am absolvit un curs de 420 de ore pentru predarea japonezei ca limbă străină', null]]
     },
     reviews: {
       h2: 'Ce spun elevii mei',
@@ -176,7 +176,7 @@ export default {
     h1: 'Plata lecțiilor', lead: 'Alege ce am stabilit împreună.', first: ['Încă nu am vorbit?', 'Rezervă lecția gratuită'],
     what: 'Ce plătești', other: 'Altă sumă', amount: 'Suma în euro', badAmount: 'Scrie suma așa: 85 sau 85,50.', badLink: 'Nu am recunoscut acest link de plată. Alege-ți lecția și verifică totalul.', month: '{x} pe lună', total: 'Total',
     card: 'Plătește cu cardul', cardP: 'Se deschide pagina securizată Stripe. În funcție de țară, poți plăti și cu Apple Pay sau Google Pay. Eu nu văd datele cardului tău.',
-    renew: 'Planul se încasează în fiecare lună, până când renunți la el.', paypal: 'Plătește cu PayPal', bizum: 'Bizum (Spania): {x}',
+    renew: 'Planul se încasează în fiecare lună, până când renunți la el.', once: 'Suma este deja completată. Nimic nu se reînnoiește automat.', paypal: 'Plătește cu PayPal', bizum: 'Bizum (Spania): {x}',
     plan: 'Plan săptămânal', by: { card: 'card', transfer: 'transfer bancar', paypal: 'PayPal', bizum: 'Bizum (Spania)' },
     askP: 'Poți plăti prin {byMessage}. Cere-mi datele și ți le trimit prin mesaj.', askWa: 'Cere datele prin WhatsApp', askMail: 'Cere datele prin e-mail',
     hello: 'Bună, Mariko. Vreau să plătesc: {x}. Îmi trimiți datele?',

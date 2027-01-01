@@ -1,30 +1,35 @@
 name: Site
 # Rebuilds the site after every change, so that nobody has to run anything by hand. Every Monday it also reads new exchange rates.
+# Mariko's key can change the files of the site, but no workflow. So the programs of the site run only in the job "build". It cannot change anything and sees no secret.
+# Each building block of GitHub has its exact mark, so nobody can exchange it unnoticed. The mark of a newer version:  git ls-remote https://github.com/actions/checkout v7
 on:
   push:
     branches: [main]
   schedule:
     - cron: '40 15 * * 1'
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  site:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      host: ${{ steps.where.outputs.host }}
+      news: ${{ steps.news.outputs.news }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
       - run: 'pip install --require-hashes --only-binary=:all: -r fonts/requirements.txt'
@@ -32,14 +37,18 @@ jobs:
         continue-on-error: true
         run: node rates.mjs
       # "host" in settings.json decides where the site goes, see "Where the site is published" in README.md
-      - run: |
-          node -p 'const s = require("./settings.json"); `SITE_HOST=${s.host === "cloudflare" ? s.host : "github"}\nSITE_URL=${new URL(s.siteUrl)}`' >> "$GITHUB_ENV"
+      - id: where
+        run: |
+          node -p 'const s = require("./settings.json"); `host=${s.host === "cloudflare" ? s.host : "github"}`' >> "$GITHUB_OUTPUT"
+          node -p '`SITE_URL=${new URL(require("./settings.json").siteUrl)}`' >> "$GITHUB_ENV"
       # The address of the site as set in the settings of GitHub Pages. After a change of the domain, every page uses the new one.
       - id: pages
-        if: env.SITE_HOST == 'github'
-        uses: actions/configure-pages@v6
-      - if: env.SITE_HOST == 'github'
-        run: echo "SITE_URL=${{ steps.pages.outputs.base_url }}" >> "$GITHUB_ENV"
+        if: steps.where.outputs.host == 'github'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - if: steps.where.outputs.host == 'github'
+        run: echo "SITE_URL=$ADDRESS" >> "$GITHUB_ENV"
+        env:
+          ADDRESS: ${{ steps.pages.outputs.base_url }}
       # The marks and days of the pages that are online now, to find out which pages change
       - run: curl -fsSL --max-time 20 "${SITE_URL%/}/pages.json" -o before.json || echo '{}' > before.json
       - run: node build.mjs
@@ -47,23 +56,98 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: node render.mjs
-      - if: env.SITE_HOST == 'github'
-        uses: actions/upload-pages-artifact@v5
+      - id: news
+        name: Which pages have changed
+        continue-on-error: true
+        run: echo "news=$(node notify.mjs)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs
+  github:
+    needs: build
+    if: needs.build.outputs.host == 'github'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
+    steps:
       - id: deploy
-        if: env.SITE_HOST == 'github'
         continue-on-error: true
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       # Sometimes GitHub says "Deployment failed, try again later". So the workflow tries once more.
       - if: steps.deploy.outcome == 'failure'
         run: sleep 20
       - id: again
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v5
-      # While the site is at GitHub, this is a test copy at an address of its own, and only if the key exists. An error in it does not stop the site.
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Tell search engines which pages have changed
+        if: needs.build.outputs.news != ''
+        continue-on-error: true
+        run: |
+          sleep 20
+          printf %s "$NEWS" | curl -sS --max-time 30 -w 'Answer %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow
+        env:
+          NEWS: ${{ needs.build.outputs.news }}
+  # While the site is at GitHub, this is a test copy at an address of its own, and only if the key exists. An error in it does not stop the site.
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: ${{ needs.build.outputs.host == 'github' }}
+    permissions:
+      contents: read
+    env:
+      HOST: ${{ needs.build.outputs.host }}
+      DOMAIN: marikofuruya.com
+    steps:
+      - id: key
+        run: |
+          if [ "$THERE" = true ]; then echo 'there=yes' >> "$GITHUB_OUTPUT"; exit; fi
+          echo 'There is no key for Cloudflare yet.'; [ "$HOST" = github ]
+        env:
+          THERE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      - if: steps.key.outputs.there
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          sparse-checkout: cloudflare
+          persist-credentials: false
+      - if: steps.key.outputs.there
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - if: steps.key.outputs.there
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: site
+      # The key of Cloudflare meets only the files of this list, unchanged. After a change in the folder "cloudflare", write the new marks here:  cd cloudflare && sha256sum $(git ls-files)
+      - name: Check the files and install the program
+        if: steps.key.outputs.there
+        run: |
+          cat > marks <<'END'
+          d53aae8e93962ac33679990a25ae88e2b001e44d3d8f9c9936c290fbe0209101  .assetsignore
+          4635cee930f6684b40ee8d2d701b08802d5035b4af38608d363a07c9ad88358f  _headers
+          af6d2e867186248885419fa8dabb5903a87ef79f7da3f73dcb067e52209e91e2  media.js
+          fccf0db2674865d04e044c6604f22658d37092e9bd6b9a0b5ce7003dfa32572d  package-lock.json
+          33912586d3d4bab445096ed0958abd7c26310a49789de35ae6544a2fe5b062ce  package.json
+          ca595c0dabcc2db1876f2620f6642bccf99bbbaae830a9716046177e135d5ecc  site.jsonc
+          78e9a46c4d17e51e41a49dca61f548bea592ecf832f76bfb98a1ed62c7db90a2  www.js
+          31c1039cba0e724d900cd1bc5843215bfc738a3f142bc0a97bb9f4223b466f4e  www.jsonc
+          END
+          (cd repo/cloudflare && sha256sum --check --strict ../../marks)
+          mkdir cloudflare docs
+          while read -r mark file; do cp "repo/cloudflare/$file" cloudflare/; done < marks
+          tar -xf site/artifact.tar -C docs
+          if [ -n "$(find docs ! -type f ! -type d)" ]; then echo 'The site holds something that is no file.'; exit 1; fi
+          cp cloudflare/_headers cloudflare/.assetsignore docs/
+          cd cloudflare && npm ci --ignore-scripts --no-audit --no-fund
       - name: Publish at Cloudflare
-        continue-on-error: ${{ env.SITE_HOST == 'github' }}
+        if: steps.key.outputs.there
         working-directory: cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -71,20 +155,23 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
           WRANGLER_HIDE_BANNER: 'true'
         run: |
-          if [ "$SITE_HOST" = github ] && [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo 'There is no key for Cloudflare yet.'; exit; fi
-          cp _headers .assetsignore ../docs/
-          npm ci --ignore-scripts --no-audit --no-fund
-          if [ "$SITE_HOST" = github ]; then npx wrangler deploy --config site.jsonc; exit; fi
-          domain=$(node -p 'new URL(process.env.SITE_URL).hostname')
-          npx wrangler deploy --config site.jsonc --domain "$domain"
-          npx wrangler deploy --config www.jsonc --domain "www.$domain"
+          if [ "$HOST" = github ]; then npx wrangler deploy --config site.jsonc; exit; fi
+          npx wrangler deploy --config site.jsonc --domain "$DOMAIN"
+          npx wrangler deploy --config www.jsonc --domain "www.$DOMAIN"
       - name: Tell search engines which pages have changed
+        if: env.HOST == 'cloudflare' && needs.build.outputs.news != ''
         continue-on-error: true
-        run: sleep 20 && node notify.mjs
+        run: |
+          sleep 20
+          printf %s "$NEWS" | curl -sS --max-time 30 -w 'Answer %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow
+        env:
+          NEWS: ${{ needs.build.outputs.news }}
   # GitHub switches the weekly run of a public repository off after 60 days without a change. This call starts the count again.
-  # It has its own job, because the deployment above fails when its key may also change workflows.
+  # It has its own job, because the publication above fails when its key may also change workflows.
   weekly:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       actions: write
     steps:

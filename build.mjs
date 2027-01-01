@@ -6,6 +6,7 @@ import { correct, prune, texts } from './src/edits.mjs'; import { share } from '
 
 const read = (f, empty) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty;
 const S = { hide: [], hero: {}, groups: [], testimonials: [], availability: {}, rules: {}, designer: {}, ...read('settings.json') };
+S.payments = { ways: [], stripe: {}, ...S.payments };
 // "Prices for 2027": the year follows the calendar. From December on, it is the next year.
 S.pricesYear = new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0);
 // Mariko's page writes settings.json, and sometimes somebody changes it by hand. A value of the wrong form could break a page or become code in it, so the site leaves it out.
@@ -20,9 +21,12 @@ S.groups = S.groups.filter(g => fits(/^(?:zero|N[1-5])$/.test(g.level) && /^\d{4
 // On GitHub, the address comes from the settings of GitHub Pages. After a change of the domain, the next build uses the new one.
 if (process.env.SITE_URL) S.siteUrl = process.env.SITE_URL.replace(/^http:/, 'https:').replace(/\/?$/, '/');
 if (!/^https?:\/\/[\w.:-]+\/(?:[\w.~-]+\/)*$/.test(S.siteUrl)) throw new Error('"siteUrl" in settings.json needs the form https://example.com/');
-// Payment links: payments.json is written by stripe.mjs. A link in settings.json comes first.
-// After a change of a price, the old link is left out until the workflow "Payment links" has made a new one. So nobody pays the old price.
-S.links = { ...Object.fromEntries(Object.entries(read('payments.json', {})).filter(([k, v]) => k === 'other' || v.amount === S.prices[k]).map(([k, v]) => [k, v.url])), ...Object.fromEntries(Object.entries(S.payments.stripe).filter(([, v]) => v)) };
+// Ways to pay that open from the payment page. A wrong address would lead a student's money elsewhere, so each has its fixed form, and a test link of Stripe stays out.
+// card: one link for every price, made at Stripe with "Customers choose what to pay". The payment page adds the amount. stripe: a link of its own for one price, such as a monthly subscription.
+const LIVE = /^https:\/\/buy\.stripe\.com\/(?!test_)\w{8,60}$/, FORMS = { card: LIVE, portal: /^https:\/\/billing\.stripe\.com\/p\/login\/(?!test_)\w{8,60}$/, paypal: /^[A-Za-z0-9]{1,20}$/, bizum: /^\+?[\d ]{9,18}$/ };
+for (const [k, form] of Object.entries(FORMS)) if (S.payments[k] && !fits(form.test(S.payments[k]), `payments.${k}`)) S.payments[k] = '';
+S.links = Object.fromEntries(Object.entries(S.payments.stripe).filter(([k, v]) => v && fits(k in S.prices && LIVE.test(v), `payments.stripe.${k}`)));
+S.byCard = !!(S.payments.card || Object.keys(S.links).length);
 const OUT = 'docs';
 const only = process.env.LANGS?.split(',');
 const CODES = ['es', 'ca', 'en', 'de', 'fr', 'nl', 'ja', 'it', 'pt', 'pl', 'ro', 'cs', 'hu', 'sv', 'da', 'nb', 'fi', 'el', 'uk', 'ru'].filter(c => fs.existsSync(`src/content/${c}.mjs`) && (!only || only.includes(c)));
@@ -44,7 +48,7 @@ const rules = L => Object.fromEntries(Object.entries(RULES(L)).map(([k, x]) => [
 /* How students pay. The site writes only the names of the ways. Mariko's number, her PayPal address and her bank account go to a student in a message, because this repository is public.
    by: every way. byMessage: the ways without a button or a number of their own on the payment page. */
 const payBy = L => {
-  const P = S.payments, on = ['transfer', ...(P.ways || []), ...['paypal', 'bizum'].filter(k => P[k]), ...(Object.keys(S.links).length ? ['card'] : [])];
+  const P = S.payments, on = ['transfer', ...P.ways, ...['paypal', 'bizum'].filter(k => P[k]), ...(S.byCard ? ['card'] : [])];
   const join = keys => { const t = Object.keys(L.pay.by).filter(k => keys.includes(k)).map(k => L.pay.by[k]); return L.code === 'ja' ? t.join('、') : new Intl.ListFormat(L.tag || L.code, { type: 'disjunction' }).format(t); };
   return { by: join(on), byMessage: join(on.filter(k => k !== 'card' && !P[k])) };
 };

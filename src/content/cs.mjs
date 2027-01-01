@@ -27,18 +27,18 @@ export default {
       h2: 'Proč se chcete učit japonsky?',
       items: [
         ['tea', 590, 435, 'Abyste mluvili a četli', 'Začínáte od nuly nebo navazujete na to, co jste kdysi uměli. Vyprávíte mi japonsky o svém týdnu a z toho vychází gramatika. Později čteme povídky.', 'Podívat se na ceny', 'home#prices'],
-        ['torii', 610, 450, 'Abyste jeli do Japonska', 'Do Japonska jezdím nejméně jednou za rok. Přineste si plán cesty a nacvičíme, jak koupit jízdenku, rezervovat stůl a porozumět odpovědi.', 'Japonsko v šesti lekcích', 'contact?goal=1'],
+        ['torii', 610, 450, 'Abyste jeli do Japonska', 'Přineste si plán cesty a nacvičíme, jak koupit jízdenku, rezervovat stůl a porozumět odpovědi.', 'Japonsko v šesti lekcích', 'contact?goal=1'],
         ['brush', 570, 452, 'Abyste složili JLPT', 'Pracujeme s otázkami jako u zkoušky. Naučíte se vidět, která nápověda odpověď vylučuje.', 'Připravit se na zkoušku', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Dobrý den, jsem Mariko',
-      p: ['Vystudovala jsem japonskou literaturu na univerzitě Meidži v Tokiu. Žiji ve Španělsku a nejméně jednou za rok jezdím do Japonska.',
-        'V Mnichově jsem devět let učila na univerzitách. Moji studenti psali japonsky o restauracích, které znali. Jak se řekne „bylo to výborné“, si zapamatujete lépe, když to jídlo ještě vidíte před sebou.',
+      p: ['Vystudovala jsem japonskou literaturu na univerzitě Meidži v Tokiu. Dnes žiji ve Španělsku.',
+        'Na univerzitě v Mnichově psali moji studenti japonsky o restauracích, které znali. Jak se řekne „bylo to výborné“, si zapamatujete lépe, když to jídlo ještě vidíte před sebou.',
         'Na lekcích mluvíme japonsky od prvního dne. Když něco není jasné, vysvětlím to anglicky nebo španělsky.'],
       list: [['Jsem spoluautorkou <cite>Marugoto Gramática B1-2</cite>, gramatiky Japonské nadace ve španělštině', 'marugoto'],
-        ['Učila jsem v Evropském patentovém úřadu, na Technické univerzitě v Mnichově a na International School of Amsterdam', null],
-        ['Spolu s kolegy jsem redigovala tři sborníky učitelů japonštiny ve Španělsku', 'apje5']]
+        ['Učila jsem na univerzitě LMU a na Technické univerzitě v Mnichově', null],
+        ['Absolvovala jsem 420hodinový kurz výuky japonštiny jako cizího jazyka', null]]
     },
     reviews: {
       h2: 'Co říkají studenti',
@@ -176,7 +176,7 @@ export default {
     h1: 'Platba za lekce', lead: 'Vyberte, na čem jsme se domluvili.', first: ['Ještě jsme spolu nemluvili?', 'Rezervujte si lekci zdarma'],
     what: 'Za co platíte', other: 'Jiná částka', amount: 'Částka v eurech', badAmount: 'Napište částku takto: 85 nebo 85,50.', badLink: 'Tento odkaz na platbu jsem nerozpoznala. Vyberte svou lekci a zkontrolujte celkovou částku.', month: '{x} měsíčně', total: 'Celkem',
     card: 'Zaplatit kartou', cardP: 'Otevře se zabezpečená stránka Stripe. Podle země můžete zaplatit i přes Apple Pay nebo Google Pay. Údaje o vaší kartě nevidím.',
-    renew: 'Plán se strhává každý měsíc, dokud ho neukončíte.', paypal: 'Zaplatit přes PayPal', bizum: 'Bizum (Španělsko): {x}',
+    renew: 'Plán se strhává každý měsíc, dokud ho neukončíte.', once: 'Částka je už vyplněná. Nic se neobnovuje automaticky.', paypal: 'Zaplatit přes PayPal', bizum: 'Bizum (Španělsko): {x}',
     plan: 'Týdenní plán', by: { card: 'kartou', transfer: 'převodem', paypal: 'přes PayPal', bizum: 'přes Bizum (Španělsko)' },
     askP: 'Zaplatit můžete {byMessage}. Napište si o údaje. Pošlu vám je ve zprávě.', askWa: 'Požádat o údaje přes WhatsApp', askMail: 'Požádat o údaje e-mailem',
     hello: 'Dobrý den, Mariko. Chci zaplatit: {x}. Můžete mi poslat údaje?',

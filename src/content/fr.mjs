@@ -28,20 +28,20 @@ export default {
       h2: 'Pourquoi voulez-vous apprendre le japonais ?',
       items: [
         ['tea', 590, 435, 'Pour parler et lire', 'Vous partez de zéro ou vous reprenez ce que vous saviez. Vous me racontez votre semaine en japonais et la grammaire vient de là. Plus tard, nous lisons des nouvelles.', 'Comment se passe un cours', 'lessons'],
-        ['torii', 610, 450, 'Pour voyager au Japon', 'Je vais au Japon au moins une fois par an. Apportez votre itinéraire. Nous répétons comment acheter un billet, réserver une table et comprendre la réponse.', 'Le Japon en six cours', 'trip'],
+        ['torii', 610, 450, 'Pour voyager au Japon', 'Apportez votre itinéraire. Nous répétons comment acheter un billet, réserver une table et comprendre la réponse.', 'Le Japon en six cours', 'trip'],
         ['brush', 570, 452, 'Pour réussir le JLPT', 'Nous travaillons avec des questions comme celles de l’examen. Vous apprenez à voir quel indice écarte chaque réponse.', 'Préparer l’examen', 'exam']
       ],
       also: 'Je donne aussi des cours à des [couples et des amis](lessons), à de [petits groupes](lessons#group), à des [enfants et adolescents](kids), aux personnes qui [partent vivre au Japon](live) et à des [entreprises](companies). Avec moi, vous pouvez apprendre [l’espagnol et l’allemand](languages). C’est pour quelqu’un d’autre ? [Offrez des cours](gift).'
     },
     me: {
       h2: 'Bonjour, je suis Mariko',
-      p: ['J’ai étudié la littérature japonaise à l’université Meiji, à Tokyo. Je vis en Espagne et je vais au Japon au moins une fois par an.',
-        'À Munich, j’ai enseigné neuf ans à l’université. Mes étudiants écrivaient en japonais sur des restaurants qu’ils connaissaient. On retient mieux comment dire « c’était délicieux » quand on revoit le plat.',
+      p: ['J’ai étudié la littérature japonaise à l’université Meiji, à Tokyo. Je vis aujourd’hui en Espagne.',
+        'À l’université, à Munich, mes étudiants écrivaient en japonais sur des restaurants qu’ils connaissaient. On retient mieux comment dire « c’était délicieux » quand on revoit le plat.',
         'En cours, nous parlons japonais dès le premier jour. Si un point reste obscur, je l’explique en français.'],
       list: [['Je suis coautrice de <cite>Marugoto Gramática B1-2</cite>, la grammaire en espagnol de la Fondation du Japon', 'marugoto'],
-        ['J’ai enseigné à l’Office européen des brevets, à l’université technique de Munich et à l’International School of Amsterdam', null],
-        ['J’ai codirigé trois volumes d’actes des professeurs de japonais d’Espagne', 'apje5']],
-      link: 'Mon parcours'
+        ['J’ai enseigné à la LMU et à l’université technique de Munich', null],
+        ['J’ai suivi une formation de 420 heures à l’enseignement du japonais aux étrangers', null]],
+      link: 'En savoir plus sur moi'
     },
     reviews: {
       h2: 'Ce que disent mes élèves',
@@ -116,7 +116,7 @@ export default {
     title: 'Japonais pour voyager : cours en ligne en 6 séances | Mariko Furuya',
     desc: 'Cours de japonais en ligne pour votre voyage au Japon : 6 séances, seul ou à deux, avec une professeure native. Commander, demander, lire les panneaux.',
     h1: 'Le japonais pour votre voyage',
-    lead: 'Six cours avant le départ. Je vais au Japon chaque année et nous travaillons ce que l’on y dit aujourd’hui. À la fin, vous savez commander au restaurant, vous renseigner sur votre train et lire les panneaux les plus courants.',
+    lead: 'Six cours avant le départ. Nous travaillons ce que l’on dit aujourd’hui au Japon. À la fin, vous savez commander au restaurant, vous renseigner sur votre train et lire les panneaux les plus courants.',
     price: 'Six cours de 60 minutes : {oneTrip} pour une personne, {twoTrip} pour deux.', alt: 'Vous commencez quand vous voulez. Si vous voyagez à deux, vous pratiquez ensemble.', print: 'Imprimer les phrases',
     phrases: {
       h2: 'Douze phrases qui vous serviront', p: 'Lisez-les une fois. Cachez ensuite le rouge avec la feuille et essayez de les dire.',
@@ -181,7 +181,7 @@ export default {
   },
   companies: {
     title: 'Japonais pour les entreprises, en ligne | Mariko Furuya',
-    desc: 'Cours de japonais pour entreprises, universités et écoles. Groupes de 6 personnes au plus, en ligne. Expérience à l’Office européen des brevets.',
+    desc: 'Cours de japonais pour entreprises, universités et écoles. Groupes de 6 personnes au plus, en ligne. Plus de 15 ans d’expérience.',
     h1: 'Le japonais en entreprise',
     lead: 'Je donne des cours aux équipes qui travaillent avec le Japon. Ils ont lieu en ligne, pour six personnes au plus, avec des explications en français. À Valence, en Espagne, j’anime aussi des ateliers d’une demi-journée.',
     price: 'À partir de {companyFrom} par cours en ligne de 60 minutes, jusqu’à 6 personnes', alt: 'Atelier d’une demi-journée à Valence, en Espagne, dès {workshopFrom}.', cta: 'Demander un devis', sheet: 'Une page à transmettre (PDF)',
@@ -199,7 +199,7 @@ export default {
         'E-mails, présentations et sites en japonais. À partir de {textHour} de l’heure. Vous connaissez le prix total avant le début.'
       ]]
     },
-    proof: { h2: 'Expérience', p: ['J’ai enseigné à l’Office européen des brevets et à l’université technique de Munich. J’explique en français, anglais, allemand ou espagnol, selon l’équipe.'] },
+    proof: { h2: 'Expérience', p: ['J’ai enseigné à la LMU et à l’université technique de Munich. J’explique en français, anglais, allemand ou espagnol, selon l’équipe.'] },
     schools: { h2: 'Écoles, bibliothèques et associations', p: ['Je prépare aussi des ateliers d’une séance sur l’écriture et la langue japonaises, en ligne ou à Valence, en Espagne. Dites-moi l’âge du groupe et la date.'] },
     end: 'Combien êtes-vous, et que devez-vous faire en japonais ?', endP: 'Avec ces deux informations et une date, je prépare un devis.'
   },
@@ -210,30 +210,21 @@ export default {
     lead: 'J’explique l’espagnol ou l’allemand en français, des premiers mots à la conversation de tous les jours. Les cours ont lieu en ligne.',
     price: '{oneMonth} par mois pour quatre cours de 60 minutes. À deux, {twoMonth}.', alt: 'Le premier cours dure {firstLessonMinutes} minutes et ne coûte rien.',
     who: { h2: 'À qui s’adressent ces cours', items: [['Vous vivez en Espagne ou vous allez y habiter', 'Nous commençons par ce dont vous avez besoin cette semaine : le médecin, la mairie, une conversation avec les voisins.'], ['Vous allez travailler ou étudier à l’étranger', 'Nous préparons l’entretien, le logement et le premier jour avec vos propres exemples.'], ['Vous l’avez appris il y a longtemps', 'Nous voyons ce qu’il vous reste et nous parlons à partir de là.']] },
-    how: { h2: 'Votre professeure', p: ['Je suis japonaise. J’ai appris l’espagnol et l’allemand en partant de zéro, comme vous. Je sais où l’on bute quand on commence.', 'Je vis en Espagne. À Munich, j’ai enseigné le japonais à l’université pendant neuf ans.', 'Pour un examen de haut niveau ou un accent parfait, je recommande un professeur natif.'] },
+    how: { h2: 'Votre professeure', p: ['Je suis japonaise. J’ai appris l’espagnol et l’allemand en partant de zéro, comme vous. Je sais où l’on bute quand on commence.', 'Je vis en Espagne. À Munich, j’ai enseigné le japonais à la LMU et à l’université technique.', 'Pour un examen de haut niveau ou un accent parfait, je recommande un professeur natif.'] },
     end: 'Quelle langue aimeriez-vous parler ?', endP: 'Dites-moi laquelle et dans quel but. Je réponds moi-même, en français.',
     hello: 'Bonjour Mariko, je m’intéresse aux cours d’espagnol ou d’allemand.',
     faqH2: 'Questions fréquentes',
     items: [['Puis-je combiner avec le japonais ?', 'Oui. Vous pouvez changer de langue d’un cours à l’autre dans la même formule.'], ['Y a-t-il des cours pour enfants ?', 'Oui. Ils durent 45 minutes, et quatre cours par mois coûtent {kidsMonth}.'], ['Faut-il un livre ?', 'Pas au début. Si vous continuez, je vous en conseille un pour votre niveau.']]
   },
   about: {
-    title: 'Mariko Furuya, professeure de japonais : parcours et publications',
+    title: 'Mariko Furuya, professeure native de japonais : à propos de moi',
     desc: 'Mariko Furuya (古屋まり子) : diplômée de l’université Meiji, plus de 15 ans d’expérience, coautrice de Marugoto Gramática B1-2, Fondation du Japon, Madrid.',
     h1: 'Bonjour, je suis Mariko Furuya',
     p: ['Je suis japonaise et j’enseigne ma langue maternelle. Je suis diplômée en littérature japonaise de l’université Meiji, à Tokyo. J’ai ensuite suivi une formation de 420 heures à l’enseignement du japonais aux étrangers.',
-      'J’ai plus de 15 ans d’expérience aux Pays-Bas, en Allemagne et en Espagne. Je vais au Japon au moins une fois par an. À Munich, j’ai enseigné neuf ans dans trois universités, dont la LMU (japonais classique) et l’université technique (japonais moderne).',
+      'J’ai plus de 15 ans d’expérience. À Munich, j’ai enseigné le japonais classique à la LMU et le japonais moderne à l’université technique.',
       'Je parle japonais, espagnol, anglais, français, allemand et néerlandais, et un peu le mandarin. Je connais le chemin de mes élèves, car j’ai appris moi aussi des langues très éloignées de la mienne.',
       'Je crée mes propres supports et j’étudie comment on apprend par le jeu.'],
-    works: {
-      h2: 'Publications et formation d’enseignants',
-      rows: [['2020', 'Codirectrice des actes du 5<sup>e</sup> symposium de l’Association des professeurs de japonais en Espagne (APJE).', 'apje5'],
-        ['2018', 'Coautrice de <cite>Marugoto Gramática B1-2</cite>, Fondation du Japon, Madrid. En espagnol, à télécharger gratuitement.', 'marugoto'],
-        ['2018', 'Codirectrice des actes du 4<sup>e</sup> symposium de l’APJE.', 'apje4'],
-        ['2017', 'Autrice de quatre comptes rendus de rencontres de l’APJE, en japonais.', 'apje'],
-        ['2016', 'Codirectrice des actes du 3<sup>e</sup> symposium de l’APJE.', 'apje3'],
-        ['2014', 'Intervenante au séminaire d’enseignants de la Fondation du Japon à Cologne : critiques de restaurants avec la plateforme Moodle.', 'koeln']]
-    },
-    taught: { h2: 'Où j’ai enseigné', items: ['LMU de Munich', 'Université technique de Munich', 'Volkshochschule de Munich', 'Office européen des brevets', 'International School of Amsterdam', 'British School de La Haye'] }
+    works: { h2: 'Publication', p: ['Coautrice de <cite>Marugoto Gramática B1-2</cite>, Fondation du Japon, Madrid. En espagnol, à télécharger gratuitement.'], link: 'Ouvrir la grammaire (PDF)' }
   },
   test: {
     title: 'Test de niveau de japonais gratuit en 3 minutes | Mariko Furuya',
@@ -342,7 +333,7 @@ export default {
     title: 'Cours de japonais pour enfants et adolescents, en ligne | Mariko Furuya',
     desc: 'Cours de japonais en ligne pour enfants et ados, avec une professeure native : 45 minutes par semaine, {kidsMonth} par mois. Aussi pour familles franco-japonaises.',
     h1: 'Le japonais pour enfants et adolescents',
-    lead: 'Un cours de 45 minutes chaque semaine, à la maison et toujours avec la même professeure. J’ai enseigné à l’International School of Amsterdam et à la British School de La Haye.',
+    lead: 'Un cours de 45 minutes chaque semaine, à la maison et toujours avec la même professeure. J’ai aussi enseigné dans des écoles internationales.',
     price: 'Quatre cours par mois : {kidsMonth}. Deux enfants de la même famille ensemble : {kidsTwo}.',
     alt: 'Le premier cours dure {firstLessonMinutes} minutes et il est gratuit.',
     who: {
@@ -455,7 +446,7 @@ export default {
     h1: 'Payer les cours', lead: 'Choisissez ce que nous avons convenu.', first: ['Nous ne nous sommes pas encore parlé ?', 'Réservez le cours offert'],
     what: 'Ce que vous payez', other: 'Autre montant', amount: 'Montant en euros', badAmount: 'Écrivez le montant ainsi : 85 ou 85,50.', badLink: 'Je n’ai pas reconnu ce lien de paiement. Choisissez votre cours et vérifiez le total.', month: '{x} par mois', total: 'Total',
     card: 'Payer par carte', cardP: 'La page sécurisée de Stripe s’ouvre. Selon votre pays, vous pouvez aussi payer avec Apple Pay, Google Pay ou Bizum. Je ne vois pas les données de votre carte.',
-    renew: 'La formule est prélevée chaque mois jusqu’à ce que vous l’arrêtiez.', paypal: 'Payer avec PayPal', bizum: 'Bizum (Espagne) : {x}',
+    renew: 'La formule est prélevée chaque mois jusqu’à ce que vous l’arrêtiez.', once: 'Le montant est déjà indiqué. Rien ne se renouvelle automatiquement.', paypal: 'Payer avec PayPal', bizum: 'Bizum (Espagne) : {x}',
     plan: 'Formule hebdomadaire', by: { card: 'carte', transfer: 'virement', paypal: 'PayPal', bizum: 'Bizum (Espagne)' },
     askP: 'Vous pouvez payer par {byMessage}. Demandez-moi les coordonnées. Je vous les envoie par message.', askWa: 'Demander les coordonnées par WhatsApp', askMail: 'Demander les coordonnées par e-mail',
     hello: 'Bonjour Mariko, je voudrais payer : {x}. Pouvez-vous m’envoyer les coordonnées ?',

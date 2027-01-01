@@ -27,18 +27,18 @@ export default {
       h2: 'Miksi haluat oppia japania?',
       items: [
         ['tea', 590, 435, 'Puhumiseen ja lukemiseen', 'Aloitat nollasta tai palautat mieleen sen, mitä joskus osasit. Kerrot minulle viikostasi japaniksi, ja siitä syntyy kielioppi. Myöhemmin luemme novelleja.', 'Katso hinnat', 'home#prices'],
-        ['torii', 610, 450, 'Japanin-matkaa varten', 'Käyn Japanissa vähintään kerran vuodessa. Ota matkasuunnitelmasi mukaan, niin harjoittelemme lipun ostamista, pöydän varaamista ja vastauksen ymmärtämistä.', 'Japani kuudella oppitunnilla', 'contact?goal=1'],
+        ['torii', 610, 450, 'Japanin-matkaa varten', 'Ota matkasuunnitelmasi mukaan, niin harjoittelemme lipun ostamista, pöydän varaamista ja vastauksen ymmärtämistä.', 'Japani kuudella oppitunnilla', 'contact?goal=1'],
         ['brush', 570, 452, 'JLPT-kokeen läpäisemiseen', 'Teemme samanlaisia tehtäviä kuin kokeessa. Opit näkemään, mikä vihje sulkee vastauksen pois.', 'Valmistaudu kokeeseen', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Hei, olen Mariko',
-      p: ['Opiskelin japanilaista kirjallisuutta Meiji-yliopistossa Tokiossa. Asun Espanjassa ja käyn Japanissa vähintään kerran vuodessa.',
-        'Münchenissä opetin yhdeksän vuotta yliopistoissa. Opiskelijani kirjoittivat japaniksi ravintoloista, jotka he tunsivat. ”Se oli herkullista” jää paremmin mieleen, kun näkee ruoan vielä silmissään.',
+      p: ['Opiskelin japanilaista kirjallisuutta Meiji-yliopistossa Tokiossa. Nykyään asun Espanjassa.',
+        'Yliopistossa Münchenissä opiskelijani kirjoittivat japaniksi ravintoloista, jotka he tunsivat. ”Se oli herkullista” jää paremmin mieleen, kun näkee ruoan vielä silmissään.',
         'Tunneilla puhumme japania ensimmäisestä päivästä lähtien. Jos jokin jää epäselväksi, selitän sen englanniksi tai espanjaksi.'],
       list: [['Olen yksi <cite>Marugoto Gramática B1-2</cite> -kirjan kirjoittajista. Se on Japan Foundationin espanjankielinen kielioppi', 'marugoto'],
-        ['Olen opettanut Euroopan patenttivirastossa, Münchenin teknillisessä yliopistossa ja International School of Amsterdam -koulussa', null],
-        ['Olen ollut toimittamassa kolmea Espanjan japaninopettajien konferenssijulkaisua', 'apje5']]
+        ['Olen opettanut Münchenissä LMU-yliopistossa ja teknillisessä yliopistossa', null],
+        ['Olen käynyt 420 tunnin koulutuksen japanin opettamisesta vieraana kielenä', null]]
     },
     reviews: {
       h2: 'Mitä oppilaat sanovat',
@@ -176,7 +176,7 @@ export default {
     h1: 'Tuntien maksaminen', lead: 'Valitse, mistä olemme sopineet.', first: ['Emmekö ole vielä jutelleet?', 'Varaa ilmainen tunti'],
     what: 'Mistä maksat', other: 'Muu summa', amount: 'Summa euroina', badAmount: 'Kirjoita summa näin: 85 tai 85,50.', badLink: 'En tunnistanut tätä maksulinkkiä. Valitse tuntisi ja tarkista loppusumma.', month: '{x} kuukaudessa', total: 'Yhteensä',
     card: 'Maksa kortilla', cardP: 'Stripen suojattu sivu avautuu. Maasta riippuen voit käyttää myös Apple Payta tai Google Payta. En näe korttisi tietoja.',
-    renew: 'Kuukausisopimus veloitetaan joka kuukausi, kunnes lopetat sen.', paypal: 'Maksa PayPalilla', bizum: 'Bizum (Espanja): {x}',
+    renew: 'Kuukausisopimus veloitetaan joka kuukausi, kunnes lopetat sen.', once: 'Summa on valmiiksi täytetty. Mikään ei uusiudu automaattisesti.', paypal: 'Maksa PayPalilla', bizum: 'Bizum (Espanja): {x}',
     plan: 'Viikoittaiset tunnit', by: { card: 'kortilla', transfer: 'tilisiirrolla', paypal: 'PayPalilla', bizum: 'Bizumilla (Espanja)' },
     askP: 'Voit maksaa {byMessage}. Pyydä tiedot minulta. Lähetän ne viestillä.', askWa: 'Pyydä tiedot WhatsAppilla', askMail: 'Pyydä tiedot sähköpostilla',
     hello: 'Hei, Mariko. Haluan maksaa: {x}. Lähettäisitkö tiedot?',

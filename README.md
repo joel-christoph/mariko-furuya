@@ -4,8 +4,6 @@ Japanese teacher, 古屋まり子. Twenty languages, 192 pages. No cookies, no p
 
 Address: https://marikofuruya.com/
 
-As long as this repository is public, anyone can read what is written here, also in its older versions.
-
 日本語の説明は[下](#日本語の説明)にあります。
 
 ## Mariko's editing page
@@ -65,7 +63,7 @@ The times come from `booking` in `settings.json`:
 | Setting | Effect |
 |---|---|
 | `hours` | Teaching hours of each day in Spanish time. Example: `"tue": "10:00-13:00 16:00-21:00"`. Empty: no lessons on that day. |
-| `periods` | Other hours for some days. Example: `[{"from": "2027-03-01", "to": "2027-03-20", "utc": [420, 780]}]`. The two numbers are minutes after midnight in UTC, here 7:00 to 13:00. On these days the calendar offers these hours in place of the usual ones. A weekday without lessons stays free. The editing page writes this list from the times that Mariko enters. This file is public, so it does not say where she is. |
+| `periods` | Other hours for some days. Example: `[{"from": "2027-03-01", "to": "2027-03-20", "utc": [420, 780]}]`. The two numbers are minutes after midnight in UTC, here 7:00 to 13:00. On these days the calendar offers these hours in place of the usual ones. A weekday without lessons stays free. The editing page writes this list from the times that Mariko enters. |
 | `closed` | Days without lessons. Example: `["2027-04-02"]` |
 | `yearly` | Holidays that return every year, month and day. Example: `["01-01", "01-06", "12-25"]` |
 | `noticeHours` | Hours between the request and the earliest lesson |
@@ -86,7 +84,7 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it. A code that the page does not know, such as `#twomonth`, shows a sentence and no total. The buttons work as soon as the visitor chooses a lesson. The sentence is in `src/content` under `pay.badLink`.
 
-The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository, because everybody can read it, also its older versions. `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
+The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository. `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
 
 The other ways appear as soon as they are set:
 
@@ -95,18 +93,21 @@ The other ways appear as soon as they are set:
 | `ways` | What the site says besides bank transfer: `["bizum", "paypal"]`. Mariko ticks both on her editing page. |
 | `bizum` | A phone number for Bizum that everybody may see. Leave it empty for a private number. |
 | `paypal` | Name at PayPal.Me, visible to everybody. For paypal.me/mariko it is `mariko`. |
-| `portal` | Address of the Stripe customer portal, where students stop a monthly plan |
-| `stripe` | Own payment links, only if you do not use the steps below. Example: `{"oneMonth": "https://buy.stripe.com/…"}` |
+| `card` | One payment link of Stripe for all prices. The payment page adds the amount, so a new price needs no new link. |
+| `stripe` | Payment links for single prices, for example a subscription for the monthly plan: `{"oneMonth": "https://buy.stripe.com/…"}`. Such a link has a fixed amount. After a change of the price, make a new one. |
+| `portal` | Address of the Stripe customer portal, where students stop a subscription. Only together with `stripe`. |
 
-Cards, Apple Pay and Google Pay through Stripe:
+The build checks the form of each address and leaves out a wrong one, also test links.
 
-1. Mariko opens an account herself: https://dashboard.stripe.com/register. Stripe asks for her identity document, tax number, address and bank account. Nobody else types these.
-2. She writes her tax number and address under `legal` in `settings.json`, or sends them to Joel.
-3. She invites Joel as a developer: https://dashboard.stripe.com/settings/team
-4. Make a key at https://dashboard.stripe.com/apikeys. Allow "Write" for Products, Prices and Payment Links, and "None" for all the rest.
-5. Paste the key at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `STRIPE_KEY`. GitHub hides it from everyone. Never write it into a file.
-6. Open https://github.com/joel-christoph/mariko-furuya/actions/workflows/payments.yml and click "Run workflow". It makes one payment link for every price and puts the card button on the payment pages. Do this again after a change of prices. Until then, the card button is missing for the changed prices, so nobody pays the old one.
-7. Turn on the customer portal: https://dashboard.stripe.com/settings/billing/portal. Copy its link into `portal`.
+Cards, Apple Pay, Google Pay and Bizum through Stripe. Mariko does this herself, the same steps are on her editing page. Nobody else types her documents, tax number or bank account.
+
+1. She opens an account with the address of the site: https://dashboard.stripe.com/register
+2. She sets what students may see: the address of the site, no phone number, and a postal address that may be public, because receipts show it. https://dashboard.stripe.com/settings/public
+3. She switches on Bizum: https://dashboard.stripe.com/settings/payment_methods
+4. She makes one link where customers choose what to pay, in euros and without a fixed amount: https://dashboard.stripe.com/payment-links/create/customer-chooses-pricing
+5. She pastes the link on her editing page. The card button is online after about a minute.
+
+No key of her Stripe account is stored here. Whoever can change this website cannot reach her money. Nobody needs such a key for the site, so never paste one into a file or into the settings of GitHub.
 
 ## Mariko's own page
 
@@ -126,7 +127,7 @@ marikofuruya.com is registered at Spaceship since 30 December 2026, with automat
 | https://www.spaceship.com/application/advanced-dns-application/ | Four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153. One CNAME record for `www`: `joel-christoph.github.io`. Three TXT records: the proof for Google (`@`), the proof for GitHub (`_github-pages-challenge-joel-christoph`) and `_dmarc` with `v=DMARC1; p=reject` |
 | https://www.spaceship.com/application/domain-list-application/ | "Email Forwarding": every message to an address that ends in @marikofuruya.com goes to Mariko's Gmail |
 
-The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, write the new address as `siteUrl` in `settings.json`. As long as the site is at GitHub Pages, change the custom domain in its settings first.
+The build writes the address on all pages, in the QR codes and in the PDFs. After another change of the domain, write the new address as `siteUrl` in `settings.json` and as `DOMAIN` in `.github/workflows/site.yml`. As long as the site is at GitHub Pages, change the custom domain in its settings first.
 
 A browser keeps the key of the editing page for each address separately. So Mariko signs in once more after a change of the domain.
 
@@ -139,15 +140,15 @@ A browser keeps the key of the editing page for each address separately. So Mari
 | `"github"` | The site goes to GitHub Pages. As soon as the secret `CLOUDFLARE_API_TOKEN` exists, a test copy also goes to Cloudflare, at an address that ends in `workers.dev`. Search engines leave the copy out. |
 | `"cloudflare"` | The site goes to Cloudflare, to the domain itself. `www` leads there too. GitHub Pages gets no new version any more, so the repository can be private. The page about privacy says that the site is at Cloudflare. |
 
-The settings are in the folder `cloudflare`: `site.jsonc` for the site, `www.jsonc` for the address with www, `_headers` for what the server sends with each file, `media.js` for recordings in Safari. `package-lock.json` fixes the version and the mark of every program, so a changed copy is refused.
+The settings are in the folder `cloudflare`: `site.jsonc` for the site, `www.jsonc` for the address with www, `_headers` for what the server sends with each file, `media.js` for recordings in Safari. `package-lock.json` fixes the version and the mark of every program, so a changed copy is refused. The workflow holds the marks of all files in this folder and stops if one is different. After a change there, write the new marks into the workflow.
 
-The way to Cloudflare, free of charge. The site stays online all the time.
+The way to Cloudflare, free of charge. The site stays online. Only step 5 can show an error to some visitors for up to a day.
 
 1. Make an account: https://dash.cloudflare.com/sign-up. Then open https://dash.cloudflare.com/profile, choose "Authentication" and switch on the second step for the sign-in.
 2. Open https://dash.cloudflare.com/?to=/:account/workers-and-pages once. If Cloudflare asks for a name for the test addresses, choose any.
-3. Open https://dash.cloudflare.com/?to=/:account/settings/profile/api-tokens and click "Create token". Choose the template "Edit Cloudflare Workers" for all domains and no expiration. Click "Continue to summary", then "Create token", and copy it. Cloudflare shows it only once.
+3. Open [this form for a new token](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22workers_routes%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=*&zoneId=all&name=marikofuruya.com). Its four rights are chosen already: edit Workers scripts and routes, read the zone and the account settings. Click "Continue to summary", then "Create token", and copy it. Cloudflare shows it only once. If the form is empty, choose the template "Edit Cloudflare Workers" for all domains and no expiration.
 4. Paste it at https://github.com/joel-christoph/mariko-furuya/settings/secrets/actions/new with the name `CLOUDFLARE_API_TOKEN`. Run the workflow: https://github.com/joel-christoph/mariko-furuya/actions/workflows/site.yml. The step "Publish at Cloudflare" shows the address of the test copy.
-5. Open https://www.spaceship.com/application/advanced-dns-application/, choose the domain and switch DNSSEC off. Wait at least one day. Without this step, many visitors could not open the site after step 8. https://dns.google/resolve?name=marikofuruya.com&type=DS shows no "Answer" any more when it is done.
+5. Open https://www.spaceship.com/application/advanced-dns-application/, choose the domain and switch DNSSEC off. Right after that, clear the old record from the two big name servers: on https://dns.google/cache and https://one.one.one.one/purge-cache/, enter the domain with the type DS. Wait at least one day. Without this step, many visitors could not open the site after step 8. https://dns.google/resolve?name=marikofuruya.com&type=DS shows no "Answer" any more when it is done.
 6. Open https://dash.cloudflare.com/?to=/:account/domains, click "Onboard a domain" and choose the free plan. All records of the table under "The domain" have to be in the list, all with "DNS only". Allow the crawlers of search engines and AI assistants.
 7. Open "Email Service", "Email Routing", "Destination Addresses" and add Mariko's address. She presses the button in the email from Cloudflare.
 8. At Spaceship, on the page of step 5, click "Change" under "Nameservers", choose "Custom nameservers" and enter the two names that Cloudflare shows. The forwarding of emails at Spaceship ends with this step.
@@ -165,6 +166,9 @@ In a private repository, the key of the editing page needs one more right to see
 - Every page begins with rules for the browser. It runs only scripts from this site and the ones that the build has written into the page. Foreign code cannot run, so it cannot read the key of the editing page or change an amount. `guard` in `build.mjs` writes the rules. The addresses of Cal.com and of the form service go in by themselves when they are switched on in `settings.json`. Any other outside service needs its address there, or the browser blocks it.
 - The editing page does not use its key inside a frame of another site.
 - The key of the editing page can change files in this repository only. It cannot change the workflows or the settings of GitHub.
+- The workflow builds the site in a job that sees no secret and may not change anything. The publication runs in a job of its own. There, the key of Cloudflare meets only files whose marks stand in the workflow. So nobody can take that key with a changed file.
+- Every building block of GitHub in the workflow has its exact mark. An update happens only when somebody writes a new mark.
+- No key of a payment account is stored here. Mariko's account at Stripe or PayPal stays hers alone.
 - The rule "Keep main" stops everyone from deleting the branch `main` or overwriting its history, so every change can be undone: https://github.com/joel-christoph/mariko-furuya/settings/rules. In a private repository, GitHub applies such rules only with a paid plan.
 - The build checks the settings. It leaves out a value that could become code on a page, and its log says which one.
 - The record `_dmarc` tells mail programs to reject emails that only pretend to come from the domain. A service that sends emails from @marikofuruya.com, for example a mailbox at Spaceship, needs its own SPF and DKIM records first. Without them, its emails are rejected as well.
@@ -309,7 +313,7 @@ Joel Christoph supplied the prints, the drawings and the portrait.
 https://marikofuruya.com/edit/ を開きます。初めての端末では、Joelから届いたリンクを開くか、合言葉（六つの言葉）を入れます。
 
 - 文を直す：ページを開き、直したい文を押して書きかえます。最後に「公開する」を押します。
-- 日本に帰るときは、「教える時間と休みの日」に期間と日本での時間を入れます。その期間は、予約カレンダーにその時間が出ます。
+- いつもと違う時間に教える期間は、「教える時間と休みの日」に入れます。その期間は、予約カレンダーにその時間が出ます。
 - 料金、教える時間、休みの日、グループの日程、写真、声、感想、連絡先、支払い方法も、同じ画面で変えられます。
 - 受けたくないレッスンは「サービスを出す・休む」で外せます。
 - 変えたものは、約1分でサイトに出ます。
@@ -325,7 +329,7 @@ https://marikofuruya.com/sensei/ を開くと、予約の返事、お支払い�
 
 ### カード払いと自動の予約
 
-https://marikofuruya.com/sensei/ の下に手順があります。身分証、NIF、口座の番号は、ご自分で Stripe の画面に入れてください。
+カード払いの手順は https://marikofuruya.com/edit/#contact に、自動の予約の手順は https://marikofuruya.com/sensei/ の下にあります。身分証、NIF、口座の番号は、ご自分で Stripe の画面に入れてください。
 
 ### ギフト券を作る
 

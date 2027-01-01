@@ -27,18 +27,18 @@ export default {
       h2: 'Para que quer aprender japonês?',
       items: [
         ['tea', 590, 435, 'Para falar e ler', 'Começa do zero ou retoma o que já sabia. Conta-me a sua semana em japonês e daí nasce a gramática. Mais tarde, lemos contos.', 'Ver os preços', 'home#prices'],
-        ['torii', 610, 450, 'Para viajar ao Japão', 'Vou ao Japão pelo menos uma vez por ano. Traga o seu itinerário e ensaiamos como comprar um bilhete, reservar uma mesa e perceber a resposta.', 'O Japão em seis aulas', 'contact?goal=1'],
+        ['torii', 610, 450, 'Para viajar ao Japão', 'Traga o seu itinerário e ensaiamos como comprar um bilhete, reservar uma mesa e perceber a resposta.', 'O Japão em seis aulas', 'contact?goal=1'],
         ['brush', 570, 452, 'Para passar no JLPT', 'Trabalhamos com perguntas como as do exame. Aprende a ver que pista elimina cada resposta.', 'Preparar o exame', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Olá, sou a Mariko',
-      p: ['Estudei Literatura Japonesa na Universidade Meiji, em Tóquio. Vivo em Espanha e vou ao Japão pelo menos uma vez por ano.',
-        'Em Munique dei aulas em universidades durante nove anos. Os meus alunos escreviam em japonês sobre restaurantes que conheciam. Lembramo-nos melhor de como se diz «estava delicioso» quando ainda vemos o prato.',
+      p: ['Estudei Literatura Japonesa na Universidade Meiji, em Tóquio. Hoje vivo em Espanha.',
+        'Na universidade, em Munique, os meus alunos escreviam em japonês sobre restaurantes que conheciam. Lembramo-nos melhor de como se diz «estava delicioso» quando ainda vemos o prato.',
         'Nas aulas falamos japonês desde o primeiro dia. Se algo não ficar claro, explico em inglês ou em espanhol.'],
       list: [['Sou coautora de <cite>Marugoto Gramática B1-2</cite>, a gramática em espanhol da Fundação Japão', 'marugoto'],
-        ['Dei aulas no Instituto Europeu de Patentes, na Universidade Técnica de Munique e na International School of Amsterdam', null],
-        ['Coeditei três livros de atas dos professores de japonês de Espanha', 'apje5']]
+        ['Dei aulas na LMU e na Universidade Técnica de Munique', null],
+        ['Concluí uma formação de 420 horas para ensinar japonês a estrangeiros', null]]
     },
     reviews: {
       h2: 'O que dizem os meus alunos',
@@ -176,7 +176,7 @@ export default {
     h1: 'Pagar as aulas', lead: 'Escolha o que combinámos.', first: ['Ainda não falámos?', 'Marque a aula grátis'],
     what: 'O que paga', other: 'Outro valor', amount: 'Valor em euros', badAmount: 'Escreva o valor assim: 85 ou 85,50.', badLink: 'Não reconheci esta ligação de pagamento. Escolha a sua aula e confirme o total.', month: '{x} por mês', total: 'Total',
     card: 'Pagar com cartão', cardP: 'Abre-se a página segura do Stripe. Conforme o país, também pode pagar com Apple Pay ou Google Pay. Eu não vejo os dados do seu cartão.',
-    renew: 'O plano é cobrado todos os meses até o terminar.', paypal: 'Pagar com PayPal', bizum: 'Bizum (Espanha): {x}',
+    renew: 'O plano é cobrado todos os meses até o terminar.', once: 'O valor já está preenchido. Nada se renova automaticamente.', paypal: 'Pagar com PayPal', bizum: 'Bizum (Espanha): {x}',
     plan: 'Plano semanal', by: { card: 'cartão', transfer: 'transferência', paypal: 'PayPal', bizum: 'Bizum (Espanha)' },
     askP: 'Pode pagar por {byMessage}. Peça-me os dados e envio-os por mensagem.', askWa: 'Pedir os dados por WhatsApp', askMail: 'Pedir os dados por e-mail',
     hello: 'Olá, Mariko. Quero pagar: {x}. Pode enviar-me os dados?',

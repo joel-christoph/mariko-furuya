@@ -27,18 +27,18 @@ export default {
       h2: 'Dlaczego chcesz uczyć się japońskiego?',
       items: [
         ['tea', 590, 435, 'Żeby mówić i czytać', 'Zaczynasz od zera albo wracasz do tego, co kiedyś było ci znane. Opowiadasz mi po japońsku o swoim tygodniu i z tego wynika gramatyka. Później czytamy opowiadania.', 'Zobacz ceny', 'home#prices'],
-        ['torii', 610, 450, 'Żeby pojechać do Japonii', 'Jestem w Japonii co najmniej raz w roku. Przynieś plan podróży, a przećwiczymy, jak kupić bilet, zarezerwować stolik i zrozumieć odpowiedź.', 'Japonia w sześciu lekcjach', 'contact?goal=1'],
+        ['torii', 610, 450, 'Żeby pojechać do Japonii', 'Przynieś plan podróży, a przećwiczymy, jak kupić bilet, zarezerwować stolik i zrozumieć odpowiedź.', 'Japonia w sześciu lekcjach', 'contact?goal=1'],
         ['brush', 570, 452, 'Żeby zdać JLPT', 'Pracujemy z pytaniami takimi jak na egzaminie. Uczysz się dostrzegać, która wskazówka wyklucza daną odpowiedź.', 'Przygotuj się do egzaminu', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Cześć, jestem Mariko',
-      p: ['Studiowałam literaturę japońską na Uniwersytecie Meiji w Tokio. Mieszkam w Hiszpanii i co najmniej raz w roku jestem w Japonii.',
-        'W Monachium przez dziewięć lat uczyłam na uniwersytetach. Moi studenci pisali po japońsku o restauracjach, które znali. Łatwiej zapamiętać, jak powiedzieć „było pyszne”, gdy ma się to danie przed oczami.',
+      p: ['Studiowałam literaturę japońską na Uniwersytecie Meiji w Tokio. Dziś mieszkam w Hiszpanii.',
+        'Na uniwersytecie w Monachium moi studenci pisali po japońsku o restauracjach, które znali. Łatwiej zapamiętać, jak powiedzieć „było pyszne”, gdy ma się to danie przed oczami.',
         'Na lekcjach mówimy po japońsku od pierwszego dnia. Jeśli coś jest niejasne, wyjaśniam to po angielsku lub hiszpańsku.'],
       list: [['Jestem współautorką <cite>Marugoto Gramática B1-2</cite>, gramatyki Fundacji Japońskiej w języku hiszpańskim', 'marugoto'],
-        ['Uczyłam w Europejskim Urzędzie Patentowym, na Uniwersytecie Technicznym w Monachium i w International School of Amsterdam', null],
-        ['Współredagowałam trzy tomy materiałów konferencyjnych nauczycieli japońskiego w Hiszpanii', 'apje5']]
+        ['Uczyłam na uniwersytecie LMU i na Uniwersytecie Technicznym w Monachium', null],
+        ['Ukończyłam 420-godzinny kurs nauczania japońskiego jako języka obcego', null]]
     },
     reviews: {
       h2: 'Co mówią uczniowie',
@@ -176,7 +176,7 @@ export default {
     h1: 'Płatność za lekcje', lead: 'Wybierz to, co ustaliliśmy.', first: ['Jeszcze nie rozmawialiśmy?', 'Zarezerwuj darmową lekcję'],
     what: 'Za co płacisz', other: 'Inna kwota', amount: 'Kwota w euro', badAmount: 'Wpisz kwotę w ten sposób: 85 lub 85,50.', badLink: 'Nie rozpoznałam tego linku do płatności. Wybierz swoje lekcje i sprawdź łączną kwotę.', month: '{x} miesięcznie', total: 'Razem',
     card: 'Zapłać kartą', cardP: 'Otworzy się bezpieczna strona Stripe. Zależnie od kraju możesz też użyć Apple Pay lub Google Pay. Nie widzę danych twojej karty.',
-    renew: 'Opłata za plan jest pobierana co miesiąc, dopóki z niego nie zrezygnujesz.', paypal: 'Zapłać przez PayPal', bizum: 'Bizum (Hiszpania): {x}',
+    renew: 'Opłata za plan jest pobierana co miesiąc, dopóki z niego nie zrezygnujesz.', once: 'Kwota jest już wpisana. Nic nie odnawia się samo.', paypal: 'Zapłać przez PayPal', bizum: 'Bizum (Hiszpania): {x}',
     plan: 'Plan tygodniowy', by: { card: 'kartą', transfer: 'przelewem', paypal: 'przez PayPal', bizum: 'przez Bizum (Hiszpania)' },
     askP: 'Możesz zapłacić {byMessage}. Poproś mnie o dane. Wyślę je w wiadomości.', askWa: 'Poproś o dane przez WhatsApp', askMail: 'Poproś o dane e-mailem',
     hello: 'Dzień dobry, Mariko. Chcę zapłacić: {x}. Czy możesz mi wysłać dane do płatności?',

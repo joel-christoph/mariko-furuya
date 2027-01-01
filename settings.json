@@ -42,6 +42,7 @@
       "bizum",
       "paypal"
     ],
+    "card": "",
     "stripe": {},
     "portal": "",
     "paypal": "",

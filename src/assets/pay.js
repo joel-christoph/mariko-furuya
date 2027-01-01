@@ -40,9 +40,10 @@
     /* The list shows the price for two as soon as two people are chosen. */
     $$('[data-item]').forEach(n => { const [, one, two, month] = c.items[+n.dataset.item], sum = c.prices[pair && two ? two : one]; n.textContent = month ? c.month.replace('{x}', money(sum)) : money(sum); });
     if (card) {
-      const link = c.links[s.key || 'other']; $('#card').hidden = !link;
-      if (link) card.href = `${link}${link.includes('?') ? '&' : '?'}locale=${{ ca: 'es', uk: 'auto' }[c.code] || c.code}`;
-      $('#renew').hidden = !s.month;
+      /* A price with a link of its own has a fixed amount at Stripe, for example a monthly subscription. The link for everything else gets the amount in cents, and Stripe fills it in. */
+      const own = c.links[s.key], link = own || c.card; $('#card').hidden = !link;
+      if (link) card.href = `${link}?${new URLSearchParams({ ...(own ? {} : { prefilled_amount: Math.round(s.sum * 100) }), locale: { ca: 'es', uk: 'auto' }[c.code] || c.code })}`;
+      $('#renew').hidden = !own || !s.month; $('#once').hidden = !!own;
     }
     if (paypal) { paypal.hidden = false; paypal.href = `https://www.paypal.com/paypalme/${encodeURIComponent(c.paypal)}/${s.sum}EUR`; }
     const what = [s.key && s.title, s.pair && c.people[1], s.total].filter(Boolean).join(c.code === 'ja' ? '、' : ', ');

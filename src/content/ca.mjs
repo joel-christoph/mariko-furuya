@@ -29,20 +29,20 @@ export default {
       h2: 'Per a què vols aprendre japonès?',
       items: [
         ['tea', 590, 435, 'Per a parlar i llegir', 'Comences de zero o reprens el que ja sabies. Parlem de com t’ha anat la setmana, en japonès, i d’aquí ve la gramàtica. Més endavant llegim contes.', 'Com són les classes', 'lessons'],
-        ['torii', 610, 450, 'Per a viatjar al Japó', 'Vaig al Japó almenys una vegada a l’any. Porta l’itinerari i assagem com comprar un bitllet, reservar una taula i entendre la resposta.', 'El Japó en sis classes', 'trip'],
+        ['torii', 610, 450, 'Per a viatjar al Japó', 'Porta l’itinerari i assagem com comprar un bitllet, reservar una taula i entendre la resposta.', 'El Japó en sis classes', 'trip'],
         ['brush', 570, 452, 'Per a aprovar el Noken (JLPT)', 'Treballem amb preguntes com les de l’examen. Aprens a veure quina pista descarta cada resposta.', 'Prepara l’examen', 'exam']
       ],
       also: 'També faig classe a [parelles i amics](lessons), a [grups reduïts](lessons#group), a [infants i adolescents](kids), a qui [es muda al Japó](live) i a [empreses](companies). Faig, a més, classes de [francès i alemany](languages). És per a una altra persona? [Regala classes](gift).'
     },
     me: {
       h2: 'Hola, soc Mariko',
-      p: ['Vaig estudiar Literatura Japonesa a la Universitat Meiji de Tòquio. Visc a Espanya i vaig al Japó almenys una vegada a l’any.',
-        'A Munic vaig fer classe a la universitat durant nou anys. Els meus alumnes escrivien en japonès sobre restaurants que coneixien. Es recorda millor com es diu «estava boníssim» quan penses en el plat.',
+      p: ['Vaig estudiar Literatura Japonesa a la Universitat Meiji de Tòquio. Ara visc a Espanya.',
+        'A la universitat, a Munic, els meus alumnes escrivien en japonès sobre restaurants que coneixien. Es recorda millor com es diu «estava boníssim» quan penses en el plat.',
         'A classe parlem japonès des del primer dia. Si alguna cosa no s’entén, te la puc explicar en castellà.'],
       list: [['Soc coautora de <cite>Marugoto Gramática B1-2</cite>, la gramàtica en castellà de la Fundació Japó', 'marugoto'],
-        ['He ensenyat a l’Oficina Europea de Patents, a la Universitat Tècnica de Munic i a la International School of Amsterdam', null],
-        ['He coeditat tres llibres d’actes dels professors de japonès d’Espanya', 'apje5']],
-      link: 'Tota la trajectòria'
+        ['He ensenyat a la LMU i a la Universitat Tècnica de Munic', null],
+        ['Vaig completar una formació de 420 hores per a ensenyar japonès a estrangers', null]],
+      link: 'Més sobre mi'
     },
     reviews: {
       h2: 'Què diuen els meus alumnes',
@@ -117,7 +117,7 @@ export default {
     title: 'Japonès per a viatjar al Japó: curs de 6 classes | Mariko Furuya',
     desc: 'Curs en línia de japonès per al viatge al Japó: 6 classes per a una o dues persones amb professora nativa. Aprèn a demanar, preguntar i llegir cartells.',
     h1: 'Japonès per al viatge',
-    lead: 'Sis classes abans de marxar. Vaig al Japó cada any i practiquem el que s’hi diu ara. Al final sabràs demanar en un restaurant, preguntar pel tren i llegir els cartells que més es repeteixen.',
+    lead: 'Sis classes abans de marxar. Practiquem el que es diu ara al Japó. Al final sabràs demanar en un restaurant, preguntar pel tren i llegir els cartells que més es repeteixen.',
     price: 'Sis classes de 60 minuts: {oneTrip} per a una persona, {twoTrip} per a dues.', alt: 'Comences quan vols. Si viatges amb algú, practiqueu junts.', print: 'Imprimeix les frases',
     phrases: {
       h2: 'Dotze frases que faràs servir', p: 'Llegeix-les una vegada. Després tapa el roig amb la làmina i intenta dir-les.',
@@ -182,7 +182,7 @@ export default {
   },
   companies: {
     title: 'Japonès per a empreses i centres: formació en línia | Mariko Furuya',
-    desc: 'Japonès per a empreses, universitats i escoles. Grups en línia de fins a 6 persones i tallers a València. Experiència a l’Oficina Europea de Patents.',
+    desc: 'Japonès per a empreses, universitats i escoles. Grups en línia de fins a 6 persones i tallers a València. Més de 15 anys d’experiència.',
     h1: 'Japonès per a empreses',
     lead: 'Faig classe a equips que treballen amb el Japó. Les classes són en línia, per a un màxim de sis persones. A València faig tallers de mitja jornada.',
     price: 'Des de {companyFrom} per classe en línia de 60 minuts, fins a 6 persones', alt: 'Taller de mitja jornada a València, des de {workshopFrom}.', cta: 'Demana un pressupost', sheet: 'Una pàgina per a reenviar (PDF)',
@@ -197,7 +197,7 @@ export default {
       h2: 'Per a què serveix',
       items: [['Rebre visites', 'Salutació, presentació i intercanvi de targetes.'], ['Escriure i telefonar', 'Fórmules fixes de correu i telèfon.'], ['Viatjar o traslladar-se', 'Preparació de la persona que se’n va al Japó i de la família.'], ['Revisar textos', 'Correus, presentacions i webs en japonès. Des de {textHour} per hora. Sabràs el preu total abans de començar.']]
     },
-    proof: { h2: 'Experiència', p: ['He ensenyat a l’Oficina Europea de Patents i a la Universitat Tècnica de Munic. Les explicacions són en castellà, anglès, francès o alemany, segons l’equip.'] },
+    proof: { h2: 'Experiència', p: ['He ensenyat a la LMU i a la Universitat Tècnica de Munic. Les explicacions són en castellà, anglès, francès o alemany, segons l’equip.'] },
     schools: { h2: 'Escoles, biblioteques i associacions', p: ['També prepare tallers d’una sessió sobre escriptura i llengua japonesa, en línia o a València. Digues-me l’edat del grup i la data.'] },
     end: 'Quants sou i què heu de fer en japonès?', endP: 'Amb aquestes dues dades i una data puc fer-te un pressupost.'
   },
@@ -208,30 +208,21 @@ export default {
     lead: 'Classes de francès o d’alemany explicades en castellà, des de zero fins a la conversa de cada dia. Són en línia.',
     price: '{oneMonth} al mes, quatre classes de 60 minuts. Per a dues persones, {twoMonth}.', alt: 'La primera classe dura {firstLessonMinutes} minuts i és gratuïta.',
     who: { h2: 'Per a qui són', items: [['Te’n vas a treballar o a estudiar fora', 'Preparem l’entrevista, el pis, el banc i el metge amb els teus propis casos.'], ['Tens parella o família que parla una altra llengua', 'Assagem les converses que tindràs amb ells a casa i per telèfon.'], ['Ho vas estudiar fa anys', 'Veiem què recordes i comencem a parlar des d’ací.']] },
-    how: { h2: 'Qui t’ensenya', p: ['Soc japonesa. Vaig aprendre francès i alemany des de zero, com tu. Sé on s’encalla qui comença.', 'A Espanya faig també classes de francès. A Munic vaig ensenyar japonès a la universitat durant nou anys.', 'Per a un examen de nivell alt o per a polir l’accent, és millor un professor natiu.'] },
+    how: { h2: 'Qui t’ensenya', p: ['Soc japonesa. Vaig aprendre francès i alemany des de zero, com tu. Sé on s’encalla qui comença.', 'A Espanya faig també classes de francès. A Munic vaig ensenyar japonès a la LMU i a la Universitat Tècnica.', 'Per a un examen de nivell alt o per a polir l’accent, és millor un professor natiu.'] },
     end: 'Quin idioma vols parlar?', endP: 'Digues-me quin i per a què. Et respondré jo mateixa, en castellà.',
     hello: 'Hola, Mariko. M’interessen les classes de francès o alemany.',
     faqH2: 'Preguntes freqüents',
     items: [['Ho puc combinar amb el japonès?', 'Sí. Pots canviar d’idioma d’una classe a l’altra dins del mateix pla.'], ['Hi ha classes per a infants?', 'Sí. Duren 45 minuts, i quatre al mes costen {kidsMonth}.'], ['Cal un llibre?', 'Al principi no. Si continues, te’n recomanaré un per al teu nivell.']]
   },
   about: {
-    title: 'Mariko Furuya, professora de japonès: trajectòria i publicacions',
+    title: 'Mariko Furuya, professora nativa de japonès: sobre mi',
     desc: 'Mariko Furuya (古屋まり子): llicenciada per la Universitat Meiji, més de 15 anys d’experiència, coautora de Marugoto Gramática B1-2 de la Fundació Japó, Madrid.',
     h1: 'Hola, soc Mariko Furuya',
     p: ['Soc japonesa i faig classes del meu idioma. Soc llicenciada en Literatura Japonesa per la Universitat Meiji de Tòquio. Després vaig completar una formació de 420 hores per a ensenyar japonès a estrangers.',
-      'Tinc més de 15 anys d’experiència als Països Baixos, Alemanya i Espanya. Vaig al Japó almenys una vegada a l’any. A Munic vaig ensenyar nou anys en tres universitats, entre elles la LMU (japonès clàssic) i la Universitat Tècnica (japonès modern).',
+      'Tinc més de 15 anys d’experiència. A Munic vaig ensenyar japonès clàssic a la LMU i japonès modern a la Universitat Tècnica.',
       'Els meus idiomes són el japonès, el castellà, l’anglès, el francès, l’alemany i el neerlandès, i una mica de xinès mandarí. Conec el camí dels alumnes, perquè jo també he après llengües molt llunyanes del japonès.',
       'Tinc materials propis i m’interessa com s’aprèn jugant.'],
-    works: {
-      h2: 'Publicacions i formació de professors',
-      rows: [['2020', 'Coeditora de les actes del V Simposi de l’Associació de Professors de Japonès a Espanya (APJE).', 'apje5'],
-        ['2018', 'Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundació Japó, Madrid. Es descarrega gratis.', 'marugoto'],
-        ['2018', 'Coeditora de les actes del IV Simposi de l’APJE.', 'apje4'],
-        ['2017', 'Autora de quatre cròniques sobre trobades de professors de l’APJE, en japonès.', 'apje'],
-        ['2016', 'Coeditora de les actes del III Simposi de l’APJE.', 'apje3'],
-        ['2014', 'Ponent al seminari de professors de la Fundació Japó a Colònia: ressenyes de restaurants amb la plataforma Moodle.', 'koeln']]
-    },
-    taught: { h2: 'On he ensenyat', items: ['LMU de Munic', 'Universitat Tècnica de Munic', 'Volkshochschule de Munic', 'Oficina Europea de Patents', 'International School of Amsterdam', 'British School de la Haia'] }
+    works: { h2: 'Publicació', p: ['Coautora de <cite>Marugoto Gramática B1-2</cite>, Fundació Japó, Madrid. Es descarrega gratis.'], link: 'Obrir la gramàtica (PDF)' }
   },
   test: {
     title: 'Prova de nivell de japonès gratuïta, en 3 minuts | Mariko Furuya',
@@ -354,7 +345,7 @@ export default {
     title: 'Classes de japonès per a infants i adolescents, en línia | Mariko Furuya',
     desc: 'Classes de japonès en línia per a infants i adolescents amb professora nativa: 45 minuts a la setmana, {kidsMonth} al mes. També per a famílies amb arrels japoneses.',
     h1: 'Japonès per a infants i adolescents',
-    lead: 'Una classe de 45 minuts cada setmana, des de casa i sempre amb la mateixa professora. He ensenyat a la International School of Amsterdam i a la British School de la Haia.',
+    lead: 'Una classe de 45 minuts cada setmana, des de casa i sempre amb la mateixa professora. També he ensenyat en escoles internacionals.',
     price: 'Quatre classes al mes: {kidsMonth}. Dos germans junts: {kidsTwo}.',
     alt: 'La primera classe dura {firstLessonMinutes} minuts i és gratuïta.',
     who: {
@@ -461,7 +452,7 @@ export default {
     h1: 'Pagar', lead: 'Tria el que hem acordat.', first: ['Encara no hem parlat?', 'Reserva la classe gratuïta'],
     what: 'Què pagues', other: 'Un altre import', amount: 'Import en euros', badAmount: 'Escriu l’import així: 85 o 85,50.', badLink: 'No he pogut reconéixer aquest enllaç de pagament. Tria la teua classe i comprova el total.', month: '{x} al mes', total: 'Total',
     card: 'Paga amb targeta', cardP: 'S’obri la pàgina segura de Stripe. Segons el país, també pots pagar amb Bizum, Apple Pay o Google Pay. Jo no veig les dades de la targeta.',
-    renew: 'El pla es cobra cada mes fins que el deixes.', paypal: 'Paga amb PayPal', bizum: 'Bizum (Espanya): {x}',
+    renew: 'El pla es cobra cada mes fins que el deixes.', once: 'L’import ja hi és i no hi ha renovació automàtica.', paypal: 'Paga amb PayPal', bizum: 'Bizum (Espanya): {x}',
     plan: 'Pla setmanal', by: { card: 'targeta', bizum: 'Bizum', transfer: 'transferència', paypal: 'PayPal' },
     askP: 'Pots pagar per {byMessage}. Demana’m les dades i te les envie per missatge.', askWa: 'Demana les dades per WhatsApp', askMail: 'Demana les dades per correu',
     hello: 'Hola, Mariko. Vull pagar: {x}. M’envies les dades?',

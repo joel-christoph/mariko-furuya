@@ -27,18 +27,18 @@ export default {
       h2: 'Hvorfor vil du lære japansk?',
       items: [
         ['tea', 590, 435, 'For å snakke og lese', 'Du begynner fra null eller tar opp igjen det du en gang kunne. Du forteller meg om uken din på japansk, og derfra kommer grammatikken. Senere leser vi noveller.', 'Se prisene', 'home#prices'],
-        ['torii', 610, 450, 'For å reise til Japan', 'Jeg drar til Japan minst én gang i året. Ta med reiseplanen, så øver vi på å kjøpe billett, bestille bord og forstå svaret.', 'Japan på seks undervisningstimer', 'contact?goal=1'],
+        ['torii', 610, 450, 'For å reise til Japan', 'Ta med reiseplanen, så øver vi på å kjøpe billett, bestille bord og forstå svaret.', 'Japan på seks undervisningstimer', 'contact?goal=1'],
         ['brush', 570, 452, 'For å bestå JLPT', 'Vi jobber med spørsmål som dem på prøven. Du lærer å se hvilket hint som utelukker et svar.', 'Forbered deg til prøven', 'contact?goal=2']
       ]
     },
     me: {
       h2: 'Hei, jeg heter Mariko',
-      p: ['Jeg har studert japansk litteratur ved Meiji-universitetet i Tokyo. Jeg bor i Spania og drar til Japan minst én gang i året.',
-        'I München underviste jeg ved universiteter i ni år. Studentene mine skrev på japansk om restauranter de kjente. Det er lettere å huske hvordan man sier «det var kjempegodt» når man ser retten for seg.',
+      p: ['Jeg har studert japansk litteratur ved Meiji-universitetet i Tokyo. I dag bor jeg i Spania.',
+        'På universitetet i München skrev studentene mine på japansk om restauranter de kjente. Det er lettere å huske hvordan man sier «det var kjempegodt» når man ser retten for seg.',
         'I timene snakker vi japansk fra første dag. Hvis noe er uklart, forklarer jeg det på engelsk eller spansk.'],
       list: [['Jeg er medforfatter av <cite>Marugoto Gramática B1-2</cite>, Japan Foundations grammatikk på spansk', 'marugoto'],
-        ['Jeg har undervist ved Det europeiske patentkontoret, Det tekniske universitetet i München og International School of Amsterdam', null],
-        ['Jeg har vært medredaktør for tre konferansebøker av japansklærere i Spania', 'apje5']]
+        ['Jeg har undervist ved LMU og Det tekniske universitetet i München', null],
+        ['Jeg har fullført en utdanning på 420 timer i å undervise i japansk som fremmedspråk', null]]
     },
     reviews: {
       h2: 'Hva elevene sier',
@@ -176,7 +176,7 @@ export default {
     h1: 'Betal for timer', lead: 'Velg det vi har avtalt.', first: ['Har vi ikke snakket sammen ennå?', 'Bestill en gratis time'],
     what: 'Hva du betaler for', other: 'Annet beløp', amount: 'Beløp i euro', badAmount: 'Skriv beløpet slik: 85 eller 85,50.', badLink: 'Jeg kjente ikke igjen denne betalingslenken. Velg timen din, og sjekk totalbeløpet.', month: '{x} i måneden', total: 'Totalt',
     card: 'Betal med kort', cardP: 'Den sikre siden til Stripe åpnes. Avhengig av landet kan du også betale med Apple Pay eller Google Pay. Jeg ser ikke kortopplysningene dine.',
-    renew: 'Planen trekkes hver måned til du avslutter den.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spania): {x}',
+    renew: 'Planen trekkes hver måned til du avslutter den.', once: 'Beløpet er allerede fylt ut. Ingenting fornyes automatisk.', paypal: 'Betal med PayPal', bizum: 'Bizum (Spania): {x}',
     plan: 'Ukeplan', by: { card: 'kort', transfer: 'bankoverføring', paypal: 'PayPal', bizum: 'Bizum (Spania)' },
     askP: 'Du kan betale med {byMessage}. Be meg om opplysningene, så sender jeg dem i en melding.', askWa: 'Be om opplysningene på WhatsApp', askMail: 'Be om opplysningene på e-post',
     hello: 'Hei, Mariko. Jeg vil betale: {x}. Kan du sende meg opplysningene?',
