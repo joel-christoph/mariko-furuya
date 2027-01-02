@@ -61,7 +61,7 @@ export default {
       ['company', 'Firmy i szkoły.', '60 minut online, do 6 osób.', 'od {companyFrom}', 'Poproś o kurs online', 'contact?goal=6'],
       ['workshop', 'Warsztaty w Walencji.', 'Pół dnia dla firm, szkół i stowarzyszeń.', 'od {workshopFrom}', 'Poproś o warsztaty w Walencji', 'contact?goal=6'],
       ['gift', 'Karta podarunkowa.', 'Jedna lekcja, miesiąc albo kurs. Ważna trzy lata.', 'od {one}', 'Zamów kartę', 'contact?goal=9']],
-    next: 'Następna grupa: {level}, {date}, {time} (czas hiszpański). Miejsca: {places}.',
+    next: 'Następna grupa: {level}, {date}, {time} (czas hiszpański). Miejsca: {places}.', zero: 'od zera',
     note: 'Ceny na {year} rok dla nowych uczniów. Lekcję możesz odwołać bezpłatnie do 24 godzin wcześniej, a z planu zrezygnować na koniec każdego miesiąca.',
     fx: 'Płatność odbywa się w euro. Kwota w twojej walucie jest przybliżona.'
   },
@@ -107,12 +107,12 @@ export default {
     heads: { company: 'Poproś o wycenę', gift: 'Podaruj lekcje japońskiego', wait: 'Zapisz się na listę oczekujących' },
     title: 'Zarezerwuj darmową pierwszą lekcję japońskiego | Mariko Furuya',
     desc: 'Zarezerwuj pierwszą lekcję japońskiego z Mariko Furuyą: {firstLessonMinutes} minut online, za darmo. Napisz o swoim celu, poziomie i dogodnych godzinach.',
-    goal: 'Chcę uczyć się japońskiego', goals: ['od zera', 'na podróż', 'do JLPT', 'żeby rozmawiać lub wrócić do nauki', 'żeby czytać literaturę', 'dla moich dzieci', 'dla mojej firmy lub szkoły', 'z innego powodu', 'do życia w Japonii', 'na prezent dla kogoś', 'inny język: hiszpański, francuski lub niemiecki'],
+    goal: 'Co cię interesuje?', goals: ['Japoński od zera', 'Japoński na podróż', 'Japoński do JLPT', 'Rozmowy lub powrót do japońskiego', 'Czytanie literatury japońskiej', 'Japoński dla moich dzieci', 'Japoński dla mojej firmy lub szkoły', 'Coś innego', 'Japoński do życia w Japonii', 'Prezent dla kogoś', 'Inny język: hiszpański, francuski lub niemiecki'],
     level: 'Poziom', levels: ['żaden', 'czytam kanę', 'N5', 'N4', 'N3', 'N2 lub wyższy', 'nie wiem'],
     people: 'Kto się uczy', peoples: ['jedna osoba', 'dwie osoby', 'grupa'], choose: 'Wybierz',
     tz: 'Strefa czasowa', explain: 'Język objaśnień',
     when: 'Mam czas',
-    name: 'Imię', email: 'E-mail', message: 'Wiadomość', optional: 'opcjonalnie', hint: 'Na przykład: jadę w kwietniu z siostrą.',
+    name: 'Imię', parent: 'Twoje imię (rodzic lub opiekun)', email: 'E-mail', message: 'Wiadomość', optional: 'opcjonalnie', hint: 'Na przykład: jadę w kwietniu z siostrą.',
     any: 'Pisz w dowolnym języku. Wiadomość zawiera też streszczenie po japońsku dla mnie.',
     consent: 'Użyję tych danych tylko po to, by ci odpowiedzieć.', privacy: 'Prywatność',
     submit: 'Wyślij', byWa: 'Wyślij przez WhatsApp', byMail: 'Otwórz szkic e-maila', mailNote: ['Naciśnij „Wyślij” w swoim programie pocztowym.', 'Godzinę potwierdzam osobiście.'], required: 'Wypełnij to pole.', badEmail: 'Wpisz pełny adres, na przykład anna@mail.pl.',
@@ -137,7 +137,9 @@ export default {
     hellos: { gift: 'Dzień dobry, Mariko. Chcę podarować lekcje japońskiego.', companies: 'Dzień dobry, Mariko. Interesują mnie lekcje japońskiego dla firmy.', kids: 'Dzień dobry, Mariko. Interesują mnie lekcje japońskiego dla dzieci.' },
     waits: { group: 'Chcę zapisać się na listę oczekujących do grupy.', club: 'Chcę zapisać się na listę oczekujących do klubu czytelniczego.' },
     subject: 'Pierwsza lekcja japońskiego', subjectCompany: 'Japoński dla firmy', subjectCourse: 'Kurs online dla firmy lub szkoły',
-    ask: ['Poproś o kurs online', 'Poproś o warsztaty w Walencji'], alone: 'Wolę zarezerwować lekcję prywatną'
+    ask: ['Poproś o kurs online', 'Poproś o warsztaty w Walencji'], alone: 'Wolę zarezerwować lekcję prywatną',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Klub czytelniczy jest dla osób od poziomu N2. Może wolisz darmową pierwszą lekcję?', group: 'Dzieci i młodzież uczę osobno, poza grupą. Może wolisz darmową pierwszą lekcję?' }
   },
   privacy: {
     title: 'Prywatność | Mariko Furuya', desc: 'Jakich danych używa ta strona i po co.',
@@ -182,6 +184,7 @@ export default {
     askP: 'Możesz zapłacić {byMessage}. Poproś mnie o dane. Wyślę je w wiadomości.', askWa: 'Poproś o dane przez WhatsApp', askMail: 'Poproś o dane e-mailem',
     hello: 'Dzień dobry, Mariko. Chcę zapłacić: {x}. Czy możesz mi wysłać dane do płatności?',
     stopH2: 'Rezygnacja z planu lub odstąpienie od umowy', stopP: 'Z planu możesz zrezygnować na koniec każdego miesiąca. W ciągu pierwszych 14 dni możesz odstąpić od umowy. Za każdą lekcję, która się odbyła, płacisz wtedy jedną czwartą ceny miesięcznej.', stopEx: 'Po jednej lekcji ze swojego planu za {oneMonth} płacisz {perLesson}. Pozostałe {refund} zwracam.',
+    withdrawH2: 'Odstąpienie od umowy', withdrawP: 'W ciągu pierwszych 14 dni możesz odstąpić od umowy. Płacisz wtedy tylko za lekcje, które się odbyły.',
     stopWhat: 'Chcę', stops: ['zrezygnować z planu na koniec miesiąca', 'odstąpić od umowy'], stopHello: 'Dzień dobry, Mariko. Tu {n}. Chcę {x}.',
     stopWa: 'Potwierdź przez WhatsApp', stopMail: 'Potwierdź e-mailem', portal: 'Zobacz lub anuluj płatność miesięczną'
   }

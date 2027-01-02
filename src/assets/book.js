@@ -47,11 +47,11 @@
   const has = (k, v) => v !== null && $$(`[name="${k}"][value="${CSS.escape(v)}"],[name="${k}"] option[value="${CSS.escape(v)}"]`, form).length;
   const pick = (k, v) => { if (has(k, v)) f[k].value = v; };
   for (const k of ['goal', 'level', 'people', 'language', 'step']) pick(k, q.get(k));
-  const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex), isOther = () => f.goal.value === String(c.otherIndex);   // another language than Japanese
+  const isGift = () => f.goal.value === String(c.giftIndex), isCompany = () => f.goal.value === String(c.companyIndex), isKids = () => f.goal.value === String(c.kidsIndex), isOther = () => f.goal.value === String(c.otherIndex);   // another language than Japanese
   /* A waiting list or a workshop comes from the address. The form shows it, the visitor cannot delete it by mistake, and the message has it as a line of its own.
      A waiting list is for one person. This choice is not in the address, and it goes away with the list, unless the visitor has made it. */
-  const wait = q.get('wait'), persons = $$('[name=people]', form);
-  let queue = ['group', 'club'].includes(wait) && c.lists[wait] || '', what = q.get('what') === 'workshop' && !!c.workshop, preset = !!queue && !q.has('people');
+  const wait = q.get('wait'), listed = ['group', 'club'].includes(wait) && c.lists[wait] || '', persons = $$('[name=people]', form);
+  let queue = listed, over = '', what = q.get('what') === 'workshop' && !!c.workshop, preset = !!listed && !q.has('people');
   if (preset) pick('people', '0');
   persons.forEach(n => n.addEventListener('change', () => { preset = false; }));
   /* A link from the page about gifts brings the chosen gift. */
@@ -59,10 +59,15 @@
   /* A change of language keeps what is already written. The next page takes it over once and deletes it. */
   let kept = null; try { const k = JSON.parse(sessionStorage.getItem('form')); sessionStorage.removeItem('form'); if (k && Date.now() - k.at < 600000) kept = k; } catch { /* nothing kept */ }
   if (kept) for (const [k, v] of Object.entries(kept.fields)) { if (!f[k]) continue; if (f[k].tagName === 'INPUT' || f[k].tagName === 'TEXTAREA') f[k].value = v; else pick(k, v); }
-  /* The lists are for Japanese. With another language, or with a private lesson in its place, the list ends, and the address, the calendar and the message follow. */
-  let left = false;
-  const leave = () => { queue = ''; left = true; if (preset) persons.forEach(n => { n.checked = false; }); preset = false; };
-  if (queue && isOther()) leave();
+  /* A list ends as soon as the goal or the level does not go with it (c.apart), and so does it with a gift, a company or another language. The address, the calendar and the message follow. Everything else stays as it is.
+     When the visitor corrects the answer, the list comes back, because a finger can slip. It stays away for good after the link to a private lesson ("link") and after a time in the calendar ("time"). */
+  const apart = () => !listed || over === 'link' || isGift() || isCompany() || isOther() ? '' : ['goal', 'level'].find(k => c.apart[wait][k].includes(f[k].value)) || '';
+  const review = () => {
+    const on = !!listed && !over && !isGift() && !isCompany() && !isOther() && !apart(); if (on === !!queue) return;
+    queue = on ? listed : '';
+    if (on && !persons.some(n => n.checked)) { pick('people', '0'); preset = true; } else if (!on && preset) { persons.forEach(n => { n.checked = false; }); preset = false; }
+  };
+  review();
   const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
   f.date.min = today();
 
@@ -80,7 +85,7 @@
   };
   const most = () => live ? 1 : 3;
   /* Gifts, companies and waiting lists need no time. */
-  const needsTime = () => !queue && !isGift() && !isCompany(), waits = () => !!queue && !isGift() && !isCompany(), isWorkshop = () => what && isCompany();
+  const needsTime = () => !queue && !isGift() && !isCompany(), waits = () => !!queue, isWorkshop = () => what && isCompany();
 
   /* Without a calendar: the hours of settings.json, in Spanish time. A period can have other hours. They are minutes after midnight in UTC. */
   const JAPAN = 'Asia/Tokyo', other = date => B.periods.filter(s => s.from <= date && date <= s.to);
@@ -130,7 +135,7 @@
   };
   const toggle = ms => {
     if (chosen.includes(ms)) chosen = chosen.filter(x => x !== ms);
-    else { if (live) chosen = []; if (chosen.length >= most()) return; chosen = [...chosen, ms].sort((a, b) => a - b); }
+    else { if (live) chosen = []; if (chosen.length >= most()) return; chosen = [...chosen, ms].sort((a, b) => a - b); over ||= 'time'; }
     showPicked();
   };
   /* On a phone, the times of a day can be below the screen. The page moves just enough to show them. The day stays on the screen. */
@@ -175,20 +180,36 @@
     showCal(); goal();
   };
 
+  /* To the calendar, for somebody who still has to choose a time */
+  const toTimes = () => { box.scrollIntoView({ block: 'start' }); ($('[aria-pressed=true]', cal) || $('button', cal))?.focus({ preventScroll: true }); };
+  /* Why a waiting list has gone, next to the answer that does not go with it. Below the goal, the calendar follows at once. The level is further down, so there the line has a link to the calendar. */
+  let told = '';
+  const tell = () => {
+    const k = apart(); if (k === told) return; told = k;
+    $$('.instead', form).forEach(n => n.replaceChildren(...(n.dataset.at !== k ? [] : [c.instead[wait], ...(k === 'level' && slots.length ? [J ? ' ' : '', el('a', { href: '#when', onclick: e => { e.preventDefault(); toTimes(); } }, B.pick)] : [])])));
+  };
   /* The heading, the questions and the steps follow what the visitor came for. */
   const head = $('[data-heads]');
   const goal = () => {
     const on = needsTime() && slots.length > 0;
-    for (const [k, v] of Object.entries({ 'no-time': !on, 'is-gift': isGift(), 'is-company': isCompany(), 'is-other': isOther(), 'is-wait': waits(), 'on-group': waits() && wait === 'group', 'on-club': waits() && wait === 'club', 'on-workshop': isWorkshop() })) root.classList.toggle(k, v);
+    for (const [k, v] of Object.entries({ 'no-time': !on, 'is-gift': isGift(), 'is-company': isCompany(), 'is-other': isOther(), 'is-kids': isKids(), 'is-wait': waits(), 'on-group': waits() && wait === 'group', 'on-club': waits() && wait === 'club', 'on-workshop': isWorkshop() })) root.classList.toggle(k, v);
     /* The usual example is about one goal. It stays away from the others. */
     f.text.placeholder = isCompany() ? c.companyHint : waits() ? c.waitHint : ['', c.hintGoal].includes(f.goal.value) ? hint : '';
     $$('.only-live').forEach(n => { n.hidden = !(live && on); });
-    window.headFor?.(f.goal.value, queue && wait);
+    window.headFor?.(f.goal.value, queue && wait); tell();
   };
-  /* Gifts and companies have no calendar. It is above the list of goals, and when it comes or goes, the list has to stay where it is. Safari does not see to that itself. */
+  /* With an answer, the line of an offer above it comes or goes, and above the level also the calendar. The question has to stay where it is on the screen. Safari does not see to that itself. */
   const clean = () => { fields.forEach(n => { $('#e-' + n.name).textContent = ''; n.removeAttribute('aria-invalid'); }); $('#e-when').textContent = ''; };
-  const steady = act => { const at = () => f.goal.getBoundingClientRect().top, y = at(); window.guided = performance.now() + 900; root.style.overflowAnchor = 'none'; act(); scrollBy({ top: at() - y, behavior: 'instant' }); root.style.overflowAnchor = ''; };
-  f.goal.addEventListener('change', () => { if (f.goal.value === '0' && !f.level.value) f.level.value = '0'; steady(() => { clean(); if (queue && isOther()) leave(); goal(); }); if (B.cal && !asked && needsTime()) fill(); });
+  const steady = (n, act) => { const at = () => n.getBoundingClientRect().top, y = at(); window.guided = performance.now() + 900; root.style.overflowAnchor = 'none'; act(); scrollBy({ top: at() - y, behavior: 'instant' }); root.style.overflowAnchor = ''; };
+  /* "From zero" fills in the level. With another goal the form takes it back, unless the visitor has chosen it. */
+  let auto = false;
+  const turnTo = n => {
+    const was = told; steady(n, () => { if (n === f.goal) clean(); review(); goal(); });
+    if (told && told !== was) window.bring?.($(`.instead[data-at=${told}]`, form));   // on a phone, the line could be below the screen
+    if (B.cal && !asked && needsTime()) fill();
+  };
+  f.goal.addEventListener('change', () => { const zero = f.goal.value === '0'; if (zero && !f.level.value) { f.level.value = '0'; auto = true; } else if (!zero && auto) { f.level.value = ''; auto = false; } turnTo(f.goal); });
+  f.level.addEventListener('change', () => { auto = false; if (listed) turnTo(f.level); });
 
   f.tz.value = city(zone);
   f.tz.addEventListener('focus', () => { const l = $('#zones'); if (!l.children.length) l.append(...zones().map(z => el('option', { value: c.cities[z.split('/').pop().replace(/_/g, ' ')] || z.replace(/_/g, ' ') }))); f.tz.select(); });
@@ -216,13 +237,13 @@
   };
   /* On the contact page the address follows the choice, so a reload and a copied link keep it. The question about the goal stays visible if the visitor chose the goal here. */
   const write = () => {
-    const p = offerOf().toString(); if (!head && !left) return;
+    const p = offerOf().toString(); if (!head && !listed) return;
     try { history.replaceState({ chosen: !root.matches('.from-gift,.from-other') }, '', location.pathname + (p && '?' + p) + location.hash); } catch { /* Safari allows 100 changes in 30 seconds */ }
   };
-  form.addEventListener('change', write); if (left) write(); else offerOf();
+  form.addEventListener('change', write); if (listed && !queue) write(); else offerOf();
   /* A private lesson in the place of a waiting list, a workshop in the place of an online course, and back. What is already written stays. A new tab opens the address of the link. */
   const turn = (links, act) => links.forEach(a => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); clean(); act(); }));
-  turn(alone, () => { leave(); goal(); write(); if (B.cal && !asked) fill(); const h = $('#talk-h'); h.tabIndex = -1; h.focus({ preventScroll: true }); window.bring?.(h); });
+  turn(alone, () => { over = 'link'; review(); goal(); write(); if (B.cal && !asked) fill(); const h = $('#talk-h'); h.tabIndex = -1; h.focus({ preventScroll: true }); window.bring?.(h); });
   turn($$('.swap'), () => { what = !what; goal(); write(); $(`.for-${what ? 'workshop' : 'company'} a`).focus({ preventScroll: true }); });
   others.forEach(a => a.addEventListener('click', () => {
     const fields = {}; for (const n of $$('input,select,textarea', form)) if (n.name && !['tz', 'website'].includes(n.name) && n.value.trim() && (n.type !== 'radio' || n.checked)) fields[n.name] = n.value;
@@ -249,8 +270,8 @@
   const sent = () => needsTime() ? chosen : [];
   /* The day of a gift or of a company, always with the year */
   const until = (t, options) => f.date.value ? new Intl.DateTimeFormat(t, { year: 'numeric', ...options, timeZone: 'UTC' }).format(Date.parse(f.date.value + 'T12:00Z')) : '', size = () => typed('size').normalize('NFKC');
-  const visitorPart = () => [['wait', waits() ? queue : ''], ['goal', isGift() && typed('gift') || isOther() || isCompany() && !what ? '' : shown('goal')], ['', isWorkshop() ? c.workshop : isCompany() ? c.subjectCourse : ''], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftBy', typed('name')], ['giftDate', until(tag, DAY)]] : isCompany() ? [['size', size()], ['companyDate', until(tag, DAY)], ['explain', f.explain ? shown('explain') : ''], ['companyBy', typed('name')]] : [...(isOther() ? [['language', shown('language')], ['level', shown('step')]] : [['level', shown('level')]]), ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? city(zone) : ''], ['name', isGift() || isCompany() ? '' : typed('name')], ['email', typed('email')]]
-    .filter(([, v]) => v).map(([k, v]) => k ? `${c[k]}: ${v}` : v).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
+  const visitorPart = () => [['wait', waits() ? queue : ''], ['goal', isGift() && typed('gift') || isOther() || isCompany() && !what ? '' : shown('goal')], ['', isWorkshop() ? c.workshop : isCompany() ? c.subjectCourse : ''], ...(isGift() ? [['gift', shown('gift')], ['giftTo', typed('giftTo')], ['giftBy', typed('name')], ['giftDate', until(tag, DAY)]] : isCompany() ? [['size', size()], ['companyDate', until(tag, DAY)], ['explain', f.explain ? shown('explain') : ''], ['companyBy', typed('name')]] : [...(isOther() ? [['language', shown('language')], ['level', shown('step')]] : [['level', shown('level')]]), ['people', shown('people')], ['explain', f.explain ? shown('explain') : '']]), ['when', sent().map(ms => say(ms, { ...DAY, ...HOUR })).join('; ')], ['tz', needsTime() ? city(zone) : ''], [isKids() ? 'parent' : 'name', isGift() || isCompany() ? '' : typed('name')], ['email', typed('email')]]
+    .filter(([, v]) => v).map(([k, v]) => !k ? v : `${c[k]}${/[?;]$/.test(c[k]) ? '' : ':'} ${v}`).join('\n') + (typed('text') ? `\n\n${typed('text')}` : '');
   /* How many hours the visitor's clock is ahead of the Spanish one at the chosen times. Summer time does not begin everywhere on the same day, so there can be two answers. */
   const gaps = () => [...new Set((sent().length ? sent() : [Date.now()]).map(ms => (ahead(ms, zone) - ahead(ms, SPAIN)) / 60))];
   /* This page writes the answer to the visitor. The facts stand after the #, so no server ever sees them. */
@@ -266,7 +287,7 @@
     const present = isGift() ? [[J.gift, at(J.gifts, 'gift')], [J.giftTo, typed('giftTo')], [J.giftBy, typed('name')], date] : isCompany() ? [[J.people, /^\d+$/.test(size()) ? `${size()}名` : size()], date, explain, [J.company, typed('name')]] : [...(isOther() ? [[J.language, J.langs[f.language.value]], [J.level, at(J.steps, 'step')]] : [[J.level, at(J.levels, 'level')]]), [J.people, at(J.peoples, 'people')], explain];
     const facts = [waits() ? `${J.waits[wait]}の${J.wait}` : '', at(J.goals, 'goal'), isWorkshop() ? J.workshop : isCompany() ? J.course : '', ...present.slice(0, 2).map(x => x[1]), time];
     if (brief) return `\n\n${J.title}\n${facts.filter(Boolean).join('、')}\n${J.answer}：${answer()}`;
-    const rows = [[J.site, J.langs[c.code]], [J.wait, waits() ? J.waits[wait] : ''], [J.goal, at(J.goals, 'goal')], [J.what, isWorkshop() ? J.workshop : isCompany() ? J.course : ''], ...present, [J.when, time], [J.tz, needsTime() ? city(zone, J.cities) + far : ''], [J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
+    const rows = [[J.site, J.langs[c.code]], [J.wait, waits() ? J.waits[wait] : ''], [J.goal, at(J.goals, 'goal')], [J.what, isWorkshop() ? J.workshop : isCompany() ? J.course : ''], ...present, [J.when, time], [J.tz, needsTime() ? city(zone, J.cities) + far : ''], [isKids() ? J.parent : J.name, isGift() || isCompany() ? '' : typed('name')], [J.email, typed('email')], [J.answer, answer()]];
     return `\n\n${J.title}\n` + rows.filter(([, v]) => v).map(([k, v]) => `${k}：${v}`).join('\n');
   };
   const compose = brief => visitorPart() + japanesePart(brief);
@@ -310,7 +331,7 @@
     const timeless = needsTime() && !chosen.length && (book || !typed('text'));
     $('#e-when').textContent = timeless ? B.need : '';
     const asks = { email: book || c.endpoint, language: isOther(), giftTo: isGift(), size: isCompany(), date: isGift() || isCompany(), text: isCompany() }, need = fields.filter(n => asks[n.name] ?? true), ok = need.map(check);
-    if (timeless) { box.scrollIntoView({ block: 'start' }); ($('[aria-pressed=true]', cal) || $('button', cal))?.focus({ preventScroll: true }); return; }
+    if (timeless) { toTimes(); return; }
     if (ok.includes(false)) { need[ok.indexOf(false)].focus(); return; }
     if (f.website.value) return;
     if (book) return reserve(e.submitter || $('[value=go]', form));

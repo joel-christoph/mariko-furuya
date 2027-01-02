@@ -64,7 +64,7 @@ export default {
       ['company', 'Companies and schools.', '60 minutes online, up to 6 people.', 'from {companyFrom}', 'Ask for a quote', 'companies'],
       ['workshop', 'Workshop in Valencia.', 'Half a day for companies, schools and associations.', 'from {workshopFrom}', 'Ask for a quote', 'contact?goal=6'],
       ['gift', 'Gift card.', 'One lesson, a month or a course. Valid for three years.', 'from {one}', 'Give lessons', 'gift']],
-    next: 'Next group: {level}, {date}, {time} (time in Spain). Places: {places}.',
+    next: 'Next group: {level}, {date}, {time} (time in Spain). Places: {places}.', zero: 'from zero',
     note: 'Prices for new students in {year}. You can cancel a lesson for free up to 24 hours before, and leave the plan at the end of any month.',
     fx: 'You pay in euros. The amount in your currency is approximate.'
   },
@@ -153,7 +153,7 @@ export default {
       h2: 'How you prepare',
       p: ['The exam has three parts: vocabulary with grammar, reading, listening. Every lesson trains all three with exercises of the same type.',
         'The exam does not test speaking or writing. In class we do speak, because you will need it afterwards.'],
-      link: 'Official JLPT site'
+      link: 'Official JLPT site', jpf: 'Japanese tests of the Japan Foundation'
     }
   },
   mini: {
@@ -207,7 +207,7 @@ export default {
     lead: 'I explain Spanish, French or German in English, from your first words to everyday conversation. Lessons are online.',
     price: '{oneMonth} a month for four lessons of 60 minutes. For two, {twoMonth}.', alt: 'The first lesson takes {firstLessonMinutes} minutes and is free.',
     who: { h2: 'Who these lessons are for', items: [['You live in Spain, or you are about to move there', 'We begin with what you need this week: the doctor, the town hall, a chat with the neighbours.'], ['You are going to work or study in France or Germany', 'We prepare the interview, the flat and the first day with your own cases.'], ['You learned it years ago', 'We find out what you remember and start speaking from there.']] },
-    how: { h2: 'Your teacher', p: ['I am Japanese. I learned Spanish, French and German from zero, as you are doing now. I know where beginners get stuck.', 'I live in Spain and teach French here too. In Munich I taught Japanese at LMU and at the Technical University.', 'For a high-level exam or a perfect accent, I recommend a native teacher.'] },
+    how: { h2: 'Your teacher', p: ['I am Japanese. I learned Spanish, French and German from zero, as you are doing now. I know where beginners get stuck.', 'I live in Spain and teach French here too. In Munich I taught Japanese at LMU and at the Technical University.', 'For an advanced exam or special training in pronunciation, I can recommend a teacher who specialises in this.'] },
     end: 'Which language would you like to speak?', endP: 'Tell me which one and what for. I reply myself, in English.',
     hello: 'Hello Mariko. I am interested in Spanish, French or German lessons.',
     faqH2: 'Common questions',
@@ -236,12 +236,12 @@ export default {
     heads: { gift: 'Give Japanese lessons as a gift', wait: 'Join the waiting list' },
     title: 'Book your free first Japanese lesson | Mariko Furuya',
     desc: 'Book your first Japanese lesson with Mariko Furuya: {firstLessonMinutes} minutes online, free. Tell me your goal, your level and your times.',
-    goal: 'I want to learn Japanese', goals: ['from zero', 'for a trip', 'for the JLPT', 'for conversation, or to take it up again', 'to read literature', 'for my children', 'for my company or school', 'for another reason', 'to live in Japan', 'as a gift for someone', 'another language: Spanish, French or German'],
+    goal: 'What are you interested in?', goals: ['Japanese from zero', 'Japanese for a trip', 'Japanese for the JLPT', 'Conversation, or taking Japanese up again', 'Reading Japanese literature', 'Japanese for my children', 'Japanese for my company or school', 'Something else', 'Japanese for living in Japan', 'A gift for someone', 'Another language: Spanish, French or German'],
     level: 'Level', levels: ['none', 'I read kana', 'N5', 'N4', 'N3', 'N2 or higher', 'I do not know'],
     people: 'Who is learning', peoples: ['one person', 'two people', 'a group'], choose: 'Choose',
     tz: 'Time zone', explain: 'Language for explanations',
     when: 'Good times',
-    name: 'Name', email: 'Email', message: 'Message', optional: 'optional', hint: 'For example: I am going in April with my sister.',
+    name: 'Name', parent: 'Your name (parent or guardian)', email: 'Email', message: 'Message', optional: 'optional', hint: 'For example: I am going in April with my sister.',
     any: 'Write in any language. The message also includes a summary in Japanese for me.',
     consent: 'I will use this information only to reply to you.', privacy: 'Privacy',
     submit: 'Send', byWa: 'Send by WhatsApp', byMail: 'Open the email draft', mailNote: ['Press Send in your email program.', 'I confirm the time myself.'], required: 'Please fill in this field.', badEmail: 'Write a full email address, for example ana@mail.com.',
@@ -263,7 +263,9 @@ export default {
     hellos: { gift: 'Hello Mariko. I would like to give Japanese lessons as a gift.', companies: 'Hello Mariko. I am interested in Japanese lessons for a company.', kids: 'Hello Mariko. I am interested in Japanese lessons for children.' },
     waits: { group: 'I would like to join the waiting list for a group.', club: 'I would like to join the waiting list for the reading club.' },
     subject: 'First Japanese lesson', subjectCompany: 'Japanese for a company', subjectCourse: 'Online course for a company or school',
-    ask: ['Ask for an online course', 'Ask for a workshop in Valencia'], alone: 'Book a private lesson instead'
+    ask: ['Ask for an online course', 'Ask for a workshop in Valencia'], alone: 'Book a private lesson instead',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'The reading club is for people from N2. Would you like a free first lesson instead?', group: 'I teach children and teenagers separately from the group. Would you like a free first lesson instead?' }
   },
   privacy: {
     title: 'Privacy | Mariko Furuya', desc: 'What data this site uses and why.',
@@ -304,7 +306,7 @@ export default {
       by: 'From {x}',
       until: 'Valid until {x}',
       whats: ['One Japanese lesson', 'One month of Japanese lessons', 'Japanese for travel, six lessons', 'Japanese for travel, six lessons for two'],
-      sample: ['Emma', 'エマ', 'Oliver']
+      sample: ['Emma', 'エマ', 'Oliver'], example: 'Example'
     },
     rowsH2: 'What you can give',
     rows: [
@@ -443,6 +445,7 @@ export default {
     askP: 'You can pay by {byMessage}. Ask me for the details. I will send them in a message.', askWa: 'Ask for the details by WhatsApp', askMail: 'Ask for the details by email',
     hello: 'Hello Mariko. I would like to pay for: {x}. Could you send me the details?',
     stopH2: 'Stop the plan or withdraw', stopP: 'You can stop the plan at the end of any month. Within the first 14 days you can withdraw from the contract. You then pay a quarter of the monthly price for each lesson we have had.', stopEx: 'After one lesson of your {oneMonth} plan, you pay {perLesson}. I send back the other {refund}.',
+    withdrawH2: 'Withdraw from the contract', withdrawP: 'Within the first 14 days you can withdraw from the contract. You then pay only for the lessons we have had.',
     stopWhat: 'I would like to', stops: ['stop the plan at the end of the month', 'withdraw from the contract'], stopHello: 'Hello Mariko, this is {n}. I would like to {x}.',
     stopWa: 'Confirm by WhatsApp', stopMail: 'Confirm by email', portal: 'See or cancel the monthly payment'
   }

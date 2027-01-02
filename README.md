@@ -83,6 +83,8 @@ If Cal.com does not answer, the site goes back to the request by message. If the
 
 Every language has a payment page, for example https://marikofuruya.com/es/pagar/. Search engines do not list it. The end of the address chooses what is paid: `#twoMonth` for the monthly plan for two, `#85` for 85 euros. The address follows the choice on the page. So a reload and a copied link keep it. A code that the page does not know, such as `#twomonth`, shows a sentence and no total. The buttons work as soon as the visitor chooses a lesson. The sentence is in `src/content` under `pay.badLink`.
 
+At the end of the page, students stop a plan or withdraw from the contract. What is paid every month (weekly plan, children, group) has both choices and an example with its own price (`pay.stopP`, `pay.stopEx`). For a single lesson, a course, the reading club and another amount, only the withdrawal in the first 14 days is left (`pay.withdrawP`).
+
 The site gives only the names of the ways to pay. Mariko's phone number for Bizum, her PayPal address and her account number are private. They must never stand in this repository. `contact.whatsapp` stays empty until she has a user name there. A visitor asks for the details by message. The link in the message opens Mariko's own page with the finished reply. She writes her details there once, and only her own device keeps them.
 
 The other ways appear as soon as they are set:
@@ -179,11 +181,11 @@ In a private repository, the key of the editing page needs one more right to see
 
 ## What the form asks
 
-The form asks for what the request needs. The end of the address chooses it, and the links to the other languages keep that choice. When the visitor chooses something else on the contact page, the address changes with it. So a reload and a copied link keep the choice. Names and texts never go into an address.
+The form asks for what the request needs. The first question is what the visitor is interested in (`contact.goal` and `contact.goals`). The end of the address chooses it, and the links to the other languages keep that choice. When the visitor chooses something else on the contact page, the address changes with it. So a reload and a copied link keep the choice. Names and texts never go into an address.
 
 | Request | Address | Questions |
 |---|---|---|
-| Lesson | `contact/?goal=1` | Times, level, number of people |
+| Lesson | `contact/?goal=1` | Times, level, number of people. For children, the name of a parent or guardian |
 | Company or school | online course `contact/?goal=6`, workshop `contact/?goal=6&what=workshop` | Number of people, name and company, day, purpose |
 | Gift | `contact/?goal=9&gift=1` | Gift, for whom, from whom, day |
 | Waiting list | `contact/?wait=group` or `contact/?wait=club` | Level, number of people |
@@ -191,7 +193,7 @@ The form asks for what the request needs. The end of the address chooses it, and
 
 A waiting list, an online course or a workshop appears at the top of the form, with its price. In the message it is a line of its own, in the visitor's language and in Japanese: `Waiting list: Group of 3 to 6` and `順番待ち：グループ`. The note belongs to the visitor alone. So a deleted or changed note takes nothing away from the request.
 
-Next to this line stands a link to the other way: a private lesson in the place of a waiting list, a workshop in the place of an online course, and back. The waiting lists are for Japanese. When a visitor chooses another language there, the list ends: the address, the heading, the calendar, the subject and the text change with it.
+Next to this line stands a link to the other way: a private lesson in the place of a waiting list, a workshop in the place of an online course, and back. Not every answer goes with a waiting list. The reading club is for people from N2, children have lessons of their own, and both lists are for Japanese. So the list ends when a visitor chooses "from zero", "for my children" or a level below N2 in the form of the club, "for my children" in the form of the group, or a gift, a company or another language in either of them. The address, the heading, the calendar, the subject and the text change with it, and everything else stays. Under the answer, a line says why and offers a free first lesson. Its words are in `src/content` under `contact.instead`, the rule is `APART` in `src/templates.mjs`. When the visitor corrects the answer, the list comes back. It stays away after the link to a private lesson and after a time in the calendar.
 
 The subject of an email from a company says `Online course for a company or school（法人オンライン講座の問い合わせ）` or `Workshop in Valencia（ワークショップの問い合わせ）`. The words are under `contact.ask` (the two buttons) and `contact.subjectCourse`.
 
@@ -205,7 +207,7 @@ Japanese is the main offer. The page about other languages exists in Spanish (Fr
 
 ## Which language a visitor sees
 
-The address https://marikofuruya.com/ opens the language of the browser. A page that somebody opens from a search engine stays as it is, and its first line offers the site in the language of the browser. A language chosen in the menu counts from then on. The site does not look up where an IP address is, because a German in Spain has a Spanish address, and because Google advises against sending visitors to another language by force: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+The address https://marikofuruya.com/ opens the language of the browser. A page that somebody opens from a search engine stays as it is, and its first line offers the site in the language of the browser. A language chosen in the menu counts from then on. The menu leads to the same page. The thirteen shorter versions have no page for some subjects, so there it leads to the section about the subject, for example from `en/lessons/` to `it/#prices`. The site does not look up where an IP address is, because a German in Spain has a Spanish address, and because Google advises against sending visitors to another language by force: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
 
 ## What stays up to date by itself
 

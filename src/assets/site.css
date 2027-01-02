@@ -251,7 +251,7 @@ html:not(.js) .under{display:block}
 .prices td small{display:block;font-size:1rem;font-weight:400;line-height:1.4;margin-top:.15em}.prices td small+small{white-space:normal;text-wrap:balance}
 .also li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:13px 0;border-bottom:1px solid var(--grid);line-height:1.42}
 .also strong{white-space:nowrap;font-size:1.25rem}
-.also li:target{background:var(--tint)}
+:is(.also li,.prices tr):target{background:var(--tint)}
 .also b{font-size:1.2rem}
 .note-p{margin-top:1.1em}
 /* On a phone the name takes the whole line. The two prices follow side by side, each with its own label. */
@@ -344,7 +344,7 @@ html:not(.js) .study-tools .btn{display:none}
 .list li{padding:20px 0;border-top:1px solid var(--grid)}
 .list li:last-child{border-bottom:1px solid var(--grid)}
 .list h3+p{margin-top:.2em}
-.list .more{margin-top:.5em}
+.list .more,.next-to{margin-top:.5em}
 
 /* The list of languages on the first page, for browsers without scripts */
 .plain li{padding:.42em 0;font-size:1.25rem;line-height:1.35}
@@ -401,8 +401,8 @@ ol.next li :is(h2,h3),.talk ol.next li :is(h2,h3){align-self:end;margin:0;font-s
 .gift-fields,.company-fields,.other-fields,.date-field,.is-gift :is(.learn,.explain,#when),.is-company .learn,.is-other .own-level,.no-time :is(#when,.timed),:is(.from-gift,.from-other) .goal{display:none}
 .is-gift .gift-fields,.is-company .company-fields,.is-other .other-fields{display:grid}
 :is(.is-gift,.is-company) .date-field{display:block}
-.gift-lead,.company-lead,:is(.is-gift,.is-company) .goal-lead,.gift-name,.company-name,.is-company .own-name,.is-gift .own-name:not(.gift-too){display:none}
-.is-gift .gift-lead,.is-company .company-lead{display:block}.is-gift .gift-name,.is-company .company-name{display:inline}
+.gift-lead,.company-lead,:is(.is-gift,.is-company) .goal-lead,.gift-name,.company-name,.kids-name,.is-company .own-name,:is(.is-gift,.is-kids) .own-name:not(.gift-too){display:none}
+.is-gift .gift-lead,.is-company .company-lead{display:block}.is-gift .gift-name,.is-company .company-name,.is-kids .kids-name{display:inline}
 .case,:is(.is-gift,.is-company,.is-wait) .goal-steps{display:none}
 .is-gift .case-gift,.is-company .case-company,.is-wait .case-wait{display:grid}
 .field>label,.field legend,#zone-box label{font-weight:700;display:block;padding:0;margin-bottom:.4em}
@@ -415,6 +415,10 @@ textarea{min-height:6.4em;resize:vertical}
 input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text);border-width:3px}
 .err{color:var(--red-text);font-weight:700;margin-top:.4em}
 .err:empty{display:none}
+/* Why a waiting list has gone. Without words it takes no room, but it stays in the page, so that a screen reader says the words when they come. */
+.instead:not(:empty){margin-top:.6em;padding:.75em .9em;background:var(--tint);line-height:1.5}
+/* On a phone, the chosen answer needs the room. The size is that of the keys below, the height that of the other fields. */
+@container page (max-width:27rem){#form select{font-size:1rem;padding:.853em 2.3em .853em .8em}}
 #e-what{margin:.1em 0 .9em}.coded .total{visibility:hidden}
 /* Radio buttons as wide keys */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -576,6 +580,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--red-text
 /* Gift card */
 @container page (min-width:56rem){.head-card{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}}
 .head-card .lead{margin-top:1em}
+.sample figcaption{margin-top:.5em;font-size:1rem;line-height:1.5}
 .card{container:card/inline-size;position:relative;isolation:isolate;aspect-ratio:1.42;overflow:hidden;background:#fff;color:#1B2A72;border:2px solid #1B2A72;width:100%;--red:#E5492A;font-family:var(--serif)}
 .card img{position:absolute;z-index:-1;right:0;top:0;height:100%;width:62%;max-width:none;object-fit:cover;object-position:80% 50%;-webkit-mask:linear-gradient(90deg,transparent 8%,#000 52%);mask:linear-gradient(90deg,transparent 8%,#000 52%)}
 .card>.hana{position:absolute;right:4.5cqi;top:4.5cqi;width:15cqi;height:auto;background:#fff;border-radius:50%;padding:1.4cqi}
@@ -645,7 +650,7 @@ html[lang=ja] :is(.kana.latin,.rows .jp.latin,.ans[lang=es],.prices tbody td,.al
 html[lang=ja] p{text-wrap:pretty;overflow-wrap:anywhere;line-break:strict}
 html[lang=ja] :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 html[lang=ja] :is(.faq summary,.names-all summary,legend,label,#e-what,.first a){word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.btn,.bar p){word-break:keep-all;overflow-wrap:break-word}html[lang=ja] .lang>summary{white-space:nowrap}
-html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li,.options label)>span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.lead,.for b,.also b,.next p){word-break:normal;word-break:auto-phrase}
+html[lang=ja] body{line-break:strict}html[lang=ja] :is(.for,.also li,.options label)>span{word-break:keep-all;overflow-wrap:anywhere}html[lang=ja] :is(.lead,.for b,.also b,.next p,.instead){word-break:normal;word-break:auto-phrase}
 html[lang=ja] :is(.bar,.small,.prices tbody th span,.also li,.proof){line-height:1.6}
 html[lang=ja] .rows .by{font-size:1.0625rem}
 html[lang=ja] .quote p{text-indent:0;padding-left:0;line-height:1.5}

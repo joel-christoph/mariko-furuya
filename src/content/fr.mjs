@@ -64,7 +64,7 @@ export default {
       ['company', 'Entreprises et écoles.', '60 minutes en ligne, jusqu’à 6 personnes.', 'dès {companyFrom}', 'Demander un devis', 'companies'],
       ['workshop', 'Atelier à Valence, en Espagne.', 'Une demi-journée pour entreprises, écoles et associations.', 'dès {workshopFrom}', 'Demander un devis', 'contact?goal=6'],
       ['gift', 'Carte cadeau.', 'Un cours, un mois ou une formule. Valable trois ans.', 'dès {one}', 'Offrir des cours', 'gift']],
-    next: 'Prochain groupe : {level}, {date}, {time} (heure d’Espagne). Places : {places}.',
+    next: 'Prochain groupe : {level}, {date}, {time} (heure d’Espagne). Places : {places}.', zero: 'à partir de zéro',
     note: 'Tarifs {year} pour les nouveaux élèves. Vous pouvez annuler un cours gratuitement jusqu’à 24 heures avant et arrêter la formule à la fin de chaque mois.',
     fx: 'Le paiement se fait en euros. Le montant dans votre monnaie est approximatif.'
   },
@@ -153,7 +153,7 @@ export default {
       h2: 'Comment se préparer',
       p: ['L’examen a trois parties : vocabulaire et grammaire, lecture, écoute. Chaque cours travaille les trois avec des exercices du même type.',
         'L’examen n’évalue ni l’oral ni l’écrit. En cours, nous parlons quand même, car vous en aurez besoin après.'],
-      link: 'Site officiel du JLPT'
+      link: 'Site officiel du JLPT', jpf: 'Examens de japonais de la Fondation du Japon'
     }
   },
   mini: {
@@ -210,7 +210,7 @@ export default {
     lead: 'J’explique l’espagnol ou l’allemand en français, des premiers mots à la conversation de tous les jours. Les cours ont lieu en ligne.',
     price: '{oneMonth} par mois pour quatre cours de 60 minutes. À deux, {twoMonth}.', alt: 'Le premier cours dure {firstLessonMinutes} minutes et ne coûte rien.',
     who: { h2: 'À qui s’adressent ces cours', items: [['Vous vivez en Espagne ou vous allez y habiter', 'Nous commençons par ce dont vous avez besoin cette semaine : le médecin, la mairie, une conversation avec les voisins.'], ['Vous allez travailler ou étudier à l’étranger', 'Nous préparons l’entretien, le logement et le premier jour avec vos propres exemples.'], ['Vous l’avez appris il y a longtemps', 'Nous voyons ce qu’il vous reste et nous parlons à partir de là.']] },
-    how: { h2: 'Votre professeure', p: ['Je suis japonaise. J’ai appris l’espagnol et l’allemand en partant de zéro, comme vous. Je sais où l’on bute quand on commence.', 'Je vis en Espagne. À Munich, j’ai enseigné le japonais à la LMU et à l’université technique.', 'Pour un examen de haut niveau ou un accent parfait, je recommande un professeur natif.'] },
+    how: { h2: 'Votre professeure', p: ['Je suis japonaise. J’ai appris l’espagnol et l’allemand en partant de zéro, comme vous. Je sais où l’on bute quand on commence.', 'Je vis en Espagne. À Munich, j’ai enseigné le japonais à la LMU et à l’université technique.', 'Pour un examen de niveau avancé ou un entraînement spécial à la prononciation, je peux vous recommander un professeur spécialisé dans ce domaine.'] },
     end: 'Quelle langue aimeriez-vous parler ?', endP: 'Dites-moi laquelle et dans quel but. Je réponds moi-même, en français.',
     hello: 'Bonjour Mariko, je m’intéresse aux cours d’espagnol ou d’allemand.',
     faqH2: 'Questions fréquentes',
@@ -239,12 +239,12 @@ export default {
     heads: { company: 'Demandez un devis', gift: 'Offrez des cours de japonais', wait: 'Inscrivez-vous sur la liste d’attente' },
     title: 'Réservez votre premier cours de japonais offert | Mariko Furuya',
     desc: 'Réservez votre premier cours de japonais avec Mariko Furuya : {firstLessonMinutes} minutes en ligne, offertes. Dites-moi votre objectif, votre niveau et vos horaires.',
-    goal: 'Je veux apprendre le japonais', goals: ['à partir de zéro', 'pour un voyage', 'pour le JLPT', 'pour converser ou le reprendre', 'pour lire de la littérature', 'pour mes enfants', 'pour mon entreprise ou mon école', 'pour une autre raison', 'pour vivre au Japon', 'pour l’offrir à quelqu’un', 'une autre langue : espagnol ou allemand'],
+    goal: 'Qu’est-ce qui vous intéresse ?', goals: ['Le japonais à partir de zéro', 'Le japonais pour un voyage', 'Le japonais pour le JLPT', 'Converser ou reprendre le japonais', 'Lire de la littérature japonaise', 'Le japonais pour mes enfants', 'Le japonais pour mon entreprise ou mon école', 'Autre chose', 'Le japonais pour vivre au Japon', 'Un cadeau pour quelqu’un', 'Une autre langue : espagnol ou allemand'],
     level: 'Niveau', levels: ['aucun', 'je lis les kana', 'N5', 'N4', 'N3', 'N2 ou plus', 'je ne sais pas'],
     people: 'Qui apprend', peoples: ['une personne', 'deux personnes', 'un groupe'], choose: 'Choisissez',
     tz: 'Fuseau horaire', explain: 'Langue des explications',
     when: 'Je suis libre',
-    name: 'Nom', email: 'E-mail', message: 'Message', optional: 'facultatif', hint: 'Par exemple : je pars en avril avec ma sœur.',
+    name: 'Nom', parent: 'Votre nom (parent ou tuteur)', email: 'E-mail', message: 'Message', optional: 'facultatif', hint: 'Par exemple : je pars en avril avec ma sœur.',
     any: 'Écrivez dans la langue de votre choix. Le message contient aussi un résumé en japonais pour moi.',
     consent: 'J’utilise ces informations seulement pour vous répondre.', privacy: 'Confidentialité',
     submit: 'Envoyer', byWa: 'Envoyer par WhatsApp', byMail: 'Ouvrir le brouillon de l’e-mail', mailNote: ['Appuyez sur « Envoyer » dans votre messagerie.', 'Je confirme l’heure moi-même.'], required: 'Remplissez ce champ.', badEmail: 'Écrivez une adresse complète, par exemple ana@mail.fr.',
@@ -266,7 +266,9 @@ export default {
     hellos: { gift: 'Bonjour Mariko, je voudrais offrir des cours de japonais.', companies: 'Bonjour Mariko, je m’intéresse aux cours de japonais en entreprise.', kids: 'Bonjour Mariko, je m’intéresse aux cours de japonais pour enfants.' },
     waits: { group: 'Je voudrais m’inscrire sur la liste d’attente pour un groupe.', club: 'Je voudrais m’inscrire sur la liste d’attente du club de lecture.' },
     subject: 'Premier cours de japonais', subjectCompany: 'Japonais en entreprise', subjectCourse: 'Cours en ligne pour une entreprise ou une école',
-    ask: ['Demander un cours en ligne', 'Demander un atelier à Valence, en Espagne'], alone: 'Réserver plutôt un cours particulier'
+    ask: ['Demander un cours en ligne', 'Demander un atelier à Valence, en Espagne'], alone: 'Réserver plutôt un cours particulier',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Le club de lecture s’adresse aux personnes à partir du N2. Voulez-vous plutôt un premier cours offert ?', group: 'Je donne cours aux enfants et aux adolescents en dehors du groupe. Voulez-vous plutôt un premier cours offert ?' }
   },
   privacy: {
     title: 'Confidentialité | Mariko Furuya', desc: 'Quelles données ce site utilise et pourquoi.',
@@ -307,7 +309,7 @@ export default {
       by: 'De la part de {x}',
       until: 'Valable jusqu’au {x}',
       whats: ['Un cours de japonais', 'Un mois de cours de japonais', 'Le japonais pour voyager, six cours', 'Le japonais pour voyager, six cours à deux'],
-      sample: ['Chloé', 'クロエ', 'Hugo']
+      sample: ['Chloé', 'クロエ', 'Hugo'], example: 'Exemple'
     },
     rowsH2: 'Ce que vous pouvez offrir',
     rows: [
@@ -452,6 +454,7 @@ export default {
     askP: 'Vous pouvez payer par {byMessage}. Demandez-moi les coordonnées. Je vous les envoie par message.', askWa: 'Demander les coordonnées par WhatsApp', askMail: 'Demander les coordonnées par e-mail',
     hello: 'Bonjour Mariko, je voudrais payer : {x}. Pouvez-vous m’envoyer les coordonnées ?',
     stopH2: 'Arrêter la formule ou se rétracter', stopP: 'Vous pouvez arrêter la formule à la fin de chaque mois. Pendant les 14 premiers jours, vous pouvez vous rétracter. Vous payez alors un quart du prix mensuel pour chaque cours déjà donné.', stopEx: 'Après un cours de votre formule à {oneMonth}, vous payez {perLesson}. Je vous rembourse les {refund} restants.',
+    withdrawH2: 'Se rétracter', withdrawP: 'Pendant les 14 premiers jours, vous pouvez vous rétracter. Vous payez alors seulement les cours déjà donnés.',
     stopWhat: 'Je voudrais', stops: ['arrêter la formule à la fin du mois', 'me rétracter du contrat'], stopHello: 'Bonjour Mariko, c’est {n}. Je voudrais {x}.',
     stopWa: 'Confirmer par WhatsApp', stopMail: 'Confirmer par e-mail', portal: 'Voir ou arrêter le paiement mensuel'
   }

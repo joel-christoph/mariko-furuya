@@ -61,7 +61,7 @@ export default {
       ['company', 'Företag och skolor.', '60 minuter online, upp till 6 personer.', 'från {companyFrom}', 'Be om en onlinekurs', 'contact?goal=6'],
       ['workshop', 'Workshop i Valencia.', 'En halv dag för företag, skolor och föreningar.', 'från {workshopFrom}', 'Be om en workshop i Valencia', 'contact?goal=6'],
       ['gift', 'Presentkort.', 'En lektion, en månad eller en kurs. Gäller i tre år.', 'från {one}', 'Beställ ett presentkort', 'contact?goal=9']],
-    next: 'Nästa grupp: {level}, {date}, {time} (spansk tid). Platser: {places}.',
+    next: 'Nästa grupp: {level}, {date}, {time} (spansk tid). Platser: {places}.', zero: 'från noll',
     note: 'Priser {year} för nya elever. Du kan avboka en lektion gratis fram till 24 timmar före och avsluta planen i slutet av varje månad.',
     fx: 'Du betalar i euro. Beloppet i din valuta är ungefärligt.'
   },
@@ -107,12 +107,12 @@ export default {
     heads: { company: 'Be om en offert', gift: 'Ge bort lektioner i japanska', wait: 'Ställ dig på väntelistan' },
     title: 'Boka en gratis första lektion i japanska | Mariko Furuya',
     desc: 'Boka din första lektion i japanska med Mariko Furuya: {firstLessonMinutes} minuter online, gratis. Berätta om ditt mål, din nivå och dina tider.',
-    goal: 'Jag vill lära mig japanska', goals: ['från noll', 'inför en resa', 'inför JLPT', 'för att samtala eller ta upp det igen', 'för att läsa litteratur', 'för mina barn', 'för mitt företag eller min skola', 'av ett annat skäl', 'för att bo i Japan', 'som present till någon', 'ett annat språk: spanska, franska eller tyska'],
+    goal: 'Vad är du intresserad av?', goals: ['Japanska från noll', 'Japanska inför en resa', 'Japanska inför JLPT', 'Samtala eller ta upp japanskan igen', 'Läsa japansk litteratur', 'Japanska för mina barn', 'Japanska för mitt företag eller min skola', 'Något annat', 'Japanska för att bo i Japan', 'En present till någon', 'Ett annat språk: spanska, franska eller tyska'],
     level: 'Nivå', levels: ['ingen', 'jag läser kana', 'N5', 'N4', 'N3', 'N2 eller högre', 'jag vet inte'],
     people: 'Vem lär sig', peoples: ['en person', 'två personer', 'en grupp'], choose: 'Välj',
     tz: 'Tidszon', explain: 'Språk för förklaringar',
     when: 'Jag kan',
-    name: 'Namn', email: 'E-post', message: 'Meddelande', optional: 'valfritt', hint: 'Till exempel: jag reser i april med min syster.',
+    name: 'Namn', parent: 'Ditt namn (förälder eller vårdnadshavare)', email: 'E-post', message: 'Meddelande', optional: 'valfritt', hint: 'Till exempel: jag reser i april med min syster.',
     any: 'Skriv på vilket språk du vill. Meddelandet innehåller också en sammanfattning på japanska till mig.',
     consent: 'Jag använder uppgifterna bara för att svara dig.', privacy: 'Integritet',
     submit: 'Skicka', byWa: 'Skicka med WhatsApp', byMail: 'Öppna mejlutkastet', mailNote: ['Tryck på ”Skicka” i ditt e-postprogram.', 'Jag bekräftar tiden själv.'], required: 'Fyll i det här fältet.', badEmail: 'Skriv en fullständig adress, till exempel anna@mail.se.',
@@ -137,7 +137,9 @@ export default {
     hellos: { gift: 'Hej Mariko! Jag vill ge bort lektioner i japanska.', companies: 'Hej Mariko! Jag är intresserad av japanska för ett företag.', kids: 'Hej Mariko! Jag är intresserad av japanska för barn.' },
     waits: { group: 'Jag vill stå på väntelistan till en grupp.', club: 'Jag vill stå på väntelistan till läsecirkeln.' },
     subject: 'Första lektionen i japanska', subjectCompany: 'Japanska för ett företag', subjectCourse: 'Onlinekurs för ett företag eller en skola',
-    ask: ['Be om en onlinekurs', 'Be om en workshop i Valencia'], alone: 'Boka en privatlektion i stället'
+    ask: ['Be om en onlinekurs', 'Be om en workshop i Valencia'], alone: 'Boka en privatlektion i stället',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Läsecirkeln är för personer från N2. Vill du ha en gratis första lektion i stället?', group: 'Barn och tonåringar undervisar jag separat, utanför gruppen. Vill du ha en gratis första lektion i stället?' }
   },
   privacy: {
     title: 'Integritet | Mariko Furuya', desc: 'Vilka uppgifter webbplatsen använder och varför.',
@@ -182,6 +184,7 @@ export default {
     askP: 'Du kan betala med {byMessage}. Be mig om uppgifterna, så skickar jag dem i ett meddelande.', askWa: 'Be om uppgifterna på WhatsApp', askMail: 'Be om uppgifterna via mejl',
     hello: 'Hej Mariko! Jag vill betala: {x}. Kan du skicka uppgifterna?',
     stopH2: 'Avsluta planen eller ångra avtalet', stopP: 'Du kan avsluta planen i slutet av varje månad. Under de första 14 dagarna kan du ångra avtalet. Då betalar du en fjärdedel av månadspriset för varje lektion vi har haft.', stopEx: 'Efter en lektion i din plan för {oneMonth} betalar du {perLesson}. De andra {refund} betalar jag tillbaka.',
+    withdrawH2: 'Ångra avtalet', withdrawP: 'Under de första 14 dagarna kan du ångra avtalet. Då betalar du bara för de lektioner vi har haft.',
     stopWhat: 'Jag vill', stops: ['avsluta planen i slutet av månaden', 'ångra avtalet'], stopHello: 'Hej Mariko! Det här är {n}. Jag vill {x}.',
     stopWa: 'Bekräfta på WhatsApp', stopMail: 'Bekräfta via mejl', portal: 'Se eller avsluta månadsbetalningen'
   }

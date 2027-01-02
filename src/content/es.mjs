@@ -64,7 +64,7 @@ export default {
       ['company', 'Empresas y centros.', '60 minutos online, hasta 6 personas.', 'desde {companyFrom}', 'Pedir un presupuesto', 'companies'],
       ['workshop', 'Taller en Valencia.', 'Media jornada para empresas, colegios y asociaciones.', 'desde {workshopFrom}', 'Pedir un presupuesto', 'contact?goal=6'],
       ['gift', 'Tarjeta regalo.', 'Una clase, un mes o un curso. Vale tres años.', 'desde {one}', 'Regalar clases', 'gift']],
-    next: 'Próximo grupo: {level}, {date}, {time} (hora de España). Plazas: {places}.',
+    next: 'Próximo grupo: {level}, {date}, {time} (hora de España). Plazas: {places}.', zero: 'desde cero',
     note: 'Precios de {year} para alumnos nuevos. Puedes cancelar una clase gratis hasta 24 horas antes y dejar el plan al final de cada mes.',
     fx: 'Se paga en euros. El importe en tu moneda es aproximado.'
   },
@@ -153,7 +153,7 @@ export default {
       h2: 'Cómo se prepara',
       p: ['El examen tiene tres partes: vocabulario y gramática, lectura, comprensión oral. Cada clase trabaja las tres con ejercicios del mismo tipo.',
         'El examen no evalúa si hablas o escribes. En clase sí hablamos, porque después lo vas a necesitar.'],
-      link: 'Web oficial del JLPT'
+      link: 'Web oficial del JLPT', jpf: 'Exámenes de japonés de la Fundación Japón'
     }
   },
   mini: {
@@ -207,7 +207,7 @@ export default {
     lead: 'Te explico el francés o el alemán en español, desde cero hasta la conversación de cada día. Las clases son online.',
     price: '{oneMonth} al mes, cuatro clases de 60 minutos. Para dos, {twoMonth}.', alt: 'La primera clase dura {firstLessonMinutes} minutos y es gratis.',
     who: { h2: 'Para quién son', items: [['Te vas a trabajar o a estudiar fuera', 'Preparamos la entrevista, el piso, el banco y el médico con tus propios casos.'], ['Tienes pareja o familia que habla otra lengua', 'Ensayamos las conversaciones que vas a tener con ellos en casa y por teléfono.'], ['Lo estudiaste hace años', 'Vemos qué recuerdas y empezamos a hablar desde ahí.']] },
-    how: { h2: 'Quién te enseña', p: ['Soy japonesa. Aprendí francés y alemán desde cero, como tú. Sé dónde se atasca quien empieza.', 'En España doy también clases de francés. En Múnich enseñé japonés en la LMU y en la Universidad Técnica.', 'Para un examen de nivel alto o para pulir el acento, te recomiendo un profesor nativo.'] },
+    how: { h2: 'Quién te enseña', p: ['Soy japonesa. Aprendí francés y alemán desde cero, como tú. Sé dónde se atasca quien empieza.', 'En España doy también clases de francés. En Múnich enseñé japonés en la LMU y en la Universidad Técnica.', 'Para un examen de nivel avanzado o un entrenamiento específico de pronunciación, puedo recomendarte un profesor especializado en ello.'] },
     end: '¿Qué idioma quieres hablar?', endP: 'Dime cuál y para qué. Te contesto yo misma, en español.',
     hello: 'Hola, Mariko. Me interesan las clases de francés o alemán.',
     faqH2: 'Preguntas frecuentes',
@@ -236,12 +236,12 @@ export default {
     heads: { company: 'Pide un presupuesto', gift: 'Regala clases de japonés', wait: 'Apúntate a la lista de espera' },
     title: 'Reserva la primera clase de japonés gratis | Mariko Furuya',
     desc: 'Reserva la primera clase de japonés con Mariko Furuya: {firstLessonMinutes} minutos online, gratis. Cuéntame tu objetivo, tu nivel y tus horarios.',
-    goal: 'Quiero aprender japonés', goals: ['desde cero', 'para un viaje', 'para el Noken (JLPT)', 'para conversar o retomarlo', 'para leer literatura', 'para mis hijos', 'para mi empresa o mi centro', 'por otro motivo', 'para vivir en Japón', 'para regalárselo a alguien', 'otro idioma: francés o alemán'],
+    goal: '¿Qué te interesa?', goals: ['Japonés desde cero', 'Japonés para un viaje', 'Japonés para el Noken (JLPT)', 'Conversar o retomar el japonés', 'Leer literatura japonesa', 'Japonés para mis hijos', 'Japonés para mi empresa o mi centro', 'Otra cosa', 'Japonés para vivir en Japón', 'Un regalo para alguien', 'Otro idioma: francés o alemán'],
     level: 'Nivel', levels: ['ninguno', 'leo kana', 'N5', 'N4', 'N3', 'N2 o más', 'no lo sé'],
     people: 'Somos', peoples: ['una persona', 'dos personas', 'un grupo'], choose: 'Elige',
     tz: 'Zona horaria', explain: 'Idioma de las explicaciones',
     when: 'Me va bien',
-    name: 'Nombre', email: 'Correo electrónico', message: 'Mensaje', optional: 'opcional', hint: 'Por ejemplo: viajo en abril con mi hermana.',
+    name: 'Nombre', parent: 'Tu nombre (madre, padre o tutor)', email: 'Correo electrónico', message: 'Mensaje', optional: 'opcional', hint: 'Por ejemplo: viajo en abril con mi hermana.',
     any: 'Escribe en el idioma que quieras. El mensaje lleva también un resumen en japonés para mí.',
     consent: 'Usaré estos datos solo para contestarte.', privacy: 'Privacidad',
     submit: 'Enviar', byWa: 'Enviar por WhatsApp', byMail: 'Abrir el borrador del correo', mailNote: ['Pulsa «Enviar» en tu programa de correo.', 'La hora te la confirmo yo misma.'], required: 'Rellena este campo.', badEmail: 'Escribe un correo completo, por ejemplo ana@correo.es.',
@@ -263,7 +263,9 @@ export default {
     hellos: { gift: 'Hola, Mariko. Quiero regalar clases de japonés.', companies: 'Hola, Mariko. Me interesan las clases de japonés para una empresa.', kids: 'Hola, Mariko. Me interesan las clases de japonés para niños.' },
     waits: { group: 'Quiero entrar en la lista de espera para un grupo.', club: 'Quiero entrar en la lista de espera del club de lectura.' },
     subject: 'Primera clase de japonés', subjectCompany: 'Japonés para empresa', subjectCourse: 'Curso online para una empresa o un centro',
-    ask: ['Pedir un curso online', 'Pedir un taller en Valencia'], alone: 'Prefiero reservar una clase particular'
+    ask: ['Pedir un curso online', 'Pedir un taller en Valencia'], alone: 'Prefiero reservar una clase particular',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'El club de lectura es para personas a partir del nivel N2. ¿Prefieres una primera clase gratis?', group: 'Doy clase a niños y adolescentes aparte del grupo. ¿Prefieres una primera clase gratis?' }
   },
   privacy: {
     title: 'Privacidad | Mariko Furuya', desc: 'Qué datos usa esta web y para qué.',
@@ -318,7 +320,7 @@ export default {
       by: 'De parte de {x}',
       until: 'Válida hasta el {x}',
       whats: ['Una clase de japonés', 'Un mes de clases de japonés', 'Japonés para viajar, seis clases', 'Japonés para viajar, seis clases para dos'],
-      sample: ['Lucía', 'ルシア', 'Marta']
+      sample: ['Lucía', 'ルシア', 'Marta'], example: 'Ejemplo'
     },
     rowsH2: 'Qué puedes regalar',
     rows: [
@@ -457,6 +459,7 @@ export default {
     askP: 'Puedes pagar por {byMessage}. Pídeme los datos y te los mando por mensaje.', askWa: 'Pedir los datos por WhatsApp', askMail: 'Pedir los datos por correo',
     hello: 'Hola, Mariko. Quiero pagar: {x}. ¿Me mandas los datos?',
     stopH2: 'Dejar el plan o desistir', stopP: 'Puedes dejar el plan al final de cada mes. En los primeros 14 días puedes desistir del contrato. Entonces pagas una cuarta parte del precio mensual por cada clase que hemos hecho.', stopEx: 'Después de una clase de tu plan de {oneMonth}, pagas {perLesson}. Te devuelvo los otros {refund}.',
+    withdrawH2: 'Desistir del contrato', withdrawP: 'En los primeros 14 días puedes desistir del contrato. Entonces pagas solo las clases que hemos hecho.',
     stopWhat: 'Quiero', stops: ['dejar el plan al final del mes', 'desistir del contrato'], stopHello: 'Hola, Mariko. Soy {n}. Quiero {x}.',
     stopWa: 'Confirmar por WhatsApp', stopMail: 'Confirmar por correo', portal: 'Ver o cancelar el cobro mensual'
   }

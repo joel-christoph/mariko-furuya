@@ -29,6 +29,11 @@
     return { title, two, month, ja, pair, key, sum, total: !sum ? '' : month ? c.month.replace('{x}', money(sum)) : money(sum) };
   };
   const card = $('#by-card'), paypal = $('#by-paypal'), wa = $('#ask-wa'), email = $('#ask-mail');
+  /* The end of the page: what is paid every month can be stopped, and "stop the plan" is chosen there until the visitor chooses something else. For a single lesson, a course, the reading club or another amount, only the withdrawal is left. */
+  const stop = $('#stop'), leave = stop.elements['stop-what'];
+  let own = false;
+  stop.addEventListener('change', e => { if (e.target.name === 'stop-what') own = true; });
+  const ending = month => { $$('[data-for]').forEach(n => { n.hidden = (n.dataset.for === 'plan') !== month; }); if (!month) leave.value = '1'; else if (!own) leave.value = '0'; };
   const show = () => {
     const s = now(), pair = f.people.value === '1';
     $('#e-what').textContent = none() ? c.badLink : '';
@@ -52,9 +57,10 @@
     const text = c.hello.replace('{x}', what) + (c.code === 'ja' ? `\n\n${c.forTeacher}：${reply}` : `\n\n【日本語】\n支払い先を聞いています。\n内容：${[s.key && s.ja, s.pair && c.ja[1], `${s.sum}ユーロ${s.month ? '（毎月）' : ''}`].filter(Boolean).join('、')}\n${c.answer}：${reply}`);
     if (wa) wa.href = whatsapp(text);
     if (to) { email.href = mail(c.subject + (c.code === 'ja' ? '' : '（お支払い）'), text); email.hidden = false; }
-    /* The example about the first 14 days counts with the plan that is chosen. A lesson is a quarter of the month. Without a monthly plan there is no example. */
+    /* The example about the first 14 days counts with the plan that is chosen. A lesson is a quarter of the month. */
+    ending(!!s.month);
     const ex = $('#stop-ex'), one = Math.round(s.sum * 25) / 100;
-    ex.hidden = !s.month; if (s.month) ex.textContent = c.stopEx.replace('{oneMonth}', money(s.sum)).replace('{perLesson}', money(one)).replace('{refund}', money(Math.round((s.sum - one) * 100) / 100));
+    if (s.month) ex.textContent = c.stopEx.replace('{oneMonth}', money(s.sum)).replace('{perLesson}', money(one)).replace('{refund}', money(Math.round((s.sum - one) * 100) / 100));
     /* Without a clear amount, no button leads anywhere. */
     ways.forEach(a => { if (s.sum) a.removeAttribute('aria-disabled'); else { a.removeAttribute('href'); a.setAttribute('role', 'link'); a.setAttribute('aria-disabled', 'true'); a.tabIndex = 0; } });
     /* The links to the other languages keep the choice. */
@@ -93,14 +99,13 @@
   fromAddress();
 
   /* Stop the plan, or withdraw. The message goes from the student's own WhatsApp or email, so both sides keep a copy with the date. */
-  const stop = $('#stop');
-  stop?.addEventListener('submit', e => {
+  stop.addEventListener('submit', e => {
     e.preventDefault();
-    const s = stop.elements, name = s['stop-name'].value.trim(), i = +s['stop-what'].value;
+    const s = stop.elements, name = s['stop-name'].value.trim(), i = +leave.value, month = !!now().month;
     $('#e-stop').textContent = name ? '' : c.required; s['stop-name'].setAttribute('aria-invalid', !name);
     if (!name) { s['stop-name'].focus(); return; }
     const text = c.stopHello.replace('{n}', name).replace('{x}', c.stops[i]) + (c.code === 'ja' ? '' : `\n\n【日本語】\n${name}さん：${c.jaStops[i]}`);
-    if (e.submitter?.value === 'mail' || !c.wa) location.href = mail(c.stopSubject + (c.code === 'ja' ? '' : '（プランの終了・契約の解除）'), text);
+    if (e.submitter?.value === 'mail' || !c.wa) location.href = mail((month ? c.stopSubject : c.withdrawSubject) + (c.code === 'ja' ? '' : month ? '（プランの終了・契約の解除）' : '（契約の解除）'), text);
     else open(whatsapp(text), '_blank', 'noopener');
   });
   /* Everything is in place: only now can the form be sent. */

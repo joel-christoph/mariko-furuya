@@ -61,7 +61,7 @@ export default {
       ['company', 'Cégek és iskolák.', '60 perc online, legfeljebb 6 fő.', '{companyFrom}-tól', 'Kérj online tanfolyamot', 'contact?goal=6'],
       ['workshop', 'Workshop Valenciában.', 'Fél nap cégeknek, iskoláknak és egyesületeknek.', '{workshopFrom}-tól', 'Kérj valenciai workshopot', 'contact?goal=6'],
       ['gift', 'Ajándékkártya.', 'Egy óra, egy hónap vagy egy tanfolyam. Három évig érvényes.', '{one}-tól', 'Kérj kártyát', 'contact?goal=9']],
-    next: 'Következő csoport: {level}, {date}, {time} (spanyolországi idő). Helyek: {places}.',
+    next: 'Következő csoport: {level}, {date}, {time} (spanyolországi idő). Helyek: {places}.', zero: 'nulláról',
     note: 'A {year}. évi árak új tanulóknak szólnak. Egy órát legkésőbb 24 órával előtte ingyen lemondhatsz, a csomagból pedig minden hónap végén kiléphetsz.',
     fx: 'A fizetés euróban történik. A saját pénznemedben látható összeg hozzávetőleges.'
   },
@@ -107,12 +107,12 @@ export default {
     heads: { company: 'Kérj ajánlatot', gift: 'Ajándékozz japánórákat', wait: 'Iratkozz fel a várólistára' },
     title: 'Foglald le az ingyenes első japánórát | Mariko Furuya',
     desc: 'Foglald le az első japánórádat Mariko Furuyával: {firstLessonMinutes} perc online, ingyen. Írd meg a célodat, a szintedet és a jó időpontokat.',
-    goal: 'Japánul szeretnék tanulni', goals: ['nulláról', 'egy utazáshoz', 'a JLPT-hez', 'beszélgetéshez vagy újrakezdésként', 'hogy irodalmat olvassak', 'a gyerekeimnek', 'a cégemnek vagy az iskolámnak', 'más okból', 'hogy Japánban éljek', 'ajándékba valakinek', 'másik nyelv: spanyol, francia vagy német'],
+    goal: 'Mi érdekel?', goals: ['Japán nyelv nulláról', 'Japán nyelv egy utazáshoz', 'Japán nyelv a JLPT-hez', 'Beszélgetés vagy újrakezdés', 'Japán irodalom olvasása', 'Japánóra a gyerekeimnek', 'Japánóra a cégemnek vagy az iskolámnak', 'Valami más', 'Japán nyelv a Japánba költözéshez', 'Ajándék valakinek', 'Másik nyelv: spanyol, francia vagy német'],
     level: 'Szint', levels: ['semmilyen', 'olvasok kanát', 'N5', 'N4', 'N3', 'N2 vagy magasabb', 'nem tudom'],
     people: 'Ki tanul', peoples: ['egy fő', 'két fő', 'egy csoport'], choose: 'Válassz',
     tz: 'Időzóna', explain: 'A magyarázat nyelve',
     when: 'Ráérek',
-    name: 'Név', email: 'E-mail', message: 'Üzenet', optional: 'nem kötelező', hint: 'Például: áprilisban utazom a nővéremmel.',
+    name: 'Név', parent: 'A neved (szülő vagy gondviselő)', email: 'E-mail', message: 'Üzenet', optional: 'nem kötelező', hint: 'Például: áprilisban utazom a nővéremmel.',
     any: 'Írj bármilyen nyelven. Az üzenetben van egy japán összefoglaló is nekem.',
     consent: 'Ezeket az adatokat csak arra használom, hogy válaszoljak neked.', privacy: 'Adatvédelem',
     submit: 'Küldés', byWa: 'Küldés WhatsAppon', byMail: 'E-mail-piszkozat megnyitása', mailNote: ['Nyomd meg a „Küldés” gombot a levelezőprogramodban.', 'Az időpontot én magam erősítem meg.'], required: 'Töltsd ki ezt a mezőt.', badEmail: 'Írj be egy teljes címet, például anna@mail.hu.',
@@ -137,7 +137,9 @@ export default {
     hellos: { gift: 'Szia, Mariko! Japánórákat szeretnék ajándékozni.', companies: 'Szia, Mariko! Céges japánórák érdekelnek.', kids: 'Szia, Mariko! Gyerekeknek szóló japánórák érdekelnek.' },
     waits: { group: 'Szeretnék felkerülni egy csoport várólistájára.', club: 'Szeretnék felkerülni az olvasókör várólistájára.' },
     subject: 'Első japánóra', subjectCompany: 'Japán nyelv egy cégnek', subjectCourse: 'Online tanfolyam egy cégnek vagy iskolának',
-    ask: ['Kérj online tanfolyamot', 'Kérj valenciai workshopot'], alone: 'Inkább magánórát foglalok'
+    ask: ['Kérj online tanfolyamot', 'Kérj valenciai workshopot'], alone: 'Inkább magánórát foglalok',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Az olvasókörbe N2 szinttől lehet jelentkezni. Szeretnél helyette egy ingyenes első órát?', group: 'A gyerekeket és a kamaszokat a csoporttól külön tanítom. Szeretnél helyette egy ingyenes első órát?' }
   },
   privacy: {
     title: 'Adatvédelem | Mariko Furuya', desc: 'Milyen adatokat használ ez az oldal, és miért.',
@@ -182,6 +184,7 @@ export default {
     askP: 'Fizethetsz {byMessage}. Kérd el az adatokat. Üzenetben elküldöm őket.', askWa: 'Adatok kérése WhatsAppon', askMail: 'Adatok kérése e-mailben',
     hello: 'Szia, Mariko! Szeretném kifizetni: {x}. Elküldöd az adatokat?',
     stopH2: 'Kilépés a csomagból vagy elállás', stopP: 'A csomagból minden hónap végén kiléphetsz. Az első 14 napban elállhatsz a szerződéstől. Ilyenkor minden megtartott óráért a havi ár negyedét fizeted.', stopEx: 'A {oneMonth}-s csomagod egy órája után {perLesson}-t fizetsz. A többi {refund}-t visszafizetem.',
+    withdrawH2: 'Elállás a szerződéstől', withdrawP: 'Az első 14 napban elállhatsz a szerződéstől. Ilyenkor csak a megtartott órákért fizetsz.',
     stopWhat: 'Szeretnék', stops: ['kilépni a csomagból a hónap végén', 'elállni a szerződéstől'], stopHello: 'Szia, Mariko! {n} vagyok. Szeretnék {x}.',
     stopWa: 'Megerősítés WhatsAppon', stopMail: 'Megerősítés e-mailben', portal: 'A havi fizetés megtekintése vagy lemondása'
   }

@@ -64,7 +64,7 @@ export default {
       ['company', 'Unternehmen und Schulen.', '60 Minuten online, bis zu 6 Personen.', 'ab {companyFrom}', 'Angebot anfragen', 'companies'],
       ['workshop', 'Workshop in Valencia.', 'Ein halber Tag für Unternehmen, Schulen und Vereine.', 'ab {workshopFrom}', 'Angebot anfragen', 'contact?goal=6'],
       ['gift', 'Gutschein.', 'Eine Stunde, ein Monat oder ein Kurs. Drei Jahre gültig.', 'ab {one}', 'Unterricht verschenken', 'gift']],
-    next: 'Nächste Gruppe: {level}, {date}, {time} (Zeit in Spanien). Plätze: {places}.',
+    next: 'Nächste Gruppe: {level}, {date}, {time} (Zeit in Spanien). Plätze: {places}.', zero: 'von Anfang an',
     note: 'Preise {year} für neue Schülerinnen und Schüler. Einen Termin können Sie bis 24 Stunden vorher kostenlos absagen. Den Plan können Sie zu jedem Monatsende beenden.',
     fx: 'Bezahlt wird in Euro. Der Betrag in Ihrer Währung ist ein Richtwert.'
   },
@@ -153,7 +153,7 @@ export default {
       h2: 'So bereiten Sie sich vor',
       p: ['Die Prüfung hat drei Teile: Wortschatz mit Grammatik, Lesen, Hören. Bei jedem Termin üben Sie alle drei mit Aufgaben desselben Typs.',
         'Sprechen und Schreiben werden nicht geprüft. Im Unterricht sprechen wir trotzdem, denn danach brauchen Sie es.'],
-      link: 'Offizielle Seite des JLPT'
+      link: 'Offizielle Seite des JLPT', jpf: 'Japanischprüfungen der Japan Foundation'
     }
   },
   mini: {
@@ -207,7 +207,7 @@ export default {
     lead: 'Ich erkläre Spanisch oder Französisch auf Deutsch, von den ersten Wörtern bis zum Gespräch im Alltag. Der Unterricht ist online.',
     price: '{oneMonth} im Monat für vier Termine mit je 60 Minuten. Zu zweit {twoMonth}.', alt: 'Die Probestunde dauert {firstLessonMinutes} Minuten und ist kostenlos.',
     who: { h2: 'Für wen dieser Unterricht ist', items: [['Sie leben in Spanien oder ziehen bald dorthin', 'Wir beginnen mit dem, was Sie diese Woche brauchen: Arzt, Rathaus, ein Gespräch mit den Nachbarn.'], ['Sie arbeiten oder studieren bald im Ausland', 'Wir bereiten das Bewerbungsgespräch, die Wohnungssuche und den ersten Tag mit Ihren eigenen Beispielen vor.'], ['Sie haben die Sprache vor Jahren gelernt', 'Wir schauen, was noch da ist, und sprechen von dort aus weiter.']] },
-    how: { h2: 'Ihre Lehrerin', p: ['Ich bin Japanerin. Spanisch und Französisch habe ich selbst von Anfang an gelernt, so wie Sie. Ich weiß, wo man zu Beginn hängen bleibt.', 'Ich lebe in Spanien und unterrichte hier auch Französisch. In München habe ich an der LMU und an der Technischen Universität Japanisch unterrichtet.', 'Für eine Prüfung auf hohem Niveau oder eine akzentfreie Aussprache empfehle ich eine muttersprachliche Lehrkraft.'] },
+    how: { h2: 'Ihre Lehrerin', p: ['Ich bin Japanerin. Spanisch und Französisch habe ich selbst von Anfang an gelernt, so wie Sie. Ich weiß, wo man zu Beginn hängen bleibt.', 'Ich lebe in Spanien und unterrichte hier auch Französisch. In München habe ich an der LMU und an der Technischen Universität Japanisch unterrichtet.', 'Für eine Prüfung auf hohem Niveau oder ein spezielles Aussprachetraining kann ich Ihnen eine Lehrkraft empfehlen, die darauf spezialisiert ist.'] },
     end: 'Welche Sprache möchten Sie sprechen?', endP: 'Schreiben Sie mir, welche und wofür. Ich antworte selbst, auf Deutsch.',
     hello: 'Hallo Mariko, ich interessiere mich für Spanisch oder Französisch.',
     faqH2: 'Häufige Fragen',
@@ -236,12 +236,12 @@ export default {
     heads: { gift: 'Japanisch verschenken', wait: 'In die Warteliste eintragen' },
     title: 'Kostenlose Probestunde Japanisch buchen | Mariko Furuya',
     desc: 'Buchen Sie Ihre Probestunde Japanisch mit Mariko Furuya: {firstLessonMinutes} Minuten online, kostenlos. Nennen Sie mir Ziel, Niveau und Zeiten.',
-    goal: 'Ich möchte Japanisch lernen', goals: ['von Anfang an', 'für eine Reise', 'für den JLPT', 'für Gespräche oder zum Auffrischen', 'um Literatur zu lesen', 'für meine Kinder', 'für mein Unternehmen oder meine Schule', 'aus einem anderen Grund', 'um in Japan zu leben', 'als Geschenk für jemanden', 'eine andere Sprache: Spanisch oder Französisch'],
+    goal: 'Wofür interessieren Sie sich?', goals: ['Japanisch von Anfang an', 'Japanisch für eine Reise', 'Japanisch für den JLPT', 'Japanisch sprechen oder auffrischen', 'Japanische Literatur', 'Japanisch für meine Kinder', 'Japanisch für meine Firma oder Schule', 'Etwas anderes', 'Japanisch für das Leben in Japan', 'Ein Geschenk für jemanden', 'Eine andere Sprache: Spanisch oder Französisch'],
     level: 'Niveau', levels: ['keines', 'ich lese Kana', 'N5', 'N4', 'N3', 'N2 oder höher', 'weiß ich nicht'],
     people: 'Wer lernt', peoples: ['eine Person', 'zwei Personen', 'eine Gruppe'], choose: 'Bitte wählen',
     tz: 'Zeitzone', explain: 'Sprache der Erklärungen',
     when: 'Ich habe Zeit',
-    name: 'Name', email: 'E-Mail', message: 'Nachricht', optional: 'freiwillig', hint: 'Zum Beispiel: Ich reise im April mit meiner Schwester.',
+    name: 'Name', parent: 'Ihr Name (Elternteil oder Vormund)', email: 'E-Mail', message: 'Nachricht', optional: 'freiwillig', hint: 'Zum Beispiel: Ich reise im April mit meiner Schwester.',
     any: 'Schreiben Sie in jeder Sprache, die Sie möchten. Die Nachricht enthält auch eine Zusammenfassung auf Japanisch für mich.',
     consent: 'Ich verwende diese Angaben nur, um Ihnen zu antworten.', privacy: 'Datenschutz',
     submit: 'Senden', byWa: 'Per WhatsApp senden', byMail: 'E-Mail-Entwurf öffnen', mailNote: ['Drücken Sie in Ihrem E-Mail-Programm auf „Senden“.', 'Den Termin bestätige ich selbst.'], required: 'Bitte füllen Sie dieses Feld aus.', badEmail: 'Bitte geben Sie eine vollständige Adresse ein, etwa ana@mail.de.',
@@ -263,7 +263,9 @@ export default {
     hellos: { gift: 'Hallo Mariko, ich möchte Japanischstunden verschenken.', companies: 'Hallo Mariko, ich interessiere mich für Japanisch für ein Unternehmen.', kids: 'Hallo Mariko, ich interessiere mich für Japanisch für Kinder.' },
     waits: { group: 'Ich möchte auf die Warteliste für eine Gruppe.', club: 'Ich möchte auf die Warteliste für den Lesekreis.' },
     subject: 'Probestunde Japanisch', subjectCompany: 'Japanisch für ein Unternehmen', subjectCourse: 'Online-Kurs für ein Unternehmen oder eine Schule',
-    ask: ['Online-Kurs anfragen', 'Workshop in Valencia anfragen'], alone: 'Stattdessen eine Privatstunde buchen'
+    ask: ['Online-Kurs anfragen', 'Workshop in Valencia anfragen'], alone: 'Stattdessen eine Privatstunde buchen',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Der Lesekreis ist für Personen ab N2. Möchten Sie stattdessen eine kostenlose Probestunde?', group: 'Kinder und Jugendliche unterrichte ich getrennt von der Gruppe. Möchten Sie stattdessen eine kostenlose Probestunde?' }
   },
   privacy: {
     title: 'Datenschutz | Mariko Furuya', desc: 'Welche Daten diese Website verwendet und wofür.',
@@ -309,7 +311,7 @@ export default {
         'Japanisch für die Reise, sechs Termine',
         'Japanisch für die Reise, sechs Termine zu zweit'
       ],
-      sample: ['Lena', 'レナ', 'Jonas']
+      sample: ['Lena', 'レナ', 'Jonas'], example: 'Beispiel'
     },
     rowsH2: 'Was Sie verschenken können',
     rows: [
@@ -451,6 +453,7 @@ export default {
     askP: 'Sie können per {byMessage} bezahlen. Fragen Sie mich nach den Zahlungsdaten. Ich schicke sie Ihnen in einer Nachricht.', askWa: 'Zahlungsdaten per WhatsApp anfragen', askMail: 'Zahlungsdaten per E-Mail anfragen',
     hello: 'Hallo Mariko, ich möchte bezahlen: {x}. Können Sie mir die Zahlungsdaten schicken?',
     stopH2: 'Plan beenden oder Vertrag widerrufen', stopP: 'Sie können den Plan zu jedem Monatsende beenden. In den ersten 14 Tagen können Sie den Vertrag widerrufen. Dann bezahlen Sie für jede Stunde, die stattgefunden hat, ein Viertel des Monatspreises.', stopEx: 'Nach einer Stunde in Ihrem Plan für {oneMonth} bezahlen Sie {perLesson}. Die übrigen {refund} zahle ich Ihnen zurück.',
+    withdrawH2: 'Vertrag widerrufen', withdrawP: 'In den ersten 14 Tagen können Sie den Vertrag widerrufen. Dann bezahlen Sie nur die Stunden, die stattgefunden haben.',
     stopWhat: 'Ich möchte', stops: ['den Plan zum Monatsende beenden', 'den Vertrag widerrufen'], stopHello: 'Hallo Mariko, hier ist {n}. Ich möchte {x}.',
     stopWa: 'Per WhatsApp bestätigen', stopMail: 'Per E-Mail bestätigen', portal: 'Monatliche Zahlung ansehen oder kündigen'
   }

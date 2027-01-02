@@ -61,7 +61,7 @@ export default {
       ['company', 'Yritykset ja koulut.', '60 minuuttia verkossa, enintään 6 henkilöä.', 'alkaen {companyFrom}', 'Kysy verkkokurssista', 'contact?goal=6'],
       ['workshop', 'Työpaja Valenciassa.', 'Puoli päivää yrityksille, kouluille ja yhdistyksille.', 'alkaen {workshopFrom}', 'Kysy työpajasta Valenciassa', 'contact?goal=6'],
       ['gift', 'Lahjakortti.', 'Yksi tunti, kuukausi tai kurssi. Voimassa kolme vuotta.', 'alkaen {one}', 'Tilaa lahjakortti', 'contact?goal=9']],
-    next: 'Seuraava ryhmä: {level}, {date}, {time} (Espanjan aikaa). Paikkoja: {places}.',
+    next: 'Seuraava ryhmä: {level}, {date}, {time} (Espanjan aikaa). Paikkoja: {places}.', zero: 'nollasta',
     note: 'Hinnat uusille oppilaille vuonna {year}. Voit perua tunnin maksutta viimeistään 24 tuntia ennen ja lopettaa kuukausisopimuksen jokaisen kuun lopussa.',
     fx: 'Maksu tapahtuu euroissa. Summa omassa valuutassasi on suuntaa antava.'
   },
@@ -107,12 +107,12 @@ export default {
     heads: { company: 'Pyydä tarjous', gift: 'Anna lahjaksi japanin tunteja', wait: 'Ilmoittaudu jonotuslistalle' },
     title: 'Varaa ilmainen japanin ensitunti | Mariko Furuya',
     desc: 'Varaa ensimmäinen japanin tuntisi Mariko Furuyan kanssa: {firstLessonMinutes} minuuttia verkossa, ilmaiseksi. Kerro tavoitteesi, tasosi ja aikasi.',
-    goal: 'Haluan oppia japania', goals: ['nollasta', 'matkaa varten', 'JLPT-koetta varten', 'keskustelua tai kertausta varten', 'kirjallisuuden lukemista varten', 'lapsilleni', 'yritykselleni tai koululleni', 'muusta syystä', 'Japanissa asumista varten', 'lahjaksi jollekin', 'toinen kieli: espanja, ranska tai saksa'],
+    goal: 'Mikä sinua kiinnostaa?', goals: ['Japanin kieli nollasta', 'Japanin kieli matkaa varten', 'Japanin kieli JLPT-koetta varten', 'Keskustelu tai kertaus', 'Japanilaisen kirjallisuuden lukeminen', 'Japanin tunnit lapsilleni', 'Japanin tunnit yritykselleni tai koululleni', 'Jokin muu', 'Japanin kieli Japanissa asumista varten', 'Lahja jollekin', 'Toinen kieli: espanja, ranska tai saksa'],
     level: 'Taso', levels: ['ei mitään', 'luen kanaa', 'N5', 'N4', 'N3', 'N2 tai korkeampi', 'en tiedä'],
     people: 'Kuka opiskelee', peoples: ['yksi henkilö', 'kaksi henkilöä', 'ryhmä'], choose: 'Valitse',
     tz: 'Aikavyöhyke', explain: 'Selitysten kieli',
     when: 'Minulle sopii',
-    name: 'Nimi', email: 'Sähköposti', message: 'Viesti', optional: 'vapaaehtoinen', hint: 'Esimerkiksi: matkustan huhtikuussa siskoni kanssa.',
+    name: 'Nimi', parent: 'Nimesi (vanhempi tai huoltaja)', email: 'Sähköposti', message: 'Viesti', optional: 'vapaaehtoinen', hint: 'Esimerkiksi: matkustan huhtikuussa siskoni kanssa.',
     any: 'Kirjoita millä kielellä haluat. Viestissä on myös japaninkielinen tiivistelmä minulle.',
     consent: 'Käytän näitä tietoja vain vastatakseni sinulle.', privacy: 'Tietosuoja',
     submit: 'Lähetä', byWa: 'Lähetä WhatsAppilla', byMail: 'Avaa sähköpostiluonnos', mailNote: ['Paina ”Lähetä” sähköpostiohjelmassasi.', 'Vahvistan ajan itse.'], required: 'Täytä tämä kenttä.', badEmail: 'Kirjoita koko osoite, esimerkiksi anna@mail.fi.',
@@ -137,7 +137,9 @@ export default {
     hellos: { gift: 'Hei, Mariko. Haluaisin antaa japanin tunteja lahjaksi.', companies: 'Hei, Mariko. Olen kiinnostunut japanin tunneista yritykselle.', kids: 'Hei, Mariko. Olen kiinnostunut lasten japanin tunneista.' },
     waits: { group: 'Haluaisin ryhmän jonotuslistalle.', club: 'Haluaisin lukupiirin jonotuslistalle.' },
     subject: 'Ensimmäinen japanin tunti', subjectCompany: 'Japania yritykselle', subjectCourse: 'Verkkokurssi yritykselle tai koululle',
-    ask: ['Kysy verkkokurssista', 'Kysy työpajasta Valenciassa'], alone: 'Varaa mieluummin yksityistunti'
+    ask: ['Kysy verkkokurssista', 'Kysy työpajasta Valenciassa'], alone: 'Varaa mieluummin yksityistunti',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Lukupiiri on tarkoitettu tasosta N2 alkaen. Haluatko sen sijaan ilmaisen ensitunnin?', group: 'Lapsia ja nuoria opetan erikseen, ryhmän ulkopuolella. Haluatko sen sijaan ilmaisen ensitunnin?' }
   },
   privacy: {
     title: 'Tietosuoja | Mariko Furuya', desc: 'Mitä tietoja tämä sivusto käyttää ja miksi.',
@@ -182,6 +184,7 @@ export default {
     askP: 'Voit maksaa {byMessage}. Pyydä tiedot minulta. Lähetän ne viestillä.', askWa: 'Pyydä tiedot WhatsAppilla', askMail: 'Pyydä tiedot sähköpostilla',
     hello: 'Hei, Mariko. Haluan maksaa: {x}. Lähettäisitkö tiedot?',
     stopH2: 'Sopimuksen lopettaminen tai peruuttaminen', stopP: 'Voit lopettaa kuukausisopimuksen jokaisen kuun lopussa. Ensimmäisten 14 päivän aikana voit peruuttaa sopimuksen. Silloin maksat jokaisesta pidetystä tunnista neljäsosan kuukausihinnasta.', stopEx: 'Kun {oneMonth}:n sopimuksestasi on pidetty yksi tunti, maksat {perLesson}. Palautan sinulle loput {refund}.',
+    withdrawH2: 'Sopimuksen peruuttaminen', withdrawP: 'Ensimmäisten 14 päivän aikana voit peruuttaa sopimuksen. Silloin maksat vain pidetyistä tunneista.',
     stopWhat: 'Haluan', stops: ['lopettaa sopimuksen kuun lopussa', 'peruuttaa sopimuksen'], stopHello: 'Hei, Mariko. Olen {n}. Haluan {x}.',
     stopWa: 'Vahvista WhatsAppilla', stopMail: 'Vahvista sähköpostilla', portal: 'Katso tai lopeta kuukausimaksu'
   }

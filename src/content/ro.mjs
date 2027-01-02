@@ -61,7 +61,7 @@ export default {
       ['company', 'Companii și școli.', '60 de minute online, până la 6 persoane.', 'de la {companyFrom}', 'Cere un curs online', 'contact?goal=6'],
       ['workshop', 'Atelier la Valencia.', 'O jumătate de zi pentru companii, școli și asociații.', 'de la {workshopFrom}', 'Cere un atelier la Valencia', 'contact?goal=6'],
       ['gift', 'Card cadou.', 'O lecție, o lună sau un curs. Valabil trei ani.', 'de la {one}', 'Cere un card', 'contact?goal=9']],
-    next: 'Următorul grup: {level}, {date}, {time} (ora Spaniei). Locuri: {places}.',
+    next: 'Următorul grup: {level}, {date}, {time} (ora Spaniei). Locuri: {places}.', zero: 'de la zero',
     note: 'Prețuri pentru elevii noi în {year}. Poți anula gratuit o lecție cu cel puțin 24 de ore înainte și poți renunța la plan la sfârșitul fiecărei luni.',
     fx: 'Plata se face în euro. Suma în moneda ta este aproximativă.'
   },
@@ -107,12 +107,12 @@ export default {
     heads: { company: 'Cere o ofertă', gift: 'Dăruiește lecții de japoneză', wait: 'Înscrie-te pe lista de așteptare' },
     title: 'Rezervă prima lecție de japoneză gratuită | Mariko Furuya',
     desc: 'Rezervă prima lecție de japoneză cu Mariko Furuya: {firstLessonMinutes} de minute online, gratuit. Spune-mi scopul, nivelul și orele tale.',
-    goal: 'Vreau să învăț japoneza', goals: ['de la zero', 'pentru o călătorie', 'pentru JLPT', 'ca să conversez sau să o reiau', 'ca să citesc literatură', 'pentru copiii mei', 'pentru compania sau școala mea', 'din alt motiv', 'ca să locuiesc în Japonia', 'drept cadou pentru cineva', 'altă limbă: spaniolă, franceză sau germană'],
+    goal: 'Ce te interesează?', goals: ['Japoneza de la zero', 'Japoneza pentru o călătorie', 'Japoneza pentru JLPT', 'Conversație sau reluarea japonezei', 'Literatura japoneză', 'Japoneza pentru copiii mei', 'Japoneza pentru compania sau școala mea', 'Altceva', 'Japoneza pentru viața în Japonia', 'Un cadou pentru cineva', 'Altă limbă: spaniolă, franceză sau germană'],
     level: 'Nivel', levels: ['niciunul', 'citesc kana', 'N5', 'N4', 'N3', 'N2 sau mai sus', 'nu știu'],
     people: 'Cine învață', peoples: ['o persoană', 'două persoane', 'un grup'], choose: 'Alege',
     tz: 'Fus orar', explain: 'Limba explicațiilor',
     when: 'Am timp',
-    name: 'Nume', email: 'E-mail', message: 'Mesaj', optional: 'opțional', hint: 'De exemplu: plec în aprilie cu sora mea.',
+    name: 'Nume', parent: 'Numele tău (părinte sau tutore)', email: 'E-mail', message: 'Mesaj', optional: 'opțional', hint: 'De exemplu: plec în aprilie cu sora mea.',
     any: 'Scrie în orice limbă. Mesajul conține și un rezumat în japoneză pentru mine.',
     consent: 'Folosesc aceste date doar ca să îți răspund.', privacy: 'Confidențialitate',
     submit: 'Trimite', byWa: 'Trimite prin WhatsApp', byMail: 'Deschide ciorna e-mailului', mailNote: ['Apasă pe „Trimite” în programul tău de e-mail.', 'Ora o confirm chiar eu.'], required: 'Completează acest câmp.', badEmail: 'Scrie o adresă completă, de exemplu ana@mail.ro.',
@@ -137,7 +137,9 @@ export default {
     hellos: { gift: 'Bună, Mariko. Aș vrea să dăruiesc lecții de japoneză.', companies: 'Bună, Mariko. Mă interesează lecțiile de japoneză pentru o companie.', kids: 'Bună, Mariko. Mă interesează lecțiile de japoneză pentru copii.' },
     waits: { group: 'Aș vrea să intru pe lista de așteptare pentru un grup.', club: 'Aș vrea să intru pe lista de așteptare a clubului de lectură.' },
     subject: 'Prima lecție de japoneză', subjectCompany: 'Japoneză pentru o companie', subjectCourse: 'Curs online pentru o companie sau o școală',
-    ask: ['Cere un curs online', 'Cere un atelier la Valencia'], alone: 'Prefer să rezerv o lecție particulară'
+    ask: ['Cere un curs online', 'Cere un atelier la Valencia'], alone: 'Prefer să rezerv o lecție particulară',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'Clubul de lectură este pentru persoane de la nivelul N2 în sus. Preferi o primă lecție gratuită?', group: 'Copiilor și adolescenților le predau separat, în afara grupului. Preferi o primă lecție gratuită?' }
   },
   privacy: {
     title: 'Confidențialitate | Mariko Furuya', desc: 'Ce date folosește acest site și de ce.',
@@ -182,6 +184,7 @@ export default {
     askP: 'Poți plăti prin {byMessage}. Cere-mi datele și ți le trimit prin mesaj.', askWa: 'Cere datele prin WhatsApp', askMail: 'Cere datele prin e-mail',
     hello: 'Bună, Mariko. Vreau să plătesc: {x}. Îmi trimiți datele?',
     stopH2: 'Renunțarea la plan sau retragerea din contract', stopP: 'Poți renunța la plan la sfârșitul fiecărei luni. În primele 14 zile te poți retrage din contract. Atunci plătești un sfert din prețul lunar pentru fiecare lecție făcută.', stopEx: 'După o lecție din planul tău de {oneMonth}, plătești {perLesson}. Îți returnez restul de {refund}.',
+    withdrawH2: 'Retragerea din contract', withdrawP: 'În primele 14 zile te poți retrage din contract. Atunci plătești doar lecțiile făcute.',
     stopWhat: 'Vreau', stops: ['să renunț la plan la sfârșitul lunii', 'să mă retrag din contract'], stopHello: 'Bună, Mariko. Sunt {n}. Vreau {x}.',
     stopWa: 'Confirmă prin WhatsApp', stopMail: 'Confirmă prin e-mail', portal: 'Vezi sau anulează plata lunară'
   }

@@ -64,7 +64,7 @@ export default {
       ['company', 'Bedrijven en scholen.', '60 minuten online, tot 6 personen.', 'vanaf {companyFrom}', 'Vraag een offerte aan', 'companies'],
       ['workshop', 'Workshop in Valencia.', 'Een halve dag voor bedrijven, scholen en verenigingen.', 'vanaf {workshopFrom}', 'Vraag een offerte aan', 'contact?goal=6'],
       ['gift', 'Cadeaubon.', 'Eén les, een maand of een cursus. Drie jaar geldig.', 'vanaf {one}', 'Les cadeau geven', 'gift']],
-    next: 'Volgende groep: {level}, {date}, {time} (tijd in Spanje). Plaatsen: {places}.',
+    next: 'Volgende groep: {level}, {date}, {time} (tijd in Spanje). Plaatsen: {places}.', zero: 'vanaf nul',
     note: 'Prijzen in {year} voor nieuwe leerlingen. Een les afzeggen is gratis tot 24 uur ervoor. Het maandplan kun je aan het eind van elke maand stoppen.',
     fx: 'Je betaalt in euro’s. Het bedrag in jouw valuta is een benadering.'
   },
@@ -153,7 +153,7 @@ export default {
       h2: 'Zo bereid je je voor',
       p: ['Het examen heeft drie delen: woorden en grammatica, lezen, luisteren. Elke les oefent alle drie met hetzelfde soort opgaven.',
         'Het examen toetst geen spreken of schrijven. In de les spreken we wel, want daarna heb je het nodig.'],
-      link: 'Officiële site van de JLPT'
+      link: 'Officiële site van de JLPT', jpf: 'Japanse examens van de Japan Foundation'
     }
   },
   mini: {
@@ -207,7 +207,7 @@ export default {
     lead: 'Ik leg Spaans, Frans of Duits uit in het Nederlands, van je eerste woorden tot een gewoon gesprek. De lessen zijn online.',
     price: '{oneMonth} per maand voor vier lessen van 60 minuten. Met z’n tweeën {twoMonth}.', alt: 'De proefles duurt {firstLessonMinutes} minuten en is gratis.',
     who: { h2: 'Voor wie', items: [['Je woont in Spanje of gaat er wonen', 'We beginnen met wat je deze week nodig hebt: de dokter, het gemeentehuis, een praatje met de buren.'], ['Je gaat in het buitenland werken of studeren', 'We bereiden het sollicitatiegesprek, de woning en de eerste dag voor met je eigen voorbeelden.'], ['Je leerde het jaren geleden', 'We kijken wat je nog weet en praten vanaf daar verder.']] },
-    how: { h2: 'Je docent', p: ['Ik ben Japanse. Spaans, Frans en Duits leerde ik zelf vanaf nul, net als jij. Ik weet waar beginners vastlopen.', 'Ik woon in Spanje en geef hier ook Franse les. In München gaf ik Japans aan de LMU en de Technische Universiteit.', 'Voor een examen op hoog niveau of een perfecte uitspraak raad ik een moedertaalspreker aan.'] },
+    how: { h2: 'Je docent', p: ['Ik ben Japanse. Spaans, Frans en Duits leerde ik zelf vanaf nul, net als jij. Ik weet waar beginners vastlopen.', 'Ik woon in Spanje en geef hier ook Franse les. In München gaf ik Japans aan de LMU en de Technische Universiteit.', 'Voor een examen op gevorderd niveau of een speciale uitspraaktraining kan ik je een docent aanraden die daarin gespecialiseerd is.'] },
     end: 'Welke taal wil je spreken?', endP: 'Vertel me welke en waarvoor. Ik antwoord zelf, in het Nederlands.',
     hello: 'Hallo Mariko, ik heb interesse in les Spaans, Frans of Duits.',
     faqH2: 'Veelgestelde vragen',
@@ -236,12 +236,12 @@ export default {
     heads: { gift: 'Geef Japanse les cadeau', wait: 'Meld je aan voor de wachtlijst' },
     title: 'Boek je gratis proefles Japans | Mariko Furuya',
     desc: 'Boek je proefles Japans met Mariko Furuya: {firstLessonMinutes} minuten online, gratis. Vertel me je doel, je niveau en je vrije tijden.',
-    goal: 'Ik wil Japans leren', goals: ['vanaf nul', 'voor een reis', 'voor de JLPT', 'om te praten of het op te halen', 'om literatuur te lezen', 'voor mijn kinderen', 'voor mijn bedrijf of school', 'om een andere reden', 'om in Japan te wonen', 'als cadeau voor iemand', 'een andere taal: Spaans, Frans of Duits'],
+    goal: 'Waar heb je interesse in?', goals: ['Japans vanaf nul', 'Japans voor een reis', 'Japans voor de JLPT', 'Japans spreken of weer ophalen', 'Japanse literatuur lezen', 'Japans voor mijn kinderen', 'Japans voor mijn bedrijf of school', 'Iets anders', 'Japans voor wonen in Japan', 'Een cadeau voor iemand', 'Een andere taal: Spaans, Frans of Duits'],
     level: 'Niveau', levels: ['geen', 'ik lees kana', 'N5', 'N4', 'N3', 'N2 of hoger', 'ik weet het niet'],
     people: 'Wie leert', peoples: ['één persoon', 'twee personen', 'een groep'], choose: 'Kies',
     tz: 'Tijdzone', explain: 'Taal van de uitleg',
     when: 'Ik kan',
-    name: 'Naam', email: 'E-mail', message: 'Bericht', optional: 'niet verplicht', hint: 'Bijvoorbeeld: ik ga in april met mijn zus.',
+    name: 'Naam', parent: 'Je naam (ouder of voogd)', email: 'E-mail', message: 'Bericht', optional: 'niet verplicht', hint: 'Bijvoorbeeld: ik ga in april met mijn zus.',
     any: 'Schrijf in elke taal die je wilt. Het bericht bevat ook een samenvatting in het Japans voor mij.',
     consent: 'Ik gebruik deze gegevens alleen om je te antwoorden.', privacy: 'Privacy',
     submit: 'Versturen', byWa: 'Verstuur via WhatsApp', byMail: 'Open de concept-e-mail', mailNote: ['Druk in je e-mailprogramma op ‘Verzenden’.', 'De tijd bevestig ik zelf.'], required: 'Vul dit veld in.', badEmail: 'Schrijf een volledig adres, bijvoorbeeld ana@mail.nl.',
@@ -263,7 +263,9 @@ export default {
     hellos: { gift: 'Hallo Mariko, ik wil graag lessen Japans cadeau geven.', companies: 'Hallo Mariko, ik heb interesse in lessen Japans voor een bedrijf.', kids: 'Hallo Mariko, ik heb interesse in lessen Japans voor kinderen.' },
     waits: { group: 'Ik wil graag op de wachtlijst voor een groep.', club: 'Ik wil graag op de wachtlijst voor de leesclub.' },
     subject: 'Proefles Japans', subjectCompany: 'Japans voor een bedrijf', subjectCourse: 'Online cursus voor een bedrijf of school',
-    ask: ['Vraag een online cursus aan', 'Vraag een workshop in Valencia aan'], alone: 'Liever een privéles boeken'
+    ask: ['Vraag een online cursus aan', 'Vraag een workshop in Valencia aan'], alone: 'Liever een privéles boeken',
+    /* A line in the place of a waiting list that does not go with the goal or the level */
+    instead: { club: 'De leesclub is voor mensen vanaf N2. Wil je in plaats daarvan een gratis proefles?', group: 'Kinderen en jongeren geef ik apart les, buiten de groep. Wil je in plaats daarvan een gratis proefles?' }
   },
   privacy: {
     title: 'Privacy | Mariko Furuya', desc: 'Welke gegevens deze site gebruikt en waarvoor.',
@@ -304,7 +306,7 @@ export default {
       by: 'Van {x}',
       until: 'Geldig tot en met {x}',
       whats: ['Eén Japanse les', 'Een maand Japanse les', 'Japans voor op reis, zes lessen', 'Japans voor op reis, zes lessen voor twee'],
-      sample: ['Sanne', 'サンネ', 'Daan']
+      sample: ['Sanne', 'サンネ', 'Daan'], example: 'Voorbeeld'
     },
     rowsH2: 'Wat je kunt geven',
     rows: [
@@ -449,6 +451,7 @@ export default {
     askP: 'Je kunt betalen met {byMessage}. Vraag me om de betaalgegevens. Ik stuur ze in een bericht.', askWa: 'Betaalgegevens vragen via WhatsApp', askMail: 'Betaalgegevens vragen per e-mail',
     hello: 'Hallo Mariko, ik wil betalen: {x}. Kun je me de betaalgegevens sturen?',
     stopH2: 'Het maandplan stoppen of herroepen', stopP: 'Je kunt het maandplan aan het eind van elke maand stoppen. In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan voor elke les die we hebben gehad een kwart van de maandprijs.', stopEx: 'Na één les van je plan van {oneMonth} betaal je {perLesson}. De andere {refund} betaal ik terug.',
+    withdrawH2: 'De overeenkomst herroepen', withdrawP: 'In de eerste 14 dagen kun je de overeenkomst herroepen. Je betaalt dan alleen voor de lessen die we hebben gehad.',
     stopWhat: 'Ik wil', stops: ['het maandplan aan het eind van de maand stoppen', 'de overeenkomst herroepen'], stopHello: 'Hallo Mariko, met {n}. Ik wil {x}.',
     stopWa: 'Bevestigen via WhatsApp', stopMail: 'Bevestigen per e-mail', portal: 'De maandelijkse betaling bekijken of stoppen'
   }
